@@ -40,6 +40,7 @@ AUTO_KEEP_WARM = "switch.xiaomi_miio_cooker_auto_keep_warm"
 FAVORITE = "select.xiaomi_miio_cooker_favorite"
 START = "button.xiaomi_miio_cooker_start"
 STOP = "button.xiaomi_miio_cooker_stop"
+STOP_OUTDATED_FIRMWARE = "button.xiaomi_miio_cooker_stop_outdated_firmware"
 MODE = "sensor.xiaomi_miio_cooker_mode"
 
 
@@ -126,6 +127,7 @@ async def test_unique_ids(
         AUTO_KEEP_WARM: f"{UNIQUE_ID}_auto_keep_warm",
         START: f"{UNIQUE_ID}_start",
         STOP: f"{UNIQUE_ID}_stop",
+        STOP_OUTDATED_FIRMWARE: f"{UNIQUE_ID}_stop_outdated_firmware",
     }
 
 
@@ -301,6 +303,42 @@ async def test_stop_after_unconfirmed_start(
     await press(hass, STOP)
     sleep.assert_called_once()
     assert cooker.sent == [("set_func", ["end02"])]
+
+
+async def test_stop_outdated_firmware(
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    entity_registry: er.EntityRegistry,
+    sleep: MagicMock,
+) -> None:
+    """Test the button must be enabled by the user."""
+    entry = await setup(hass, cooker)
+    assert hass.states.get(STOP_OUTDATED_FIRMWARE) is None
+    entity = entity_registry.async_get(STOP_OUTDATED_FIRMWARE)
+    assert entity is not None
+    assert entity.disabled_by is er.RegistryEntryDisabler.INTEGRATION
+
+    entity_registry.async_update_entity(STOP_OUTDATED_FIRMWARE, disabled_by=None)
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    await press(hass, STOP_OUTDATED_FIRMWARE)
+    assert cooker.sent == [("set_func", ["end"])]
+    sleep.assert_not_called()
+
+    # The cooker ignores the command shortly after the start
+    await press(hass, START)
+    await press(hass, STOP_OUTDATED_FIRMWARE)
+    sleep.assert_called_once()
+    assert [command for command, _ in cooker.sent[1:]] == ["set_start", "set_func"]
+
+
+async def test_no_outdated_firmware_of_multi_cooker(
+    hass: HomeAssistant, cooker: FakeCooker, entity_registry: er.EntityRegistry
+) -> None:
+    """Test the button isn't provided for the eh1."""
+    await setup(hass, cooker, MODEL_MULTI)
+    assert entity_registry.async_get(STOP) is not None
+    assert entity_registry.async_get(STOP_OUTDATED_FIRMWARE) is None
 
 
 @pytest.mark.parametrize("button", [START, STOP])
