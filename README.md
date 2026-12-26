@@ -83,10 +83,12 @@ switch:
         turn_on:
           service: xiaomi_miio_cooker.start
           data:
-            profile: "0001E10100000000000080026E10082B126E1412698CAA555555550014280A6E0C02050506050505055A14040A0C0C0D00040505060A0F086E6E20000C0A5A28036468686A0004040500000000000000010202020204040506070708001212180C1E2D2D37000000000000000000000099A5"
+            profile: "0001e101000000420000000200a00069030103730000085a020000eb006b040103740000095a0400012d006e0501037400000a5a0401ffff00700601047600000c5a0401052d0a0f3c0a1e91ff820e01ff05ff78826eff10ff786e02690f0dff826eff691000ff826eff69100069ff5aff000000000000ae94"
         turn_off:
           service: xiaomi_miio_cooker.stop
 ```
+
+The profile of the example is made for `chunmi.cooker.normal2`. Profiles are model specific: a cooker may refuse to start if the profile was made for another model. Profiles of other models can be found in the [cooker_profiles.json](https://github.com/rytilahti/python-miio/blob/master/miio/data/cooker_profiles.json) of python-miio.
 
 Configuration variables:
 - **host** (*Required*): The IP of your cooker.
@@ -133,7 +135,7 @@ cards:
 
 ![Lovelace card example](lovelace-card-example.png "lovelace card")
 
-If you prefer a button instead of a switch entity you could add a lovelace button card to you dashboard:
+If you prefer a button instead of a switch entity you could add a lovelace button card to your dashboard. The profile of the example is made for `chunmi.cooker.normal2`, too:
 
 ```
 type: button
@@ -141,7 +143,7 @@ tap_action:
   action: call-service
   service: xiaomi_miio_cooker.start
   service_data:
-    profile: "010088003201000028000012000000000000000000000846822A6E14002018000F6E82736E140A201810000000000000000000003C8782716E1400200A100000000000000000000000000000000000000000000000000000000000003C0A000000008700000000000000000000000000424D"
+    profile: "010088010001000028000012000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000280a003c00089178320600001e8278666e041000826e00690fff96666e0469100082826e0069100069005a00000000000000b267"
 hold_action:
   action: more-info
 show_icon: true
