@@ -1,0 +1,170 @@
+"""Test the sensors."""
+
+from freezegun.api import FrozenDateTimeFactory
+from homeassistant.const import CONF_HOST, CONF_TOKEN, STATE_UNAVAILABLE, STATE_UNKNOWN
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
+import pytest
+from pytest_homeassistant_custom_component.common import (
+    MockConfigEntry,
+    async_fire_time_changed,
+)
+
+from custom_components.xiaomi_miio_cooker.const import (
+    CONF_MODEL,
+    DEFAULT_SCAN_INTERVAL,
+    DOMAIN,
+)
+from custom_components.xiaomi_miio_cooker.cooker_multi import MODEL_MULTI
+
+from .conftest import (
+    FINISHED,
+    HOST,
+    IDLE,
+    KEEP_WARM,
+    RUNNING,
+    TOKEN,
+    UNIQUE_ID,
+    FakeCooker,
+)
+
+PREFIX = "sensor.xiaomi_miio_cooker_"
+# The entity ids of the YAML setup must never change
+SENSORS = {
+    "mode", "menu", "temperature", "remaining", "duration", "favorite", "state",
+    "rice_id", "taste", "taste_phase", "stage_name", "stage_description",
+}  # fmt: skip
+
+
+def get_state(hass: HomeAssistant, name: str) -> str:
+    """Return the state of a sensor."""
+    state = hass.states.get(PREFIX + name)
+    assert state is not None
+    return state.state
+
+
+async def update(hass: HomeAssistant, freezer: FrozenDateTimeFactory) -> None:
+    """Trigger the next update."""
+    freezer.tick(DEFAULT_SCAN_INTERVAL)
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done(wait_background_tasks=True)
+
+
+@pytest.mark.parametrize("title", ["Xiaomi Miio Cooker", "Kitchen"])
+async def test_entity_ids(
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    entity_registry: er.EntityRegistry,
+    title: str,
+) -> None:
+    """Test the entity ids don't depend on the name of the cooker."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title=title,
+        unique_id=UNIQUE_ID,
+        data={
+            CONF_HOST: HOST,
+            CONF_TOKEN: TOKEN,
+            CONF_MODEL: "chunmi.cooker.normal2",
+        },
+    )
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    entities = er.async_entries_for_config_entry(entity_registry, entry.entry_id)
+    assert {entity.entity_id: entity.unique_id for entity in entities} == {
+        PREFIX + key: f"{UNIQUE_ID}_{key}" for key in SENSORS
+    }
+    state = hass.states.get(PREFIX + "stage_name")
+    assert state is not None
+    assert state.name == f"{title} Stage Name"
+
+
+async def test_update_and_availability(
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    config_entry: MockConfigEntry,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """Test the sensors follow the cooker."""
+    assert await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+    assert get_state(hass, "mode") == "Waiting"
+    assert get_state(hass, "favorite") == "256"
+    assert get_state(hass, "stage_name") == STATE_UNKNOWN
+
+    cooker.properties = RUNNING
+    cooker.history = "262d2e"
+    await update(hass, freezer)
+    assert get_state(hass, "mode") == "Running"
+    assert get_state(hass, "remaining") == "58"
+    assert get_state(hass, "temperature") == "46"
+    assert get_state(hass, "stage_name") != STATE_UNKNOWN
+
+    cooker.disconnect()
+    await update(hass, freezer)
+    assert all(get_state(hass, name) == STATE_UNAVAILABLE for name in SENSORS)
+
+    cooker.error = None
+    cooker.properties = IDLE
+    await update(hass, freezer)
+    assert get_state(hass, "mode") == "Waiting"
+    assert get_state(hass, "temperature") == "29"
+    assert get_state(hass, "stage_name") == STATE_UNKNOWN
+
+
+@pytest.mark.parametrize(
+    ("properties", "history", "temperature"),
+    [
+        pytest.param(IDLE, "0", "29", id="idle"),
+        pytest.param(RUNNING, "262d2e", "46", id="history"),
+        pytest.param(RUNNING, "262d2eaa", "46", id="history-ends-with-marker"),
+        pytest.param(RUNNING, "aa", "47", id="history-without-measurement"),
+        pytest.param(RUNNING, "0", "47", id="no-history"),
+        pytest.param(KEEP_WARM, "0", "97", id="keep-warm"),
+        pytest.param(FINISHED, "0", "87", id="stopped-while-keeping-warm"),
+        pytest.param([*FINISHED[:-1], "ff"], "0", STATE_UNKNOWN, id="no-custom"),
+    ],
+)
+async def test_temperature(
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    config_entry: MockConfigEntry,
+    properties: list[str],
+    history: str,
+    temperature: str,
+) -> None:
+    """Test the sources of the temperature."""
+    cooker.properties = properties
+    cooker.history = history
+    assert await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+    assert get_state(hass, "temperature") == temperature
+
+
+async def test_multi_cooker(
+    hass: HomeAssistant, cooker: FakeCooker, freezer: FrozenDateTimeFactory
+) -> None:
+    """Test the sensors of the chunmi.cooker.eh1."""
+    cooker.model = MODEL_MULTI
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id=UNIQUE_ID,
+        data={CONF_HOST: HOST, CONF_TOKEN: TOKEN, CONF_MODEL: MODEL_MULTI},
+    )
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert get_state(hass, "mode") == "Waiting"
+    assert get_state(hass, "temperature") == "29"
+
+    cooker.multi_properties["status"] = 2
+    cooker.multi_properties["phase"] = 2
+    cooker.history = "262d2f"
+    await update(hass, freezer)
+    assert get_state(hass, "mode") == "Running"
+    assert get_state(hass, "remaining") == "94"
+    assert get_state(hass, "temperature") == "47"
+    assert get_state(hass, "taste") == "3"
+    assert get_state(hass, "rice_id") == "7"

@@ -1,0 +1,85 @@
+"""Data update coordinator of the Xiaomi Miio Cooker integration."""
+
+from dataclasses import dataclass
+from datetime import timedelta
+import logging
+
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import CONF_HOST, CONF_SCAN_INTERVAL, CONF_TOKEN
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from miio import Cooker, DeviceException
+from miio.cooker import CookerStatus, OperationMode, TemperatureHistory
+from miio.device import DeviceInfo
+
+from .const import CONF_MODEL, DEFAULT_SCAN_INTERVAL, DOMAIN
+from .cooker_multi import (
+    MODEL_MULTI,
+    MultiCooker,
+    MultiCookerStatus,
+    OperationModeMultiCooker,
+)
+
+_LOGGER = logging.getLogger(__name__)
+
+# The temperature history is available in these modes only
+COOKING_MODES = [
+    OperationMode.Running,
+    OperationMode.AutoKeepWarm,
+    OperationModeMultiCooker.Running,
+    OperationModeMultiCooker.AutoKeepWarm,
+]
+
+type XiaomiCookerConfigEntry = ConfigEntry[XiaomiCookerCoordinator]
+
+
+@dataclass(frozen=True)
+class CookerData:
+    """Data of a single update."""
+
+    status: CookerStatus | MultiCookerStatus
+    temperature_history: TemperatureHistory | None = None
+
+
+class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
+    """Fetch the state of a cooker."""
+
+    config_entry: XiaomiCookerConfigEntry
+    device_info: DeviceInfo
+
+    def __init__(self, hass: HomeAssistant, entry: XiaomiCookerConfigEntry) -> None:
+        """Initialize the coordinator."""
+        super().__init__(
+            hass,
+            _LOGGER,
+            config_entry=entry,
+            name=DOMAIN,
+            update_interval=timedelta(
+                seconds=entry.options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
+            ),
+        )
+        self.model: str = entry.data[CONF_MODEL]
+        cooker_class = MultiCooker if self.model == MODEL_MULTI else Cooker
+        self.cooker = cooker_class(entry.data[CONF_HOST], entry.data[CONF_TOKEN])
+
+    async def _async_setup(self) -> None:
+        """Fetch the static device information once."""
+        try:
+            self.device_info = await self.hass.async_add_executor_job(self.cooker.info)
+        except DeviceException as err:
+            raise UpdateFailed(f"Unable to connect to the cooker: {err}") from err
+
+    async def _async_update_data(self) -> CookerData:
+        """Fetch the state of the cooker."""
+        try:
+            return await self.hass.async_add_executor_job(self._fetch)
+        except DeviceException as err:
+            raise UpdateFailed(f"Unable to fetch the state: {err}") from err
+
+    def _fetch(self) -> CookerData:
+        """Fetch the status and the temperature history if there is any."""
+        status = self.cooker.status()
+        if status.mode not in COOKING_MODES:
+            return CookerData(status)
+
+        return CookerData(status, self.cooker.get_temperature_history())

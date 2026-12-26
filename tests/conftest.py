@@ -1,0 +1,119 @@
+"""Fixtures of the Xiaomi Miio Cooker tests."""
+
+from collections.abc import Generator
+from typing import Any
+from unittest.mock import patch
+
+from homeassistant.const import CONF_HOST, CONF_TOKEN
+from homeassistant.core import HomeAssistant
+from miio import Device, DeviceException
+import pytest
+from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+from custom_components.xiaomi_miio_cooker.const import (
+    CONF_MODEL,
+    DEFAULT_NAME,
+    DOMAIN,
+    MODEL_NORMAL2,
+)
+from custom_components.xiaomi_miio_cooker.cooker_multi import MODEL_MULTI
+
+HOST = "192.168.1.15"
+TOKEN = "0123456789abcdef0123456789abcdef"
+MAC = "AA:BB:CC:DD:EE:FF"
+UNIQUE_ID = "aa:bb:cc:dd:ee:ff"
+
+CUSTOM = "ffffffffffff011effff01000000"
+# Responses of a chunmi.cooker.normal2 with firmware version 1.2.8
+IDLE = [
+    "waiting", "0001", "null", "29", "60", "-1", "60",
+    "0204", "050415", "0003001a", "0100", CUSTOM + "1d1e",
+]  # fmt: skip
+RUNNING = [
+    "running", "0001", "01000042ff", "0c1a0c20", "58", "-1", "60",
+    "0204", "050415", "0003001a", "0100", CUSTOM + "2f23",
+]  # fmt: skip
+KEEP_WARM = [
+    "autokeepwarm", "0103", "1001000000", "0b1a10270b1a", "0", "1009", "10",
+    "020c", "050415", "0003001a", "0100", CUSTOM + "6163",
+]  # fmt: skip
+FINISHED = [
+    "waiting", "0100", "1101000000", "0b1a10270b1a", "60", "0", "60",
+    "0204", "050415", "0003001a", "0100", CUSTOM + "5761",
+]  # fmt: skip
+
+
+class FakeCooker:
+    """Answer the commands sent to the cooker."""
+
+    def __init__(self) -> None:
+        """Initialize an idle cooker."""
+        self.model: str = MODEL_NORMAL2
+        self.mac: str | None = MAC
+        self.properties: list[str] = IDLE
+        self.multi_properties: dict[str, Any] = {
+            "status": 1, "phase": 0, "menu": "0" * 39 + "1", "t_cook": 60,
+            "t_left": 5640, "t_pre": 0, "taste": 3, "temp": 29, "rice": 7,
+            "favs": "0", "akw": 1,
+        }  # fmt: skip
+        self.history = "0"
+        self.error: Exception | None = None
+        self.sent: list[tuple[str, Any]] = []
+
+    def send(self, command: str, parameters: Any = None) -> Any:
+        """Return the response of a command."""
+        if self.error:
+            raise self.error
+
+        if command == "miIO.info":
+            return {
+                "model": self.model,
+                "mac": self.mac,
+                "fw_ver": "1.2.8",
+                "hw_ver": "ESP8266",
+            }
+        if command == "get_temp_history":
+            return [self.history]
+        if command == "get_prop":
+            if self.model == MODEL_MULTI:
+                return [self.multi_properties.get(name, 0) for name in parameters]
+            return self.properties
+
+        self.sent.append((command, parameters))
+        return ["ok"]
+
+    def disconnect(self) -> None:
+        """Simulate an unplugged cooker."""
+        self.error = DeviceException("No response from the device")
+
+
+@pytest.fixture(autouse=True)
+def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
+    """Enable the custom integration."""
+
+
+@pytest.fixture
+def cooker() -> Generator[FakeCooker]:
+    """Replace the communication with the device."""
+    fake = FakeCooker()
+
+    def send(
+        self: Device, command: str, parameters: Any = None, *args: Any, **kwargs: Any
+    ) -> Any:
+        return fake.send(command, parameters)
+
+    with patch.object(Device, "send", send):
+        yield fake
+
+
+@pytest.fixture
+def config_entry(hass: HomeAssistant) -> MockConfigEntry:
+    """Return a config entry which isn't set up."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title=DEFAULT_NAME,
+        unique_id=UNIQUE_ID,
+        data={CONF_HOST: HOST, CONF_TOKEN: TOKEN, CONF_MODEL: MODEL_NORMAL2},
+    )
+    entry.add_to_hass(hass)
+    return entry

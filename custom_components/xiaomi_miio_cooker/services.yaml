@@ -2,13 +2,14 @@ start:
   name: Start cooking
   description: Start cooking a profile.
   fields:
-    entity_id:
-      name: Entity ID
-      description: Name of the xiaomi miio entity.
+    device_id:
+      name: Cooker
+      description: The cooker which should be started. Required if there is more than one cooker.
       selector:
-        entity:
-          integration: xiaomi_miio_cooker
-          domain: xiaomi_miio_cooker
+        device:
+          multiple: true
+          filter:
+            - integration: xiaomi_miio_cooker
     profile:
       name: Profile
       description: Profile data which describes the temperature curve.
@@ -44,10 +45,11 @@ stop:
   name: Stop cooking
   description: Stop the cooking process.
   fields:
-    entity_id:
-      name: Entity ID
-      description: Name of the xiaomi miio entity.
+    device_id:
+      name: Cooker
+      description: The cooker which should be stopped. All cookers are stopped if empty.
       selector:
-        entity:
-          integration: xiaomi_miio_cooker
-          domain: xiaomi_miio_cooker
+        device:
+          multiple: true
+          filter:
+            - integration: xiaomi_miio_cooker

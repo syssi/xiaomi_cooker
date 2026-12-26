@@ -5,9 +5,9 @@ repos:
       - id: ruff-check
         args:
           - --fix
-        files: ^(custom_components)/.+\.py$
+        files: ^(custom_components|tests)/.+\.py$
       - id: ruff-format
-        files: ^(custom_components)/.+\.py$
+        files: ^(custom_components|tests)/.+\.py$
   - repo: https://github.com/codespell-project/codespell
     rev: v2.4.2
     hooks:
