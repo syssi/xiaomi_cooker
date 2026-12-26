@@ -12,7 +12,33 @@ start:
     profile:
       name: Profile
       description: Profile data which describes the temperature curve.
-      example: 0001E10100000000000080026E10082B126E1412698CAA555555550014280A6E0C02050506050505055A14040A0C0C0D00040505060A0F086E6E20000C0A5A28036468686A0004040500000000000000010202020204040506070708001212180C1E2D2D37000000000000000000000099A5
+      example: 0001e101000000420000000200a00069030103730000085a020000eb006b040103740000095a0400012d006e0501037400000a5a0401ffff00700601047600000c5a0401052d0a0f3c0a1e91ff820e01ff05ff78826eff10ff786e02690f0dff826eff691000ff826eff69100069ff5aff000000000000ae94
+    duration:
+      name: Duration
+      description: Cooking duration in minutes. Must be supported by the profile.
+      example: 60
+      selector:
+        number:
+          min: 1
+          max: 1440
+          unit_of_measurement: min
+          mode: box
+    schedule:
+      name: Schedule
+      description: Delay in minutes until cooking starts. Use 0 to start immediately. Must be supported by the profile.
+      example: 120
+      selector:
+        number:
+          min: 0
+          max: 1440
+          unit_of_measurement: min
+          mode: box
+    auto_keep_warm:
+      name: Auto keep warm
+      description: Keep the food warm after cooking. Must be supported by the profile.
+      example: true
+      selector:
+        boolean:
 
 stop:
   name: Stop cooking

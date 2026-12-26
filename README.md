@@ -1,6 +1,7 @@
 # Xiaomi Mi Electric Rice Cooker
 
-![GitHub actions](https://github.com/syssi/xiaomi_cooker/actions/workflows/ci.yaml/badge.svg)
+[![Hassfest](https://github.com/syssi/xiaomi_cooker/actions/workflows/hassfest.yaml/badge.svg?branch=develop)](https://github.com/syssi/xiaomi_cooker/actions/workflows/hassfest.yaml)
+[![HACS](https://github.com/syssi/xiaomi_cooker/actions/workflows/hacs.yaml/badge.svg?branch=develop)](https://github.com/syssi/xiaomi_cooker/actions/workflows/hacs.yaml)
 ![GitHub stars](https://img.shields.io/github/stars/syssi/xiaomi_cooker)
 ![GitHub forks](https://img.shields.io/github/forks/syssi/xiaomi_cooker)
 ![GitHub watchers](https://img.shields.io/github/watchers/syssi/xiaomi_cooker)
@@ -23,6 +24,7 @@ Credits: Thanks to [Rytilahti](https://github.com/rytilahti/python-miio) for all
 |                           | chunmi.cooker.normal5  | |
 | Mi Smart Pressure Cooker  | chunmi.cooker.press1   | YLIH01CM  |
 |                           | chunmi.cooker.press2   | |
+| Mi Smart Multi Cooker     | chunmi.cooker.eh1      | |
 
 ## Features
 
@@ -74,18 +76,27 @@ xiaomi_miio_cooker:
   model: chunmi.cooker.normal2
 
 # template switch example to start a specific cooking profile
-switch:
-  - platform: template
-    switches:
-      xiaomi_miio_cooker:
-        value_template: "{{ is_state('sensor.xiaomi_miio_cooker_mode', 'Running') }}"
+template:
+  - switch:
+      - name: Xiaomi Miio Cooker
+        unique_id: xiaomi_miio_cooker_switch
+        state: "{{ is_state('sensor.xiaomi_miio_cooker_mode', 'Running') }}"
+        availability: "{{ has_value('sensor.xiaomi_miio_cooker_mode') }}"
         turn_on:
-          service: xiaomi_miio_cooker.start
-          data:
-            profile: "0001E10100000000000080026E10082B126E1412698CAA555555550014280A6E0C02050506050505055A14040A0C0C0D00040505060A0F086E6E20000C0A5A28036468686A0004040500000000000000010202020204040506070708001212180C1E2D2D37000000000000000000000099A5"
+          - action: xiaomi_miio_cooker.start
+            data:
+              profile: "0001e101000000420000000200a00069030103730000085a020000eb006b040103740000095a0400012d006e0501037400000a5a0401ffff00700601047600000c5a0401052d0a0f3c0a1e91ff820e01ff05ff78826eff10ff786e02690f0dff826eff691000ff826eff69100069ff5aff000000000000ae94"
         turn_off:
-          service: xiaomi_miio_cooker.stop
+          - action: xiaomi_miio_cooker.stop
 ```
+
+The profile of the example is made for `chunmi.cooker.normal2`. Profiles are model specific: a cooker may refuse to start if the profile was made for another model. Profiles of other models can be found in the [cooker_profiles.json](https://github.com/rytilahti/python-miio/blob/master/miio/data/cooker_profiles.json) of python-miio.
+
+The service `xiaomi_miio_cooker.start` provides some options to adjust the profile. An option is rejected if it isn't supported by the profile:
+
+- **duration** (*Optional*): The cooking duration in minutes. The duration of the rice programs is fixed.
+- **schedule** (*Optional*): The delay in minutes until cooking starts. All models except the `chunmi.cooker.eh1` are programmed with a time of day. For this reason the clock of the cooker must match the time zone of Home Assistant and the meal must be ready within the next 24 hours.
+- **auto_keep_warm** (*Optional*): Keep the food warm after cooking.
 
 Configuration variables:
 - **host** (*Required*): The IP of your cooker.
@@ -132,15 +143,16 @@ cards:
 
 ![Lovelace card example](lovelace-card-example.png "lovelace card")
 
-If you prefer a button instead of a switch entity you could add a lovelace button card to you dashboard:
+If you prefer a button instead of a switch entity you could add a lovelace button card to your dashboard. The profile of the example is made for `chunmi.cooker.normal2`, too:
 
 ```
 type: button
+entity: switch.xiaomi_miio_cooker
 tap_action:
   action: call-service
   service: xiaomi_miio_cooker.start
   service_data:
-    profile: "010088003201000028000012000000000000000000000846822A6E14002018000F6E82736E140A201810000000000000000000003C8782716E1400200A100000000000000000000000000000000000000000000000000000000000003C0A000000008700000000000000000000000000424D"
+    profile: "010088010001000028000012000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000280a003c00089178320600001e8278666e041000826e00690fff96666e0469100082826e0069100069005a00000000000000b267"
 hold_action:
   action: more-info
 show_icon: true
@@ -148,9 +160,168 @@ show_name: true
 icon: 'mdi:cake'
 name: Baking Cake
 icon_height: 40px
+show_state: true
 ```
 
+The `entity` is required to show the state of the cooker and to change the color of the icon while cooking. All buttons which use the same switch show the same state, regardless of the started profile.
+
 ![Lovelace button to start cooking](lovelace-button-start-cooking.png "lovelace button")
+
+## Advanced Setup Example (only chunmi.cooker.eh1) [WIP]
+The following is an advanced example for a configuration of chunmi.cooker.eh1 supporting the following:
+
+- Show current cooker status: mode, temp, cooking time
+- Start the cooker
+  - with cooking profile selection
+  - with optional schedule
+- Stop the cooker
+
+![Lovelace button to start cooking](lovelace_advanced_example_multi_cooker_0.png "Multi Cooker Example")
+![Lovelace button to start cooking](lovelace_advanced_example_multi_cooker_1.png "Multi Cooker Example")
+
+```yaml
+# lovelace
+type: vertical-stack
+title: Multi Cooker
+cards:
+  - type: entities
+    state_color: false
+    entities:
+      - entity: sensor.xiaomi_miio_cooker_mode
+      - entity: sensor.xiaomi_miio_cooker_temperature
+      - entity: sensor.cooker_time_remaining
+        name: Remaining Cooking Time
+  - type: conditional
+    conditions:
+      - entity: sensor.xiaomi_miio_cooker_mode
+        state_not: Waiting
+      - entity: sensor.xiaomi_miio_cooker_mode
+        state_not: Unknown
+      - entity: sensor.xiaomi_miio_cooker_mode
+        state_not: unavailable
+    card:
+      type: horizontal-stack
+      cards:
+        - type: entities
+          entities:
+            - entity: sensor.xiaomi_miio_cooker_menu
+          show_header_toggle: true
+        - type: button
+          tap_action:
+            action: call-service
+            service: script.rice_cooker_stop
+          show_icon: true
+          name: Stop Cooking
+          show_state: false
+          icon: 'mdi:gesture-tap'
+          icon_height: 40px
+  - type: conditional
+    conditions:
+      - entity: sensor.xiaomi_miio_cooker_mode
+        state: Waiting
+    card:
+      type: horizontal-stack
+      cards:
+        - type: entities
+          entities:
+            - entity: input_select.cooker_programm
+          show_header_toggle: true
+        - type: button
+          tap_action:
+            action: call-service
+            service: script.rice_cooker_start
+          show_icon: true
+          name: Start Cooking
+          show_state: false
+          show_name: true
+          icon: 'mdi:gesture-tap'
+          icon_height: 40px
+  - type: conditional
+    conditions:
+      - entity: sensor.xiaomi_miio_cooker_mode
+        state: Waiting
+    card:
+      type: entities
+      entities:
+        - entity: input_boolean.rice_cooker_schedule
+  - type: conditional
+    conditions:
+      - entity: input_boolean.rice_cooker_schedule
+        state: 'on'
+    card:
+      type: entities
+      entities:
+        - entity: input_datetime.rice_cooker_schedule_time
+```
+
+```yaml
+# configuration.yaml
+template:
+  - sensor:
+      - name: Cooker time remaining
+        unique_id: cooker_time_remaining
+        icon: mdi:clock-outline
+        availability: "{{ has_value('sensor.xiaomi_miio_cooker_remaining') }}"
+        state: >
+          {% if is_state('sensor.xiaomi_miio_cooker_mode', 'Waiting') %}
+            0:00
+          {% else %}
+            {% set remaining = states('sensor.xiaomi_miio_cooker_remaining') | int(0) %}
+            {{ '%02d:%02d' % (remaining // 60, remaining % 60) }}
+          {% endif %}
+input_datetime:
+  rice_cooker_schedule_time:
+    name: Time
+    has_time: true
+    has_date: true
+input_boolean:
+  rice_cooker_schedule:
+    name: Schedule
+input_select:
+    cooker_programm:
+      name: Modus
+      options:
+        - Fine Rice
+        - Quick Rice
+        - Congee
+        - Keep warm
+        - Cake
+      initial: Fine Rice
+      icon: mdi:menu
+```
+
+```yaml
+# scripts.yaml
+rice_cooker_start:
+  alias: StartRiceCooker
+  sequence:
+  - service: xiaomi_miio_cooker.start
+    data:
+      schedule: |
+        {% if is_state('input_boolean.rice_cooker_schedule', 'on') %}
+          {{ ((state_attr('input_datetime.rice_cooker_schedule_time', 'timestamp') - now().timestamp()) / 60) | int }}
+        {% else %}
+          0
+        {% endif %}
+      profile: |
+        {{
+          {
+            "Fine Rice": "02010000000001e101000000000000800101050814000000002091827d7800050091822d781c0a0091823c781c1e0091ff827820ffff91828278000500ffff8278ffffff91828278000d00ff828778ff000091827d7800000091827d7800ffff91826078ff0100490366780701086c0078090301af540266780801086c00780a02023c5701667b0e010a71007a0d02ffff5701667b0f010a73007d0d032005000000000000000000000000000000cf53",
+            "Quick Rice": "02010100000002e100280000000000800101050614000000002091827d7800000091823c7820000091823c781c1e0091ff827820ffff91828278000500ffff8278ffffff91828278000d00ff828778ff000082827d7800000091827d7800ffff91826078ff0164490366780701086c007409030200540266780801086c00760a0202785701667b0e010a7100780a02ffff5701667b0f010a73007b0a032005000000000000000000000000000000ddba",
+            "Congee": "02010200000003e2011e0400002800800101050614000000002091827d7800000091827d7800000091827d78001e0091ff877820ffff91827d78001e0091ff8278ffffff91828278001e0091828278060f0091827d7804000091827d7800000091827d780001f54e0255261802062a0482030002eb4e0255261802062a04820300032d4e0252261802062c04820501ffff4e0152241802062c0482050120000000000000000000000000000000009ce2",
+            "Cake": "02010400000afe8801000100003700000100000000000000002091827d7800000091827d7800000091827d78001e0066787d7816000091827d7800000091826e7800000091827d7800000091826e7810ffff918266780a000091827d7800000091827d78000000000078821400108714780300000000007882140010871478030000000000788214001087147a050100000000788214001087147d05012000000000000000000000000000000000aa25",
+            "Keep warm": "020103000000040c00001800000100800100000000000000002091827d7800000091827d7800000091827d78000000915a7d7820000091827d7800000091826e78ff000091827d7800000091826e7810000091826e7810000091827d7800000091827d780000a082007882140010871478030000eb820078821400108714780300012d8200788214001087147a0501ffff8200788214001087147d0501200000000000000000000000000000000090e5"
+          }[states('input_select.cooker_programm')]
+        }}
+  - service: input_boolean.turn_off
+    data: {}
+    entity_id: input_boolean.rice_cooker_schedule
+  mode: single
+rice_cooker_stop:
+  alias: StopRiceCooker
+  sequence:
+  - service: xiaomi_miio_cooker.stop
+```
 
 ## Debugging
 

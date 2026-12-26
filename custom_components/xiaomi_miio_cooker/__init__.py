@@ -1,17 +1,23 @@
-import logging
-from datetime import timedelta
+"""Xiaomi MiIO Cooker integration."""
 
-import homeassistant.helpers.config_validation as cv
-import voluptuous as vol
+from binascii import crc_hqx
+from datetime import timedelta
+import logging
+
 from homeassistant.const import CONF_HOST, CONF_NAME, CONF_SCAN_INTERVAL, CONF_TOKEN
 from homeassistant.exceptions import PlatformNotReady
 from homeassistant.helpers import discovery
+import homeassistant.helpers.config_validation as cv
 from homeassistant.helpers.dispatcher import dispatcher_send
 from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.event import track_time_interval
 from homeassistant.util.dt import utcnow
 from miio import Cooker, Device, DeviceException
 from miio.cooker import OperationMode
+import voluptuous as vol
+
+from .cooker_multi import MODEL_MULTI, MultiCooker, OperationModeMultiCooker
+from .cooking_profile import MINUTES_PER_DAY, CookerProfile
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -41,6 +47,15 @@ SUPPORTED_MODELS = [
     MODEL_NORMAL3,
     MODEL_NORMAL4,
     MODEL_NORMAL5,
+    MODEL_MULTI,
+]
+
+# The temperature history is available in these modes only
+COOKING_MODES = [
+    OperationMode.Running,
+    OperationMode.AutoKeepWarm,
+    OperationModeMultiCooker.Running,
+    OperationModeMultiCooker.AutoKeepWarm,
 ]
 
 CONFIG_SCHEMA = vol.Schema(
@@ -62,6 +77,9 @@ CONFIG_SCHEMA = vol.Schema(
 
 ATTR_MODEL = "model"
 ATTR_PROFILE = "profile"
+ATTR_DURATION = "duration"
+ATTR_SCHEDULE = "schedule"
+ATTR_AUTO_KEEP_WARM = "auto_keep_warm"
 
 SUCCESS = ["ok"]
 
@@ -71,10 +89,41 @@ SERVICE_SCHEMA = vol.Schema(
     }
 )
 
-SERVICE_SCHEMA_START = SERVICE_SCHEMA.extend({vol.Required(ATTR_PROFILE): cv.string})
+SERVICE_SCHEMA_START = SERVICE_SCHEMA.extend(
+    {
+        vol.Required(ATTR_PROFILE): cv.string,
+        vol.Optional(ATTR_DURATION): cv.positive_int,
+        vol.Optional(ATTR_SCHEDULE): vol.All(
+            vol.Coerce(int), vol.Range(min=0, max=MINUTES_PER_DAY)
+        ),
+        vol.Optional(ATTR_AUTO_KEEP_WARM): cv.boolean,
+    }
+)
 
 SERVICE_START = "start"
 SERVICE_STOP = "stop"
+
+
+def correct_checksum(profile: str) -> str:
+    """Return the profile with a valid checksum.
+
+    The last two bytes are the CRC-16/XMODEM of the profile.
+    """
+    try:
+        data = bytes.fromhex(profile)
+    except ValueError:
+        # Malformed profiles are rejected by python-miio
+        return profile
+
+    checksum = crc_hqx(data[:-2], 0)
+    if checksum == int.from_bytes(data[-2:], "big"):
+        return profile
+
+    _LOGGER.warning(
+        "The checksum of the cooking profile is invalid and will be corrected. "
+        "Please make sure the profile is complete and unaltered"
+    )
+    return f"{profile[:-4]}{checksum:04X}"
 
 
 # pylint: disable=unused-argument
@@ -107,10 +156,13 @@ def setup(hass, config):
                 device_info.hardware_version,
             )
         except DeviceException:
-            raise PlatformNotReady
+            raise PlatformNotReady from None
 
     if model in SUPPORTED_MODELS:
-        cooker = Cooker(host, token)
+        if model == MODEL_MULTI:
+            cooker = MultiCooker(host, token)
+        else:
+            cooker = Cooker(host, token)
 
         hass.data[DOMAIN][host] = cooker
 
@@ -134,15 +186,15 @@ def setup(hass, config):
             _LOGGER.debug("Got new state: %s", state)
             hass.data[DATA_KEY][host][DATA_STATE] = state
 
-            if state.mode in [OperationMode.Running, OperationMode.AutoKeepWarm]:
-                hass.data[DATA_KEY][host][
-                    DATA_TEMPERATURE_HISTORY
-                ] = cooker.get_temperature_history()
+            if state.mode in COOKING_MODES:
+                hass.data[DATA_KEY][host][DATA_TEMPERATURE_HISTORY] = (
+                    cooker.get_temperature_history()
+                )
 
-            dispatcher_send(hass, "{}_updated".format(DOMAIN), host)
+            dispatcher_send(hass, f"{DOMAIN}_updated", host)
 
         except DeviceException as ex:
-            dispatcher_send(hass, "{}_unavailable".format(DOMAIN), host)
+            dispatcher_send(hass, f"{DOMAIN}_unavailable", host)
             _LOGGER.info("Got exception while fetching the state: %s", ex)
 
     update(utcnow())
@@ -151,7 +203,20 @@ def setup(hass, config):
     def start_service(call):
         """Service to start cooking."""
         profile = call.data.get(ATTR_PROFILE)
-        cooker.start(profile)
+        duration = call.data.get(ATTR_DURATION)
+        schedule = call.data.get(ATTR_SCHEDULE)
+        auto_keep_warm = call.data.get(ATTR_AUTO_KEEP_WARM)
+
+        if model == MODEL_MULTI:
+            cooker.start(profile, duration, schedule, auto_keep_warm)
+        else:
+            profile = correct_checksum(profile)
+            options = (duration, schedule, auto_keep_warm)
+            if any(option is not None for option in options):
+                cooker_profile = CookerProfile(profile)
+                cooker_profile.apply_options(*options)
+                profile = cooker_profile.to_hex()
+            cooker.start(profile)
 
     def stop_service(call):
         """Service to stop cooking."""

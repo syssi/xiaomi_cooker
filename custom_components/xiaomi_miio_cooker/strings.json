@@ -11,6 +11,18 @@
         "profile": {
           "name": "Profile",
           "description": "Profile data which describes the temperature curve."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "Cooking duration in minutes. Must be supported by the profile."
+        },
+        "schedule": {
+          "name": "Schedule",
+          "description": "Delay in minutes until cooking starts. Use 0 to start immediately. Must be supported by the profile."
+        },
+        "auto_keep_warm": {
+          "name": "Auto keep warm",
+          "description": "Keep the food warm after cooking. Must be supported by the profile."
         }
       }
     },
