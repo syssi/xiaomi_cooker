@@ -75,17 +75,18 @@ xiaomi_miio_cooker:
   model: chunmi.cooker.normal2
 
 # template switch example to start a specific cooking profile
-switch:
-  - platform: template
-    switches:
-      xiaomi_miio_cooker:
-        value_template: "{{ is_state('sensor.xiaomi_miio_cooker_mode', 'Running') }}"
+template:
+  - switch:
+      - name: Xiaomi Miio Cooker
+        unique_id: xiaomi_miio_cooker_switch
+        state: "{{ is_state('sensor.xiaomi_miio_cooker_mode', 'Running') }}"
+        availability: "{{ has_value('sensor.xiaomi_miio_cooker_mode') }}"
         turn_on:
-          service: xiaomi_miio_cooker.start
-          data:
-            profile: "0001e101000000420000000200a00069030103730000085a020000eb006b040103740000095a0400012d006e0501037400000a5a0401ffff00700601047600000c5a0401052d0a0f3c0a1e91ff820e01ff05ff78826eff10ff786e02690f0dff826eff691000ff826eff69100069ff5aff000000000000ae94"
+          - action: xiaomi_miio_cooker.start
+            data:
+              profile: "0001e101000000420000000200a00069030103730000085a020000eb006b040103740000095a0400012d006e0501037400000a5a0401ffff00700601047600000c5a0401052d0a0f3c0a1e91ff820e01ff05ff78826eff10ff786e02690f0dff826eff691000ff826eff69100069ff5aff000000000000ae94"
         turn_off:
-          service: xiaomi_miio_cooker.stop
+          - action: xiaomi_miio_cooker.stop
 ```
 
 The profile of the example is made for `chunmi.cooker.normal2`. Profiles are model specific: a cooker may refuse to start if the profile was made for another model. Profiles of other models can be found in the [cooker_profiles.json](https://github.com/rytilahti/python-miio/blob/master/miio/data/cooker_profiles.json) of python-miio.
@@ -244,17 +245,18 @@ cards:
 
 ```yaml
 # configuration.yaml
-sensor:
-  - platform: template
-    sensors:
-      cooker_time_remaining:
-        friendly_name: "Kochzeit"
-        icon_template: "mdi:clock-outline"
-        value_template: >
+template:
+  - sensor:
+      - name: Cooker time remaining
+        unique_id: cooker_time_remaining
+        icon: mdi:clock-outline
+        availability: "{{ has_value('sensor.xiaomi_miio_cooker_remaining') }}"
+        state: >
           {% if is_state('sensor.xiaomi_miio_cooker_mode', 'Waiting') %}
             0:00
           {% else %}
-            {{ ('%02d' % (((states('sensor.xiaomi_miio_cooker_remaining') | int) / 60) | int)) | string + ':' + ( ('%02d' % ((states('sensor.xiaomi_miio_cooker_remaining') | int) % 60)) | string) }}
+            {% set remaining = states('sensor.xiaomi_miio_cooker_remaining') | int(0) %}
+            {{ '%02d:%02d' % (remaining // 60, remaining % 60) }}
           {% endif %}
 input_datetime:
   rice_cooker_schedule_time:
