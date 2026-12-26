@@ -48,11 +48,13 @@ An existing `xiaomi_miio_cooker` configuration is imported automatically. The en
 
 The start delay is used once and reset afterwards. All models except the `chunmi.cooker.eh1` are programmed with a time of day: the clock of the cooker must match the time zone of Home Assistant and the meal must be ready within the next 24 hours.
 
+The **favorite** is the program which is started by the favorite button of the cooker. Selecting another favorite replaces the stored recipe but doesn't start cooking. Your own favorite recipe can't be restored by the integration.
+
 ## Entities
 
 | Type   | Entities |
 |--------|----------|
-| Select | program |
+| Select | program, favorite (not available for `chunmi.cooker.eh1`) |
 | Number | cooking duration, start delay |
 | Switch | auto keep warm |
 | Button | start, stop |
