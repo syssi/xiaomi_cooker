@@ -185,6 +185,8 @@ cards:
         state_not: Waiting
       - entity: sensor.xiaomi_miio_cooker_mode
         state_not: Unknown
+      - entity: sensor.xiaomi_miio_cooker_mode
+        state_not: unavailable
     card:
       type: horizontal-stack
       cards:

@@ -67,6 +67,7 @@ class XiaomiCookerSensor(Entity):
         self._unit_of_measurement = config[3]
         self._icon = config[4]
         self._state = None
+        self._available = False
 
         self.entity_id = ENTITY_ID_FORMAT.format(
             f"{COOKER_DOMAIN}_{slugify(self._name)}"
@@ -74,23 +75,57 @@ class XiaomiCookerSensor(Entity):
 
     async def async_added_to_hass(self):
         """Register callbacks."""
-        async_dispatcher_connect(
-            self.hass, f"{COOKER_DOMAIN}_updated", self.async_update_callback
+        self.async_on_remove(
+            async_dispatcher_connect(
+                self.hass, f"{COOKER_DOMAIN}_updated", self.async_update_callback
+            )
         )
+        self.async_on_remove(
+            async_dispatcher_connect(
+                self.hass,
+                f"{COOKER_DOMAIN}_unavailable",
+                self.async_unavailable_callback,
+            )
+        )
+
+        # The first update happens before the sensors are added
+        if DATA_STATE in self.hass.data[DATA_KEY][self._host]:
+            self._update_state()
 
     @property
     def name(self):
         """Return the name."""
         return self._name
 
+    @property
+    def available(self) -> bool:
+        """Return True if the cooker is reachable."""
+        return self._available
+
     @callback
     def async_update_callback(self, host):
         """Update state."""
-        if self._host is not host:
+        if self._host != host:
             return
 
-        state = self.hass.data[DATA_KEY][host].get(DATA_STATE)
-        temperature_history = self.hass.data[DATA_KEY][host].get(
+        self._update_state()
+        self.async_write_ha_state()
+
+    @callback
+    def async_unavailable_callback(self, host):
+        """Mark the sensor as unavailable."""
+        if self._host != host:
+            return
+
+        self._available = False
+        self.async_write_ha_state()
+
+    def _update_state(self):
+        """Read the value of the sensor from the latest device status."""
+        self._available = True
+
+        state = self.hass.data[DATA_KEY][self._host].get(DATA_STATE)
+        temperature_history = self.hass.data[DATA_KEY][self._host].get(
             DATA_TEMPERATURE_HISTORY
         )
 
@@ -113,8 +148,6 @@ class XiaomiCookerSensor(Entity):
                 self._state = temperature_history.temperatures.pop()
             else:
                 self._state = value
-
-        self.async_schedule_update_ha_state()
 
     @property
     def state(self):
