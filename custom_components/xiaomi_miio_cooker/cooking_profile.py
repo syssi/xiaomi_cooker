@@ -1,0 +1,164 @@
+"""Cooking profiles of the Xiaomi cookers."""
+
+from binascii import crc_hqx
+
+from homeassistant.util import dt as dt_util
+from miio.cooker import CookerException
+
+MINUTES_PER_DAY = 24 * 60
+CHECKSUM_LENGTH = 2
+
+
+class CookingProfile:
+    """Validate and modify an existing cooking profile."""
+
+    # Supported number of bytes including the checksum
+    _lengths: tuple[int, ...]
+    # Position of the duration. The other options follow immediately.
+    _offset: int
+
+    def __init__(self, profile_hex: str) -> None:
+        """Initialize."""
+        try:
+            data = bytearray.fromhex(profile_hex)
+        except ValueError as ex:
+            raise CookerException("Invalid cooking profile: Not a hex string") from ex
+
+        if len(data) not in self._lengths:
+            raise CookerException(
+                f"Invalid cooking profile: Unexpected length of {len(data)} bytes"
+            )
+
+        self._data = data[:-CHECKSUM_LENGTH]
+        if data[-CHECKSUM_LENGTH:] != self._checksum():
+            raise CookerException("Invalid cooking profile: Checksum error")
+
+    def _checksum(self) -> bytes:
+        """Return the CRC-16/XMODEM of the profile data."""
+        return crc_hqx(self._data, 0).to_bytes(CHECKSUM_LENGTH, "big")
+
+    def _get_minutes(self, position: int) -> int:
+        """Return the minutes of an hour and minute pair."""
+        return (
+            self._data[self._offset + position] * 60
+            + self._data[self._offset + position + 1]
+        )
+
+    @property
+    def duration(self) -> int:
+        """Return the cooking duration in minutes."""
+        return self._get_minutes(0)
+
+    @property
+    def is_duration_adjustable(self) -> bool:
+        """Return True if the profile provides a range of durations."""
+        return self._get_minutes(2) != self._get_minutes(4)
+
+    def set_duration(self, minutes: int) -> None:
+        """Set the cooking duration in minutes."""
+        if not self.is_duration_adjustable:
+            raise CookerException("The duration of this cooking profile is fixed")
+
+        max_minutes = self._get_minutes(2)
+        min_minutes = self._get_minutes(4)
+        if not min_minutes <= minutes <= max_minutes:
+            raise CookerException(
+                f"Invalid duration: {minutes}. The cooking profile supports "
+                f"{min_minutes} to {max_minutes} minutes"
+            )
+
+        self._data[self._offset], self._data[self._offset + 1] = divmod(minutes, 60)
+
+    def set_schedule(self, minutes: int) -> None:
+        """Start cooking after a delay in minutes. Zero disables the schedule."""
+        if not 0 <= minutes <= MINUTES_PER_DAY:
+            raise CookerException(
+                f"Invalid schedule: {minutes}. "
+                f"Must be between 0 and {MINUTES_PER_DAY} minutes"
+            )
+
+        self._write_schedule(minutes, enabled=minutes > 0)
+
+    def _write_schedule(self, minutes: int, enabled: bool) -> None:
+        """Write the schedule and keep the auto keep warm flag."""
+        hours, minutes = divmod(minutes, 60)
+        self._data[self._offset + 6] = (0x80 if enabled else 0x00) | hours
+        self._data[self._offset + 7] = (self._data[self._offset + 7] & 0x80) | minutes
+
+    def set_auto_keep_warm(self, enabled: bool) -> None:
+        """Enable or disable auto keep warm."""
+        if enabled:
+            self._data[self._offset + 7] |= 0x80
+        else:
+            self._data[self._offset + 7] &= 0x7F
+
+    def apply_options(
+        self,
+        duration: int | None = None,
+        schedule: int | None = None,
+        auto_keep_warm: bool | None = None,
+    ) -> None:
+        """Modify the profile. Omitted options are left as defined by the profile."""
+        # The schedule can depend on the duration
+        if duration is not None:
+            self.set_duration(duration)
+        if schedule is not None:
+            self.set_schedule(schedule)
+        if auto_keep_warm is not None:
+            self.set_auto_keep_warm(auto_keep_warm)
+
+    def to_hex(self) -> str:
+        """Return the profile including the checksum."""
+        return (self._data + self._checksum()).hex()
+
+
+class CookerProfile(CookingProfile):
+    """Cooking profile of the chunmi.cooker.normal* and chunmi.cooker.press*."""
+
+    _lengths = (114, 121)
+    _offset = 3
+
+    @property
+    def _id(self) -> int:
+        """Return the id of the recipe."""
+        return int.from_bytes(self._data[:2], "big")
+
+    @property
+    def is_duration_adjustable(self) -> bool:
+        """Return True if the profile provides a range of durations."""
+        # The rice programs store the type of rice and the taste instead of the range
+        return self._id not in (1, 2) and super().is_duration_adjustable
+
+    def set_schedule(self, minutes: int) -> None:
+        """Start cooking after a delay in minutes. Zero disables the schedule."""
+        if minutes == 0:
+            super().set_schedule(minutes)
+            return
+
+        if not self._data[2] & 0x40:
+            raise CookerException("This cooking profile doesn't support a schedule")
+
+        # The cooker expects the time of day at which the meal should be ready
+        if not 0 < minutes < MINUTES_PER_DAY - self.duration:
+            raise CookerException(
+                f"Invalid schedule: {minutes}. "
+                "The meal must be ready within the next 24 hours"
+            )
+
+        now = dt_util.now()
+        ready = now.hour * 60 + now.minute + minutes + self.duration
+        self._write_schedule(ready % MINUTES_PER_DAY, enabled=True)
+
+    def set_auto_keep_warm(self, enabled: bool) -> None:
+        """Enable or disable auto keep warm."""
+        if enabled and not self._data[2] & 0x20:
+            raise CookerException("This cooking profile doesn't support auto keep warm")
+
+        super().set_auto_keep_warm(enabled)
+
+
+class MultiCookerProfile(CookingProfile):
+    """Cooking profile of the chunmi.cooker.eh1."""
+
+    _lengths = (176,)
+    _offset = 8
