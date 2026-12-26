@@ -9,7 +9,7 @@
 
 This is a custom component for home assistant to integrate the Xiaomi Mi Electric Rice Cooker V2.
 
-Please follow the instructions on [Retrieving the Access Token](https://www.home-assistant.io/integrations/xiaomi_miio/#xiaomi-cloud-tokens-extractor) to get the API token to use in the configuration.yaml file.
+Please follow the instructions on [Retrieving the Access Token](https://www.home-assistant.io/integrations/xiaomi_miio/#xiaomi-cloud-tokens-extractor) to get the access token of your cooker.
 
 Credits: Thanks to [Rytilahti](https://github.com/rytilahti/python-miio) for all the work.
 
@@ -66,14 +66,21 @@ You can install this custom component by adding this repository ([https://github
 
 ## Setup
 
+1. Go to *Settings* > *Devices & services* > *Add integration* and search for `Xiaomi Mi Electric Rice Cooker`.
+2. Enter the IP address and the access token of your cooker. The model is detected automatically. The cooker must be reachable during the setup.
+
+Use *Reconfigure* at the menu of the integration if the IP address or the token changes. Repeat the steps to add another cooker.
+
+The state of the cooker is updated every 30 seconds. The interval can be changed (in seconds) at the options of the integration.
+
+### Migration from YAML
+
+An existing `xiaomi_miio_cooker` configuration is imported automatically. The entity ids don't change. Remove the configuration from your `configuration.yaml` afterwards and restart Home Assistant. All options including `scan_interval` are retained.
+
+### Example
+
 ```yaml
 # configuration.yaml
-
-xiaomi_miio_cooker:
-  name: Xiaomi Rice Cooker
-  host: 192.168.130.88
-  token: b7c4a758c251955d2c24b1d9e41ce47d
-  model: chunmi.cooker.normal2
 
 # template switch example to start a specific cooking profile
 template:
@@ -97,12 +104,6 @@ The service `xiaomi_miio_cooker.start` provides some options to adjust the profi
 - **duration** (*Optional*): The cooking duration in minutes. The duration of the rice programs is fixed.
 - **schedule** (*Optional*): The delay in minutes until cooking starts. All models except the `chunmi.cooker.eh1` are programmed with a time of day. For this reason the clock of the cooker must match the time zone of Home Assistant and the meal must be ready within the next 24 hours.
 - **auto_keep_warm** (*Optional*): Keep the food warm after cooking.
-
-Configuration variables:
-- **host** (*Required*): The IP of your cooker.
-- **token** (*Required*): The API token of your cooker.
-- **name** (*Optional*): The name of your cooker.
-- **model** (*Optional*): The model of your device. Valid values are `chunmi.cooker.normal2` and `chunmi.cooker.normal5`. This setting can be used to bypass the device model detection and is recommended if your device isn't always available.
 
 ## Lovelace
 
@@ -339,10 +340,18 @@ logger:
 
 #### Service `xiaomi_miio_cooker.start`
 
-Start cooking a profile.
+Start cooking a profile. Select the device if there is more than one cooker:
+
+```yaml
+action: xiaomi_miio_cooker.start
+data:
+  device_id: 1234567890abcdef1234567890abcdef
+  profile: "..."
+```
 
 | Service data attribute    | Optional | Description                                                          |
 |---------------------------|----------|----------------------------------------------------------------------|
+| `device_id`               |      yes | Cooker(s) to start. Required if there is more than one cooker.       |
 | `profile`                 |       no | Profile data which describes the temperature curve.                  |
 
 Some cooking profile examples: https://raw.githubusercontent.com/rytilahti/python-miio/master/miio/data/cooker_profiles.json
@@ -354,3 +363,7 @@ Some cooking profile examples: https://raw.githubusercontent.com/rytilahti/pytho
 #### Service `xiaomi_miio_cooker.stop`
 
 Stop the cooking process.
+
+| Service data attribute    | Optional | Description                                                          |
+|---------------------------|----------|----------------------------------------------------------------------|
+| `device_id`               |      yes | Cooker(s) to stop. All cookers are stopped if omitted.               |

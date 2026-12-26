@@ -16,6 +16,6 @@ jobs:
           python-version: "3.13"
       - name: Install dependencies
         run: |
-          pip install mypy
+          pip install mypy -r requirements_test.txt
       - name: Run mypy
         run: mypy custom_components/xiaomi_miio_cooker

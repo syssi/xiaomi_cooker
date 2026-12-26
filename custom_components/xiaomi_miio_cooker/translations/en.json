@@ -1,0 +1,168 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "This cooker is already configured.",
+      "cannot_connect": "Unable to connect to the cooker. Check the host and the token.",
+      "different_device": "The host and token belong to a different cooker.",
+      "invalid_token": "The token must consist of 32 hexadecimal characters.",
+      "reconfigure_successful": "The cooker was reconfigured.",
+      "unknown": "Unexpected error. Check the Home Assistant logs.",
+      "unsupported_model": "The model of the cooker isn't supported."
+    },
+    "error": {
+      "cannot_connect": "Unable to connect to the cooker. Check the host and the token.",
+      "invalid_token": "The token must consist of 32 hexadecimal characters.",
+      "unknown": "Unexpected error. Check the Home Assistant logs.",
+      "unsupported_model": "The model {model} isn't supported. Please create an issue at {issue_url} and provide the model."
+    },
+    "step": {
+      "user": {
+        "title": "Set up the cooker",
+        "description": "Enter the IP address and the token of the cooker. The model is detected automatically.",
+        "data": {
+          "host": "Host",
+          "token": "Token"
+        },
+        "data_description": {
+          "host": "The IP address of the cooker.",
+          "token": "The access token of the cooker (32 characters)."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure the cooker",
+        "description": "Update the IP address or the token of the cooker.",
+        "data": {
+          "host": "Host",
+          "token": "Token"
+        },
+        "data_description": {
+          "host": "The IP address of the cooker.",
+          "token": "The access token of the cooker (32 characters)."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "mode": {
+        "name": "Mode"
+      },
+      "menu": {
+        "name": "Menu"
+      },
+      "temperature": {
+        "name": "Temperature"
+      },
+      "remaining": {
+        "name": "Remaining"
+      },
+      "duration": {
+        "name": "Duration"
+      },
+      "favorite": {
+        "name": "Favorite"
+      },
+      "state": {
+        "name": "State"
+      },
+      "rice_id": {
+        "name": "Rice Id"
+      },
+      "taste": {
+        "name": "Taste"
+      },
+      "taste_phase": {
+        "name": "Taste Phase"
+      },
+      "stage_name": {
+        "name": "Stage Name"
+      },
+      "stage_description": {
+        "name": "Stage Description"
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "The command failed for: {errors}"
+    },
+    "device_required": {
+      "message": "Multiple cookers are set up. Select the cooker which should be started."
+    },
+    "invalid_device": {
+      "message": "The device {device_id} is not an available cooker."
+    },
+    "no_cooker_found": {
+      "message": "No available cooker found. Make sure the cooker is set up and reachable."
+    }
+  },
+  "issues": {
+    "deprecated_yaml_import_failed_cannot_connect": {
+      "title": "The configuration of the Xiaomi Miio Cooker couldn't be imported",
+      "description": "The cooker at {host} isn't reachable. It isn't available in Home Assistant until the import succeeded.\n\nMake sure the cooker is plugged in and check the host and the token of your configuration.yaml. The import is retried automatically every minute."
+    },
+    "deprecated_yaml_import_failed_invalid_token": {
+      "title": "The configuration of the Xiaomi Miio Cooker couldn't be imported",
+      "description": "The token of the cooker at {host} is invalid.\n\nMake sure the token of your configuration.yaml consists of 32 hexadecimal characters and restart Home Assistant."
+    },
+    "deprecated_yaml_import_failed_unknown": {
+      "title": "The configuration of the Xiaomi Miio Cooker couldn't be imported",
+      "description": "An unexpected error occurred while connecting to the cooker at {host}.\n\nCheck the Home Assistant logs and restart Home Assistant to retry the import."
+    },
+    "deprecated_yaml_import_failed_unsupported_model": {
+      "title": "The configuration of the Xiaomi Miio Cooker couldn't be imported",
+      "description": "The model of the cooker at {host} isn't supported.\n\nRemove the `xiaomi_miio_cooker` configuration from your configuration.yaml and restart Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options of the cooker",
+        "data": {
+          "scan_interval": "Update interval"
+        },
+        "data_description": {
+          "scan_interval": "The state of the cooker is fetched at this interval."
+        }
+      }
+    }
+  },
+  "services": {
+    "start": {
+      "name": "Start cooking",
+      "description": "Start cooking a profile.",
+      "fields": {
+        "device_id": {
+          "name": "Cooker",
+          "description": "The cooker which should be started. Required if there is more than one cooker."
+        },
+        "profile": {
+          "name": "Profile",
+          "description": "Profile data which describes the temperature curve."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "Cooking duration in minutes. Must be supported by the profile."
+        },
+        "schedule": {
+          "name": "Schedule",
+          "description": "Delay in minutes until cooking starts. Use 0 to start immediately. Must be supported by the profile."
+        },
+        "auto_keep_warm": {
+          "name": "Auto keep warm",
+          "description": "Keep the food warm after cooking. Must be supported by the profile."
+        }
+      }
+    },
+    "stop": {
+      "name": "Stop cooking",
+      "description": "Stop the cooking process.",
+      "fields": {
+        "device_id": {
+          "name": "Cooker",
+          "description": "The cooker which should be stopped. All cookers are stopped if empty."
+        }
+      }
+    }
+  }
+}
