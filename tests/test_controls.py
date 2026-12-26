@@ -1,0 +1,372 @@
+"""Test the controls of the cooker."""
+
+import asyncio
+from binascii import crc_hqx
+from unittest.mock import patch
+
+from freezegun.api import FrozenDateTimeFactory
+from homeassistant.const import (
+    CONF_HOST,
+    CONF_TOKEN,
+    STATE_OFF,
+    STATE_ON,
+    STATE_UNAVAILABLE,
+    STATE_UNKNOWN,
+)
+from homeassistant.core import HomeAssistant, State
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
+from homeassistant.helpers import entity_registry as er
+import pytest
+from pytest_homeassistant_custom_component.common import (
+    MockConfigEntry,
+    async_mock_restore_state_shutdown_restart,
+    mock_restore_cache_with_extra_data,
+)
+
+from custom_components.xiaomi_miio_cooker.const import (
+    CONF_MODEL,
+    DOMAIN,
+    SUPPORTED_MODELS,
+)
+from custom_components.xiaomi_miio_cooker.cooker_multi import MODEL_MULTI
+from custom_components.xiaomi_miio_cooker.programs import PROGRAMS
+
+from .conftest import HOST, IDLE, RUNNING, TOKEN, UNIQUE_ID, FakeCooker
+
+PROGRAM = "select.xiaomi_miio_cooker_program"
+DURATION = "number.xiaomi_miio_cooker_duration"
+START_DELAY = "number.xiaomi_miio_cooker_start_delay"
+AUTO_KEEP_WARM = "switch.xiaomi_miio_cooker_auto_keep_warm"
+START = "button.xiaomi_miio_cooker_start"
+STOP = "button.xiaomi_miio_cooker_stop"
+MODE = "sensor.xiaomi_miio_cooker_mode"
+
+
+async def setup(
+    hass: HomeAssistant, cooker: FakeCooker, model: str = "chunmi.cooker.normal2"
+) -> MockConfigEntry:
+    """Set up a cooker."""
+    await hass.config.async_set_time_zone("Europe/Berlin")
+    cooker.model = model
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id=UNIQUE_ID,
+        title="Kitchen",
+        data={CONF_HOST: HOST, CONF_TOKEN: TOKEN, CONF_MODEL: model},
+    )
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    return entry
+
+
+def value(hass: HomeAssistant, entity_id: str) -> str:
+    """Return the state of an entity."""
+    state = hass.states.get(entity_id)
+    assert state is not None
+    return state.state
+
+
+async def press(hass: HomeAssistant, entity_id: str) -> None:
+    """Press a button."""
+    await hass.services.async_call(
+        "button", "press", {"entity_id": entity_id}, blocking=True
+    )
+
+
+async def select(hass: HomeAssistant, program: str) -> None:
+    """Select a program."""
+    await hass.services.async_call(
+        "select",
+        "select_option",
+        {"entity_id": PROGRAM, "option": program},
+        blocking=True,
+    )
+
+
+async def set_number(hass: HomeAssistant, entity_id: str, number: int) -> None:
+    """Set the value of a number."""
+    await hass.services.async_call(
+        "number", "set_value", {"entity_id": entity_id, "value": number}, blocking=True
+    )
+
+
+async def switch(hass: HomeAssistant, state: str) -> None:
+    """Turn auto keep warm on or off."""
+    await hass.services.async_call(
+        "switch", f"turn_{state}", {"entity_id": AUTO_KEEP_WARM}, blocking=True
+    )
+
+
+def sent_profile(cooker: FakeCooker) -> bytes:
+    """Return the only profile sent to the cooker."""
+    ((command, (profile,)),) = cooker.sent
+    assert command == "set_start"
+    data = bytes.fromhex(profile)
+    assert crc_hqx(data, 0) == 0
+    return data
+
+
+async def test_unique_ids(
+    hass: HomeAssistant, cooker: FakeCooker, entity_registry: er.EntityRegistry
+) -> None:
+    """Test all controls provide a unique id and a stable entity id."""
+    entry = await setup(hass, cooker)
+    entities = {
+        entity.entity_id: entity.unique_id
+        for entity in er.async_entries_for_config_entry(entity_registry, entry.entry_id)
+        if entity.domain != "sensor"
+    }
+    assert entities == {
+        PROGRAM: f"{UNIQUE_ID}_program",
+        DURATION: f"{UNIQUE_ID}_duration",
+        START_DELAY: f"{UNIQUE_ID}_start_delay",
+        AUTO_KEEP_WARM: f"{UNIQUE_ID}_auto_keep_warm",
+        START: f"{UNIQUE_ID}_start",
+        STOP: f"{UNIQUE_ID}_stop",
+    }
+
+
+def test_all_models_provide_programs() -> None:
+    """Test there are programs for each model."""
+    assert set(PROGRAMS) == set(SUPPORTED_MODELS)
+
+
+@pytest.mark.parametrize("model", SUPPORTED_MODELS)
+async def test_all_programs(
+    hass: HomeAssistant, cooker: FakeCooker, model: str
+) -> None:
+    """Test each program is sent unmodified by default."""
+    await setup(hass, cooker, model)
+    state = hass.states.get(PROGRAM)
+    assert state is not None
+    assert state.attributes["options"] == list(PROGRAMS[model])
+
+    for program, profile in PROGRAMS[model].items():
+        cooker.sent.clear()
+        await select(hass, program)
+        assert not cooker.sent
+        await press(hass, START)
+        assert sent_profile(cooker).hex() == profile
+
+
+@pytest.mark.parametrize(
+    ("program", "duration", "start_delay", "auto_keep_warm"),
+    [
+        ("fine_rice", STATE_UNAVAILABLE, "0", STATE_ON),
+        ("congee", "90", "0", STATE_ON),
+        ("cooking", "30", "0", STATE_OFF),
+        ("cake", "60", STATE_UNAVAILABLE, STATE_UNAVAILABLE),
+        ("yogurt", "480", STATE_UNAVAILABLE, STATE_UNAVAILABLE),
+    ],
+)
+async def test_supported_settings(
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    program: str,
+    duration: str,
+    start_delay: str,
+    auto_keep_warm: str,
+) -> None:
+    """Test settings are unavailable if the program doesn't support them."""
+    await setup(hass, cooker)
+    await select(hass, program)
+    assert value(hass, DURATION) == duration
+    assert value(hass, START_DELAY) == start_delay
+    assert value(hass, AUTO_KEEP_WARM) == auto_keep_warm
+
+
+async def test_settings(
+    hass: HomeAssistant, cooker: FakeCooker, freezer: FrozenDateTimeFactory
+) -> None:
+    """Test the settings are sent as soon as cooking is started."""
+    freezer.move_to("2026-01-15 17:00:00+00:00")
+    await setup(hass, cooker)
+    await select(hass, "cooking")
+    state = hass.states.get(DURATION)
+    assert state is not None
+    assert (state.attributes["min"], state.attributes["max"]) == (10, 60)
+
+    await set_number(hass, DURATION, 45)
+    await set_number(hass, START_DELAY, 120)
+    await switch(hass, "on")
+    assert value(hass, DURATION) == "45"
+    assert value(hass, START_DELAY) == "120"
+    assert value(hass, AUTO_KEEP_WARM) == STATE_ON
+    assert not cooker.sent
+
+    await press(hass, START)
+    data = sent_profile(cooker)
+    assert data[3:5] == bytes([0, 45])
+    # 18:00 local time, a delay of 2 hours and a duration of 45 minutes
+    assert data[9:11] == bytes([0x80 | 20, 0x80 | 45])
+
+    # The delay is used once
+    assert value(hass, START_DELAY) == "0"
+    assert value(hass, DURATION) == "45"
+    assert value(hass, AUTO_KEEP_WARM) == STATE_ON
+
+    cooker.sent.clear()
+    await switch(hass, "off")
+    await press(hass, START)
+    assert sent_profile(cooker)[9:11] == bytes([1, 5])
+
+    # The defaults of the program are used after changing the program
+    await select(hass, "congee")
+    await select(hass, "cooking")
+    assert value(hass, DURATION) == "30"
+
+
+async def test_duration_out_of_range(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test the duration is limited by the program."""
+    await setup(hass, cooker)
+    await select(hass, "cooking")
+    with pytest.raises(ServiceValidationError):
+        await set_number(hass, DURATION, 61)
+    assert value(hass, DURATION) == "30"
+
+
+async def test_multi_cooker(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test the settings and commands of the eh1."""
+    await setup(hass, cooker, MODEL_MULTI)
+    await select(hass, "keep_warm")
+    assert value(hass, DURATION) == STATE_UNKNOWN
+
+    await select(hass, "congee")
+    await set_number(hass, DURATION, 100)
+    await set_number(hass, START_DELAY, 90)
+    await press(hass, START)
+    data = sent_profile(cooker)
+    assert data[8:10] == bytes([1, 40])
+    assert data[14:16] == bytes([0x80 | 1, 0x80 | 30])
+
+    cooker.sent.clear()
+    await press(hass, STOP)
+    assert cooker.sent == [("cancel_cooking", [])]
+
+
+async def test_stop(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test cooking is stopped."""
+    await setup(hass, cooker)
+    await press(hass, STOP)
+    assert cooker.sent == [("set_func", ["end02"])]
+
+
+@pytest.mark.parametrize("button", [START, STOP])
+async def test_unreachable(
+    hass: HomeAssistant, cooker: FakeCooker, button: str
+) -> None:
+    """Test the settings are retained if the command fails."""
+    await setup(hass, cooker)
+    await set_number(hass, START_DELAY, 60)
+    cooker.disconnect()
+    with pytest.raises(HomeAssistantError, match="Kitchen"):
+        await press(hass, button)
+    assert value(hass, START_DELAY) == "60"
+
+
+async def test_new_delay_while_refreshing(
+    hass: HomeAssistant, cooker: FakeCooker
+) -> None:
+    """Test a delay set while the state is refreshed isn't overwritten."""
+    entry = await setup(hass, cooker)
+    await set_number(hass, START_DELAY, 60)
+    refreshing = asyncio.Event()
+    proceed = asyncio.Event()
+
+    async def refresh() -> None:
+        refreshing.set()
+        await proceed.wait()
+
+    with patch.object(entry.runtime_data, "async_request_refresh", refresh):
+        task = hass.async_create_task(press(hass, START))
+        await refreshing.wait()
+        assert value(hass, START_DELAY) == "0"
+        await set_number(hass, START_DELAY, 120)
+        proceed.set()
+        await task
+
+    assert len(cooker.sent) == 1
+    assert value(hass, START_DELAY) == "120"
+
+
+@pytest.mark.parametrize(("button", "mode"), [(START, "Running"), (STOP, "Waiting")])
+async def test_refresh(
+    hass: HomeAssistant, cooker: FakeCooker, button: str, mode: str
+) -> None:
+    """Test the state is updated immediately."""
+    cooker.properties = IDLE if button == START else RUNNING
+    await setup(hass, cooker)
+    cooker.properties = RUNNING if button == START else IDLE
+    assert value(hass, MODE) != mode
+    await press(hass, button)
+    assert value(hass, MODE) == mode
+
+
+async def test_impossible_delay(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test cooking isn't started if the meal can't be ready within 24 hours."""
+    await setup(hass, cooker)
+    await set_number(hass, START_DELAY, 1440)
+    with pytest.raises(HomeAssistantError, match="24 hours"):
+        await press(hass, START)
+    assert not cooker.sent
+
+
+async def test_saved_settings(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test the settings are saved except for the start delay."""
+    await setup(hass, cooker)
+    await select(hass, "congee")
+    await set_number(hass, DURATION, 100)
+    await set_number(hass, START_DELAY, 60)
+    await switch(hass, "off")
+    data = await async_mock_restore_state_shutdown_restart(hass)
+    extra_data = data.last_states[PROGRAM].extra_data
+    assert extra_data is not None
+    assert extra_data.as_dict() == {
+        "program": "congee",
+        "duration": 100,
+        "auto_keep_warm": False,
+    }
+
+
+@pytest.mark.parametrize(
+    ("data", "expected"),
+    [
+        (
+            {"program": "congee", "duration": 100, "auto_keep_warm": False},
+            ("congee", "100", "0", STATE_OFF),
+        ),
+        (
+            {"program": "congee", "duration": 999, "auto_keep_warm": True},
+            ("congee", "90", "0", STATE_ON),
+        ),
+        (
+            {"program": "cake", "duration": 50, "auto_keep_warm": True},
+            ("cake", "50", STATE_UNAVAILABLE, STATE_UNAVAILABLE),
+        ),
+        (
+            {"program": "removed", "duration": 100, "auto_keep_warm": False},
+            ("fine_rice", STATE_UNAVAILABLE, "0", STATE_ON),
+        ),
+        ({}, ("fine_rice", STATE_UNAVAILABLE, "0", STATE_ON)),
+    ],
+)
+async def test_restore_settings(
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    data: dict,
+    expected: tuple[str, str, str, str],
+) -> None:
+    """Test valid settings are restored and can be sent to the cooker."""
+    mock_restore_cache_with_extra_data(hass, [(State(PROGRAM, "congee"), data)])
+    await setup(hass, cooker)
+    assert (
+        tuple(
+            value(hass, entity_id)
+            for entity_id in (PROGRAM, DURATION, START_DELAY, AUTO_KEEP_WARM)
+        )
+        == expected
+    )
+    assert not cooker.sent
+    await press(hass, START)
+    sent_profile(cooker)

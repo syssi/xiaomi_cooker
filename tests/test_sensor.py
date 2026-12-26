@@ -72,7 +72,11 @@ async def test_entity_ids(
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
 
-    entities = er.async_entries_for_config_entry(entity_registry, entry.entry_id)
+    entities = [
+        entity
+        for entity in er.async_entries_for_config_entry(entity_registry, entry.entry_id)
+        if entity.domain == "sensor"
+    ]
     assert {entity.entity_id: entity.unique_id for entity in entities} == {
         PREFIX + key: f"{UNIQUE_ID}_{key}" for key in SENSORS
     }

@@ -43,6 +43,36 @@
     }
   },
   "entity": {
+    "button": {
+      "start": {
+        "name": "Start"
+      },
+      "stop": {
+        "name": "Stop"
+      }
+    },
+    "number": {
+      "duration": {
+        "name": "Cooking duration"
+      },
+      "start_delay": {
+        "name": "Start delay"
+      }
+    },
+    "select": {
+      "program": {
+        "name": "Program",
+        "state": {
+          "cake": "Cake",
+          "congee": "Congee",
+          "cooking": "Cooking",
+          "fine_rice": "Fine rice",
+          "keep_warm": "Keep warm",
+          "quick_rice": "Quick rice",
+          "yogurt": "Yogurt"
+        }
+      }
+    },
     "sensor": {
       "mode": {
         "name": "Mode"
@@ -79,6 +109,11 @@
       },
       "stage_description": {
         "name": "Stage Description"
+      }
+    },
+    "switch": {
+      "auto_keep_warm": {
+        "name": "Auto keep warm"
       }
     }
   },

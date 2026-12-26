@@ -13,17 +13,11 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.const import UnitOfTemperature, UnitOfTime
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.device_registry import CONNECTION_NETWORK_MAC, DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from miio.cooker import CookerCustomizations
 
-from .const import DOMAIN, MANUFACTURER
-from .coordinator import (
-    CookerData,
-    XiaomiCookerConfigEntry,
-    XiaomiCookerCoordinator,
-)
+from .coordinator import CookerData, XiaomiCookerConfigEntry
+from .entity import XiaomiCookerEntity
 
 PARALLEL_UPDATES = 0
 
@@ -125,37 +119,11 @@ def _get_temperature(data: CookerData) -> int | None:
     return None
 
 
-class XiaomiCookerSensor(CoordinatorEntity[XiaomiCookerCoordinator], SensorEntity):
+class XiaomiCookerSensor(XiaomiCookerEntity, SensorEntity):
     """Representation of a sensor of the cooker."""
 
+    _entity_id_format = ENTITY_ID_FORMAT
     entity_description: XiaomiCookerSensorDescription
-    _attr_has_entity_name = True
-
-    def __init__(
-        self,
-        coordinator: XiaomiCookerCoordinator,
-        description: XiaomiCookerSensorDescription,
-    ) -> None:
-        """Initialize the sensor."""
-        super().__init__(coordinator)
-        entry = coordinator.config_entry
-        mac = entry.unique_id
-        assert mac is not None
-
-        self.entity_description = description
-        self._attr_translation_key = description.key
-        self._attr_unique_id = f"{mac}_{description.key}"
-        # Independent of the name of the device to keep the ids of the YAML setup
-        self.entity_id = ENTITY_ID_FORMAT.format(f"{DOMAIN}_{description.key}")
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, mac)},
-            connections={(CONNECTION_NETWORK_MAC, mac)},
-            name=entry.title,
-            manufacturer=MANUFACTURER,
-            model=coordinator.model,
-            sw_version=coordinator.device_info.firmware_version,
-            hw_version=coordinator.device_info.hardware_version,
-        )
 
     @property
     def native_value(self) -> Any:
