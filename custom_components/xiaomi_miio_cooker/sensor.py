@@ -23,6 +23,9 @@ DATA_KEY = "xiaomi_miio_cooker_data"
 DATA_TEMPERATURE_HISTORY = "temperature_history"
 DATA_STATE = "state"
 
+# Marks the beginning of the next cooking stage. It isn't a temperature.
+TEMPERATURE_HISTORY_MARKER = 0xAA
+
 SENSOR_TYPES = {
     "mode": ["Mode", None, "mode", None, "mdi:bowl"],
     "menu": ["Menu", None, "menu", None, "mdi:menu"],
@@ -158,9 +161,16 @@ class XiaomiCookerSensor(SensorEntity):
                 self._attr == "temperature"
                 and state.mode in COOKING_MODES
                 and temperature_history
-                and temperature_history.temperatures
             ):
-                self._state = temperature_history.temperatures.pop()
+                # Fall back to the current value if there is no measurement yet
+                self._state = next(
+                    (
+                        temperature
+                        for temperature in reversed(temperature_history.temperatures)
+                        if temperature != TEMPERATURE_HISTORY_MARKER
+                    ),
+                    value,
+                )
             else:
                 self._state = value
 
