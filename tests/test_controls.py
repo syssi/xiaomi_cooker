@@ -31,7 +31,7 @@ from custom_components.xiaomi_miio_cooker.const import (
 from custom_components.xiaomi_miio_cooker.cooker_multi import MODEL_MULTI
 from custom_components.xiaomi_miio_cooker.programs import PROGRAMS
 
-from .conftest import HOST, IDLE, RUNNING, TOKEN, UNIQUE_ID, FakeCooker
+from .conftest import HOST, IDLE, KEEP_WARM, RUNNING, TOKEN, UNIQUE_ID, FakeCooker
 
 PROGRAM = "select.xiaomi_miio_cooker_program"
 DURATION = "number.xiaomi_miio_cooker_duration"
@@ -459,6 +459,29 @@ async def test_favorite_errors(hass: HomeAssistant, cooker: FakeCooker) -> None:
     with pytest.raises(HomeAssistantError, match="Kitchen"):
         await select_favorite(hass, "yogurt")
     assert not cooker.sent
+
+
+@pytest.mark.parametrize(
+    "properties",
+    [RUNNING, KEEP_WARM, ["precook", *IDLE[1:]]],
+    ids=["running", "autokeepwarm", "precook"],
+)
+async def test_favorite_of_busy_cooker(
+    hass: HomeAssistant, cooker: FakeCooker, properties: list[str]
+) -> None:
+    """Test the favorite can be changed as soon as the cooker is idle again."""
+    cooker.properties = properties
+    entry = await setup(hass, cooker)
+    assert value(hass, FAVORITE) == STATE_UNAVAILABLE
+    await select_favorite(hass, "yogurt")
+    assert not cooker.sent
+
+    cooker.properties = IDLE
+    await entry.runtime_data.async_refresh()
+    await hass.async_block_till_done()
+    assert value(hass, FAVORITE) == "cake"
+    await select_favorite(hass, "yogurt")
+    assert [command for command, _ in cooker.sent] == ["set_menu"]
 
 
 async def test_no_favorite_of_multi_cooker(

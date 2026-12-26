@@ -10,6 +10,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoredExtraData, RestoreEntity
 from miio import Cooker
+from miio.cooker import OperationMode
 
 from .cooker_multi import MODEL_MULTI
 from .cooking_profile import CookerProfile
@@ -87,6 +88,14 @@ class XiaomiCookerFavoriteSelect(XiaomiCookerEntity, SelectEntity):
             if cooker_profile.is_favorite_supported:
                 self._programs[cooker_profile.recipe_id] = program
         self._attr_options = list(self._programs.values())
+
+    @property
+    def available(self) -> bool:
+        """Return if the cooker is idle. It doesn't respond to the command otherwise."""
+        return (
+            super().available
+            and self.coordinator.data.status.mode == OperationMode.Waiting
+        )
 
     @property
     def current_option(self) -> str | None:
