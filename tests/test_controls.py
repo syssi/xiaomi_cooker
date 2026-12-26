@@ -2,7 +2,7 @@
 
 import asyncio
 from binascii import crc_hqx
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.const import (
@@ -247,10 +247,59 @@ async def test_multi_cooker(hass: HomeAssistant, cooker: FakeCooker) -> None:
     assert cooker.sent == [("cancel_cooking", [])]
 
 
-async def test_stop(hass: HomeAssistant, cooker: FakeCooker) -> None:
+async def test_stop(hass: HomeAssistant, cooker: FakeCooker, sleep: MagicMock) -> None:
     """Test cooking is stopped."""
     await setup(hass, cooker)
     await press(hass, STOP)
+    assert cooker.sent == [("set_func", ["end02"])]
+    sleep.assert_not_called()
+
+
+@pytest.mark.parametrize("stop", ["button", "service"])
+@pytest.mark.parametrize(
+    ("elapsed", "expected"), [(0, 3), (1.75, 1.25), (3, None), (60, None)]
+)
+async def test_stop_after_start(
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    sleep: MagicMock,
+    stop: str,
+    elapsed: float,
+    expected: float | None,
+) -> None:
+    """Test the stop command isn't sent as long as the cooker ignores it."""
+    await setup(hass, cooker)
+    sleep.side_effect = lambda _: cooker.sent.append(("sleep", None))
+
+    with patch(
+        "custom_components.xiaomi_miio_cooker.coordinator.time.monotonic",
+        side_effect=[100, 100 + elapsed],
+    ):
+        await press(hass, START)
+        if stop == "button":
+            await press(hass, STOP)
+        else:
+            await hass.services.async_call(DOMAIN, "stop", {}, blocking=True)
+
+    commands = [command for command, _ in cooker.sent]
+    if expected is None:
+        assert commands == ["set_start", "set_func"]
+    else:
+        assert commands == ["set_start", "sleep", "set_func"]
+        sleep.assert_called_once_with(expected)
+
+
+async def test_stop_after_unconfirmed_start(
+    hass: HomeAssistant, cooker: FakeCooker, sleep: MagicMock
+) -> None:
+    """Test a start without a response is taken into account."""
+    await setup(hass, cooker)
+    cooker.disconnect()
+    with pytest.raises(HomeAssistantError):
+        await press(hass, START)
+    cooker.error = None
+    await press(hass, STOP)
+    sleep.assert_called_once()
     assert cooker.sent == [("set_func", ["end02"])]
 
 
