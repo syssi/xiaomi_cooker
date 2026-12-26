@@ -1,0 +1,63 @@
+"""Base entity of the Xiaomi Miio Cooker integration."""
+
+from collections.abc import Callable
+from typing import Any
+
+from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers.device_registry import CONNECTION_NETWORK_MAC, DeviceInfo
+from homeassistant.helpers.entity import EntityDescription
+from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from miio import DeviceException
+
+from .const import DOMAIN, MANUFACTURER
+from .coordinator import XiaomiCookerCoordinator
+from .settings import CookingSettings
+
+
+class XiaomiCookerEntity(CoordinatorEntity[XiaomiCookerCoordinator]):
+    """Representation of an entity of the cooker."""
+
+    _attr_has_entity_name = True
+    _entity_id_format: str
+
+    def __init__(
+        self, coordinator: XiaomiCookerCoordinator, description: EntityDescription
+    ) -> None:
+        """Initialize the entity."""
+        super().__init__(coordinator)
+        entry = coordinator.config_entry
+        mac = entry.unique_id
+        assert mac is not None
+
+        self.entity_description = description
+        self._attr_translation_key = description.key
+        self._attr_unique_id = f"{mac}_{description.key}"
+        # Independent of the name of the device to keep the ids of the YAML setup
+        self.entity_id = self._entity_id_format.format(f"{DOMAIN}_{description.key}")
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, mac)},
+            connections={(CONNECTION_NETWORK_MAC, mac)},
+            name=entry.title,
+            manufacturer=MANUFACTURER,
+            model=coordinator.model,
+            sw_version=coordinator.device_info.firmware_version,
+            hw_version=coordinator.device_info.hardware_version,
+        )
+
+    @property
+    def settings(self) -> CookingSettings:
+        """Return the settings of the next cooking process."""
+        return self.coordinator.settings
+
+    async def _async_send(self, command: Callable[..., None], *args: Any) -> None:
+        """Send a command to the cooker."""
+        try:
+            await self.hass.async_add_executor_job(command, *args)
+        except DeviceException as err:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key="command_failed",
+                translation_placeholders={
+                    "errors": f"{self.coordinator.config_entry.title}: {err}"
+                },
+            ) from err

@@ -7,7 +7,13 @@ from .cooker_multi import MODEL_MULTI
 DOMAIN = "xiaomi_miio_cooker"
 DEFAULT_NAME = "Xiaomi Miio Cooker"
 MANUFACTURER = "Xiaomi"
-PLATFORMS = [Platform.SENSOR]
+PLATFORMS = [
+    Platform.BUTTON,
+    Platform.NUMBER,
+    Platform.SELECT,
+    Platform.SENSOR,
+    Platform.SWITCH,
+]
 
 # Seconds
 DEFAULT_SCAN_INTERVAL = 30

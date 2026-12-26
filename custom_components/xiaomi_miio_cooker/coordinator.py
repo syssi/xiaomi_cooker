@@ -19,6 +19,7 @@ from .cooker_multi import (
     MultiCookerStatus,
     OperationModeMultiCooker,
 )
+from .settings import CookingSettings
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -60,6 +61,7 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
         )
         self.model: str = entry.data[CONF_MODEL]
         cooker_class = MultiCooker if self.model == MODEL_MULTI else Cooker
+        self.settings = CookingSettings(self.model)
         self.cooker = cooker_class(entry.data[CONF_HOST], entry.data[CONF_TOKEN])
 
     async def _async_setup(self) -> None:

@@ -54,17 +54,40 @@ class CookingProfile:
         """Return True if the profile provides a range of durations."""
         return self._get_minutes(2) != self._get_minutes(4)
 
+    @property
+    def min_duration(self) -> int:
+        """Return the shortest duration in minutes."""
+        return self._get_minutes(4)
+
+    @property
+    def max_duration(self) -> int:
+        """Return the longest duration in minutes."""
+        return self._get_minutes(2)
+
+    @property
+    def is_schedule_supported(self) -> bool:
+        """Return True if the start can be delayed."""
+        return True
+
+    @property
+    def is_auto_keep_warm_supported(self) -> bool:
+        """Return True if the food can be kept warm after cooking."""
+        return True
+
+    @property
+    def auto_keep_warm(self) -> bool:
+        """Return True if auto keep warm is enabled."""
+        return bool(self._data[self._offset + 7] & 0x80)
+
     def set_duration(self, minutes: int) -> None:
         """Set the cooking duration in minutes."""
         if not self.is_duration_adjustable:
             raise CookerException("The duration of this cooking profile is fixed")
 
-        max_minutes = self._get_minutes(2)
-        min_minutes = self._get_minutes(4)
-        if not min_minutes <= minutes <= max_minutes:
+        if not self.min_duration <= minutes <= self.max_duration:
             raise CookerException(
                 f"Invalid duration: {minutes}. The cooking profile supports "
-                f"{min_minutes} to {max_minutes} minutes"
+                f"{self.min_duration} to {self.max_duration} minutes"
             )
 
         self._data[self._offset], self._data[self._offset + 1] = divmod(minutes, 60)
@@ -129,13 +152,23 @@ class CookerProfile(CookingProfile):
         # The rice programs store the type of rice and the taste instead of the range
         return self._id not in (1, 2) and super().is_duration_adjustable
 
+    @property
+    def is_schedule_supported(self) -> bool:
+        """Return True if the start can be delayed."""
+        return bool(self._data[2] & 0x40)
+
+    @property
+    def is_auto_keep_warm_supported(self) -> bool:
+        """Return True if the food can be kept warm after cooking."""
+        return bool(self._data[2] & 0x20)
+
     def set_schedule(self, minutes: int) -> None:
         """Start cooking after a delay in minutes. Zero disables the schedule."""
         if minutes == 0:
             super().set_schedule(minutes)
             return
 
-        if not self._data[2] & 0x40:
+        if not self.is_schedule_supported:
             raise CookerException("This cooking profile doesn't support a schedule")
 
         # The cooker expects the time of day at which the meal should be ready
@@ -151,7 +184,7 @@ class CookerProfile(CookingProfile):
 
     def set_auto_keep_warm(self, enabled: bool) -> None:
         """Enable or disable auto keep warm."""
-        if enabled and not self._data[2] & 0x20:
+        if enabled and not self.is_auto_keep_warm_supported:
             raise CookerException("This cooking profile doesn't support auto keep warm")
 
         super().set_auto_keep_warm(enabled)

@@ -45,8 +45,13 @@ Credits: Thanks to [Rytilahti](https://github.com/rytilahti/python-miio) for all
   - taste_phase (available while cooking)
   - stage_name (available while cooking)
   - stage_description (available while cooking)
+* Controls
+  - Program
+  - Cooking duration
+  - Start delay
+  - Auto keep warm
+  - Start and stop buttons
 * Switches
-  - TODO: Start/Stop is possible if a default profile is available (Recipe input_select?)
   - TODO: Buzzer on/off
   - TODO: Turn off the backlight on idle
 * Chart
@@ -72,6 +77,14 @@ You can install this custom component by adding this repository ([https://github
 Use *Reconfigure* at the menu of the integration if the IP address or the token changes. Repeat the steps to add another cooker.
 
 The state of the cooker is updated every 30 seconds. The interval can be changed (in seconds) at the options of the integration.
+
+### Cooking
+
+1. Select a program: `select.xiaomi_miio_cooker_program`. The other settings are reset to the defaults of the program.
+2. Adjust the cooking duration, start delay and auto keep warm if required. A setting is unavailable if it isn't supported by the program.
+3. Press the start button: `button.xiaomi_miio_cooker_start`. **The cooker starts heating.** The settings are sent to the cooker at this moment. Changing them doesn't affect a running cooking process.
+
+The start delay is used once and reset afterwards. All models except the `chunmi.cooker.eh1` require that the clock of the cooker matches the time zone of Home Assistant. Use the service `xiaomi_miio_cooker.start` to cook other profiles.
 
 ### Migration from YAML
 
