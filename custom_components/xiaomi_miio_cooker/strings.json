@@ -49,6 +49,9 @@
       },
       "stop": {
         "name": "Stop"
+      },
+      "stop_outdated_firmware": {
+        "name": "Stop (outdated firmware)"
       }
     },
     "number": {
