@@ -31,12 +31,13 @@ from custom_components.xiaomi_miio_cooker.const import (
 from custom_components.xiaomi_miio_cooker.cooker_multi import MODEL_MULTI
 from custom_components.xiaomi_miio_cooker.programs import PROGRAMS
 
-from .conftest import HOST, IDLE, RUNNING, TOKEN, UNIQUE_ID, FakeCooker
+from .conftest import HOST, IDLE, KEEP_WARM, RUNNING, TOKEN, UNIQUE_ID, FakeCooker
 
 PROGRAM = "select.xiaomi_miio_cooker_program"
 DURATION = "number.xiaomi_miio_cooker_duration"
 START_DELAY = "number.xiaomi_miio_cooker_start_delay"
 AUTO_KEEP_WARM = "switch.xiaomi_miio_cooker_auto_keep_warm"
+FAVORITE = "select.xiaomi_miio_cooker_favorite"
 START = "button.xiaomi_miio_cooker_start"
 STOP = "button.xiaomi_miio_cooker_stop"
 MODE = "sensor.xiaomi_miio_cooker_mode"
@@ -119,6 +120,7 @@ async def test_unique_ids(
     }
     assert entities == {
         PROGRAM: f"{UNIQUE_ID}_program",
+        FAVORITE: f"{UNIQUE_ID}_favorite",
         DURATION: f"{UNIQUE_ID}_duration",
         START_DELAY: f"{UNIQUE_ID}_start_delay",
         AUTO_KEEP_WARM: f"{UNIQUE_ID}_auto_keep_warm",
@@ -370,3 +372,134 @@ async def test_restore_settings(
     assert not cooker.sent
     await press(hass, START)
     sent_profile(cooker)
+
+
+def with_favorite(favorite: str) -> list[str]:
+    """Return the properties of an idle cooker with another favorite."""
+    return [*IDLE[:10], favorite, IDLE[11]]
+
+
+@pytest.mark.parametrize("model", [m for m in SUPPORTED_MODELS if m != MODEL_MULTI])
+async def test_favorite_options(
+    hass: HomeAssistant, cooker: FakeCooker, model: str
+) -> None:
+    """Test the programs of the other buttons can't be replaced."""
+    await setup(hass, cooker, model)
+    state = hass.states.get(FAVORITE)
+    assert state is not None
+    expected = ["cooking"] if "press" in model else ["cake", "yogurt", "cooking"]
+    assert state.attributes["options"] == expected
+
+
+@pytest.mark.parametrize(
+    ("favorite", "expected"),
+    [
+        ("0100", "cake"),
+        ("0101", "yogurt"),
+        ("0103", "cooking"),
+        # Recipe which isn't provided by the integration
+        ("0abc", STATE_UNKNOWN),
+        ("0001", STATE_UNKNOWN),
+    ],
+)
+async def test_favorite_state(
+    hass: HomeAssistant, cooker: FakeCooker, favorite: str, expected: str
+) -> None:
+    """Test the favorite of the cooker is shown."""
+    cooker.properties = with_favorite(favorite)
+    await setup(hass, cooker)
+    assert value(hass, FAVORITE) == expected
+
+
+async def select_favorite(hass: HomeAssistant, program: str) -> None:
+    """Select a favorite."""
+    await hass.services.async_call(
+        "select",
+        "select_option",
+        {"entity_id": FAVORITE, "option": program},
+        blocking=True,
+    )
+
+
+@pytest.mark.parametrize(
+    ("program", "favorite", "flags"),
+    [("cake", "0100", 0x88), ("yogurt", "0101", 0x89), ("cooking", "0103", 0xE6)],
+)
+async def test_select_favorite(
+    hass: HomeAssistant, cooker: FakeCooker, program: str, favorite: str, flags: int
+) -> None:
+    """Test the program is stored as favorite without starting it."""
+    cooker.properties = with_favorite("0abc")
+    await setup(hass, cooker)
+    selected = value(hass, PROGRAM)
+    cooker.properties = with_favorite(favorite)
+    await select_favorite(hass, program)
+
+    ((command, (profile,)),) = cooker.sent
+    assert command == "set_menu"
+    data = bytes.fromhex(profile)
+    assert crc_hqx(data, 0) == 0
+    assert data[:2].hex() == favorite
+    assert data[2] == flags
+    original = bytes.fromhex(PROGRAMS["chunmi.cooker.normal2"][program])
+    assert data[3:-2] == original[3:-2]
+
+    assert value(hass, FAVORITE) == program
+    # Independent of the program of the next cooking process
+    assert value(hass, PROGRAM) == selected
+
+
+async def test_favorite_errors(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test unsupported programs and an unreachable cooker."""
+    cooker.properties = with_favorite("0100")
+    await setup(hass, cooker)
+    with pytest.raises(ServiceValidationError):
+        await select_favorite(hass, "fine_rice")
+    cooker.disconnect()
+    with pytest.raises(HomeAssistantError, match="Kitchen"):
+        await select_favorite(hass, "yogurt")
+    assert not cooker.sent
+
+
+@pytest.mark.parametrize(
+    "properties",
+    [RUNNING, KEEP_WARM, ["precook", *IDLE[1:]]],
+    ids=["running", "autokeepwarm", "precook"],
+)
+async def test_favorite_of_busy_cooker(
+    hass: HomeAssistant, cooker: FakeCooker, properties: list[str]
+) -> None:
+    """Test the favorite can be changed as soon as the cooker is idle again."""
+    cooker.properties = properties
+    entry = await setup(hass, cooker)
+    assert value(hass, FAVORITE) == STATE_UNAVAILABLE
+    await select_favorite(hass, "yogurt")
+    assert not cooker.sent
+
+    cooker.properties = IDLE
+    await entry.runtime_data.async_refresh()
+    await hass.async_block_till_done()
+    assert value(hass, FAVORITE) == "cake"
+    await select_favorite(hass, "yogurt")
+    assert [command for command, _ in cooker.sent] == ["set_menu"]
+
+
+async def test_no_favorite_of_multi_cooker(
+    hass: HomeAssistant, cooker: FakeCooker
+) -> None:
+    """Test the favorite isn't provided for the eh1."""
+    await setup(hass, cooker, MODEL_MULTI)
+    assert hass.states.get(FAVORITE) is None
+
+
+async def test_successive_favorites(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test each change is shown immediately."""
+    await setup(hass, cooker)
+    for program, favorite in (
+        ("yogurt", "0101"),
+        ("cooking", "0103"),
+        ("cake", "0100"),
+    ):
+        cooker.properties = with_favorite(favorite)
+        await select_favorite(hass, program)
+        assert value(hass, FAVORITE) == program

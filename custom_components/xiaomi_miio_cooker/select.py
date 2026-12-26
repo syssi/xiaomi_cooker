@@ -5,16 +5,25 @@ from homeassistant.components.select import (
     SelectEntity,
     SelectEntityDescription,
 )
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoredExtraData, RestoreEntity
+from miio import Cooker
+from miio.cooker import OperationMode
 
-from .coordinator import XiaomiCookerConfigEntry
+from .cooker_multi import MODEL_MULTI
+from .cooking_profile import CookerProfile
+from .coordinator import XiaomiCookerConfigEntry, XiaomiCookerCoordinator
 from .entity import XiaomiCookerEntity
+from .programs import PROGRAMS
 
 PARALLEL_UPDATES = 0
 
 PROGRAM = SelectEntityDescription(key="program", icon="mdi:chef-hat")
+FAVORITE = SelectEntityDescription(
+    key="favorite", entity_category=EntityCategory.CONFIG, icon="mdi:star"
+)
 
 
 async def async_setup_entry(
@@ -23,7 +32,11 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up the program selection of a config entry."""
-    async_add_entities([XiaomiCookerProgramSelect(entry.runtime_data, PROGRAM)])
+    coordinator = entry.runtime_data
+    entities: list[SelectEntity] = [XiaomiCookerProgramSelect(coordinator, PROGRAM)]
+    if coordinator.model != MODEL_MULTI:
+        entities.append(XiaomiCookerFavoriteSelect(coordinator, FAVORITE))
+    async_add_entities(entities)
 
 
 class XiaomiCookerProgramSelect(XiaomiCookerEntity, SelectEntity, RestoreEntity):
@@ -57,3 +70,44 @@ class XiaomiCookerProgramSelect(XiaomiCookerEntity, SelectEntity, RestoreEntity)
         """Select a program and reset the other settings to its defaults."""
         self.settings.select_program(option)
         self.coordinator.async_update_listeners()
+
+
+class XiaomiCookerFavoriteSelect(XiaomiCookerEntity, SelectEntity):
+    """Select the program of the favorite button of the cooker."""
+
+    _entity_id_format = ENTITY_ID_FORMAT
+
+    def __init__(
+        self, coordinator: XiaomiCookerCoordinator, description: SelectEntityDescription
+    ) -> None:
+        """Initialize the programs which can be used as favorite."""
+        super().__init__(coordinator, description)
+        self._programs: dict[int, str] = {}
+        for program, profile in PROGRAMS[coordinator.model].items():
+            cooker_profile = CookerProfile(profile)
+            if cooker_profile.is_favorite_supported:
+                self._programs[cooker_profile.recipe_id] = program
+        self._attr_options = list(self._programs.values())
+
+    @property
+    def available(self) -> bool:
+        """Return if the cooker is idle. It doesn't respond to the command otherwise."""
+        return (
+            super().available
+            and self.coordinator.data.status.mode == OperationMode.Waiting
+        )
+
+    @property
+    def current_option(self) -> str | None:
+        """Return the favorite of the cooker or None if it's another recipe."""
+        return self._programs.get(self.coordinator.data.status.favorite)
+
+    async def async_select_option(self, option: str) -> None:
+        """Store the program at the cooker. Cooking isn't started."""
+        profile = CookerProfile(PROGRAMS[self.coordinator.model][option])
+        profile.mark_as_favorite()
+        cooker = self.coordinator.cooker
+        assert isinstance(cooker, Cooker)
+        await self._async_send(cooker.set_menu, profile.to_hex())
+        # Not debounced to show the result of successive changes immediately
+        await self.coordinator.async_refresh()

@@ -60,6 +60,14 @@
       }
     },
     "select": {
+      "favorite": {
+        "name": "Favorite",
+        "state": {
+          "cake": "Cake",
+          "cooking": "Cooking",
+          "yogurt": "Yogurt"
+        }
+      },
       "program": {
         "name": "Program",
         "state": {

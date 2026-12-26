@@ -6,6 +6,8 @@ from homeassistant.util import dt as dt_util
 from miio.cooker import CookerException
 
 MINUTES_PER_DAY = 24 * 60
+# The recipes below are assigned to the other buttons of the cooker
+FIRST_FAVORITE_ID = 0x0100
 CHECKSUM_LENGTH = 2
 
 
@@ -142,7 +144,7 @@ class CookerProfile(CookingProfile):
     _offset = 3
 
     @property
-    def _id(self) -> int:
+    def recipe_id(self) -> int:
         """Return the id of the recipe."""
         return int.from_bytes(self._data[:2], "big")
 
@@ -150,7 +152,7 @@ class CookerProfile(CookingProfile):
     def is_duration_adjustable(self) -> bool:
         """Return True if the profile provides a range of durations."""
         # The rice programs store the type of rice and the taste instead of the range
-        return self._id not in (1, 2) and super().is_duration_adjustable
+        return self.recipe_id not in (1, 2) and super().is_duration_adjustable
 
     @property
     def is_schedule_supported(self) -> bool:
@@ -161,6 +163,15 @@ class CookerProfile(CookingProfile):
     def is_auto_keep_warm_supported(self) -> bool:
         """Return True if the food can be kept warm after cooking."""
         return bool(self._data[2] & 0x20)
+
+    @property
+    def is_favorite_supported(self) -> bool:
+        """Return True if the recipe can be assigned to the favorite button."""
+        return self.recipe_id >= FIRST_FAVORITE_ID
+
+    def mark_as_favorite(self) -> None:
+        """Mark the recipe as favorite."""
+        self._data[2] |= 0x80
 
     def set_schedule(self, minutes: int) -> None:
         """Start cooking after a delay in minutes. Zero disables the schedule."""
