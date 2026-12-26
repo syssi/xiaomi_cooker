@@ -140,6 +140,7 @@ If you prefer a button instead of a switch entity you could add a lovelace butto
 
 ```
 type: button
+entity: switch.xiaomi_miio_cooker
 tap_action:
   action: call-service
   service: xiaomi_miio_cooker.start
@@ -152,7 +153,10 @@ show_name: true
 icon: 'mdi:cake'
 name: Baking Cake
 icon_height: 40px
+show_state: true
 ```
+
+The `entity` is required to show the state of the cooker and to change the color of the icon while cooking. All buttons which use the same switch show the same state, regardless of the started profile.
 
 ![Lovelace button to start cooking](lovelace-button-start-cooking.png "lovelace button")
 
