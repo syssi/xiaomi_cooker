@@ -1,5 +1,6 @@
 """Xiaomi MiIO Cooker integration."""
 
+from binascii import crc_hqx
 from datetime import timedelta
 import logging
 
@@ -107,6 +108,16 @@ SERVICE_START = "start"
 SERVICE_STOP = "stop"
 
 
+def has_valid_checksum(profile: str) -> bool:
+    """Return True if the last two bytes match the CRC-16/XMODEM of the profile."""
+    try:
+        data = bytes.fromhex(profile)
+    except ValueError:
+        return False
+
+    return crc_hqx(data[:-2], 0) == int.from_bytes(data[-2:], "big")
+
+
 # pylint: disable=unused-argument
 def setup(hass, config):
     """Set up the platform from config."""
@@ -191,6 +202,11 @@ def setup(hass, config):
         if model == MODEL_MULTI:
             cooker.start(profile, duration, schedule, auto_keep_warm)
         else:
+            if not has_valid_checksum(profile):
+                _LOGGER.warning(
+                    "The checksum of the cooking profile is invalid. "
+                    "The cooker will probably refuse to start"
+                )
             cooker.start(profile)
 
     def stop_service(call):
