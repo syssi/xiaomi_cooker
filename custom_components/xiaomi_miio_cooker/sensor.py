@@ -13,6 +13,7 @@ from homeassistant.const import UnitOfTemperature
 from homeassistant.core import callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.util import slugify
+from miio.cooker import CookerCustomizations
 
 from . import COOKING_MODES
 
@@ -25,6 +26,9 @@ DATA_STATE = "state"
 
 # Marks the beginning of the next cooking stage. It isn't a temperature.
 TEMPERATURE_HISTORY_MARKER = 0xAA
+
+# Position of the current temperature within the custom property
+CUSTOM_TEMPERATURE = 14
 
 SENSOR_TYPES = {
     "mode": ["Mode", None, "mode", None, "mdi:bowl"],
@@ -173,6 +177,22 @@ class XiaomiCookerSensor(SensorEntity):
                 )
             else:
                 self._state = value
+
+            if self._attr == "temperature" and self._state is None:
+                self._state = self._get_current_temperature(state)
+
+    @staticmethod
+    def _get_current_temperature(state):
+        """Return the measurement of the custom property.
+
+        The temperature property contains the start and end time while cooking and
+        afterwards. The temperature history isn't provided by all cooking profiles.
+        """
+        custom = getattr(state, "custom", None)
+        if not isinstance(custom, CookerCustomizations):
+            return None
+
+        return custom.custom[CUSTOM_TEMPERATURE]
 
     @property
     def native_value(self):
