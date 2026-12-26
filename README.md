@@ -252,19 +252,6 @@ sensor:
           {% else %}
             {{ ('%02d' % (((states('sensor.xiaomi_miio_cooker_remaining') | int) / 60) | int)) | string + ':' + ( ('%02d' % ((states('sensor.xiaomi_miio_cooker_remaining') | int) % 60)) | string) }}
           {% endif %}
-      cooker_menu:
-        friendly_name: "Menu"
-        icon_template: "mdi:menu"
-        value_template: >
-          {{
-            {
-              "0000000000000000000000000000000000000001": "Fine Rice",
-              "0101000000000000000000000000000000000002": "Quick Rice",
-              "0202000000000000000000000000000000000003": "Congee",
-              "0303000000000000000000000000000000000004": "Keep warm",
-              "0505000000000000000000000000000000000009": "Cake"
-            }[states('sensor.xiaomi_miio_cooker_menu')]
-          }}
 input_datetime:
   rice_cooker_schedule_time:
     name: Time

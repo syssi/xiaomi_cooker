@@ -9,6 +9,8 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import Entity
 from homeassistant.util import slugify
 
+from . import COOKING_MODES
+
 _LOGGER = logging.getLogger(__name__)
 
 COOKER_DOMAIN = "xiaomi_miio_cooker"
@@ -104,8 +106,9 @@ class XiaomiCookerSensor(Entity):
                 self._state = value.name
             elif (
                 self._attr == "temperature"
-                and state.mode in ["running", "autokeepwarm"]
+                and state.mode in COOKING_MODES
                 and temperature_history
+                and temperature_history.temperatures
             ):
                 self._state = temperature_history.temperatures.pop()
             else:

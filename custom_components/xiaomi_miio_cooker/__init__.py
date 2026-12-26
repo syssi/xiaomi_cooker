@@ -11,11 +11,16 @@ from homeassistant.helpers.dispatcher import dispatcher_send
 from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.event import track_time_interval
 from homeassistant.util.dt import utcnow
-from miio import Device
-from miio.exceptions import DeviceException
-from miio.integrations.chunmi.cooker import Cooker
-from miio.integrations.chunmi.cooker_multi import MultiCooker
+from miio import Cooker, Device, DeviceException
+from miio.cooker import OperationMode
 import voluptuous as vol
+
+from .cooker_multi import (
+    MAX_SCHEDULE_MINUTES,
+    MODEL_MULTI,
+    MultiCooker,
+    OperationModeMultiCooker,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -36,7 +41,6 @@ MODEL_NORMAL2 = "chunmi.cooker.normal2"
 MODEL_NORMAL3 = "chunmi.cooker.normal3"
 MODEL_NORMAL4 = "chunmi.cooker.normal4"
 MODEL_NORMAL5 = "chunmi.cooker.normal5"
-MODEL_MULTI = "chunmi.cooker.eh1"
 
 SUPPORTED_MODELS = [
     MODEL_PRESSURE1,
@@ -47,6 +51,14 @@ SUPPORTED_MODELS = [
     MODEL_NORMAL4,
     MODEL_NORMAL5,
     MODEL_MULTI,
+]
+
+# The temperature history is available in these modes only
+COOKING_MODES = [
+    OperationMode.Running,
+    OperationMode.AutoKeepWarm,
+    OperationModeMultiCooker.Running,
+    OperationModeMultiCooker.AutoKeepWarm,
 ]
 
 CONFIG_SCHEMA = vol.Schema(
@@ -70,7 +82,7 @@ ATTR_MODEL = "model"
 ATTR_PROFILE = "profile"
 ATTR_DURATION = "duration"
 ATTR_SCHEDULE = "schedule"
-ATTR_AKW = "akw"
+ATTR_AUTO_KEEP_WARM = "auto_keep_warm"
 
 SUCCESS = ["ok"]
 
@@ -84,8 +96,10 @@ SERVICE_SCHEMA_START = SERVICE_SCHEMA.extend(
     {
         vol.Required(ATTR_PROFILE): cv.string,
         vol.Optional(ATTR_DURATION): cv.positive_int,
-        vol.Optional(ATTR_SCHEDULE): cv.positive_int,
-        vol.Optional(ATTR_AKW): cv.boolean,
+        vol.Optional(ATTR_SCHEDULE): vol.All(
+            vol.Coerce(int), vol.Range(min=0, max=MAX_SCHEDULE_MINUTES)
+        ),
+        vol.Optional(ATTR_AUTO_KEEP_WARM): cv.boolean,
     }
 )
 
@@ -153,7 +167,7 @@ def setup(hass, config):
             _LOGGER.debug("Got new state: %s", state)
             hass.data[DATA_KEY][host][DATA_STATE] = state
 
-            if state.mode in ["running", "autokeepwarm"]:
+            if state.mode in COOKING_MODES:
                 hass.data[DATA_KEY][host][DATA_TEMPERATURE_HISTORY] = (
                     cooker.get_temperature_history()
                 )
@@ -172,10 +186,10 @@ def setup(hass, config):
         profile = call.data.get(ATTR_PROFILE)
         duration = call.data.get(ATTR_DURATION)
         schedule = call.data.get(ATTR_SCHEDULE)
-        akw = call.data.get(ATTR_AKW)
+        auto_keep_warm = call.data.get(ATTR_AUTO_KEEP_WARM)
 
         if model == MODEL_MULTI:
-            cooker.start(profile, duration, schedule, akw)
+            cooker.start(profile, duration, schedule, auto_keep_warm)
         else:
             cooker.start(profile)
 
