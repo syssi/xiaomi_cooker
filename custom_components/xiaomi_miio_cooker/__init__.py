@@ -108,14 +108,26 @@ SERVICE_START = "start"
 SERVICE_STOP = "stop"
 
 
-def has_valid_checksum(profile: str) -> bool:
-    """Return True if the last two bytes match the CRC-16/XMODEM of the profile."""
+def correct_checksum(profile: str) -> str:
+    """Return the profile with a valid checksum.
+
+    The last two bytes are the CRC-16/XMODEM of the profile.
+    """
     try:
         data = bytes.fromhex(profile)
     except ValueError:
-        return False
+        # Malformed profiles are rejected by python-miio
+        return profile
 
-    return crc_hqx(data[:-2], 0) == int.from_bytes(data[-2:], "big")
+    checksum = crc_hqx(data[:-2], 0)
+    if checksum == int.from_bytes(data[-2:], "big"):
+        return profile
+
+    _LOGGER.warning(
+        "The checksum of the cooking profile is invalid and will be corrected. "
+        "Please make sure the profile is complete and unaltered"
+    )
+    return f"{profile[:-4]}{checksum:04X}"
 
 
 # pylint: disable=unused-argument
@@ -202,12 +214,7 @@ def setup(hass, config):
         if model == MODEL_MULTI:
             cooker.start(profile, duration, schedule, auto_keep_warm)
         else:
-            if not has_valid_checksum(profile):
-                _LOGGER.warning(
-                    "The checksum of the cooking profile is invalid. "
-                    "The cooker will probably refuse to start"
-                )
-            cooker.start(profile)
+            cooker.start(correct_checksum(profile))
 
     def stop_service(call):
         """Service to stop cooking."""
