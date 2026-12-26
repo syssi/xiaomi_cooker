@@ -13,6 +13,32 @@ start:
       name: Profile
       description: Profile data which describes the temperature curve.
       example: 0001E10100000000000080026E10082B126E1412698CAA555555550014280A6E0C02050506050505055A14040A0C0C0D00040505060A0F086E6E20000C0A5A28036468686A0004040500000000000000010202020204040506070708001212180C1E2D2D37000000000000000000000099A5
+    duration:
+      name: Duration
+      description: Cooking duration in minutes. Must be supported by the profile (chunmi.cooker.eh1 only).
+      example: 60
+      selector:
+        number:
+          min: 1
+          max: 1440
+          unit_of_measurement: min
+          mode: box
+    schedule:
+      name: Schedule
+      description: Delay in minutes. Use 0 to start immediately (chunmi.cooker.eh1 only).
+      example: 120
+      selector:
+        number:
+          min: 0
+          max: 1440
+          unit_of_measurement: min
+          mode: box
+    auto_keep_warm:
+      name: Auto keep warm
+      description: Keep the food warm after cooking (chunmi.cooker.eh1 only).
+      example: true
+      selector:
+        boolean:
 
 stop:
   name: Stop cooking

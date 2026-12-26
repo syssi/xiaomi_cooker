@@ -15,6 +15,13 @@ from miio import Cooker, Device, DeviceException
 from miio.cooker import OperationMode
 import voluptuous as vol
 
+from .cooker_multi import (
+    MAX_SCHEDULE_MINUTES,
+    MODEL_MULTI,
+    MultiCooker,
+    OperationModeMultiCooker,
+)
+
 _LOGGER = logging.getLogger(__name__)
 
 DEFAULT_NAME = "Xiaomi Miio Cooker"
@@ -43,6 +50,15 @@ SUPPORTED_MODELS = [
     MODEL_NORMAL3,
     MODEL_NORMAL4,
     MODEL_NORMAL5,
+    MODEL_MULTI,
+]
+
+# The temperature history is available in these modes only
+COOKING_MODES = [
+    OperationMode.Running,
+    OperationMode.AutoKeepWarm,
+    OperationModeMultiCooker.Running,
+    OperationModeMultiCooker.AutoKeepWarm,
 ]
 
 CONFIG_SCHEMA = vol.Schema(
@@ -64,6 +80,9 @@ CONFIG_SCHEMA = vol.Schema(
 
 ATTR_MODEL = "model"
 ATTR_PROFILE = "profile"
+ATTR_DURATION = "duration"
+ATTR_SCHEDULE = "schedule"
+ATTR_AUTO_KEEP_WARM = "auto_keep_warm"
 
 SUCCESS = ["ok"]
 
@@ -73,7 +92,16 @@ SERVICE_SCHEMA = vol.Schema(
     }
 )
 
-SERVICE_SCHEMA_START = SERVICE_SCHEMA.extend({vol.Required(ATTR_PROFILE): cv.string})
+SERVICE_SCHEMA_START = SERVICE_SCHEMA.extend(
+    {
+        vol.Required(ATTR_PROFILE): cv.string,
+        vol.Optional(ATTR_DURATION): cv.positive_int,
+        vol.Optional(ATTR_SCHEDULE): vol.All(
+            vol.Coerce(int), vol.Range(min=0, max=MAX_SCHEDULE_MINUTES)
+        ),
+        vol.Optional(ATTR_AUTO_KEEP_WARM): cv.boolean,
+    }
+)
 
 SERVICE_START = "start"
 SERVICE_STOP = "stop"
@@ -112,7 +140,10 @@ def setup(hass, config):
             raise PlatformNotReady from None
 
     if model in SUPPORTED_MODELS:
-        cooker = Cooker(host, token)
+        if model == MODEL_MULTI:
+            cooker = MultiCooker(host, token)
+        else:
+            cooker = Cooker(host, token)
 
         hass.data[DOMAIN][host] = cooker
 
@@ -136,7 +167,7 @@ def setup(hass, config):
             _LOGGER.debug("Got new state: %s", state)
             hass.data[DATA_KEY][host][DATA_STATE] = state
 
-            if state.mode in [OperationMode.Running, OperationMode.AutoKeepWarm]:
+            if state.mode in COOKING_MODES:
                 hass.data[DATA_KEY][host][DATA_TEMPERATURE_HISTORY] = (
                     cooker.get_temperature_history()
                 )
@@ -153,7 +184,14 @@ def setup(hass, config):
     def start_service(call):
         """Service to start cooking."""
         profile = call.data.get(ATTR_PROFILE)
-        cooker.start(profile)
+        duration = call.data.get(ATTR_DURATION)
+        schedule = call.data.get(ATTR_SCHEDULE)
+        auto_keep_warm = call.data.get(ATTR_AUTO_KEEP_WARM)
+
+        if model == MODEL_MULTI:
+            cooker.start(profile, duration, schedule, auto_keep_warm)
+        else:
+            cooker.start(profile)
 
     def stop_service(call):
         """Service to stop cooking."""
