@@ -3,6 +3,8 @@
 from dataclasses import dataclass
 from datetime import timedelta
 import logging
+import time
+from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_SCAN_INTERVAL, CONF_TOKEN
@@ -30,6 +32,10 @@ COOKING_MODES = [
     OperationModeMultiCooker.Running,
     OperationModeMultiCooker.AutoKeepWarm,
 ]
+
+# A cooker which was started less than two seconds ago confirms the stop command but
+# continues cooking
+MIN_SECONDS_BETWEEN_START_AND_STOP = 3
 
 type XiaomiCookerConfigEntry = ConfigEntry[XiaomiCookerCoordinator]
 
@@ -63,6 +69,7 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
         cooker_class = MultiCooker if self.model == MODEL_MULTI else Cooker
         self.settings = CookingSettings(self.model)
         self.cooker = cooker_class(entry.data[CONF_HOST], entry.data[CONF_TOKEN])
+        self._last_start: float | None = None
 
     async def _async_setup(self) -> None:
         """Fetch the static device information once."""
@@ -70,6 +77,22 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
             self.device_info = await self.hass.async_add_executor_job(self.cooker.info)
         except DeviceException as err:
             raise UpdateFailed(f"Unable to connect to the cooker: {err}") from err
+
+    def start_cooking(self, *args: Any) -> None:
+        """Start cooking. Must be executed in the executor."""
+        try:
+            self.cooker.start(*args)
+        finally:
+            # The cooker may have been started even if the response is missing
+            self._last_start = time.monotonic()
+
+    def stop_cooking(self) -> None:
+        """Stop cooking as soon as possible. Must be executed in the executor."""
+        if self._last_start is not None:
+            elapsed = time.monotonic() - self._last_start
+            if elapsed < MIN_SECONDS_BETWEEN_START_AND_STOP:
+                time.sleep(MIN_SECONDS_BETWEEN_START_AND_STOP - elapsed)
+        self.cooker.stop()
 
     async def _async_update_data(self) -> CookerData:
         """Fetch the state of the cooker."""

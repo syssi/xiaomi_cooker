@@ -1,8 +1,9 @@
 """Fixtures of the Xiaomi Miio Cooker tests."""
 
 from collections.abc import Generator
+import time
 from typing import Any
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from homeassistant.const import CONF_HOST, CONF_TOKEN
 from homeassistant.core import HomeAssistant
@@ -90,6 +91,16 @@ class FakeCooker:
 @pytest.fixture(autouse=True)
 def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
     """Enable the custom integration."""
+
+
+@pytest.fixture(autouse=True)
+def sleep() -> Generator[MagicMock]:
+    """Don't wait before a cooker is stopped."""
+    with patch(
+        "custom_components.xiaomi_miio_cooker.coordinator.time", wraps=time
+    ) as mock:
+        mock.sleep = MagicMock()
+        yield mock.sleep
 
 
 @pytest.fixture

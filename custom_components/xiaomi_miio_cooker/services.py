@@ -162,7 +162,7 @@ async def _async_start(call: ServiceCall) -> None:
     ]
     _raise_on_errors(
         [
-            await _async_send(coordinator, coordinator.cooker.start, *args)
+            await _async_send(coordinator, coordinator.start_cooking, *args)
             for coordinator, args in zip(coordinators, arguments, strict=True)
         ]
     )
@@ -174,7 +174,7 @@ async def _async_stop(call: ServiceCall) -> None:
     _raise_on_errors(
         await asyncio.gather(
             *(
-                _async_send(coordinator, coordinator.cooker.stop)
+                _async_send(coordinator, coordinator.stop_cooking)
                 for coordinator in _get_coordinators(call)
             )
         )
