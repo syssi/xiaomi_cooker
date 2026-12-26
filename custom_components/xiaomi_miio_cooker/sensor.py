@@ -3,10 +3,15 @@
 from enum import Enum
 import logging
 
-from homeassistant.components.sensor import ENTITY_ID_FORMAT
+from homeassistant.components.sensor import (
+    ENTITY_ID_FORMAT,
+    SensorDeviceClass,
+    SensorEntity,
+    SensorStateClass,
+)
+from homeassistant.const import UnitOfTemperature
 from homeassistant.core import callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
-from homeassistant.helpers.entity import Entity
 from homeassistant.util import slugify
 
 from . import COOKING_MODES
@@ -21,7 +26,13 @@ DATA_STATE = "state"
 SENSOR_TYPES = {
     "mode": ["Mode", None, "mode", None, "mdi:bowl"],
     "menu": ["Menu", None, "menu", None, "mdi:menu"],
-    "temperature": ["Temperature", None, "temperature", "°C", None],
+    "temperature": [
+        "Temperature",
+        None,
+        "temperature",
+        UnitOfTemperature.CELSIUS,
+        None,
+    ],
     "remaining": ["Remaining", None, "remaining", "min", "mdi:timer"],
     "duration": ["Duration", None, "duration", "min", "mdi:timelapse"],
     "favorite": ["Favorite", None, "favorite", None, "mdi:information-outline"],
@@ -54,7 +65,7 @@ def setup_platform(hass, config, add_devices, discovery_info=None):
     add_devices(sensors)
 
 
-class XiaomiCookerSensor(Entity):
+class XiaomiCookerSensor(SensorEntity):
     """Representation of a Xiaomi Cooker sensor."""
 
     def __init__(self, device, host, config):
@@ -72,6 +83,10 @@ class XiaomiCookerSensor(Entity):
         self.entity_id = ENTITY_ID_FORMAT.format(
             f"{COOKER_DOMAIN}_{slugify(self._name)}"
         )
+
+        if self._attr == "temperature":
+            self._attr_device_class = SensorDeviceClass.TEMPERATURE
+            self._attr_state_class = SensorStateClass.MEASUREMENT
 
     async def async_added_to_hass(self):
         """Register callbacks."""
@@ -150,12 +165,12 @@ class XiaomiCookerSensor(Entity):
                 self._state = value
 
     @property
-    def state(self):
-        """Return the state."""
+    def native_value(self):
+        """Return the value of the sensor."""
         return self._state
 
     @property
-    def unit_of_measurement(self):
+    def native_unit_of_measurement(self):
         """Return the unit of measurement the state is expressed in."""
         return self._unit_of_measurement
 
