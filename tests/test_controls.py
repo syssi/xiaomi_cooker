@@ -306,7 +306,10 @@ async def test_stop_after_unconfirmed_start(
 
 
 async def test_stop_outdated_firmware(
-    hass: HomeAssistant, cooker: FakeCooker, entity_registry: er.EntityRegistry
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    entity_registry: er.EntityRegistry,
+    sleep: MagicMock,
 ) -> None:
     """Test the button must be enabled by the user."""
     entry = await setup(hass, cooker)
@@ -320,6 +323,13 @@ async def test_stop_outdated_firmware(
     await hass.async_block_till_done()
     await press(hass, STOP_OUTDATED_FIRMWARE)
     assert cooker.sent == [("set_func", ["end"])]
+    sleep.assert_not_called()
+
+    # The cooker ignores the command shortly after the start
+    await press(hass, START)
+    await press(hass, STOP_OUTDATED_FIRMWARE)
+    sleep.assert_called_once()
+    assert [command for command, _ in cooker.sent[1:]] == ["set_start", "set_func"]
 
 
 async def test_no_outdated_firmware_of_multi_cooker(

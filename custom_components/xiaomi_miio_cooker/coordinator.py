@@ -86,13 +86,17 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
             # The cooker may have been started even if the response is missing
             self._last_start = time.monotonic()
 
-    def stop_cooking(self) -> None:
+    def stop_cooking(self, outdated_firmware: bool = False) -> None:
         """Stop cooking as soon as possible. Must be executed in the executor."""
         if self._last_start is not None:
             elapsed = time.monotonic() - self._last_start
             if elapsed < MIN_SECONDS_BETWEEN_START_AND_STOP:
                 time.sleep(MIN_SECONDS_BETWEEN_START_AND_STOP - elapsed)
-        self.cooker.stop()
+        if outdated_firmware:
+            assert isinstance(self.cooker, Cooker)
+            self.cooker.stop_outdated_firmware()
+        else:
+            self.cooker.stop()
 
     async def _async_update_data(self) -> CookerData:
         """Fetch the state of the cooker."""

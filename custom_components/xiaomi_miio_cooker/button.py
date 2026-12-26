@@ -7,7 +7,6 @@ from homeassistant.components.button import (
 )
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from miio import Cooker
 
 from .cooker_multi import MODEL_MULTI
 from .coordinator import XiaomiCookerConfigEntry
@@ -77,7 +76,5 @@ class XiaomiCookerStopOutdatedFirmwareButton(XiaomiCookerEntity, ButtonEntity):
 
     async def async_press(self) -> None:
         """Stop cooking."""
-        cooker = self.coordinator.cooker
-        assert isinstance(cooker, Cooker)
-        await self._async_send(cooker.stop_outdated_firmware)
+        await self._async_send(self.coordinator.stop_cooking, True)
         await self.coordinator.async_request_refresh()
