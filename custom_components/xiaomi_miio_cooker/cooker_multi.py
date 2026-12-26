@@ -4,20 +4,17 @@ Backported and adapted from the python-miio master because there is no release
 of the library which supports the device.
 """
 
-from binascii import crc_hqx
 from collections import defaultdict
 from enum import Enum
 from typing import Any
 
 from miio import Device
-from miio.cooker import CookerException, TemperatureHistory
+from miio.cooker import TemperatureHistory
 from miio.device import DeviceStatus
 
-MODEL_MULTI = "chunmi.cooker.eh1"
+from .cooking_profile import MultiCookerProfile
 
-MAX_SCHEDULE_MINUTES = 24 * 60
-PROFILE_LENGTH = 174
-CHECKSUM_LENGTH = 2
+MODEL_MULTI = "chunmi.cooker.eh1"
 
 _BOILING = (
     "Operate at full load to boil rice",
@@ -72,76 +69,6 @@ class OperationModeMultiCooker(Enum):
     def _missing_(cls, value):
         """Map all undocumented values to unknown."""
         return cls.Unknown
-
-
-class MultiCookerProfile:
-    """Validate and modify an existing cooking profile."""
-
-    def __init__(self, profile_hex: str) -> None:
-        """Initialize."""
-        try:
-            data = bytearray.fromhex(profile_hex)
-        except ValueError as ex:
-            raise CookerException("Invalid cooking profile: Not a hex string") from ex
-
-        if len(data) != PROFILE_LENGTH + CHECKSUM_LENGTH:
-            raise CookerException(
-                f"Invalid cooking profile: Unexpected length of {len(data)} bytes"
-            )
-
-        self._data = data[:-CHECKSUM_LENGTH]
-        if data[-CHECKSUM_LENGTH:] != self._checksum():
-            raise CookerException("Invalid cooking profile: Checksum error")
-
-    def _checksum(self) -> bytes:
-        """Return the CRC-16/XMODEM of the profile data."""
-        return crc_hqx(self._data, 0).to_bytes(CHECKSUM_LENGTH, "big")
-
-    @property
-    def duration(self) -> int:
-        """Return the cooking duration in minutes."""
-        return self._data[8] * 60 + self._data[9]
-
-    def set_duration(self, minutes: int) -> None:
-        """Set the cooking duration in minutes."""
-        max_minutes = self._data[10] * 60 + self._data[11]
-        min_minutes = self._data[12] * 60 + self._data[13]
-
-        if min_minutes == max_minutes:
-            raise CookerException("The duration of this cooking profile is fixed")
-
-        if not min_minutes <= minutes <= max_minutes:
-            raise CookerException(
-                f"Invalid duration: {minutes}. The cooking profile supports "
-                f"{min_minutes} to {max_minutes} minutes"
-            )
-
-        self._data[8], self._data[9] = divmod(minutes, 60)
-
-    def set_schedule(self, minutes: int) -> None:
-        """Set the schedule time in minutes. Zero disables the schedule."""
-        if not 0 <= minutes <= MAX_SCHEDULE_MINUTES:
-            raise CookerException(
-                f"Invalid schedule: {minutes}. "
-                f"Must be between 0 and {MAX_SCHEDULE_MINUTES} minutes"
-            )
-
-        hours, minutes = divmod(minutes, 60)
-        enabled = 0x80 if hours or minutes else 0x00
-        self._data[14] = enabled | hours
-        # The most significant bit is the auto keep warm flag
-        self._data[15] = (self._data[15] & 0x80) | minutes
-
-    def set_auto_keep_warm(self, enabled: bool) -> None:
-        """Enable or disable auto keep warm."""
-        if enabled:
-            self._data[15] |= 0x80
-        else:
-            self._data[15] &= 0x7F
-
-    def to_hex(self) -> str:
-        """Return the profile including the checksum."""
-        return (self._data + self._checksum()).hex()
 
 
 class MultiCookerStage(DeviceStatus):
@@ -275,14 +202,7 @@ class MultiCooker(Device):
     ) -> None:
         """Start cooking a profile. Omitted options are left as defined by the profile."""
         cooker_profile = MultiCookerProfile(profile)
-
-        if duration is not None:
-            cooker_profile.set_duration(duration)
-        if schedule is not None:
-            cooker_profile.set_schedule(schedule)
-        if auto_keep_warm is not None:
-            cooker_profile.set_auto_keep_warm(auto_keep_warm)
-
+        cooker_profile.apply_options(duration, schedule, auto_keep_warm)
         self.send("set_start", [cooker_profile.to_hex()])
 
     def stop(self) -> None:

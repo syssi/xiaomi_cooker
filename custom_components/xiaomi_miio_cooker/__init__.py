@@ -16,12 +16,8 @@ from miio import Cooker, Device, DeviceException
 from miio.cooker import OperationMode
 import voluptuous as vol
 
-from .cooker_multi import (
-    MAX_SCHEDULE_MINUTES,
-    MODEL_MULTI,
-    MultiCooker,
-    OperationModeMultiCooker,
-)
+from .cooker_multi import MODEL_MULTI, MultiCooker, OperationModeMultiCooker
+from .cooking_profile import MINUTES_PER_DAY, CookerProfile
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -98,7 +94,7 @@ SERVICE_SCHEMA_START = SERVICE_SCHEMA.extend(
         vol.Required(ATTR_PROFILE): cv.string,
         vol.Optional(ATTR_DURATION): cv.positive_int,
         vol.Optional(ATTR_SCHEDULE): vol.All(
-            vol.Coerce(int), vol.Range(min=0, max=MAX_SCHEDULE_MINUTES)
+            vol.Coerce(int), vol.Range(min=0, max=MINUTES_PER_DAY)
         ),
         vol.Optional(ATTR_AUTO_KEEP_WARM): cv.boolean,
     }
@@ -214,7 +210,13 @@ def setup(hass, config):
         if model == MODEL_MULTI:
             cooker.start(profile, duration, schedule, auto_keep_warm)
         else:
-            cooker.start(correct_checksum(profile))
+            profile = correct_checksum(profile)
+            options = (duration, schedule, auto_keep_warm)
+            if any(option is not None for option in options):
+                cooker_profile = CookerProfile(profile)
+                cooker_profile.apply_options(*options)
+                profile = cooker_profile.to_hex()
+            cooker.start(profile)
 
     def stop_service(call):
         """Service to stop cooking."""

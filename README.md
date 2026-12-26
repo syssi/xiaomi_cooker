@@ -92,6 +92,12 @@ template:
 
 The profile of the example is made for `chunmi.cooker.normal2`. Profiles are model specific: a cooker may refuse to start if the profile was made for another model. Profiles of other models can be found in the [cooker_profiles.json](https://github.com/rytilahti/python-miio/blob/master/miio/data/cooker_profiles.json) of python-miio.
 
+The service `xiaomi_miio_cooker.start` provides some options to adjust the profile. An option is rejected if it isn't supported by the profile:
+
+- **duration** (*Optional*): The cooking duration in minutes. The duration of the rice programs is fixed.
+- **schedule** (*Optional*): The delay in minutes until cooking starts. All models except the `chunmi.cooker.eh1` are programmed with a time of day. For this reason the clock of the cooker must match the time zone of Home Assistant and the meal must be ready within the next 24 hours.
+- **auto_keep_warm** (*Optional*): Keep the food warm after cooking.
+
 Configuration variables:
 - **host** (*Required*): The IP of your cooker.
 - **token** (*Required*): The API token of your cooker.
