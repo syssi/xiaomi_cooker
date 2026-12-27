@@ -161,6 +161,17 @@ async def test_all_programs(
         assert sent_profile(cooker).hex() == profile
 
 
+@pytest.mark.parametrize("model", [m for m in SUPPORTED_MODELS if m != MODEL_MULTI])
+async def test_steaming(hass: HomeAssistant, cooker: FakeCooker, model: str) -> None:
+    """Test the start can be delayed and the heating curve isn't shifted."""
+    await setup(hass, cooker, model)
+    await select(hass, "steaming")
+    assert value(hass, START_DELAY) == "0"
+    if "normal" in model:
+        profile = bytes.fromhex(PROGRAMS[model]["steaming"])
+        assert profile[69:73].hex() == "280a003c"
+
+
 @pytest.mark.parametrize(
     ("program", "duration", "start_delay", "auto_keep_warm"),
     [
