@@ -38,6 +38,7 @@ from .conftest import (
     IDLE,
     KEEP_WARM,
     MODEL_MULTI,
+    MULTI_MODELS,
     RUNNING,
     TOKEN,
     UNIQUE_ID,
@@ -176,7 +177,7 @@ async def test_all_programs(
         assert not cooker.sent
         await press(hass, START)
         expected = bytearray.fromhex(profile)[:-2]
-        if program == "fine_rice" and model != MODEL_MULTI:
+        if program == "fine_rice" and model not in MULTI_MODELS:
             expected[7] = 66
         assert sent_profile(cooker)[:-2] == expected
 

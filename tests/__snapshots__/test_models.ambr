@@ -404,6 +404,213 @@
     ),
   ])
 # ---
+# name: test_communication[chunmi.cooker.eh402]
+  list([
+    tuple(
+      'miIO.info',
+      None,
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'status',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'phase',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'menu',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        't_cook',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        't_left',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        't_pre',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'taste',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'temp',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'rice',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'favs',
+      ]),
+    ),
+    tuple(
+      'set_start',
+      list([
+        '01020000000001e1010000000000008001000000000000000020a0827d69000500a0822d691c0a00a0823c691c2800a0ff85691effffa0828569000500ffff8569ffffffa0828569000d00ff828769ff000091827d6900000091827d6900ffff91826269ff01114e0266820c01066d0078090301d9530166821001067100780a03023c5601668213010774007a0c03ffff5801668216010875007d0c0320200500000f000000000000121212121890e9',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'status',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'phase',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'menu',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        't_cook',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        't_left',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        't_pre',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'taste',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'temp',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'rice',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'favs',
+      ]),
+    ),
+    tuple(
+      'get_temp_history',
+      None,
+    ),
+    tuple(
+      'cancel_cooking',
+      list([
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'status',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'phase',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'menu',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        't_cook',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        't_left',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        't_pre',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'taste',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'temp',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'rice',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'favs',
+      ]),
+    ),
+    tuple(
+      'get_temp_history',
+      None,
+    ),
+  ])
+# ---
 # name: test_communication[chunmi.cooker.najpn1]
   list([
     tuple(
@@ -1196,6 +1403,295 @@
         'quick_rice',
         'congee',
         'cake',
+        'keep_warm',
+      ]),
+      'state': 'fine_rice',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_program',
+      'unit_of_measurement': None,
+    }),
+    'sensor.xiaomi_miio_cooker_duration': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen Duration',
+      'icon': 'mdi:timelapse',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': '60',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_duration',
+      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
+    }),
+    'sensor.xiaomi_miio_cooker_favorite_id': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen Favorite Id',
+      'icon': 'mdi:identifier',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': '0',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_favorite_id',
+      'unit_of_measurement': None,
+    }),
+    'sensor.xiaomi_miio_cooker_mode': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen Mode',
+      'icon': 'mdi:bowl',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'Waiting',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_mode',
+      'unit_of_measurement': None,
+    }),
+    'sensor.xiaomi_miio_cooker_program': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen Program',
+      'icon': 'mdi:chef-hat',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'fine_rice',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_program',
+      'unit_of_measurement': None,
+    }),
+    'sensor.xiaomi_miio_cooker_program_id': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen Program Id',
+      'icon': 'mdi:identifier',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': '1',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_program_id',
+      'unit_of_measurement': None,
+    }),
+    'sensor.xiaomi_miio_cooker_remaining': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen Remaining',
+      'icon': 'mdi:timer',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': '0',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_remaining',
+      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
+    }),
+    'sensor.xiaomi_miio_cooker_rice_id': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen Rice Id',
+      'icon': 'mdi:rice',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': '7',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_rice_id',
+      'unit_of_measurement': None,
+    }),
+    'sensor.xiaomi_miio_cooker_stage_description': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen Stage Description',
+      'icon': 'mdi:stairs',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': '',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_stage_description',
+      'unit_of_measurement': None,
+    }),
+    'sensor.xiaomi_miio_cooker_stage_name': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen Stage Name',
+      'icon': 'mdi:stairs',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'Unknown stage',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_stage_name',
+      'unit_of_measurement': None,
+    }),
+    'sensor.xiaomi_miio_cooker_state': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen State',
+      'icon': 'mdi:playlist-check',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': '0',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_state',
+      'unit_of_measurement': None,
+    }),
+    'sensor.xiaomi_miio_cooker_taste': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen Taste',
+      'icon': 'mdi:flash-outline',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': '3',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_taste',
+      'unit_of_measurement': None,
+    }),
+    'sensor.xiaomi_miio_cooker_taste_phase': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen Taste Phase',
+      'icon': 'mdi:flash-outline',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'unknown',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_taste_phase',
+      'unit_of_measurement': None,
+    }),
+    'sensor.xiaomi_miio_cooker_temperature': dict({
+      'device_class': 'temperature',
+      'entity_category': None,
+      'friendly_name': 'Kitchen Temperature',
+      'icon': None,
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': '29',
+      'state_class': <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_temperature',
+      'unit_of_measurement': <UnitOfTemperature.CELSIUS: '°C'>,
+    }),
+    'switch.xiaomi_miio_cooker_auto_keep_warm': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen Auto keep warm',
+      'icon': 'mdi:heat-wave',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'on',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_auto_keep_warm',
+      'unit_of_measurement': None,
+    }),
+    'switch.xiaomi_miio_cooker_cooking': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen Cooking',
+      'icon': 'mdi:pot-steam',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'off',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_cooking',
+      'unit_of_measurement': None,
+    }),
+  })
+# ---
+# name: test_entities[chunmi.cooker.eh402]
+  dict({
+    'button.xiaomi_miio_cooker_start': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen Start',
+      'icon': 'mdi:play',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'unknown',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_start',
+      'unit_of_measurement': None,
+    }),
+    'button.xiaomi_miio_cooker_stop': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen Stop',
+      'icon': 'mdi:stop',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'unknown',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_stop',
+      'unit_of_measurement': None,
+    }),
+    'number.xiaomi_miio_cooker_duration': dict({
+      'device_class': 'duration',
+      'entity_category': None,
+      'friendly_name': 'Kitchen Cooking duration',
+      'icon': 'mdi:timelapse',
+      'max': 0,
+      'min': 0,
+      'options': None,
+      'state': 'unavailable',
+      'state_class': None,
+      'step': 1,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_duration',
+      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
+    }),
+    'number.xiaomi_miio_cooker_start_delay': dict({
+      'device_class': 'duration',
+      'entity_category': None,
+      'friendly_name': 'Kitchen Start delay',
+      'icon': 'mdi:timer-sand',
+      'max': 1440,
+      'min': 0,
+      'options': None,
+      'state': '0',
+      'state_class': None,
+      'step': 1,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_start_delay',
+      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
+    }),
+    'select.xiaomi_miio_cooker_program': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen Program',
+      'icon': 'mdi:chef-hat',
+      'max': None,
+      'min': None,
+      'options': list([
+        'fine_rice',
+        'quick_rice',
+        'congee',
         'keep_warm',
       ]),
       'state': 'fine_rice',
@@ -5664,6 +6160,58 @@
     ),
   ])
 # ---
+# name: test_programs[chunmi.cooker.eh402]
+  list([
+    tuple(
+      'set_start',
+      list([
+        '01020000000001e1010000000000008001000000000000000020a0827d69000500a0822d691c0a00a0823c691c2800a0ff85691effffa0828569000500ffff8569ffffffa0828569000d00ff828769ff000091827d6900000091827d6900ffff91826269ff01114e0266820c01066d0078090301d9530166821001067100780a03023c5601668213010774007a0c03ffff5801668216010875007d0c0320200500000f000000000000121212121890e9',
+      ]),
+    ),
+    tuple(
+      'set_start',
+      list([
+        '01020000000001e1010000000000821e01000000000000000020a0827d69000500a0822d691c0a00a0823c691c2800a0ff85691effffa0828569000500ffff8569ffffffa0828569000d00ff828769ff000091827d6900000091827d6900ffff91826269ff01114e0266820c01066d0078090301d9530166821001067100780a03023c5601668213010774007a0c03ffff5801668216010875007d0c0320200500000f000000000000121212121830cc',
+      ]),
+    ),
+    tuple(
+      'set_start',
+      list([
+        '01020100000002e1002800000000008001000000000000000020a0828269000000a0823c69200000a0823c691c2800a0ff85691effffa0828569000500ffff8569ffffffa0828569000d00ff828769ff000082827d6900000091827d6900ffff91826269ff01914c0266820b01066d007807030278530166820f01067100780703032d560166821201087500780703ffff58016682160109760078070320200500000a0000000000001212121218be3a',
+      ]),
+    ),
+    tuple(
+      'set_start',
+      list([
+        '01020100000002e1002800000000820a01000000000000000020a0828269000000a0823c69200000a0823c691c2800a0ff85691effffa0828569000500ffff8569ffffffa0828569000d00ff828769ff000082827d6900000091827d6900ffff91826269ff01914c0266820b01066d007807030278530166820f01067100780703032d560166821201087500780703ffff58016682160109760078070320200500000a0000000000001212121218e0f0',
+      ]),
+    ),
+    tuple(
+      'set_start',
+      list([
+        '01020200000003e2011e04000028008001000000000000000020a0827d69000000a0827d69000000a0827d69001e00a0ff876920ffffa0827d69001e00a0ff8269ffffffa0828269001e0091828269ff0f0091827d6904000091827d6900000091827d690001c34902553c1802062f04820000028c4b025540180206370482000003414e02523c1802063f04820000ffff4e0152301802064104820000202000000000000000000000100f0a0a0a20d6',
+      ]),
+    ),
+    tuple(
+      'set_start',
+      list([
+        '01020200000003e2040004000028851e01000000000000000020a0827d69000000a0827d69000000a0827d69001e00a0ff876920ffffa0827d69001e00a0ff8269ffffffa0828269001e0091828269ff0f0091827d6904000091827d6900000091827d690001c34902553c1802062f04820000028c4b025540180206370482000003414e02523c1802063f04820000ffff4e0152301802064104820000202000000000000000000000100f0a0a0a8ec5',
+      ]),
+    ),
+    tuple(
+      'set_start',
+      list([
+        '01020300000004ec18001800000100800100000000000000002091827d6900002091827d6900002091827d6900002091827d6900002091827d6900002091827d6900002091827d6900002091827d6900002091827d6900002091827d6900002091827d690000a05a017873060106780678030000eb5a0178740601067806780300012d5a0278750802087a087a0501ffff5a0278760802087d087d05012020000000000000000000000f0f0f0f169bb0',
+      ]),
+    ),
+    tuple(
+      'set_start',
+      list([
+        '01020300000004ec0a00180000018b1e0100000000000000002091827d6900002091827d6900002091827d6900002091827d6900002091827d6900002091827d6900002091827d6900002091827d6900002091827d6900002091827d6900002091827d690000a05a017873060106780678030000eb5a0178740601067806780300012d5a0278750802087a087a0501ffff5a0278760802087d087d05012020000000000000000000000f0f0f0f162b0e',
+      ]),
+    ),
+  ])
+# ---
 # name: test_programs[chunmi.cooker.najpn1]
   list([
     tuple(
@@ -6991,6 +7539,174 @@
     'switch.xiaomi_miio_cooker_cooking': 'off',
     'switch.xiaomi_miio_cooker_delayed_lid_warning': 'off',
     'switch.xiaomi_miio_cooker_display_always_on': 'on',
+  })
+# ---
+# name: test_states_of_eh402[10]
+  dict({
+    'button.xiaomi_miio_cooker_start': 'unknown',
+    'button.xiaomi_miio_cooker_stop': 'unknown',
+    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_start_delay': '0',
+    'select.xiaomi_miio_cooker_program': 'fine_rice',
+    'sensor.xiaomi_miio_cooker_duration': '60',
+    'sensor.xiaomi_miio_cooker_favorite_id': '291',
+    'sensor.xiaomi_miio_cooker_mode': 'Finish',
+    'sensor.xiaomi_miio_cooker_program': 'fine_rice',
+    'sensor.xiaomi_miio_cooker_program_id': '1',
+    'sensor.xiaomi_miio_cooker_remaining': '0',
+    'sensor.xiaomi_miio_cooker_rice_id': '7',
+    'sensor.xiaomi_miio_cooker_stage_description': '',
+    'sensor.xiaomi_miio_cooker_stage_name': 'Unknown stage',
+    'sensor.xiaomi_miio_cooker_state': '10',
+    'sensor.xiaomi_miio_cooker_taste': '3',
+    'sensor.xiaomi_miio_cooker_taste_phase': 'unknown',
+    'sensor.xiaomi_miio_cooker_temperature': '29',
+    'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
+    'switch.xiaomi_miio_cooker_cooking': 'off',
+  })
+# ---
+# name: test_states_of_eh402[1]
+  dict({
+    'button.xiaomi_miio_cooker_start': 'unknown',
+    'button.xiaomi_miio_cooker_stop': 'unknown',
+    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_start_delay': '0',
+    'select.xiaomi_miio_cooker_program': 'fine_rice',
+    'sensor.xiaomi_miio_cooker_duration': '60',
+    'sensor.xiaomi_miio_cooker_favorite_id': '291',
+    'sensor.xiaomi_miio_cooker_mode': 'Waiting',
+    'sensor.xiaomi_miio_cooker_program': 'fine_rice',
+    'sensor.xiaomi_miio_cooker_program_id': '1',
+    'sensor.xiaomi_miio_cooker_remaining': '0',
+    'sensor.xiaomi_miio_cooker_rice_id': '7',
+    'sensor.xiaomi_miio_cooker_stage_description': '',
+    'sensor.xiaomi_miio_cooker_stage_name': 'Unknown stage',
+    'sensor.xiaomi_miio_cooker_state': '1',
+    'sensor.xiaomi_miio_cooker_taste': '3',
+    'sensor.xiaomi_miio_cooker_taste_phase': 'unknown',
+    'sensor.xiaomi_miio_cooker_temperature': '29',
+    'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
+    'switch.xiaomi_miio_cooker_cooking': 'off',
+  })
+# ---
+# name: test_states_of_eh402[2]
+  dict({
+    'button.xiaomi_miio_cooker_start': 'unknown',
+    'button.xiaomi_miio_cooker_stop': 'unknown',
+    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_start_delay': '0',
+    'select.xiaomi_miio_cooker_program': 'fine_rice',
+    'sensor.xiaomi_miio_cooker_duration': '60',
+    'sensor.xiaomi_miio_cooker_favorite_id': '291',
+    'sensor.xiaomi_miio_cooker_mode': 'Running',
+    'sensor.xiaomi_miio_cooker_program': 'fine_rice',
+    'sensor.xiaomi_miio_cooker_program_id': '1',
+    'sensor.xiaomi_miio_cooker_remaining': '94',
+    'sensor.xiaomi_miio_cooker_rice_id': '7',
+    'sensor.xiaomi_miio_cooker_stage_description': '',
+    'sensor.xiaomi_miio_cooker_stage_name': 'Unknown stage',
+    'sensor.xiaomi_miio_cooker_state': '2',
+    'sensor.xiaomi_miio_cooker_taste': '3',
+    'sensor.xiaomi_miio_cooker_taste_phase': 'unknown',
+    'sensor.xiaomi_miio_cooker_temperature': '46',
+    'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
+    'switch.xiaomi_miio_cooker_cooking': 'on',
+  })
+# ---
+# name: test_states_of_eh402[3]
+  dict({
+    'button.xiaomi_miio_cooker_start': 'unknown',
+    'button.xiaomi_miio_cooker_stop': 'unknown',
+    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_start_delay': '0',
+    'select.xiaomi_miio_cooker_program': 'fine_rice',
+    'sensor.xiaomi_miio_cooker_duration': '60',
+    'sensor.xiaomi_miio_cooker_favorite_id': '291',
+    'sensor.xiaomi_miio_cooker_mode': 'AutoKeepWarm',
+    'sensor.xiaomi_miio_cooker_program': 'fine_rice',
+    'sensor.xiaomi_miio_cooker_program_id': '1',
+    'sensor.xiaomi_miio_cooker_remaining': '0',
+    'sensor.xiaomi_miio_cooker_rice_id': '7',
+    'sensor.xiaomi_miio_cooker_stage_description': '',
+    'sensor.xiaomi_miio_cooker_stage_name': 'Unknown stage',
+    'sensor.xiaomi_miio_cooker_state': '3',
+    'sensor.xiaomi_miio_cooker_taste': '3',
+    'sensor.xiaomi_miio_cooker_taste_phase': 'unknown',
+    'sensor.xiaomi_miio_cooker_temperature': '46',
+    'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
+    'switch.xiaomi_miio_cooker_cooking': 'on',
+  })
+# ---
+# name: test_states_of_eh402[4]
+  dict({
+    'button.xiaomi_miio_cooker_start': 'unknown',
+    'button.xiaomi_miio_cooker_stop': 'unknown',
+    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_start_delay': '0',
+    'select.xiaomi_miio_cooker_program': 'fine_rice',
+    'sensor.xiaomi_miio_cooker_duration': '60',
+    'sensor.xiaomi_miio_cooker_favorite_id': '291',
+    'sensor.xiaomi_miio_cooker_mode': 'PreCook',
+    'sensor.xiaomi_miio_cooker_program': 'fine_rice',
+    'sensor.xiaomi_miio_cooker_program_id': '1',
+    'sensor.xiaomi_miio_cooker_remaining': '17',
+    'sensor.xiaomi_miio_cooker_rice_id': '7',
+    'sensor.xiaomi_miio_cooker_stage_description': '',
+    'sensor.xiaomi_miio_cooker_stage_name': 'Unknown stage',
+    'sensor.xiaomi_miio_cooker_state': '4',
+    'sensor.xiaomi_miio_cooker_taste': '3',
+    'sensor.xiaomi_miio_cooker_taste_phase': 'unknown',
+    'sensor.xiaomi_miio_cooker_temperature': '29',
+    'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
+    'switch.xiaomi_miio_cooker_cooking': 'on',
+  })
+# ---
+# name: test_states_of_eh402[6]
+  dict({
+    'button.xiaomi_miio_cooker_start': 'unknown',
+    'button.xiaomi_miio_cooker_stop': 'unknown',
+    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_start_delay': '0',
+    'select.xiaomi_miio_cooker_program': 'fine_rice',
+    'sensor.xiaomi_miio_cooker_duration': '60',
+    'sensor.xiaomi_miio_cooker_favorite_id': '291',
+    'sensor.xiaomi_miio_cooker_mode': 'Adjusting',
+    'sensor.xiaomi_miio_cooker_program': 'fine_rice',
+    'sensor.xiaomi_miio_cooker_program_id': '1',
+    'sensor.xiaomi_miio_cooker_remaining': '0',
+    'sensor.xiaomi_miio_cooker_rice_id': '7',
+    'sensor.xiaomi_miio_cooker_stage_description': '',
+    'sensor.xiaomi_miio_cooker_stage_name': 'Unknown stage',
+    'sensor.xiaomi_miio_cooker_state': '6',
+    'sensor.xiaomi_miio_cooker_taste': '3',
+    'sensor.xiaomi_miio_cooker_taste_phase': 'unknown',
+    'sensor.xiaomi_miio_cooker_temperature': '29',
+    'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
+    'switch.xiaomi_miio_cooker_cooking': 'off',
+  })
+# ---
+# name: test_states_of_eh402[8]
+  dict({
+    'button.xiaomi_miio_cooker_start': 'unknown',
+    'button.xiaomi_miio_cooker_stop': 'unknown',
+    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_start_delay': '0',
+    'select.xiaomi_miio_cooker_program': 'fine_rice',
+    'sensor.xiaomi_miio_cooker_duration': '60',
+    'sensor.xiaomi_miio_cooker_favorite_id': '291',
+    'sensor.xiaomi_miio_cooker_mode': 'Unknown',
+    'sensor.xiaomi_miio_cooker_program': 'fine_rice',
+    'sensor.xiaomi_miio_cooker_program_id': '1',
+    'sensor.xiaomi_miio_cooker_remaining': '0',
+    'sensor.xiaomi_miio_cooker_rice_id': '7',
+    'sensor.xiaomi_miio_cooker_stage_description': '',
+    'sensor.xiaomi_miio_cooker_stage_name': 'Unknown stage',
+    'sensor.xiaomi_miio_cooker_state': '8',
+    'sensor.xiaomi_miio_cooker_taste': '3',
+    'sensor.xiaomi_miio_cooker_taste_phase': 'unknown',
+    'sensor.xiaomi_miio_cooker_temperature': '29',
+    'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
+    'switch.xiaomi_miio_cooker_cooking': 'on',
   })
 # ---
 # name: test_states_of_multi_cooker[1]
