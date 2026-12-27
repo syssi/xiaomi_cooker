@@ -119,7 +119,15 @@
         "name": "Duration"
       },
       "favorite": {
-        "name": "Favorite"
+        "name": "Favorite",
+        "state": {
+          "cake": "Cake",
+          "cooking": "Cooking",
+          "yogurt": "Yogurt"
+        }
+      },
+      "favorite_id": {
+        "name": "Favorite Id"
       },
       "state": {
         "name": "State"

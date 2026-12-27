@@ -60,10 +60,10 @@ The **favorite** is the program which is started by the favorite button of the c
 | Number (device settings) | display timeout, lid open timeout, lid warning time (not available for `chunmi.cooker.eh1`) |
 | Switch (device settings) | display always on, delayed lid warning (not available for `chunmi.cooker.eh1`) |
 | Button | start, stop |
-| Sensor | mode, program, program id, temperature, remaining, duration, favorite |
+| Sensor | mode, program, program id, temperature, remaining, duration, favorite (not available for `chunmi.cooker.eh1`), favorite id |
 | Sensor (available while cooking) | state, rice_id, taste, taste_phase, stage_name, stage_description |
 
-The sensor **program** provides the name of the selected program, `cake` for example, and **program id** its number. Unknown programs are shown as `Recipe 291` for example.
+The sensors **program** and **favorite** provide the name of the selected program and of the favorite, `cake` for example. The sensors **program id** and **favorite id** provide the number. Unknown programs are shown as `Recipe 291` for example.
 
 The stop button and the service `stop` select the command which is supported by the model and the firmware version of the cooker.
 

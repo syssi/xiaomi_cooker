@@ -41,7 +41,7 @@ async def test_set_favorite(
     cooker.properties = [*IDLE[:10], "0123", *IDLE[11:]]
     await set_favorite(hass, profile=profile)
     assert cooker.sent == [("set_menu", [STORED])]
-    assert value(hass, "sensor.xiaomi_miio_cooker_favorite") == "291"
+    assert value(hass, "sensor.xiaomi_miio_cooker_favorite") == "Recipe 291"
 
 
 @pytest.mark.parametrize("profile", ["xyz", "0123"])
