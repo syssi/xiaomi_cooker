@@ -15,6 +15,10 @@ MULTI_COOKER_PROGRAMS = {
     9: "cake",
 }
 
+# Hardness of the rice in percent
+TASTES = {"soft": 33, "moderate": 66, "rigid": 100}
+DEFAULT_TASTE = "moderate"
+
 
 def get_program_names(model: str) -> dict[int, str]:
     """Return the names of the programs by recipe id."""
@@ -52,6 +56,7 @@ class CookingSettings:
         self.program = program
         self.profile = self._profile_class(self._programs[program])
         self.auto_keep_warm = self.profile.auto_keep_warm
+        self.taste = DEFAULT_TASTE
         self.start_delay = 0
         # None if the duration isn't limited by default
         self.duration: int | None = self.profile.duration or None
@@ -65,6 +70,8 @@ class CookingSettings:
             profile.set_schedule(self.start_delay)
         if self.auto_keep_warm != profile.auto_keep_warm:
             profile.set_auto_keep_warm(self.auto_keep_warm)
+        if isinstance(profile, CookerProfile) and profile.is_taste_supported:
+            profile.set_taste(TASTES[self.taste])
         return profile.to_hex()
 
     def as_dict(self) -> dict[str, Any]:
@@ -76,6 +83,7 @@ class CookingSettings:
             "program": self.program,
             "duration": self.duration,
             "auto_keep_warm": self.auto_keep_warm,
+            "taste": self.taste,
         }
 
     def restore(self, data: dict[str, Any]) -> None:
@@ -94,3 +102,5 @@ class CookingSettings:
             self.duration = duration
         if profile.is_auto_keep_warm_supported:
             self.auto_keep_warm = bool(data.get("auto_keep_warm", self.auto_keep_warm))
+        if data.get("taste") in TASTES:
+            self.taste = data["taste"]

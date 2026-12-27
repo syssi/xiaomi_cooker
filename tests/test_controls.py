@@ -37,6 +37,7 @@ PROGRAM = "select.xiaomi_miio_cooker_program"
 DURATION = "number.xiaomi_miio_cooker_duration"
 START_DELAY = "number.xiaomi_miio_cooker_start_delay"
 AUTO_KEEP_WARM = "switch.xiaomi_miio_cooker_auto_keep_warm"
+TASTE = "select.xiaomi_miio_cooker_taste"
 FAVORITE = "select.xiaomi_miio_cooker_favorite"
 START = "button.xiaomi_miio_cooker_start"
 STOP = "button.xiaomi_miio_cooker_stop"
@@ -120,6 +121,7 @@ async def test_unique_ids(
     }
     assert entities == {
         PROGRAM: f"{UNIQUE_ID}_program",
+        TASTE: f"{UNIQUE_ID}_taste",
         FAVORITE: f"{UNIQUE_ID}_favorite",
         DURATION: f"{UNIQUE_ID}_duration",
         START_DELAY: f"{UNIQUE_ID}_start_delay",
@@ -147,7 +149,7 @@ def test_all_models_provide_programs() -> None:
 async def test_all_programs(
     hass: HomeAssistant, cooker: FakeCooker, model: str
 ) -> None:
-    """Test each program is sent unmodified by default."""
+    """Test each program is sent unmodified by default except for the taste."""
     await setup(hass, cooker, model)
     state = hass.states.get(PROGRAM)
     assert state is not None
@@ -158,7 +160,73 @@ async def test_all_programs(
         await select(hass, program)
         assert not cooker.sent
         await press(hass, START)
-        assert sent_profile(cooker).hex() == profile
+        expected = bytearray.fromhex(profile)[:-2]
+        if program == "fine_rice" and model != MODEL_MULTI:
+            expected[7] = 66
+        assert sent_profile(cooker)[:-2] == expected
+
+
+async def select_taste(hass: HomeAssistant, taste: str) -> None:
+    """Select the taste."""
+    await hass.services.async_call(
+        "select",
+        "select_option",
+        {"entity_id": TASTE, "option": taste},
+        blocking=True,
+    )
+
+
+async def test_taste(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test the taste is sent as soon as cooking is started."""
+    await setup(hass, cooker)
+    state = hass.states.get(TASTE)
+    assert state is not None
+    assert state.state == "moderate"
+    assert state.attributes["options"] == ["soft", "moderate", "rigid"]
+
+    for taste, hardness in (("soft", 33), ("moderate", 66), ("rigid", 100)):
+        await select_taste(hass, taste)
+        assert value(hass, TASTE) == taste
+        assert not cooker.sent
+        await press(hass, START)
+        assert sent_profile(cooker)[7] == hardness
+        cooker.sent.clear()
+
+    # Not supported by the other programs
+    await select(hass, "quick_rice")
+    assert value(hass, TASTE) == STATE_UNAVAILABLE
+    await press(hass, START)
+    assert sent_profile(cooker)[7] == 0
+
+    # The default is used after changing the program
+    await select(hass, "fine_rice")
+    assert value(hass, TASTE) == "moderate"
+
+
+async def test_no_taste_of_multi_cooker(
+    hass: HomeAssistant, cooker: FakeCooker
+) -> None:
+    """Test the taste isn't provided for the eh1."""
+    await setup(hass, cooker, MODEL_MULTI)
+    assert hass.states.get(TASTE) is None
+
+
+@pytest.mark.parametrize(
+    ("data", "expected"),
+    [
+        ({"taste": "rigid"}, "rigid"),
+        ({"taste": "removed"}, "moderate"),
+        ({}, "moderate"),
+    ],
+)
+async def test_restore_taste(
+    hass: HomeAssistant, cooker: FakeCooker, data: dict, expected: str
+) -> None:
+    """Test a valid taste is restored."""
+    data = {"program": "fine_rice", **data}
+    mock_restore_cache_with_extra_data(hass, [(State(PROGRAM, "fine_rice"), data)])
+    await setup(hass, cooker)
+    assert value(hass, TASTE) == expected
 
 
 @pytest.mark.parametrize("model", [m for m in SUPPORTED_MODELS if m != MODEL_MULTI])
@@ -471,6 +539,7 @@ async def test_saved_settings(hass: HomeAssistant, cooker: FakeCooker) -> None:
         "program": "congee",
         "duration": 100,
         "auto_keep_warm": False,
+        "taste": "moderate",
     }
 
 

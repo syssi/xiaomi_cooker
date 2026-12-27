@@ -43,8 +43,10 @@ An existing `xiaomi_miio_cooker` configuration is imported automatically. The en
 ## Cooking
 
 1. Select a **program**. The other settings are reset to the defaults of the program.
-2. Adjust the **cooking duration**, **start delay** and **auto keep warm** if required. A setting is unavailable if it isn't supported by the program.
+2. Adjust the **cooking duration**, **start delay**, **auto keep warm** and **taste** if required. A setting is unavailable if it isn't supported by the program.
 3. Press **start**. The settings are sent to the cooker and it starts heating. Changing them afterwards doesn't affect the running cooking process.
+
+The **taste** is the hardness of the rice: soft, moderate (default) or rigid. It's supported by the program fine rice only.
 
 The start delay is used once and reset afterwards. All models except the `chunmi.cooker.eh1` are programmed with a time of day: the clock of the cooker must match the time zone of Home Assistant and the meal must be ready within the next 24 hours.
 
@@ -54,7 +56,7 @@ The **favorite** is the program which is started by the favorite button of the c
 
 | Type   | Entities |
 |--------|----------|
-| Select | program, favorite (not available for `chunmi.cooker.eh1`) |
+| Select | program, taste, favorite (taste and favorite are not available for `chunmi.cooker.eh1`) |
 | Number | cooking duration, start delay |
 | Switch | auto keep warm |
 | Number (device settings) | display timeout, lid open timeout, lid warning time (not available for `chunmi.cooker.eh1`) |
@@ -85,6 +87,7 @@ entities:
   - number.xiaomi_miio_cooker_duration
   - number.xiaomi_miio_cooker_start_delay
   - switch.xiaomi_miio_cooker_auto_keep_warm
+  - select.xiaomi_miio_cooker_taste
   - button.xiaomi_miio_cooker_start
   - button.xiaomi_miio_cooker_stop
   - sensor.xiaomi_miio_cooker_mode

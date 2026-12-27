@@ -17,11 +17,12 @@ from .cooking_profile import FIRST_FAVORITE_ID, CookerProfile
 from .coordinator import XiaomiCookerConfigEntry, XiaomiCookerCoordinator
 from .entity import XiaomiCookerEntity
 from .programs import PROGRAMS
-from .settings import get_program_name, get_program_names
+from .settings import TASTES, get_program_name, get_program_names
 
 PARALLEL_UPDATES = 0
 
 PROGRAM = SelectEntityDescription(key="program", icon="mdi:chef-hat")
+TASTE = SelectEntityDescription(key="taste", icon="mdi:rice", options=list(TASTES))
 FAVORITE = SelectEntityDescription(
     key="favorite", entity_category=EntityCategory.CONFIG, icon="mdi:star"
 )
@@ -36,6 +37,7 @@ async def async_setup_entry(
     coordinator = entry.runtime_data
     entities: list[SelectEntity] = [XiaomiCookerProgramSelect(coordinator, PROGRAM)]
     if coordinator.model != MODEL_MULTI:
+        entities.append(XiaomiCookerTasteSelect(coordinator, TASTE))
         entities.append(XiaomiCookerFavoriteSelect(coordinator, FAVORITE))
     async_add_entities(entities)
 
@@ -71,6 +73,27 @@ class XiaomiCookerProgramSelect(XiaomiCookerEntity, SelectEntity, RestoreEntity)
         """Select a program and reset the other settings to its defaults."""
         self.settings.select_program(option)
         self.coordinator.async_update_listeners()
+
+
+class XiaomiCookerTasteSelect(XiaomiCookerEntity, SelectEntity):
+    """Select the hardness of the rice of the next cooking process."""
+
+    _entity_id_format = ENTITY_ID_FORMAT
+
+    @property
+    def available(self) -> bool:
+        """Return True if the program supports the setting."""
+        return super().available and self.settings.profile.is_taste_supported
+
+    @property
+    def current_option(self) -> str:
+        """Return the setting."""
+        return self.settings.taste
+
+    async def async_select_option(self, option: str) -> None:
+        """Change the setting."""
+        self.settings.taste = option
+        self.async_write_ha_state()
 
 
 class XiaomiCookerFavoriteSelect(XiaomiCookerEntity, SelectEntity):

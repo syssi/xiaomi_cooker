@@ -77,6 +77,11 @@ class CookingProfile:
         return True
 
     @property
+    def is_taste_supported(self) -> bool:
+        """Return True if the hardness of the rice can be changed."""
+        return False
+
+    @property
     def auto_keep_warm(self) -> bool:
         """Return True if auto keep warm is enabled."""
         return bool(self._data[self._offset + 7] & 0x80)
@@ -163,6 +168,15 @@ class CookerProfile(CookingProfile):
     def is_auto_keep_warm_supported(self) -> bool:
         """Return True if the food can be kept warm after cooking."""
         return bool(self._data[2] & 0x20)
+
+    @property
+    def is_taste_supported(self) -> bool:
+        """Return True if the hardness of the rice can be changed."""
+        return self.recipe_id == 1
+
+    def set_taste(self, hardness: int) -> None:
+        """Set the hardness of the rice in percent."""
+        self._data[7] = hardness
 
     def mark_as_favorite(self) -> None:
         """Mark the recipe as favorite."""

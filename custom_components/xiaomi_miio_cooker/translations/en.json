@@ -94,6 +94,14 @@
           "warm_up_rice": "Warm up rice",
           "yogurt": "Yogurt"
         }
+      },
+      "taste": {
+        "name": "Taste",
+        "state": {
+          "moderate": "Moderate",
+          "rigid": "Rigid",
+          "soft": "Soft"
+        }
       }
     },
     "sensor": {
