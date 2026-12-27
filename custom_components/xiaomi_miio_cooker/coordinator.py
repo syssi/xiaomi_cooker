@@ -1,9 +1,9 @@
 """Data update coordinator of the Xiaomi Miio Cooker integration."""
 
+import asyncio
 from dataclasses import dataclass, replace
 from datetime import timedelta
 import logging
-import threading
 import time
 from typing import Any
 
@@ -112,7 +112,7 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
         self.settings = CookingSettings(self.model)
         self.cooker = cooker_class(entry.data[CONF_HOST], entry.data[CONF_TOKEN])
         self._last_start: float | None = None
-        self._device_settings_lock = threading.Lock()
+        self.device_settings_lock = asyncio.Lock()
 
     async def _async_setup(self) -> None:
         """Fetch the static device information once."""
@@ -189,11 +189,9 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
         keep changes which were made in the meantime.
         """
         assert isinstance(self.cooker, Cooker)
-        with self._device_settings_lock:
-            settings = DeviceSettings.from_status(self.cooker.status())
-            changes: dict[str, Any] = {key: value}
-            settings = replace(settings, **changes)
-            self.cooker.send("set_interaction", [settings.to_parameter()])
+        changes: dict[str, Any] = {key: value}
+        settings = replace(DeviceSettings.from_status(self.cooker.status()), **changes)
+        self.cooker.send("set_interaction", [settings.to_parameter()])
 
     async def _async_update_data(self) -> CookerData:
         """Fetch the state of the cooker."""

@@ -83,8 +83,12 @@ class XiaomiCookerDeviceSettingEntity(XiaomiCookerEntity):
 
     async def _async_change(self, value: bool | int) -> None:
         """Store the value at the cooker."""
-        await self._async_send(
-            self.coordinator.change_device_setting, self.entity_description.key, value
-        )
+        # All settings are written at once: Don't lose simultaneous changes
+        async with self.coordinator.device_settings_lock:
+            await self._async_send(
+                self.coordinator.change_device_setting,
+                self.entity_description.key,
+                value,
+            )
         # Not debounced to show the result of successive changes immediately
         await self.coordinator.async_refresh()

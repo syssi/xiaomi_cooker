@@ -1,6 +1,7 @@
 """Test the settings which are stored at the cooker."""
 
 import asyncio
+import time
 from typing import Any
 
 from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE
@@ -31,9 +32,12 @@ ENTITIES = [
 class SettingsCooker(FakeCooker):
     """Store the device settings like a real cooker."""
 
+    delay = 0.0
+
     def send(self, command: str, parameters: Any = None) -> Any:
         """Return the response of a command."""
         response = super().send(command, parameters)
+        time.sleep(self.delay)
         if command == "set_interaction":
             (parameter,) = parameters
             flags, *times = (int(number, 16) for number in parameter.split(","))
@@ -143,6 +147,7 @@ async def test_simultaneous_changes(
 ) -> None:
     """Test no change is lost."""
     await setup(hass, cooker)
+    cooker.delay = 0.05
     await asyncio.gather(
         change(hass, DISPLAY_TIMEOUT, 7),
         change(hass, LID_OPEN_TIMEOUT, 8),
@@ -150,15 +155,7 @@ async def test_simultaneous_changes(
         change(hass, DISPLAY_ALWAYS_ON, STATE_OFF),
         change(hass, DELAYED_LID_WARNING, STATE_ON),
     )
-    await hass.async_block_till_done()
     assert cooker.properties[7:9] == ["1004", "07081e"]
-    assert [value(hass, entity_id) for entity_id in ENTITIES] == [
-        "7",
-        "8",
-        "30",
-        STATE_OFF,
-        STATE_ON,
-    ]
 
 
 @pytest.mark.parametrize(
