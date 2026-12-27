@@ -98,6 +98,8 @@
       "program": {
         "name": "Program",
         "state": {
+          "beans_and_tendons": "Beans and tendons",
+          "beef_and_lamb": "Beef and lamb",
           "cake": "Cake",
           "congee": "Congee",
           "fine_rice": "Fine rice",
@@ -105,6 +107,8 @@
           "keep_warm": "Keep warm",
           "low_heat": "Low heat",
           "medium_heat": "Medium heat",
+          "pork": "Pork",
+          "poultry": "Poultry",
           "quick_rice": "Quick rice",
           "simmer": "Simmer",
           "steaming": "Steaming",
@@ -130,6 +134,8 @@
       "program": {
         "name": "Program",
         "state": {
+          "beans_and_tendons": "Beans and tendons",
+          "beef_and_lamb": "Beef and lamb",
           "cake": "Cake",
           "congee": "Congee",
           "fine_rice": "Fine rice",
@@ -137,6 +143,8 @@
           "keep_warm": "Keep warm",
           "low_heat": "Low heat",
           "medium_heat": "Medium heat",
+          "pork": "Pork",
+          "poultry": "Poultry",
           "quick_rice": "Quick rice",
           "simmer": "Simmer",
           "steaming": "Steaming",
