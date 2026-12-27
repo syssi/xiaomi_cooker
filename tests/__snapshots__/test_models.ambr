@@ -4986,6 +4986,34 @@
 # ---
 # name: test_entities[chunmi.ihcooker.v1]
   dict({
+    'button.xiaomi_miio_cooker_pause': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen Pause',
+      'icon': 'mdi:pause',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'unavailable',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_pause',
+      'unit_of_measurement': None,
+    }),
+    'button.xiaomi_miio_cooker_resume': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen Resume',
+      'icon': 'mdi:play-pause',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'unavailable',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_resume',
+      'unit_of_measurement': None,
+    }),
     'button.xiaomi_miio_cooker_start': dict({
       'device_class': None,
       'entity_category': None,

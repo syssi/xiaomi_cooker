@@ -4,6 +4,7 @@ from binascii import crc_hqx
 
 from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import HomeAssistant, State
+from homeassistant.exceptions import HomeAssistantError
 import pytest
 from pytest_homeassistant_custom_component.common import (
     mock_restore_cache_with_extra_data,
@@ -39,6 +40,8 @@ from .test_services import RICE, start
 SENSOR = "sensor.xiaomi_miio_cooker_"
 POWER_LEVEL = "number.xiaomi_miio_cooker_power_level"
 TARGET_TEMPERATURE = "number.xiaomi_miio_cooker_target_temperature"
+PAUSE = "button.xiaomi_miio_cooker_pause"
+RESUME = "button.xiaomi_miio_cooker_resume"
 WIFI_LIGHT = "switch.xiaomi_miio_cooker_wifi_light"
 MENU = IHCOOKER_V1_IDLE[1]
 ACTION = "033c14083c"
@@ -344,3 +347,44 @@ async def test_options(hass: HomeAssistant, cooker: FakeCooker) -> None:
 
     await start(hass, profile=recipe, schedule=0, auto_keep_warm=False)
     assert cooker.sent == [("set_start", [recipe])]
+
+
+@pytest.mark.parametrize(
+    ("func", "button", "command"),
+    [
+        ("running", PAUSE, "pause030301"),
+        ("timing", PAUSE, "pause030301"),
+        ("pause", RESUME, "run030301"),
+        ("pause_time", RESUME, "run030301"),
+    ],
+)
+async def test_pause_and_resume(
+    hass: HomeAssistant, cooker: FakeCooker, func: str, button: str, command: str
+) -> None:
+    """Test the button which suits the state is available only."""
+    cooker.ihcooker_properties = build_response(func)
+    await setup(hass, cooker, MODEL_IHCOOKER_V1)
+    other = RESUME if button == PAUSE else PAUSE
+    assert value(hass, button) == STATE_UNKNOWN
+    assert value(hass, other) == STATE_UNAVAILABLE
+    await press(hass, button)
+    assert cooker.sent == [("set_func", [command])]
+
+    # The state was changed at the device in the meantime
+    cooker.sent.clear()
+    changed = {"running": "pause", "timing": "error"}.get(func, "finish")
+    cooker.ihcooker_properties = build_response(changed)
+    with pytest.raises(HomeAssistantError):
+        await press(hass, button)
+    assert not cooker.sent
+
+
+@pytest.mark.parametrize("func", ["waiting", "shutdown", "finish", "error", "set02"])
+async def test_pause_unavailable(
+    hass: HomeAssistant, cooker: FakeCooker, func: str
+) -> None:
+    """Test both buttons are unavailable otherwise."""
+    cooker.ihcooker_properties = build_response(func)
+    await setup(hass, cooker, MODEL_IHCOOKER_V1)
+    assert value(hass, PAUSE) == STATE_UNAVAILABLE
+    assert value(hass, RESUME) == STATE_UNAVAILABLE

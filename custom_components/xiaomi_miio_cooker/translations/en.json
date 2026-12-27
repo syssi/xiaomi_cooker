@@ -52,6 +52,12 @@
       },
       "synchronize_clock": {
         "name": "Synchronize clock"
+      },
+      "pause": {
+        "name": "Pause"
+      },
+      "resume": {
+        "name": "Resume"
       }
     },
     "number": {

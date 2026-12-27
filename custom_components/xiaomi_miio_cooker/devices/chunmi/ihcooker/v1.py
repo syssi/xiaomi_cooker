@@ -11,7 +11,7 @@ from typing import Any
 from miio import DeviceException
 from miio.device import DeviceStatus
 
-from ..cooker.interface import Cooker, Feature, Mode
+from ..cooker.interface import ACTIVE_MODES, PAUSED_MODES, Cooker, Feature, Mode
 from ..cooker.profile import (
     POWER_LEVELS,
     TARGET_TEMPERATURES,
@@ -23,9 +23,9 @@ MODES: dict[str, str] = {
     "waiting": Mode.WAITING,
     "running": Mode.RUNNING,
     # A timer which was set at the device is running
-    "timing": "Timing",
-    "pause": "Pause",
-    "pause_time": "PauseTime",
+    "timing": Mode.TIMING,
+    "pause": Mode.PAUSE,
+    "pause_time": Mode.PAUSE_TIME,
     "finish": "Finish",
     "error": "Error",
     "shutdown": "Shutdown",
@@ -354,11 +354,23 @@ class IhCookerV1(Cooker):
 
     def start(self, profile: str) -> None:
         """Start heating if the cooker is idle."""
-        # The command is confirmed but ignored otherwise
+        # All commands are confirmed but ignored if they don't suit the state
         status = self.status()
         if not status.is_idle:
             raise CookerException(f"The cooker isn't ready: {status.mode}")
         super().start(profile)
+
+    def pause(self) -> None:
+        """Pause heating or the timer."""
+        if (mode := self.status().mode) not in ACTIVE_MODES:
+            raise CookerException(f"The cooker isn't heating: {mode}")
+        self.send("set_func", ["pause030301"])
+
+    def resume(self) -> None:
+        """Continue heating or the timer."""
+        if (mode := self.status().mode) not in PAUSED_MODES:
+            raise CookerException(f"The cooker isn't paused: {mode}")
+        self.send("set_func", ["run030301"])
 
     def _send_stop_command(self) -> None:
         """Stop cooking. The last two digits identify the model."""

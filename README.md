@@ -30,7 +30,7 @@ Credits: Thanks to [Rytilahti](https://github.com/rytilahti/python-miio) for all
 
 The `chunmi.ihcooker.exp1` is an induction cooker. For safety reasons, it can be monitored and stopped but not started by this integration. The entities to start and adjust a program are not available.
 
-The `chunmi.ihcooker.v1` is an induction cooker which can be started. **Heating starts immediately without a confirmation at the device. Never leave it unattended and don't start it by an automation while nobody is at home.** Please make sure there is a suitable pot with content on the cooker. The programs simmer (90 °C) and keep warm (60 °C) hold a temperature for up to 4 hours. Low, medium and high heat use a fixed power level (20, 50 and 80 of 99) for up to 60 minutes. The numbers **power level** (1-99) and **target temperature** (40-190 °C) change the value of the selected program. They are applied at the next start and don't affect a running program. A start delay isn't supported.
+The `chunmi.ihcooker.v1` is an induction cooker which can be started. **Heating starts immediately without a confirmation at the device. Never leave it unattended and don't start it by an automation while nobody is at home.** Please make sure there is a suitable pot with content on the cooker. The programs simmer (90 °C) and keep warm (60 °C) hold a temperature for up to 4 hours. Low, medium and high heat use a fixed power level (20, 50 and 80 of 99) for up to 60 minutes. The numbers **power level** (1-99) and **target temperature** (40-190 °C) change the value of the selected program. They are applied at the next start and don't affect a running program. The buttons **pause** and **resume** are available only while the cooker is heating or paused. Resuming continues heating immediately. A start delay isn't supported.
 
 The `imibar.cooker.mbihr3` can't be started by Home Assistant. The state and the stop button are provided only.
 
@@ -80,6 +80,7 @@ The **favorite** is the program which is started by the favorite button of the c
 | Number (device settings) | display timeout, lid open timeout, lid warning time (not available for `chunmi.cooker.eh1`) |
 | Switch (device settings) | display always on, delayed lid warning (not available for `chunmi.cooker.eh1`) |
 | Button | start, stop |
+| Button (`chunmi.ihcooker.v1` only) | pause, resume |
 | Button (device settings) | synchronize clock (`chunmi.cooker.normal2` and `chunmi.cooker.normal3` only) |
 | Sensor | mode, program, program id, temperature, remaining, duration, favorite (not available for `chunmi.cooker.eh1`), favorite id |
 | Sensor (`chunmi.ihcooker.v1` only) | recipe name, power level, target temperature, error, voltage, electronics temperature |

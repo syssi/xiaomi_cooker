@@ -21,7 +21,7 @@ Support:
 | Command | Purpose | Support |
 |---|---|---|
 | `get_prop` | State | ◐ |
-| `set_func` | Stop heating | ✔ |
+| `set_func` | Stop, pause and continue heating | ✔ |
 | `miIO.info` | Model and firmware versions | ✔ |
 | `set_start` | Start a recipe | ✔ |
 | `set_menu0`, `set_menu1` | Store or show a recipe | ⊘ `set_start` is used |
@@ -47,7 +47,7 @@ What a user can do:
 | Show the voltage and the temperature of the electronics | ✔ | |
 | Start a program and select its duration, power level or target temperature | ✔ | |
 | Change the power level or the temperature while heating | ✘ | There is no known command |
-| Pause and continue | ✘ | See `set_func` |
+| Pause and continue | ✔ | |
 | Switch the Wi-Fi light | ✔ | |
 | Start delay | ⊘ | Heating must not start unattended |
 
@@ -154,14 +154,17 @@ remove it before you publish the response.**
 ### `set_func` ✔
 
 ```
-→ set_func ["end030301"]
+→ set_func ["end030301"]                      stop
+→ set_func ["pause030301"]                    pause heating or the timer
+→ set_func ["run030301"]                      continue
 ← ["ok"]
 ```
 
-Stops heating. The digits at the end identify the sender and the model. **`ok` is expected even if nothing was stopped**, in case of a
+The digits at the end identify the sender and the model. **`ok` is expected even if nothing was changed**, in case of a
 failure for example. Please check the device itself.
 
-The function `pause` pauses heating and `run` continues it. Both aren't used. There is no function to change the power level.
+`pause` is expected to be ignored unless the mode is `running` or `timing`, `run` unless it's `pause` or `pause_time`.
+For this reason the integration requests the state before. **Heating continues immediately.** There is no function to change the power level.
 
 ### `set_start` ✔
 
@@ -255,7 +258,6 @@ These commands are answered by the Wi-Fi module and aren't specific to this devi
 
 ## To do
 
-1. **Test at a real device** ([#29](https://github.com/syssi/xiaomi_cooker/issues/29)): start each program with a pot of water, stop while heating, with a timer, paused and after a failure.
+1. **Test at a real device** ([#29](https://github.com/syssi/xiaomi_cooker/issues/29)): start each program with a pot of water, stop while heating, with a timer, paused and after a failure. Pause and continue.
 2. Add example responses to this document while the device is heating and in case of a failure.
 3. Find out the unit of the current and the meaning of the second temperature.
-4. Optional: pause and continue.
