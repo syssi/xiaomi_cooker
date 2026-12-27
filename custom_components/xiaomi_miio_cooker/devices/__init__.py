@@ -1,0 +1,30 @@
+"""Supported devices.
+
+The code of this package doesn't depend on Home Assistant.
+"""
+
+from .chunmi.cooker.classic import ClassicCooker
+from .chunmi.cooker.eh1 import Eh1
+from .chunmi.cooker.normal1 import Normal1
+from .chunmi.cooker.normal2 import Normal2
+from .chunmi.cooker.normal3 import Normal3
+from .chunmi.cooker.normal4 import Normal4
+from .chunmi.cooker.normal5 import Normal5
+from .chunmi.cooker.press1 import Press1
+from .chunmi.cooker.press2 import Press2
+
+type AnyCooker = ClassicCooker | Eh1
+
+_COOKERS: tuple[type[AnyCooker], ...] = (
+    Press1,
+    Press2,
+    Normal1,
+    Normal2,
+    Normal3,
+    Normal4,
+    Normal5,
+    Eh1,
+)
+COOKERS: dict[str, type[AnyCooker]] = {
+    model: cooker for cooker in _COOKERS for model in cooker._supported_models
+}

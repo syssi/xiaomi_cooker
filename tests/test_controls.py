@@ -28,7 +28,7 @@ from custom_components.xiaomi_miio_cooker.const import (
     DOMAIN,
     SUPPORTED_MODELS,
 )
-from custom_components.xiaomi_miio_cooker.programs import PROGRAMS
+from custom_components.xiaomi_miio_cooker.devices import COOKERS
 
 from .conftest import (
     HOST,
@@ -154,11 +154,6 @@ async def test_unique_ids(
     }
 
 
-def test_all_models_provide_programs() -> None:
-    """Test there are programs for each model."""
-    assert set(PROGRAMS) == set(SUPPORTED_MODELS)
-
-
 @pytest.mark.parametrize("model", SUPPORTED_MODELS)
 async def test_all_programs(
     hass: HomeAssistant, cooker: FakeCooker, model: str
@@ -167,9 +162,9 @@ async def test_all_programs(
     await setup(hass, cooker, model)
     state = hass.states.get(PROGRAM)
     assert state is not None
-    assert state.attributes["options"] == list(PROGRAMS[model])
+    assert state.attributes["options"] == list(COOKERS[model].programs)
 
-    for program, profile in PROGRAMS[model].items():
+    for program, profile in COOKERS[model].programs.items():
         cooker.sent.clear()
         await select(hass, program)
         assert not cooker.sent
@@ -268,7 +263,7 @@ async def test_steaming(hass: HomeAssistant, cooker: FakeCooker, model: str) -> 
     await select(hass, "steaming")
     assert value(hass, START_DELAY) == "0"
     if "normal" in model:
-        profile = bytes.fromhex(PROGRAMS[model]["steaming"])
+        profile = bytes.fromhex(COOKERS[model].programs["steaming"])
         assert profile[69:73].hex() == "280a003c"
 
 
@@ -568,7 +563,7 @@ async def test_cooking_switch_starts(hass: HomeAssistant, cooker: FakeCooker) ->
     await select(hass, "quick_rice")
     cooker.properties = RUNNING
     await switch(hass, "on", COOKING)
-    recipe = bytes.fromhex(PROGRAMS[cooker.model]["quick_rice"])
+    recipe = bytes.fromhex(COOKERS[cooker.model].programs["quick_rice"])
     assert sent_profile(cooker)[:4] == recipe[:4]
     assert value(hass, COOKING) == STATE_ON
 
@@ -822,7 +817,7 @@ async def test_select_favorite(
     assert crc_hqx(data, 0) == 0
     assert data[:2].hex() == favorite
     assert data[2] == flags
-    original = bytes.fromhex(PROGRAMS["chunmi.cooker.normal2"][program])
+    original = bytes.fromhex(COOKERS["chunmi.cooker.normal2"].programs[program])
     assert data[3:-2] == original[3:-2]
 
     assert value(hass, FAVORITE) == program

@@ -11,9 +11,9 @@ from homeassistant.const import EntityCategory, UnitOfTime
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .cooker_multi import MODEL_MULTI
-from .cooking_profile import MINUTES_PER_DAY
+from .const import MODEL_MULTI
 from .coordinator import XiaomiCookerConfigEntry
+from .devices.chunmi.cooker.profile import MINUTES_PER_DAY
 from .entity import XiaomiCookerDeviceSettingEntity, XiaomiCookerEntity
 
 PARALLEL_UPDATES = 0

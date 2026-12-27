@@ -11,7 +11,7 @@ from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .cooker_multi import MODEL_MULTI
+from .const import MODEL_MULTI
 from .coordinator import IDLE_MODES, XiaomiCookerConfigEntry
 from .entity import XiaomiCookerDeviceSettingEntity, XiaomiCookerEntity
 

@@ -1,14 +1,28 @@
 """Cooking profiles of the Xiaomi cookers."""
 
 from binascii import crc_hqx
+from datetime import datetime
 
-from homeassistant.util import dt as dt_util
 from miio.cooker import CookerException
 
 MINUTES_PER_DAY = 24 * 60
 # The recipes below are assigned to the other buttons of the cooker
 FIRST_FAVORITE_ID = 0x0100
 CHECKSUM_LENGTH = 2
+
+
+def correct_checksum(profile: str) -> str:
+    """Return the profile with a valid checksum."""
+    try:
+        data = bytes.fromhex(profile)[:-CHECKSUM_LENGTH]
+    except ValueError:
+        # Malformed profiles are rejected later
+        return profile
+
+    checksum = crc_hqx(data, 0).to_bytes(CHECKSUM_LENGTH, "big")
+    if bytes.fromhex(profile)[-CHECKSUM_LENGTH:] == checksum:
+        return profile
+    return (data + checksum).hex()
 
 
 class CookingProfile:
@@ -45,6 +59,11 @@ class CookingProfile:
             self._data[self._offset + position] * 60
             + self._data[self._offset + position + 1]
         )
+
+    @property
+    def recipe_id(self) -> int:
+        """Return the id of the recipe."""
+        raise NotImplementedError
 
     @property
     def duration(self) -> int:
@@ -86,6 +105,14 @@ class CookingProfile:
         """Return True if auto keep warm is enabled."""
         return bool(self._data[self._offset + 7] & 0x80)
 
+    def set_taste(self, hardness: int) -> None:
+        """Set the hardness of the rice in percent."""
+        raise NotImplementedError
+
+    def mark_as_favorite(self) -> None:
+        """Mark the recipe as favorite."""
+        raise NotImplementedError
+
     def set_duration(self, minutes: int) -> None:
         """Set the cooking duration in minutes."""
         if not self.is_duration_adjustable:
@@ -99,7 +126,7 @@ class CookingProfile:
 
         self._data[self._offset], self._data[self._offset + 1] = divmod(minutes, 60)
 
-    def set_schedule(self, minutes: int) -> None:
+    def set_schedule(self, minutes: int, now: datetime) -> None:
         """Start cooking after a delay in minutes. Zero disables the schedule."""
         if not 0 <= minutes <= MINUTES_PER_DAY:
             raise CookerException(
@@ -127,13 +154,15 @@ class CookingProfile:
         duration: int | None = None,
         schedule: int | None = None,
         auto_keep_warm: bool | None = None,
+        *,
+        now: datetime,
     ) -> None:
         """Modify the profile. Omitted options are left as defined by the profile."""
         # The schedule can depend on the duration
         if duration is not None:
             self.set_duration(duration)
         if schedule is not None:
-            self.set_schedule(schedule)
+            self.set_schedule(schedule, now)
         if auto_keep_warm is not None:
             self.set_auto_keep_warm(auto_keep_warm)
 
@@ -142,7 +171,7 @@ class CookingProfile:
         return (self._data + self._checksum()).hex()
 
 
-class CookerProfile(CookingProfile):
+class ClassicProfile(CookingProfile):
     """Cooking profile of the chunmi.cooker.normal* and chunmi.cooker.press*."""
 
     _lengths = (114, 121)
@@ -182,10 +211,10 @@ class CookerProfile(CookingProfile):
         """Mark the recipe as favorite."""
         self._data[2] |= 0x80
 
-    def set_schedule(self, minutes: int) -> None:
+    def set_schedule(self, minutes: int, now: datetime) -> None:
         """Start cooking after a delay in minutes. Zero disables the schedule."""
         if minutes == 0:
-            super().set_schedule(minutes)
+            super().set_schedule(minutes, now)
             return
 
         if not self.is_schedule_supported:
@@ -198,7 +227,6 @@ class CookerProfile(CookingProfile):
                 "The meal must be ready within the next 24 hours"
             )
 
-        now = dt_util.now()
         ready = now.hour * 60 + now.minute + minutes + self.duration
         self._write_schedule(ready % MINUTES_PER_DAY, enabled=True)
 
@@ -208,10 +236,3 @@ class CookerProfile(CookingProfile):
             raise CookerException("This cooking profile doesn't support auto keep warm")
 
         super().set_auto_keep_warm(enabled)
-
-
-class MultiCookerProfile(CookingProfile):
-    """Cooking profile of the chunmi.cooker.eh1."""
-
-    _lengths = (176,)
-    _offset = 8

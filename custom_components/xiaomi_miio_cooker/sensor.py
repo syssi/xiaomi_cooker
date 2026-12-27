@@ -16,11 +16,10 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from miio.cooker import CookerCustomizations, CookingStage
 
-from .cooker_multi import MODEL_MULTI
+from .const import MODEL_MULTI
 from .coordinator import CookerData, XiaomiCookerConfigEntry
+from .devices.chunmi.cooker.stages import COOKING_STAGES, UNKNOWN_STAGE
 from .entity import XiaomiCookerEntity
-from .settings import get_program_name
-from .stages import COOKING_STAGES, UNKNOWN_STAGE
 
 PARALLEL_UPDATES = 0
 
@@ -153,9 +152,9 @@ class XiaomiCookerSensor(XiaomiCookerEntity, SensorEntity):
         if self.entity_description.key == "program_id":
             return data.program_id
         if self.entity_description.key == "program":
-            return get_program_name(self.coordinator.model, data.program_id)
+            return self.coordinator.cooker.get_program_name(data.program_id)
         if self.entity_description.key == "favorite":
-            return get_program_name(self.coordinator.model, data.status.favorite)
+            return self.coordinator.cooker.get_program_name(data.status.favorite)
 
         value: Any
         stage = data.status.stage
