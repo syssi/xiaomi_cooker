@@ -116,7 +116,8 @@ def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
 def sleep() -> Generator[MagicMock]:
     """Don't wait before a cooker is stopped."""
     with patch(
-        "custom_components.xiaomi_miio_cooker.coordinator.time", wraps=time
+        "custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.interface.time",
+        wraps=time,
     ) as mock:
         mock.sleep = MagicMock()
         yield mock.sleep

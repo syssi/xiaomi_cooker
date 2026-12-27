@@ -37,3 +37,24 @@ def test_programs(model: str) -> None:
     for profile in cooker.programs.values():
         assert cooker.parse_profile(profile).to_hex() == profile
     assert set(cooker.program_names.values()) == set(cooker.programs)
+
+
+def test_no_model_names() -> None:
+    """Test the other parts of the integration don't distinguish the models."""
+    for path in DEVICES.parent.glob("*.py"):
+        assert "chunmi.cooker." not in path.read_text().replace(
+            ".devices.chunmi.cooker.", ""
+        ), path
+
+
+def test_independent_models() -> None:
+    """Test no model is based on another one."""
+    models = set(COOKERS.values())
+    for model in models:
+        assert not models & set(model.__mro__[1:])
+
+
+def test_independent_programs() -> None:
+    """Test the programs of a model can be changed without affecting another one."""
+    programs = [id(cooker.programs) for cooker in COOKERS.values()]
+    assert len(set(programs)) == len(programs)

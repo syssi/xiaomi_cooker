@@ -4,13 +4,11 @@ import asyncio
 from dataclasses import dataclass, field
 from datetime import timedelta
 import logging
-import time
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_SCAN_INTERVAL, CONF_TOKEN
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
-from homeassistant.util import dt as dt_util
 from miio import DeviceException
 from miio.device import DeviceInfo
 
@@ -20,32 +18,12 @@ from .const import (
     CONF_MODEL,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
-    MODEL_NORMAL2,
-    MODEL_NORMAL3,
-    MODEL_PRESSURE1,
 )
 from .devices import COOKERS
-from .devices.chunmi.cooker.classic import ClassicCooker
 from .devices.chunmi.cooker.interface import CookerStatus
 from .settings import CookingSettings
 
 _LOGGER = logging.getLogger(__name__)
-
-# A cooker which was started less than two seconds ago confirms the stop command but
-# continues cooking
-MIN_SECONDS_BETWEEN_START_AND_STOP = 3
-
-# First firmware version of the microcontroller which should receive the current stop
-# command. Older versions may ignore it and need the former one. No such
-# version of the other models is known.
-MIN_MCU_FIRMWARE_OF_CURRENT_STOP_COMMAND = {
-    MODEL_PRESSURE1: 39,
-    MODEL_NORMAL2: 22,
-    MODEL_NORMAL3: 9,
-}
-
-# Models which provide a command to set the clock
-CLOCK_MODELS = [MODEL_NORMAL2, MODEL_NORMAL3]
 
 type XiaomiCookerConfigEntry = ConfigEntry[XiaomiCookerCoordinator]
 
@@ -79,7 +57,6 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
         self.model: str = entry.data[CONF_MODEL]
         self.cooker = COOKERS[self.model](entry.data[CONF_HOST], entry.data[CONF_TOKEN])
         self.settings = CookingSettings(self.cooker)
-        self._last_start: float | None = None
         self.device_settings_lock = asyncio.Lock()
 
     async def _async_setup(self) -> None:
@@ -90,6 +67,7 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
             raise UpdateFailed(f"Unable to connect to the cooker: {err}") from err
 
         self._persist_firmware_versions()
+        self.cooker.mcu_firmware_version = self.mcu_firmware_version
 
     def _persist_firmware_versions(self) -> None:
         """Store the firmware versions at the config entry.
@@ -118,49 +96,6 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
     def mcu_firmware_version(self) -> str | None:
         """Return the firmware version of the microcontroller."""
         return self.config_entry.data.get(CONF_MCU_FIRMWARE_VERSION)
-
-    @property
-    def _is_former_stop_command_required(self) -> bool:
-        """Return True if the firmware may not support the current stop command."""
-        min_version = MIN_MCU_FIRMWARE_OF_CURRENT_STOP_COMMAND.get(self.model)
-        if min_version is None:
-            return False
-        try:
-            return int(self.mcu_firmware_version or "") < min_version
-        except ValueError:
-            # Unknown version: The former command is understood by more versions
-            return True
-
-    def start_cooking(self, profile: str) -> None:
-        """Start cooking. Must be executed in the executor."""
-        try:
-            self.cooker.start(profile)
-        finally:
-            # The cooker may have been started even if the response is missing
-            self._last_start = time.monotonic()
-
-    def stop_cooking(self) -> None:
-        """Stop cooking as soon as possible. Must be executed in the executor."""
-        if self._last_start is not None:
-            elapsed = time.monotonic() - self._last_start
-            if elapsed < MIN_SECONDS_BETWEEN_START_AND_STOP:
-                time.sleep(MIN_SECONDS_BETWEEN_START_AND_STOP - elapsed)
-        if (
-            isinstance(self.cooker, ClassicCooker)
-            and self._is_former_stop_command_required
-        ):
-            self.cooker.stop_outdated_firmware()
-        else:
-            self.cooker.stop()
-
-    def synchronize_clock(self) -> None:
-        """Set the clock to the local time. Must be executed in the executor."""
-        # The first byte is another setting which must be retained
-        setting = self.cooker.send("get_setting")[0]
-        now = dt_util.now().strftime("%y%m%d%H%M")
-        # The cooker expects the values at fixed positions. Three parameters don't work
-        # because python-miio separates them by an additional space.
-        self.cooker.send("set_setting", [f"{setting[:2]},,,01,,,{now}"])
 
     async def _async_update_data(self) -> CookerData:
         """Fetch the state of the cooker."""

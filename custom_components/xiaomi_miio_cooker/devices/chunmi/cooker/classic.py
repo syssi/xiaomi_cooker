@@ -9,7 +9,7 @@ from miio import DeviceException
 from miio.device import DeviceStatus
 
 from .device_settings import DeviceSettings
-from .interface import Cooker, Mode
+from .interface import Cooker, Feature, Mode
 from .profile import ClassicProfile, CookingProfile, correct_checksum
 from .stages import COOKING_STAGES, UNKNOWN_STAGE
 
@@ -176,6 +176,11 @@ class ClassicCooker(Cooker):
     """Base of all models which use this protocol."""
 
     profile_class = ClassicProfile
+    features = frozenset({Feature.FAVORITE, Feature.TASTE, Feature.DEVICE_SETTINGS})
+    # First firmware version of the microcontroller which should receive the current
+    # stop command. Older versions may ignore it and need the former one. None if no
+    # such version is known.
+    min_mcu_firmware_of_current_stop_command: int | None = None
 
     def parse_profile(self, profile: str) -> CookingProfile:
         """Return the validated profile. A wrong checksum is corrected."""
@@ -195,13 +200,22 @@ class ClassicCooker(Cooker):
             defaultdict(lambda: None, zip(PROPERTIES, values, strict=False))
         )
 
-    def stop(self) -> None:
-        """Stop cooking."""
-        self.send("set_func", ["end02"])
+    @property
+    def _is_former_stop_command_required(self) -> bool:
+        """Return True if the firmware may not support the current stop command."""
+        if self.min_mcu_firmware_of_current_stop_command is None:
+            return False
+        try:
+            version = int(self.mcu_firmware_version or "")
+        except ValueError:
+            # Unknown version: The former command is understood by more versions
+            return True
+        return version < self.min_mcu_firmware_of_current_stop_command
 
-    def stop_outdated_firmware(self) -> None:
-        """Stop cooking. Former command of older firmware versions."""
-        self.send("set_func", ["end"])
+    def _send_stop_command(self) -> None:
+        """Send the command which is supported by the firmware version."""
+        is_former = self._is_former_stop_command_required
+        self.send("set_func", ["end" if is_former else "end02"])
 
     def set_favorite(self, profile: CookingProfile) -> None:
         """Assign a profile to the favorite button. Cooking isn't started."""

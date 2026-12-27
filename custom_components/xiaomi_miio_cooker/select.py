@@ -10,9 +10,8 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoredExtraData, RestoreEntity
 
-from .const import MODEL_MULTI
 from .coordinator import XiaomiCookerConfigEntry, XiaomiCookerCoordinator
-from .devices.chunmi.cooker.interface import Mode
+from .devices.chunmi.cooker.interface import Feature, Mode
 from .devices.chunmi.cooker.profile import FIRST_FAVORITE_ID
 from .entity import XiaomiCookerEntity
 from .settings import TASTES
@@ -34,8 +33,9 @@ async def async_setup_entry(
     """Set up the program selection of a config entry."""
     coordinator = entry.runtime_data
     entities: list[SelectEntity] = [XiaomiCookerProgramSelect(coordinator, PROGRAM)]
-    if coordinator.model != MODEL_MULTI:
+    if Feature.TASTE in coordinator.cooker.features:
         entities.append(XiaomiCookerTasteSelect(coordinator, TASTE))
+    if Feature.FAVORITE in coordinator.cooker.features:
         entities.append(XiaomiCookerFavoriteSelect(coordinator, FAVORITE))
     async_add_entities(entities)
 

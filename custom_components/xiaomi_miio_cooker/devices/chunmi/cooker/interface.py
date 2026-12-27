@@ -1,13 +1,31 @@
 """Interface of the cookers which is used by Home Assistant."""
 
-from enum import StrEnum
+from datetime import datetime
+from enum import Enum, StrEnum, auto
 from functools import cached_property
+import time
 from typing import Any, Protocol
 
 from miio import Device
 
 from .device_settings import DeviceSettings
 from .profile import CookingProfile
+
+# A cooker which was started less than two seconds ago confirms the stop command but
+# continues cooking
+MIN_SECONDS_BETWEEN_START_AND_STOP = 3
+
+
+class Feature(Enum):
+    """Optional features of a cooker."""
+
+    # Assign a program to the favorite button
+    FAVORITE = auto()
+    # Select the hardness of the rice
+    TASTE = auto()
+    # Display and lid settings which are stored at the cooker
+    DEVICE_SETTINGS = auto()
+    CLOCK = auto()
 
 
 class Mode(StrEnum):
@@ -97,6 +115,11 @@ class Cooker(Device):
     # Profiles of the provided programs by name
     programs: dict[str, str]
     profile_class: type[CookingProfile]
+    features: frozenset[Feature] = frozenset()
+
+    # Must be provided by the user of the class if it's known
+    mcu_firmware_version: str | None = None
+    _last_start: float | None = None
 
     @cached_property
     def program_names(self) -> dict[int, str]:
@@ -128,10 +151,22 @@ class Cooker(Device):
 
     def start(self, profile: str) -> None:
         """Start cooking a profile."""
-        self.send("set_start", [profile])
+        try:
+            self.send("set_start", [profile])
+        finally:
+            # The cooker may have been started even if the response is missing
+            self._last_start = time.monotonic()
 
     def stop(self) -> None:
-        """Stop cooking."""
+        """Stop cooking as soon as possible."""
+        if self._last_start is not None:
+            elapsed = time.monotonic() - self._last_start
+            if elapsed < MIN_SECONDS_BETWEEN_START_AND_STOP:
+                time.sleep(MIN_SECONDS_BETWEEN_START_AND_STOP - elapsed)
+        self._send_stop_command()
+
+    def _send_stop_command(self) -> None:
+        """Send the command of the model."""
         raise NotImplementedError
 
     def set_favorite(self, profile: CookingProfile) -> None:
@@ -140,4 +175,8 @@ class Cooker(Device):
 
     def set_device_setting(self, key: str, value: bool | int) -> None:
         """Change a single setting which is stored at the cooker."""
+        raise NotImplementedError
+
+    def set_clock(self, now: datetime) -> None:
+        """Set the clock of the cooker."""
         raise NotImplementedError

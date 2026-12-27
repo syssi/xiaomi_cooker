@@ -11,8 +11,8 @@ from homeassistant.const import EntityCategory, UnitOfTime
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import MODEL_MULTI
 from .coordinator import XiaomiCookerConfigEntry
+from .devices.chunmi.cooker.interface import Feature
 from .devices.chunmi.cooker.profile import MINUTES_PER_DAY
 from .entity import XiaomiCookerDeviceSettingEntity, XiaomiCookerEntity
 
@@ -84,7 +84,7 @@ async def async_setup_entry(
         XiaomiCookerDurationNumber(coordinator, DURATION),
         XiaomiCookerStartDelayNumber(coordinator, START_DELAY),
     ]
-    if coordinator.model != MODEL_MULTI:
+    if Feature.DEVICE_SETTINGS in coordinator.cooker.features:
         entities.extend(
             XiaomiCookerDeviceSettingNumber(coordinator, description)
             for description in DEVICE_SETTINGS

@@ -16,10 +16,9 @@ from custom_components.xiaomi_miio_cooker.const import (
     CONF_MODEL,
     DEFAULT_NAME,
     DOMAIN,
-    MODEL_NORMAL2,
 )
 
-from .conftest import HOST, MAC, TOKEN, UNIQUE_ID, FakeCooker
+from .conftest import HOST, MAC, MODEL_NORMAL2, TOKEN, UNIQUE_ID, FakeCooker
 
 USER_INPUT = {CONF_HOST: HOST, CONF_TOKEN: TOKEN}
 OTHER_MODEL = "chunmi.cooker.r2"

@@ -181,6 +181,6 @@ class Eh1(Cooker):
 
         return Eh1Status(defaultdict(lambda: None, values))
 
-    def stop(self) -> None:
+    def _send_stop_command(self) -> None:
         """Stop cooking."""
         self.send("cancel_cooking", [])
