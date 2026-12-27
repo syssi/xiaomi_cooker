@@ -10,7 +10,12 @@ from homeassistant.components.sensor import (
     SensorEntityDescription,
     SensorStateClass,
 )
-from homeassistant.const import UnitOfTemperature, UnitOfTime
+from homeassistant.const import (
+    EntityCategory,
+    UnitOfElectricPotential,
+    UnitOfTemperature,
+    UnitOfTime,
+)
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
@@ -28,6 +33,8 @@ class XiaomiCookerSensorDescription(SensorEntityDescription):
     attribute: str
     # The attribute belongs to the current cooking stage
     is_stage: bool = False
+    # Provided by all cookers if there is none
+    feature: Feature | None = None
 
 
 SENSORS = (
@@ -58,7 +65,11 @@ SENSORS = (
         icon="mdi:timelapse",
     ),
     XiaomiCookerSensorDescription(
-        key="favorite", attribute="favorite", icon="mdi:star"
+        # The recipe can't be identified otherwise
+        key="favorite",
+        attribute="favorite",
+        feature=Feature.FAVORITE,
+        icon="mdi:star",
     ),
     XiaomiCookerSensorDescription(
         key="favorite_id", attribute="favorite", icon="mdi:identifier"
@@ -87,6 +98,50 @@ SENSORS = (
         is_stage=True,
         icon="mdi:stairs",
     ),
+    XiaomiCookerSensorDescription(
+        key="recipe_name",
+        attribute="recipe_name",
+        feature=Feature.INDUCTION_COOKER,
+        icon="mdi:chef-hat",
+    ),
+    XiaomiCookerSensorDescription(
+        key="power_level",
+        attribute="power_level",
+        feature=Feature.INDUCTION_COOKER,
+        state_class=SensorStateClass.MEASUREMENT,
+        icon="mdi:fire",
+    ),
+    XiaomiCookerSensorDescription(
+        key="target_temperature",
+        attribute="target_temperature",
+        feature=Feature.INDUCTION_COOKER,
+        device_class=SensorDeviceClass.TEMPERATURE,
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+    ),
+    XiaomiCookerSensorDescription(
+        key="error",
+        attribute="error",
+        feature=Feature.INDUCTION_COOKER,
+        icon="mdi:alert-circle-outline",
+    ),
+    XiaomiCookerSensorDescription(
+        key="voltage",
+        attribute="voltage",
+        feature=Feature.INDUCTION_COOKER,
+        entity_category=EntityCategory.DIAGNOSTIC,
+        device_class=SensorDeviceClass.VOLTAGE,
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+    ),
+    XiaomiCookerSensorDescription(
+        key="electronics_temperature",
+        attribute="electronics_temperature",
+        feature=Feature.INDUCTION_COOKER,
+        entity_category=EntityCategory.DIAGNOSTIC,
+        device_class=SensorDeviceClass.TEMPERATURE,
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+    ),
 )
 
 
@@ -99,9 +154,8 @@ async def async_setup_entry(
     async_add_entities(
         XiaomiCookerSensor(entry.runtime_data, description)
         for description in SENSORS
-        # The recipe can't be identified otherwise
-        if description.key != "favorite"
-        or Feature.FAVORITE in entry.runtime_data.cooker.features
+        if description.feature is None
+        or description.feature in entry.runtime_data.cooker.features
     )
 
 

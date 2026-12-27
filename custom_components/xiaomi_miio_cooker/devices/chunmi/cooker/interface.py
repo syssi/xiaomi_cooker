@@ -8,7 +8,6 @@ from typing import Any, Protocol
 
 from miio import Device
 
-from .device_settings import DeviceSettings
 from .profile import CookerException, CookingProfile
 
 # A cooker which was started less than two seconds ago confirms the stop command but
@@ -26,6 +25,9 @@ class Feature(Enum):
     # Display and lid settings which are stored at the cooker
     DEVICE_SETTINGS = auto()
     CLOCK = auto()
+    # Power level, target temperature, name of the recipe, error, voltage, temperature
+    # of the electronics, Wi-Fi light, pause and resume. Neither a delayed start nor auto keep warm.
+    INDUCTION_COOKER = auto()
 
 
 class Mode(StrEnum):
@@ -35,6 +37,14 @@ class Mode(StrEnum):
     PRE_COOK = "PreCook"
     RUNNING = "Running"
     AUTO_KEEP_WARM = "AutoKeepWarm"
+    # Induction cookers only. The first and the last one refer to a running timer.
+    TIMING = "Timing"
+    PAUSE = "Pause"
+    PAUSE_TIME = "PauseTime"
+
+
+ACTIVE_MODES = (Mode.RUNNING, Mode.TIMING)
+PAUSED_MODES = (Mode.PAUSE, Mode.PAUSE_TIME)
 
 
 class CookingStage(Protocol):
@@ -105,7 +115,7 @@ class CookerStatus(Protocol):
         """Return the current cooking stage."""
 
     @property
-    def device_settings(self) -> DeviceSettings | None:
+    def device_settings(self) -> Any:
         """Return the settings stored at the cooker."""
 
 
@@ -171,6 +181,14 @@ class Cooker(Device):
 
     def _send_stop_command(self) -> None:
         """Send the command of the model."""
+        raise NotImplementedError
+
+    def pause(self) -> None:
+        """Pause heating."""
+        raise NotImplementedError
+
+    def resume(self) -> None:
+        """Continue heating."""
         raise NotImplementedError
 
     def set_favorite(self, profile: CookingProfile) -> None:

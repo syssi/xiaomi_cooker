@@ -7,13 +7,17 @@ from homeassistant.components.number import (
     NumberEntityDescription,
     NumberMode,
 )
-from homeassistant.const import EntityCategory, UnitOfTime
+from homeassistant.const import EntityCategory, UnitOfTemperature, UnitOfTime
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .coordinator import XiaomiCookerConfigEntry
 from .devices.chunmi.cooker.interface import Feature
-from .devices.chunmi.cooker.profile import MINUTES_PER_DAY
+from .devices.chunmi.cooker.profile import (
+    MINUTES_PER_DAY,
+    POWER_LEVELS,
+    TARGET_TEMPERATURES,
+)
 from .entity import XiaomiCookerDeviceSettingEntity, XiaomiCookerEntity
 
 PARALLEL_UPDATES = 0
@@ -35,6 +39,24 @@ START_DELAY = NumberEntityDescription(
     native_step=1,
     mode=NumberMode.BOX,
     icon="mdi:timer-sand",
+)
+HEAT_SETTINGS = (
+    NumberEntityDescription(
+        key="power_level",
+        native_min_value=POWER_LEVELS[0],
+        native_max_value=POWER_LEVELS[-1],
+        native_step=1,
+        icon="mdi:fire",
+    ),
+    NumberEntityDescription(
+        key="target_temperature",
+        device_class=NumberDeviceClass.TEMPERATURE,
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+        native_min_value=TARGET_TEMPERATURES[0],
+        native_max_value=TARGET_TEMPERATURES[-1],
+        native_step=1,
+        icon="mdi:thermometer-chevron-up",
+    ),
 )
 DEVICE_SETTINGS = (
     NumberEntityDescription(
@@ -83,6 +105,12 @@ async def async_setup_entry(
     entities: list[NumberEntity] = []
     if coordinator.cooker.programs:
         entities.append(XiaomiCookerDurationNumber(coordinator, DURATION))
+    if Feature.INDUCTION_COOKER in coordinator.cooker.features:
+        entities.extend(
+            XiaomiCookerHeatNumber(coordinator, description)
+            for description in HEAT_SETTINGS
+        )
+    elif coordinator.cooker.programs:
         entities.append(XiaomiCookerStartDelayNumber(coordinator, START_DELAY))
     if Feature.DEVICE_SETTINGS in coordinator.cooker.features:
         entities.extend(
@@ -120,6 +148,27 @@ class XiaomiCookerDurationNumber(XiaomiCookerEntity, NumberEntity):
     async def async_set_native_value(self, value: float) -> None:
         """Change the setting."""
         self.settings.duration = int(value)
+        self.async_write_ha_state()
+
+
+class XiaomiCookerHeatNumber(XiaomiCookerEntity, NumberEntity):
+    """Power level or target temperature of the next cooking process."""
+
+    _entity_id_format = ENTITY_ID_FORMAT
+
+    @property
+    def available(self) -> bool:
+        """Return True if the program supports the setting."""
+        return super().available and self.native_value is not None
+
+    @property
+    def native_value(self) -> int | None:
+        """Return the setting."""
+        return getattr(self.settings, self.entity_description.key)
+
+    async def async_set_native_value(self, value: float) -> None:
+        """Change the setting."""
+        setattr(self.settings, self.entity_description.key, int(value))
         self.async_write_ha_state()
 
 

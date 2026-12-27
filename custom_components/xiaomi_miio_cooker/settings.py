@@ -5,6 +5,7 @@ from typing import Any
 from homeassistant.util import dt as dt_util
 
 from .devices.chunmi.cooker.interface import Cooker
+from .devices.chunmi.cooker.profile import POWER_LEVELS, TARGET_TEMPERATURES
 
 # Hardness of the rice in percent
 TASTES = {"soft": 33, "moderate": 66, "rigid": 100}
@@ -35,6 +36,9 @@ class CookingSettings:
         self.start_delay = 0
         # None if the duration isn't limited by default
         self.duration: int | None = self.profile.duration or None
+        # None if the program doesn't support it
+        self.power_level = self.profile.power_level
+        self.target_temperature = self.profile.target_temperature
 
     def build_profile(self) -> str:
         """Return the profile including the settings."""
@@ -47,6 +51,10 @@ class CookingSettings:
             profile.set_auto_keep_warm(self.auto_keep_warm)
         if profile.is_taste_supported:
             profile.set_taste(TASTES[self.taste])
+        if self.power_level is not None:
+            profile.set_power_level(self.power_level)
+        if self.target_temperature is not None:
+            profile.set_target_temperature(self.target_temperature)
         return profile.to_hex()
 
     def as_dict(self) -> dict[str, Any]:
@@ -59,6 +67,8 @@ class CookingSettings:
             "duration": self.duration,
             "auto_keep_warm": self.auto_keep_warm,
             "taste": self.taste,
+            "power_level": self.power_level,
+            "target_temperature": self.target_temperature,
         }
 
     def restore(self, data: dict[str, Any]) -> None:
@@ -79,3 +89,10 @@ class CookingSettings:
             self.auto_keep_warm = bool(data.get("auto_keep_warm", self.auto_keep_warm))
         if data.get("taste") in TASTES:
             self.taste = data["taste"]
+        if profile.power_level is not None and data.get("power_level") in POWER_LEVELS:
+            self.power_level = data["power_level"]
+        if (
+            profile.target_temperature is not None
+            and data.get("target_temperature") in TARGET_TEMPERATURES
+        ):
+            self.target_temperature = data["target_temperature"]
