@@ -14,7 +14,13 @@ from miio import Cooker, DeviceException
 from miio.cooker import CookerStatus, OperationMode, TemperatureHistory
 from miio.device import DeviceInfo
 
-from .const import CONF_MODEL, DEFAULT_SCAN_INTERVAL, DOMAIN
+from .const import (
+    CONF_FIRMWARE_VERSION,
+    CONF_MCU_FIRMWARE_VERSION,
+    CONF_MODEL,
+    DEFAULT_SCAN_INTERVAL,
+    DOMAIN,
+)
 from .cooker_multi import (
     MODEL_MULTI,
     MultiCooker,
@@ -90,6 +96,36 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
             self.device_info = await self.hass.async_add_executor_job(self.cooker.info)
         except DeviceException as err:
             raise UpdateFailed(f"Unable to connect to the cooker: {err}") from err
+
+        self._persist_firmware_versions()
+
+    def _persist_firmware_versions(self) -> None:
+        """Store the firmware versions at the config entry.
+
+        Executed whenever the config entry is loaded to notice firmware updates.
+        """
+        versions = {
+            CONF_FIRMWARE_VERSION: self.device_info.firmware_version,
+            CONF_MCU_FIRMWARE_VERSION: self.device_info.raw.get("mcu_fw_ver"),
+        }
+        # Keep the last known version if the cooker doesn't report it
+        self.hass.config_entries.async_update_entry(
+            self.config_entry,
+            data={
+                **self.config_entry.data,
+                **{key: version for key, version in versions.items() if version},
+            },
+        )
+
+    @property
+    def firmware_version(self) -> str | None:
+        """Return the firmware version of the Wi-Fi module."""
+        return self.config_entry.data.get(CONF_FIRMWARE_VERSION)
+
+    @property
+    def mcu_firmware_version(self) -> str | None:
+        """Return the firmware version of the microcontroller."""
+        return self.config_entry.data.get(CONF_MCU_FIRMWARE_VERSION)
 
     def start_cooking(self, *args: Any) -> None:
         """Start cooking. Must be executed in the executor."""
