@@ -1,4 +1,4 @@
-"""Switch of the Xiaomi rice cookers."""
+"""Switches of the Xiaomi rice cookers."""
 
 from typing import Any
 
@@ -7,15 +7,29 @@ from homeassistant.components.switch import (
     SwitchEntity,
     SwitchEntityDescription,
 )
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
+from .cooker_multi import MODEL_MULTI
 from .coordinator import XiaomiCookerConfigEntry
-from .entity import XiaomiCookerEntity
+from .entity import XiaomiCookerDeviceSettingEntity, XiaomiCookerEntity
 
 PARALLEL_UPDATES = 0
 
 AUTO_KEEP_WARM = SwitchEntityDescription(key="auto_keep_warm", icon="mdi:heat-wave")
+DEVICE_SETTINGS = (
+    SwitchEntityDescription(
+        key="display_always_on",
+        entity_category=EntityCategory.CONFIG,
+        icon="mdi:monitor",
+    ),
+    SwitchEntityDescription(
+        key="delayed_lid_warning",
+        entity_category=EntityCategory.CONFIG,
+        icon="mdi:bell-sleep",
+    ),
+)
 
 
 async def async_setup_entry(
@@ -23,10 +37,17 @@ async def async_setup_entry(
     entry: XiaomiCookerConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
-    """Set up the switch of a config entry."""
-    async_add_entities(
-        [XiaomiCookerAutoKeepWarmSwitch(entry.runtime_data, AUTO_KEEP_WARM)]
-    )
+    """Set up the switches of a config entry."""
+    coordinator = entry.runtime_data
+    entities: list[SwitchEntity] = [
+        XiaomiCookerAutoKeepWarmSwitch(coordinator, AUTO_KEEP_WARM)
+    ]
+    if coordinator.model != MODEL_MULTI:
+        entities.extend(
+            XiaomiCookerDeviceSettingSwitch(coordinator, description)
+            for description in DEVICE_SETTINGS
+        )
+    async_add_entities(entities)
 
 
 class XiaomiCookerAutoKeepWarmSwitch(XiaomiCookerEntity, SwitchEntity):
@@ -56,3 +77,22 @@ class XiaomiCookerAutoKeepWarmSwitch(XiaomiCookerEntity, SwitchEntity):
         """Change the setting."""
         self.settings.auto_keep_warm = enabled
         self.async_write_ha_state()
+
+
+class XiaomiCookerDeviceSettingSwitch(XiaomiCookerDeviceSettingEntity, SwitchEntity):
+    """Switch which is stored at the cooker."""
+
+    _entity_id_format = ENTITY_ID_FORMAT
+
+    @property
+    def is_on(self) -> bool | None:
+        """Return the setting of the cooker."""
+        return self._device_setting
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        """Enable the setting of the cooker."""
+        await self._async_change(True)
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        """Disable the setting of the cooker."""
+        await self._async_change(False)

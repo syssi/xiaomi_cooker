@@ -57,11 +57,21 @@ The **favorite** is the program which is started by the favorite button of the c
 | Select | program, favorite (not available for `chunmi.cooker.eh1`) |
 | Number | cooking duration, start delay |
 | Switch | auto keep warm |
+| Number (device settings) | display timeout, lid open timeout, lid warning time (not available for `chunmi.cooker.eh1`) |
+| Switch (device settings) | display always on, delayed lid warning (not available for `chunmi.cooker.eh1`) |
 | Button | start, stop |
 | Sensor | mode, menu, temperature, remaining, duration, favorite |
 | Sensor (available while cooking) | state, rice_id, taste, taste_phase, stage_name, stage_description |
 
 The stop button and the service `stop` select the command which is supported by the model and the firmware version of the cooker.
+
+The device settings are stored at the cooker and independent of the selected program:
+
+* **Display always on**: The display isn't switched off.
+* **Display timeout**: Minutes until the display is switched off.
+* **Lid open timeout**: Minutes until the cooker stops because of an open lid. The `chunmi.cooker.normal2` applies it while keeping warm only.
+* **Lid warning time**: Seconds the cooker warns before it stops because of the open lid.
+* **Delayed lid warning**: Delay the warning of an open lid.
 
 Dashboard example:
 

@@ -57,6 +57,15 @@
       },
       "start_delay": {
         "name": "Start delay"
+      },
+      "display_timeout": {
+        "name": "Display timeout"
+      },
+      "lid_open_timeout": {
+        "name": "Lid open timeout"
+      },
+      "lid_warning_time": {
+        "name": "Lid warning time"
       }
     },
     "select": {
@@ -122,6 +131,12 @@
     "switch": {
       "auto_keep_warm": {
         "name": "Auto keep warm"
+      },
+      "display_always_on": {
+        "name": "Display always on"
+      },
+      "delayed_lid_warning": {
+        "name": "Delayed lid warning"
       }
     }
   },

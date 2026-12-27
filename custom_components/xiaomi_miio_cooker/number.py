@@ -7,13 +7,14 @@ from homeassistant.components.number import (
     NumberEntityDescription,
     NumberMode,
 )
-from homeassistant.const import UnitOfTime
+from homeassistant.const import EntityCategory, UnitOfTime
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
+from .cooker_multi import MODEL_MULTI
 from .cooking_profile import MINUTES_PER_DAY
 from .coordinator import XiaomiCookerConfigEntry
-from .entity import XiaomiCookerEntity
+from .entity import XiaomiCookerDeviceSettingEntity, XiaomiCookerEntity
 
 PARALLEL_UPDATES = 0
 
@@ -35,6 +36,41 @@ START_DELAY = NumberEntityDescription(
     mode=NumberMode.BOX,
     icon="mdi:timer-sand",
 )
+DEVICE_SETTINGS = (
+    NumberEntityDescription(
+        key="display_timeout",
+        entity_category=EntityCategory.CONFIG,
+        device_class=NumberDeviceClass.DURATION,
+        native_unit_of_measurement=UnitOfTime.MINUTES,
+        native_min_value=5,
+        native_max_value=10,
+        native_step=1,
+        mode=NumberMode.BOX,
+        icon="mdi:monitor-off",
+    ),
+    NumberEntityDescription(
+        key="lid_open_timeout",
+        entity_category=EntityCategory.CONFIG,
+        device_class=NumberDeviceClass.DURATION,
+        native_unit_of_measurement=UnitOfTime.MINUTES,
+        native_min_value=2,
+        native_max_value=10,
+        native_step=1,
+        mode=NumberMode.BOX,
+        icon="mdi:pot-steam-outline",
+    ),
+    NumberEntityDescription(
+        key="lid_warning_time",
+        entity_category=EntityCategory.CONFIG,
+        device_class=NumberDeviceClass.DURATION,
+        native_unit_of_measurement=UnitOfTime.SECONDS,
+        native_min_value=15,
+        native_max_value=120,
+        native_step=1,
+        mode=NumberMode.BOX,
+        icon="mdi:bell-ring",
+    ),
+)
 
 
 async def async_setup_entry(
@@ -43,12 +79,17 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up the numbers of a config entry."""
-    async_add_entities(
-        [
-            XiaomiCookerDurationNumber(entry.runtime_data, DURATION),
-            XiaomiCookerStartDelayNumber(entry.runtime_data, START_DELAY),
-        ]
-    )
+    coordinator = entry.runtime_data
+    entities: list[NumberEntity] = [
+        XiaomiCookerDurationNumber(coordinator, DURATION),
+        XiaomiCookerStartDelayNumber(coordinator, START_DELAY),
+    ]
+    if coordinator.model != MODEL_MULTI:
+        entities.extend(
+            XiaomiCookerDeviceSettingNumber(coordinator, description)
+            for description in DEVICE_SETTINGS
+        )
+    async_add_entities(entities)
 
 
 class XiaomiCookerDurationNumber(XiaomiCookerEntity, NumberEntity):
@@ -101,3 +142,18 @@ class XiaomiCookerStartDelayNumber(XiaomiCookerEntity, NumberEntity):
         """Change the setting."""
         self.settings.start_delay = int(value)
         self.async_write_ha_state()
+
+
+class XiaomiCookerDeviceSettingNumber(XiaomiCookerDeviceSettingEntity, NumberEntity):
+    """Number which is stored at the cooker."""
+
+    _entity_id_format = ENTITY_ID_FORMAT
+
+    @property
+    def native_value(self) -> int | None:
+        """Return the setting of the cooker."""
+        return self._device_setting
+
+    async def async_set_native_value(self, value: float) -> None:
+        """Change the setting of the cooker."""
+        await self._async_change(int(value))

@@ -126,6 +126,15 @@ async def test_unique_ids(
         AUTO_KEEP_WARM: f"{UNIQUE_ID}_auto_keep_warm",
         START: f"{UNIQUE_ID}_start",
         STOP: f"{UNIQUE_ID}_stop",
+        "number.xiaomi_miio_cooker_display_timeout": f"{UNIQUE_ID}_display_timeout",
+        "number.xiaomi_miio_cooker_lid_open_timeout": f"{UNIQUE_ID}_lid_open_timeout",
+        "number.xiaomi_miio_cooker_lid_warning_time": f"{UNIQUE_ID}_lid_warning_time",
+        "switch.xiaomi_miio_cooker_display_always_on": (
+            f"{UNIQUE_ID}_display_always_on"
+        ),
+        "switch.xiaomi_miio_cooker_delayed_lid_warning": (
+            f"{UNIQUE_ID}_delayed_lid_warning"
+        ),
     }
 
 

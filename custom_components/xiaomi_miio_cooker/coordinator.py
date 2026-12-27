@@ -1,6 +1,7 @@
 """Data update coordinator of the Xiaomi Miio Cooker integration."""
 
-from dataclasses import dataclass
+import asyncio
+from dataclasses import dataclass, replace
 from datetime import timedelta
 import logging
 import time
@@ -30,6 +31,7 @@ from .cooker_multi import (
     MultiCookerStatus,
     OperationModeMultiCooker,
 )
+from .device_settings import DeviceSettings
 from .settings import CookingSettings
 
 _LOGGER = logging.getLogger(__name__)
@@ -78,6 +80,15 @@ class CookerData:
         except ValueError:
             return str(self.status.data["func"])
 
+    @property
+    def device_settings(self) -> DeviceSettings | None:
+        """Return the settings stored at the cooker. Not supported by the eh1."""
+        assert isinstance(self.status, CookerStatus)
+        try:
+            return DeviceSettings.from_status(self.status)
+        except DeviceException:
+            return None
+
 
 class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
     """Fetch the state of a cooker."""
@@ -101,6 +112,7 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
         self.settings = CookingSettings(self.model)
         self.cooker = cooker_class(entry.data[CONF_HOST], entry.data[CONF_TOKEN])
         self._last_start: float | None = None
+        self.device_settings_lock = asyncio.Lock()
 
     async def _async_setup(self) -> None:
         """Fetch the static device information once."""
@@ -169,6 +181,17 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
             self.cooker.stop_outdated_firmware()
         else:
             self.cooker.stop()
+
+    def change_device_setting(self, key: str, value: bool | int) -> None:
+        """Change a setting of the cooker. Must be executed in the executor.
+
+        The cooker accepts all settings at once only. The current ones are fetched to
+        keep changes which were made in the meantime.
+        """
+        assert isinstance(self.cooker, Cooker)
+        changes: dict[str, Any] = {key: value}
+        settings = replace(DeviceSettings.from_status(self.cooker.status()), **changes)
+        self.cooker.send("set_interaction", [settings.to_parameter()])
 
     async def _async_update_data(self) -> CookerData:
         """Fetch the state of the cooker."""
