@@ -1071,6 +1071,24 @@
       ]),
     ),
     tuple(
+      'get_prop',
+      list([
+        'all',
+      ]),
+    ),
+    tuple(
+      'set_start',
+      list([
+        '03010953696d6d657200000000000000000000ff0121010004000001000001000000000000001a802d5a5a2d1414088100e65a011414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b9371414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b900141400ffffd2b9001414000000000000000000000000000000000000000e6f',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'all',
+      ]),
+    ),
+    tuple(
       'set_func',
       list([
         'end030301',
@@ -4968,6 +4986,20 @@
 # ---
 # name: test_entities[chunmi.ihcooker.v1]
   dict({
+    'button.xiaomi_miio_cooker_start': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen Start',
+      'icon': 'mdi:play',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'unknown',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_start',
+      'unit_of_measurement': None,
+    }),
     'button.xiaomi_miio_cooker_stop': dict({
       'device_class': None,
       'entity_category': None,
@@ -4980,6 +5012,54 @@
       'state_class': None,
       'step': None,
       'unique_id': 'aa:bb:cc:dd:ee:ff_stop',
+      'unit_of_measurement': None,
+    }),
+    'number.xiaomi_miio_cooker_duration': dict({
+      'device_class': 'duration',
+      'entity_category': None,
+      'friendly_name': 'Kitchen Cooking duration',
+      'icon': 'mdi:timelapse',
+      'max': 240,
+      'min': 1,
+      'options': None,
+      'state': '60',
+      'state_class': None,
+      'step': 1,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_duration',
+      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
+    }),
+    'number.xiaomi_miio_cooker_start_delay': dict({
+      'device_class': 'duration',
+      'entity_category': None,
+      'friendly_name': 'Kitchen Start delay',
+      'icon': 'mdi:timer-sand',
+      'max': 1440,
+      'min': 0,
+      'options': None,
+      'state': 'unavailable',
+      'state_class': None,
+      'step': 1,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_start_delay',
+      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
+    }),
+    'select.xiaomi_miio_cooker_program': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen Program',
+      'icon': 'mdi:chef-hat',
+      'max': None,
+      'min': None,
+      'options': list([
+        'simmer',
+        'keep_warm',
+        'low_heat',
+        'medium_heat',
+        'high_heat',
+      ]),
+      'state': 'simmer',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_program',
       'unit_of_measurement': None,
     }),
     'sensor.xiaomi_miio_cooker_duration': dict({
@@ -5163,6 +5243,34 @@
       'step': None,
       'unique_id': 'aa:bb:cc:dd:ee:ff_temperature',
       'unit_of_measurement': <UnitOfTemperature.CELSIUS: '°C'>,
+    }),
+    'switch.xiaomi_miio_cooker_auto_keep_warm': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen Auto keep warm',
+      'icon': 'mdi:heat-wave',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'unavailable',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_auto_keep_warm',
+      'unit_of_measurement': None,
+    }),
+    'switch.xiaomi_miio_cooker_cooking': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Kitchen Cooking',
+      'icon': 'mdi:pot-steam',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'off',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_cooking',
+      'unit_of_measurement': None,
     }),
   })
 # ---
@@ -6394,6 +6502,70 @@
       'set_start',
       list([
         '064fe2040004000100971e04145a46736e140f200000027382736e14002000001e6969736e140c200000017882736e1400200000f07d82735a1000200000000000000000000000000000000000000000000001507896020202025f634b08545656568000000000000000000000000000bd79',
+      ]),
+    ),
+  ])
+# ---
+# name: test_programs[chunmi.ihcooker.v1]
+  list([
+    tuple(
+      'set_start',
+      list([
+        '03010953696d6d657200000000000000000000ff0121010004000001000001000000000000001a802d5a5a2d1414088100e65a011414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b9371414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b900141400ffffd2b9001414000000000000000000000000000000000000000e6f',
+      ]),
+    ),
+    tuple(
+      'set_start',
+      list([
+        '03010953696d6d657200000000000000000000ff0121040004000001000001000000000000001a802d5a5a2d1414088400e65a011414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b9371414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b900141400ffffd2b900141400000000000000000000000000000000000000a141',
+      ]),
+    ),
+    tuple(
+      'set_start',
+      list([
+        '0301094b6565700a7761726d00000000000000ff0221010004000001000001000000000000001a802d3c3c2d1414088100e63c011414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b9371414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b900141400ffffd2b900141400000000000000000000000000000000000000c9d2',
+      ]),
+    ),
+    tuple(
+      'set_start',
+      list([
+        '0301094b6565700a7761726d00000000000000ff0221040004000001000001000000000000001a802d3c3c2d1414088400e63c011414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b9371414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b900141400ffffd2b90014140000000000000000000000000000000000000066fc',
+      ]),
+    ),
+    tuple(
+      'set_start',
+      list([
+        '0301094c6f770a686561740000000000000000ff0321001e010000010000010000000000000000801ed2c8141414008000d2b9011414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b9371414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b900141400ffffd2b900141400000000000000000000000000000000000000af87',
+      ]),
+    ),
+    tuple(
+      'set_start',
+      list([
+        '0301094c6f770a686561740000000000000000ff032101000100000100000100000000000000008100d2c8141414008000d2b9011414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b9371414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b900141400ffffd2b900141400000000000000000000000000000000000000aa74',
+      ]),
+    ),
+    tuple(
+      'set_start',
+      list([
+        '0301094d656469756d0a686561740000000000ff042100140100000100000100000000000000008014d2c8321414008000d2b9011414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b9371414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b900141400ffffd2b900141400000000000000000000000000000000000000cf6a',
+      ]),
+    ),
+    tuple(
+      'set_start',
+      list([
+        '0301094d656469756d0a686561740000000000ff042101000100000100000100000000000000008100d2c8321414008000d2b9011414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b9371414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b900141400ffffd2b900141400000000000000000000000000000000000000c0d7',
+      ]),
+    ),
+    tuple(
+      'set_start',
+      list([
+        '030109486967680a6865617400000000000000ff0521000a010000010000010000000000000000800ad2c8501414008000d2b9011414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b9371414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b900141400ffffd2b900141400000000000000000000000000000000000000794d',
+      ]),
+    ),
+    tuple(
+      'set_start',
+      list([
+        '030109486967680a6865617400000000000000ff052101000100000100000100000000000000008100d2c8501414008000d2b9011414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b9371414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b900141400ffffd2b9001414000000000000000000000000000000000000006822',
       ]),
     ),
   ])

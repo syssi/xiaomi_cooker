@@ -7,7 +7,7 @@ The code of the model is located at `devices/chunmi/ihcooker/v1.py`.
 [python-miio#832](https://github.com/rytilahti/python-miio/pull/832). Everything else is the expected behaviour. Please add further responses to
 [#29](https://github.com/syssi/xiaomi_cooker/issues/29).
 
-**Heating can't be started by Home Assistant. This is intended:** an unattended induction cooker is dangerous.
+**Heating starts immediately if it's started by Home Assistant.** Never leave the induction cooker unattended.
 
 Support:
 
@@ -23,8 +23,8 @@ Support:
 | `get_prop` | State | ◐ |
 | `set_func` | Stop heating | ✔ |
 | `miIO.info` | Model and firmware versions | ✔ |
-| `set_start` | Start a recipe | ⊘ dangerous |
-| `set_menu` | Store or select a recipe | ⊘ |
+| `set_start` | Start a recipe | ✔ |
+| `set_menu0`, `set_menu1` | Store or show a recipe | ⊘ `set_start` is used |
 | `set_sequence`, `set_delete` | Manage the stored recipes | ⊘ |
 | `set_recover`, `set_all_recover` | Probably restore the recipes | ⊘ |
 | `cancel_cooking`, `cancel_timing` | Probably stop heating and the timer | ⊘ `set_func` is used |
@@ -43,7 +43,9 @@ What a user can do:
 | Show the current step | ◐ | Number only |
 | Stop heating | ✔ | |
 | Show the power level and the target temperature | ✘ | Reported by `action`, the integration has no sensors for them |
-| Start heating, change the power level | ⊘ | Dangerous |
+| Start a program and select its duration | ✔ | |
+| Change the power level or the temperature while heating | ✘ | |
+| Start delay | ⊘ | Heating must not start unattended |
 
 ## Reading
 
@@ -129,17 +131,66 @@ remove it before you publish the response.**
 Stops heating. The digits at the end identify the sender and the model. **`ok` is expected even if nothing was stopped**, in case of a
 failure for example. Please check the device itself.
 
-### `set_start` ⊘
+### `set_start` ✔
 
 ```
 → set_start ["<recipe, 179 bytes hex>"]
+← ["ok"]                                      expected
 ```
 
-Starts heating immediately. It's omitted intentionally and rejected by the service `xiaomi_miio_cooker.start` too.
+**Heating starts immediately without a confirmation at the device.** `ok` is expected even if the cooker is busy and
+ignores the command. For this reason the integration requests the state before and shows an error unless the mode is
+`waiting`, `shutdown` or `finish`. A wrong checksum is expected to be answered by an error.
+
+The parts of the recipe which are used by the integration:
+
+| Byte | Meaning | Support |
+|---|---|---|
+| 0-1 | Type of the recipe (`0301`) | ✔ other recipes are rejected |
+| 2 | Position at the menu. `09`: not stored | ✔ recipes for the positions 1 to 8 are rejected |
+| 3-16 | Name (GBK) | ⊘ never modified |
+| 17-20 | Recipe id | ✔ |
+| 21 | Flags. `80`: store the recipe, `40`: the start must be confirmed at the device | ⊘ never modified |
+| 22-23 | Duration (hours, minutes) | ✔ |
+| 24-25 | Longest duration | ✔ |
+| 26-27 | Shortest duration | ✔ |
+| 38-157 | 15 steps of 8 bytes, see below | ◐ duration only |
+| 177-178 | Checksum, CRC-16/XMODEM of the bytes 0-176 | ✔ |
+
+| Byte of a step | Meaning |
+|---|---|
+| 0 | Mode. `00`: fixed power level, `1a`: heat up, `08`: hold the temperature |
+| 1-2 | Bit `80` and hours, minutes |
+| 3 | Temperature in °C at which the next step begins |
+| 4 | Target temperature or limit in °C |
+| 5 | Power level (0-99) |
+| 6-7 | Unknown |
+
+The format follows [python-miio#832](https://github.com/rytilahti/python-miio/pull/832). Supported programs:
+
+| Program | Recipe id | Heating | Duration (default) |
+|---|---|---|---|
+| Simmer | 65281 | 90 °C | 1-240 min (60) |
+| Keep warm | 65282 | 60 °C | 1-240 min (60) |
+| Low heat | 65283 | Power level 20, up to 200 °C | 1-60 min (30) |
+| Medium heat | 65284 | Power level 50, up to 200 °C | 1-60 min (20) |
+| High heat | 65285 | Power level 80, up to 200 °C | 1-60 min (10) |
+
+A start delay is omitted intentionally: heating must not start unattended. Other recipes can be started by the service
+`xiaomi_miio_cooker.start`.
+
+### `set_menu1` ⊘
+
+```
+→ set_menu1 ["<recipe, 179 bytes hex>"]
+```
+
+Shows a recipe at the device if the flag `40` is set. Heating starts as soon as it's confirmed at the device.
+`set_menu0` stores a recipe without showing it.
 
 ### Other commands ⊘
 
-The recipes are managed at the device: `set_menu`, `set_sequence`, `set_delete`, `set_recover` and `set_all_recover`
+The recipes are managed at the device: `set_sequence`, `set_delete`, `set_recover` and `set_all_recover`
 aren't useful for Home Assistant. `set_factory_reset` is **dangerous** and won't be implemented.
 
 ## Wi-Fi module ⊘
@@ -159,7 +210,7 @@ These commands are answered by the Wi-Fi module and aren't specific to this devi
 
 ## To do
 
-1. **Test at a real device** ([#29](https://github.com/syssi/xiaomi_cooker/issues/29)): stop while heating, with a timer, paused and after a failure.
+1. **Test at a real device** ([#29](https://github.com/syssi/xiaomi_cooker/issues/29)): start each program with a pot of water, stop while heating, with a timer, paused and after a failure.
 2. Add example responses to this document while the device is heating and in case of a failure.
 3. Optional: sensors for the power level, the target temperature and the error number.
 4. Optional: show the name of the recipe, it's part of `menu`.

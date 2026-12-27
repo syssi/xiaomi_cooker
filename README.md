@@ -25,10 +25,12 @@ Credits: Thanks to [Rytilahti](https://github.com/rytilahti/python-miio) for all
 |                           | chunmi.cooker.press2   | |
 | Mi Smart Multi Cooker     | chunmi.cooker.eh1      | |
 | Mi Induction Cooker       | chunmi.ihcooker.exp1   | DCL01CM. Experimental, not tested yet. State and stop only |
-|                           | chunmi.ihcooker.v1     | Experimental, not tested yet. State and stop only |
+|                           | chunmi.ihcooker.v1     | Experimental, not tested yet |
 | Cooking robot             | imibar.cooker.mbihr3   | Experimental, not tested yet |
 
-The `chunmi.ihcooker.exp1` and `chunmi.ihcooker.v1` are induction cookers. For safety reasons, they can be monitored and stopped but not started by this integration. The entities to start and adjust a program are not available.
+The `chunmi.ihcooker.exp1` is an induction cooker. For safety reasons, it can be monitored and stopped but not started by this integration. The entities to start and adjust a program are not available.
+
+The `chunmi.ihcooker.v1` is an induction cooker which can be started. **Heating starts immediately without a confirmation at the device. Never leave it unattended and don't start it by an automation while nobody is at home.** Please make sure there is a suitable pot with content on the cooker. The programs simmer (90 °C) and keep warm (60 °C) hold a temperature for up to 4 hours. Low, medium and high heat use a fixed power level (20, 50 and 80 of 99) for up to 60 minutes. A start delay isn't supported.
 
 The `imibar.cooker.mbihr3` can't be started by Home Assistant. The state and the stop button are provided only.
 
