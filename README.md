@@ -54,6 +54,8 @@ The **taste** is the hardness of the rice: soft, moderate (default) or rigid. It
 
 The start delay is used once and reset afterwards. All models except the `chunmi.cooker.eh1` are programmed with a time of day: the clock of the cooker must match the time zone of Home Assistant and the meal must be ready within the next 24 hours.
 
+The button **synchronize clock** sets the clock of the `chunmi.cooker.normal2` and `chunmi.cooker.normal3` to the time of Home Assistant. It's available only while the cooker is idle. Press it if the display shows the wrong time and after the change to or from daylight saving time.
+
 The **favorite** is the program which is started by the favorite button of the cooker. Selecting another favorite replaces the stored recipe but doesn't start cooking. It can be changed only while the cooker is idle. Your own favorite recipe is shown as `Recipe 291` for example. It can't be restored by the integration.
 
 ## Entities
@@ -66,6 +68,7 @@ The **favorite** is the program which is started by the favorite button of the c
 | Number (device settings) | display timeout, lid open timeout, lid warning time (not available for `chunmi.cooker.eh1`) |
 | Switch (device settings) | display always on, delayed lid warning (not available for `chunmi.cooker.eh1`) |
 | Button | start, stop |
+| Button (device settings) | synchronize clock (`chunmi.cooker.normal2` and `chunmi.cooker.normal3` only) |
 | Sensor | mode, program, program id, temperature, remaining, duration, favorite (not available for `chunmi.cooker.eh1`), favorite id |
 | Sensor (available while cooking) | state, rice_id, taste, taste_phase, stage_name, stage_description |
 

@@ -42,6 +42,7 @@ FAVORITE = "select.xiaomi_miio_cooker_favorite"
 COOKING = "switch.xiaomi_miio_cooker_cooking"
 START = "button.xiaomi_miio_cooker_start"
 STOP = "button.xiaomi_miio_cooker_stop"
+SYNCHRONIZE_CLOCK = "button.xiaomi_miio_cooker_synchronize_clock"
 MODE = "sensor.xiaomi_miio_cooker_mode"
 
 
@@ -132,6 +133,7 @@ async def test_unique_ids(
         AUTO_KEEP_WARM: f"{UNIQUE_ID}_auto_keep_warm",
         START: f"{UNIQUE_ID}_start",
         STOP: f"{UNIQUE_ID}_stop",
+        SYNCHRONIZE_CLOCK: f"{UNIQUE_ID}_synchronize_clock",
         "number.xiaomi_miio_cooker_display_timeout": f"{UNIQUE_ID}_display_timeout",
         "number.xiaomi_miio_cooker_lid_open_timeout": f"{UNIQUE_ID}_lid_open_timeout",
         "number.xiaomi_miio_cooker_lid_warning_time": f"{UNIQUE_ID}_lid_warning_time",
@@ -581,6 +583,44 @@ async def test_cooking_switch_stops(hass: HomeAssistant, cooker: FakeCooker) -> 
     await switch(hass, "off", COOKING)
     assert cooker.sent == [("set_func", ["end02"])]
     assert value(hass, COOKING) == STATE_OFF
+
+
+@pytest.mark.parametrize(
+    ("setting", "expected"), [("0000", "00"), ("0001", "00"), ("0100", "01")]
+)
+async def test_synchronize_clock(
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    freezer: FrozenDateTimeFactory,
+    setting: str,
+    expected: str,
+) -> None:
+    """Test the local time is sent and the other setting is retained."""
+    freezer.move_to("2026-12-31 23:05:00+00:00")
+    cooker.setting = setting
+    await setup(hass, cooker)
+    await press(hass, SYNCHRONIZE_CLOCK)
+    assert cooker.sent == [("set_setting", [f"{expected},,,01,,,2701010005"])]
+
+
+@pytest.mark.parametrize("model", SUPPORTED_MODELS)
+async def test_synchronize_clock_models(
+    hass: HomeAssistant, cooker: FakeCooker, model: str
+) -> None:
+    """Test the button is provided by the models which support the command only."""
+    await setup(hass, cooker, model)
+    supported = model in ("chunmi.cooker.normal2", "chunmi.cooker.normal3")
+    assert (hass.states.get(SYNCHRONIZE_CLOCK) is not None) == supported
+
+
+@pytest.mark.parametrize("properties", [RUNNING, KEEP_WARM, ["precook", *IDLE[1:]]])
+async def test_synchronize_clock_of_busy_cooker(
+    hass: HomeAssistant, cooker: FakeCooker, properties: list[str]
+) -> None:
+    """Test the clock can't be changed unless the cooker is idle."""
+    cooker.properties = properties
+    await setup(hass, cooker)
+    assert value(hass, SYNCHRONIZE_CLOCK) == STATE_UNAVAILABLE
 
 
 async def test_impossible_delay(hass: HomeAssistant, cooker: FakeCooker) -> None:

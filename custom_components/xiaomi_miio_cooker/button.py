@@ -5,16 +5,23 @@ from homeassistant.components.button import (
     ButtonEntity,
     ButtonEntityDescription,
 )
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from miio.cooker import OperationMode
 
-from .coordinator import XiaomiCookerConfigEntry
+from .coordinator import CLOCK_MODELS, XiaomiCookerConfigEntry
 from .entity import XiaomiCookerEntity
 
 PARALLEL_UPDATES = 1
 
 START = ButtonEntityDescription(key="start", icon="mdi:play")
 STOP = ButtonEntityDescription(key="stop", icon="mdi:stop")
+SYNCHRONIZE_CLOCK = ButtonEntityDescription(
+    key="synchronize_clock",
+    entity_category=EntityCategory.CONFIG,
+    icon="mdi:clock-check",
+)
 
 
 async def async_setup_entry(
@@ -24,12 +31,15 @@ async def async_setup_entry(
 ) -> None:
     """Set up the buttons of a config entry."""
     coordinator = entry.runtime_data
-    async_add_entities(
-        [
-            XiaomiCookerStartButton(coordinator, START),
-            XiaomiCookerStopButton(coordinator, STOP),
-        ]
-    )
+    entities: list[ButtonEntity] = [
+        XiaomiCookerStartButton(coordinator, START),
+        XiaomiCookerStopButton(coordinator, STOP),
+    ]
+    if coordinator.model in CLOCK_MODELS:
+        entities.append(
+            XiaomiCookerSynchronizeClockButton(coordinator, SYNCHRONIZE_CLOCK)
+        )
+    async_add_entities(entities)
 
 
 class XiaomiCookerStartButton(XiaomiCookerEntity, ButtonEntity):
@@ -50,3 +60,18 @@ class XiaomiCookerStopButton(XiaomiCookerEntity, ButtonEntity):
     async def async_press(self) -> None:
         """Stop cooking."""
         await self._async_stop_cooking()
+
+
+class XiaomiCookerSynchronizeClockButton(XiaomiCookerEntity, ButtonEntity):
+    """Set the clock of the cooker to the time of Home Assistant."""
+
+    _entity_id_format = ENTITY_ID_FORMAT
+
+    @property
+    def available(self) -> bool:
+        """Return if the cooker is idle to not affect a delayed start."""
+        return super().available and self.coordinator.data.mode == OperationMode.Waiting
+
+    async def async_press(self) -> None:
+        """Set the clock."""
+        await self._async_send(self.coordinator.synchronize_clock)

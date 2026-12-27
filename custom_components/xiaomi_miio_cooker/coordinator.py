@@ -11,6 +11,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_SCAN_INTERVAL, CONF_TOKEN
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.util import dt as dt_util
 from miio import Cooker, DeviceException
 from miio.cooker import CookerStatus, OperationMode, TemperatureHistory
 from miio.device import DeviceInfo
@@ -65,6 +66,9 @@ MIN_MCU_FIRMWARE_OF_CURRENT_STOP_COMMAND = {
     MODEL_NORMAL2: 22,
     MODEL_NORMAL3: 9,
 }
+
+# Models which provide a command to set the clock
+CLOCK_MODELS = [MODEL_NORMAL2, MODEL_NORMAL3]
 
 type XiaomiCookerConfigEntry = ConfigEntry[XiaomiCookerCoordinator]
 
@@ -206,6 +210,15 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
         changes: dict[str, Any] = {key: value}
         settings = replace(DeviceSettings.from_status(self.cooker.status()), **changes)
         self.cooker.send("set_interaction", [settings.to_parameter()])
+
+    def synchronize_clock(self) -> None:
+        """Set the clock to the local time. Must be executed in the executor."""
+        # The first byte is another setting which must be retained
+        setting = self.cooker.send("get_setting")[0]
+        now = dt_util.now().strftime("%y%m%d%H%M")
+        # The cooker expects the values at fixed positions. Three parameters don't work
+        # because python-miio separates them by an additional space.
+        self.cooker.send("set_setting", [f"{setting[:2]},,,01,,,{now}"])
 
     async def _async_update_data(self) -> CookerData:
         """Fetch the state of the cooker."""

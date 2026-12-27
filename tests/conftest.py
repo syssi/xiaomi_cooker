@@ -60,6 +60,7 @@ class FakeCooker:
             "favs": "0", "akw": 1,
         }  # fmt: skip
         self.history = "0"
+        self.setting = "0000"
         self.error: Exception | None = None
         self.sent: list[tuple[str, Any]] = []
 
@@ -78,6 +79,8 @@ class FakeCooker:
             }
         if command == "get_temp_history":
             return [self.history]
+        if command == "get_setting":
+            return [self.setting]
         if command == "get_prop":
             if self.model == MODEL_MULTI:
                 return [self.multi_properties.get(name, 0) for name in parameters]
