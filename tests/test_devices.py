@@ -3,10 +3,21 @@
 import ast
 from pathlib import Path
 
+from homeassistant.core import HomeAssistant
 import pytest
 
 from custom_components.xiaomi_miio_cooker import devices
 from custom_components.xiaomi_miio_cooker.devices import COOKERS
+from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.classic import (
+    ClassicCooker,
+)
+from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.profile import (
+    CookerException,
+)
+
+from .conftest import RUNNING, FakeCooker
+from .test_controls import STOP, press, setup, value
+from .test_services import RICE, start
 
 DEVICES = Path(devices.__file__).parent
 
@@ -58,3 +69,35 @@ def test_independent_programs() -> None:
     """Test the programs of a model can be changed without affecting another one."""
     programs = [id(cooker.programs) for cooker in COOKERS.values()]
     assert len(set(programs)) == len(programs)
+
+
+class StatusCooker(ClassicCooker):
+    """Cooker which can't be started by Home Assistant."""
+
+    _supported_models = ["chunmi.cooker.status"]
+    profile_class = None
+    features = frozenset()
+
+
+async def test_without_programs(
+    hass: HomeAssistant, cooker: FakeCooker, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Test the state and the stop button are provided only."""
+    model = "chunmi.cooker.status"
+    monkeypatch.setitem(COOKERS, model, StatusCooker)
+    cooker.properties = RUNNING
+    await setup(hass, cooker, model)
+    controls = [
+        entity_id
+        for entity_id in hass.states.async_entity_ids()
+        if not entity_id.startswith("sensor.")
+    ]
+    assert controls == [STOP]
+    assert value(hass, "sensor.xiaomi_miio_cooker_mode") == "Running"
+    assert value(hass, "sensor.xiaomi_miio_cooker_program") == "Recipe 1"
+
+    with pytest.raises(CookerException, match="aren't supported"):
+        await start(hass, profile=RICE)
+    assert not cooker.sent
+    await press(hass, STOP)
+    assert cooker.sent == [("set_func", ["end02"])]

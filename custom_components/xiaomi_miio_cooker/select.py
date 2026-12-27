@@ -32,7 +32,9 @@ async def async_setup_entry(
 ) -> None:
     """Set up the program selection of a config entry."""
     coordinator = entry.runtime_data
-    entities: list[SelectEntity] = [XiaomiCookerProgramSelect(coordinator, PROGRAM)]
+    entities: list[SelectEntity] = []
+    if coordinator.cooker.programs:
+        entities.append(XiaomiCookerProgramSelect(coordinator, PROGRAM))
     if Feature.TASTE in coordinator.cooker.features:
         entities.append(XiaomiCookerTasteSelect(coordinator, TASTE))
     if Feature.FAVORITE in coordinator.cooker.features:

@@ -40,10 +40,10 @@ async def async_setup_entry(
 ) -> None:
     """Set up the switches of a config entry."""
     coordinator = entry.runtime_data
-    entities: list[SwitchEntity] = [
-        XiaomiCookerCookingSwitch(coordinator, COOKING),
-        XiaomiCookerAutoKeepWarmSwitch(coordinator, AUTO_KEEP_WARM),
-    ]
+    entities: list[SwitchEntity] = []
+    if coordinator.cooker.programs:
+        entities.append(XiaomiCookerCookingSwitch(coordinator, COOKING))
+        entities.append(XiaomiCookerAutoKeepWarmSwitch(coordinator, AUTO_KEEP_WARM))
     if Feature.DEVICE_SETTINGS in coordinator.cooker.features:
         entities.extend(
             XiaomiCookerDeviceSettingSwitch(coordinator, description)

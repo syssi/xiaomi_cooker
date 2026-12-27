@@ -32,10 +32,9 @@ async def async_setup_entry(
 ) -> None:
     """Set up the buttons of a config entry."""
     coordinator = entry.runtime_data
-    entities: list[ButtonEntity] = [
-        XiaomiCookerStartButton(coordinator, START),
-        XiaomiCookerStopButton(coordinator, STOP),
-    ]
+    entities: list[ButtonEntity] = [XiaomiCookerStopButton(coordinator, STOP)]
+    if coordinator.cooker.programs:
+        entities.append(XiaomiCookerStartButton(coordinator, START))
     if Feature.CLOCK in coordinator.cooker.features:
         entities.append(
             XiaomiCookerSynchronizeClockButton(coordinator, SYNCHRONIZE_CLOCK)

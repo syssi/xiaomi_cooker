@@ -80,10 +80,10 @@ async def async_setup_entry(
 ) -> None:
     """Set up the numbers of a config entry."""
     coordinator = entry.runtime_data
-    entities: list[NumberEntity] = [
-        XiaomiCookerDurationNumber(coordinator, DURATION),
-        XiaomiCookerStartDelayNumber(coordinator, START_DELAY),
-    ]
+    entities: list[NumberEntity] = []
+    if coordinator.cooker.programs:
+        entities.append(XiaomiCookerDurationNumber(coordinator, DURATION))
+        entities.append(XiaomiCookerStartDelayNumber(coordinator, START_DELAY))
     if Feature.DEVICE_SETTINGS in coordinator.cooker.features:
         entities.extend(
             XiaomiCookerDeviceSettingNumber(coordinator, description)

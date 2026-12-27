@@ -15,10 +15,11 @@ class CookingSettings:
     """Settings which are sent to the cooker as soon as cooking is started."""
 
     def __init__(self, cooker: Cooker) -> None:
-        """Select the first program."""
-        self._profile_class = cooker.profile_class
+        """Select the first program. The settings aren't used if there is none."""
+        self._cooker = cooker
         self._programs = cooker.programs
-        self.select_program(self.programs[0])
+        if self._programs:
+            self.select_program(self.programs[0])
 
     @property
     def programs(self) -> list[str]:
@@ -28,7 +29,7 @@ class CookingSettings:
     def select_program(self, program: str) -> None:
         """Select a program and restore its default settings."""
         self.program = program
-        self.profile = self._profile_class(self._programs[program])
+        self.profile = self._cooker.parse_profile(self._programs[program])
         self.auto_keep_warm = self.profile.auto_keep_warm
         self.taste = DEFAULT_TASTE
         self.start_delay = 0
@@ -37,7 +38,7 @@ class CookingSettings:
 
     def build_profile(self) -> str:
         """Return the profile including the settings."""
-        profile = self._profile_class(self._programs[self.program])
+        profile = self._cooker.parse_profile(self._programs[self.program])
         if self.duration is not None and self.duration != profile.duration:
             profile.set_duration(self.duration)
         if self.start_delay:

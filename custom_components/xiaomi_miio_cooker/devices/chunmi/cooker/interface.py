@@ -9,7 +9,7 @@ from typing import Any, Protocol
 from miio import Device
 
 from .device_settings import DeviceSettings
-from .profile import CookingProfile
+from .profile import CookerException, CookingProfile
 
 # A cooker which was started less than two seconds ago confirms the stop command but
 # continues cooking
@@ -112,9 +112,11 @@ class CookerStatus(Protocol):
 class Cooker(Device):
     """Common part of all cookers."""
 
-    # Profiles of the provided programs by name
-    programs: dict[str, str]
-    profile_class: type[CookingProfile]
+    # Profiles of the provided programs by name. Cooking can't be started by Home
+    # Assistant if there are none.
+    programs: dict[str, str] = {}
+    # None if the format of the profiles is unknown
+    profile_class: type[CookingProfile] | None = None
     features: frozenset[Feature] = frozenset()
 
     # Must be provided by the user of the class if it's known
@@ -125,7 +127,7 @@ class Cooker(Device):
     def program_names(self) -> dict[int, str]:
         """Return the names of the programs by recipe id."""
         return {
-            self.profile_class(profile).recipe_id: program
+            self.parse_profile(profile).recipe_id: program
             for program, profile in self.programs.items()
         }
 
@@ -135,6 +137,8 @@ class Cooker(Device):
 
     def parse_profile(self, profile: str) -> CookingProfile:
         """Return the validated profile."""
+        if self.profile_class is None:
+            raise CookerException("Cooking profiles aren't supported by this model")
         return self.profile_class(profile)
 
     def status(self) -> CookerStatus:
