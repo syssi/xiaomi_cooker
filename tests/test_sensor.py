@@ -214,7 +214,8 @@ async def test_multi_cooker(
         ("chunmi.cooker.normal2", "0001", "1", "fine_rice"),
         ("chunmi.cooker.normal2", "0004", "4", "keep_warm"),
         ("chunmi.cooker.normal2", "0100", "256", "cake"),
-        ("chunmi.cooker.normal2", "0103", "259", "cooking"),
+        ("chunmi.cooker.normal2", "0103", "259", "steaming"),
+        ("chunmi.cooker.normal2", "064f", "1615", "stewed_soup"),
         ("chunmi.cooker.normal2", "0123", "291", "Recipe 291"),
         ("chunmi.cooker.press1", "0003", "3", "congee"),
         # Not provided for this model

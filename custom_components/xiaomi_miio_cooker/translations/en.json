@@ -73,7 +73,10 @@
         "name": "Favorite",
         "state": {
           "cake": "Cake",
-          "cooking": "Cooking",
+          "steaming": "Steaming",
+          "stewed_soup": "Stewed soup",
+          "tasty_rice": "Tasty rice",
+          "warm_up_rice": "Warm up rice",
           "yogurt": "Yogurt"
         }
       },
@@ -82,10 +85,13 @@
         "state": {
           "cake": "Cake",
           "congee": "Congee",
-          "cooking": "Cooking",
           "fine_rice": "Fine rice",
           "keep_warm": "Keep warm",
           "quick_rice": "Quick rice",
+          "steaming": "Steaming",
+          "stewed_soup": "Stewed soup",
+          "tasty_rice": "Tasty rice",
+          "warm_up_rice": "Warm up rice",
           "yogurt": "Yogurt"
         }
       }
@@ -99,10 +105,13 @@
         "state": {
           "cake": "Cake",
           "congee": "Congee",
-          "cooking": "Cooking",
           "fine_rice": "Fine rice",
           "keep_warm": "Keep warm",
           "quick_rice": "Quick rice",
+          "steaming": "Steaming",
+          "stewed_soup": "Stewed soup",
+          "tasty_rice": "Tasty rice",
+          "warm_up_rice": "Warm up rice",
           "yogurt": "Yogurt"
         }
       },
@@ -122,7 +131,10 @@
         "name": "Favorite",
         "state": {
           "cake": "Cake",
-          "cooking": "Cooking",
+          "steaming": "Steaming",
+          "stewed_soup": "Stewed soup",
+          "tasty_rice": "Tasty rice",
+          "warm_up_rice": "Warm up rice",
           "yogurt": "Yogurt"
         }
       },
