@@ -75,12 +75,14 @@ class XiaomiCookerEntity(CoordinatorEntity[XiaomiCookerCoordinator]):
         # not overwrite a new delay.
         self.settings.start_delay = 0
         self.coordinator.async_update_listeners()
-        await self.coordinator.async_request_refresh()
+        # Not debounced to show the result of successive actions immediately
+        await self.coordinator.async_refresh()
 
     async def _async_stop_cooking(self) -> None:
         """Stop cooking."""
         await self._async_send(self.coordinator.stop_cooking)
-        await self.coordinator.async_request_refresh()
+        # Not debounced to show the result of successive actions immediately
+        await self.coordinator.async_refresh()
 
 
 class XiaomiCookerDeviceSettingEntity(XiaomiCookerEntity):
