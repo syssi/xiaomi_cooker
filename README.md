@@ -126,6 +126,23 @@ An option is rejected if it isn't supported by the profile. Profiles are model s
 |-------------|----------|--------------------------------------------------------|
 | `device_id` |      yes | Cooker(s) to stop. All cookers are stopped if omitted. |
 
+### `xiaomi_miio_cooker.set_favorite`
+
+Assigns your own profile to the favorite button of the cooker. Cooking isn't started. The previous favorite is replaced and can't be read from the cooker.
+
+```yaml
+action: xiaomi_miio_cooker.set_favorite
+data:
+  profile: "010088010001000028000012000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000280a003c00089178320600001e8278666e041000826e00690fff96666e0469100082826e0069100069005a00000000000000b267"
+```
+
+| Attribute   | Optional | Description                                                                 |
+|-------------|----------|-----------------------------------------------------------------------------|
+| `profile`   |       no | Profile data. The first two bytes are the id of the recipe: `0100` or higher. |
+| `device_id` |      yes | Cooker(s) to change. Required if there is more than one cooker.             |
+
+The cooker must be idle. The service isn't available for the `chunmi.cooker.eh1`.
+
 ## Debugging
 
 If the custom component doesn't work out of the box for your device please update your configuration to increase the log level:

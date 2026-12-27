@@ -157,13 +157,19 @@
       "message": "The command failed for: {errors}"
     },
     "device_required": {
-      "message": "Multiple cookers are set up. Select the cooker which should be started."
+      "message": "Multiple cookers are set up. Select the cooker which should be used."
     },
     "invalid_device": {
       "message": "The device {device_id} is not an available cooker."
     },
     "no_cooker_found": {
       "message": "No available cooker found. Make sure the cooker is set up and reachable."
+    },
+    "favorite_not_changeable": {
+      "message": "The favorite of {cooker} can't be changed. The cooker must be idle and support favorites."
+    },
+    "invalid_favorite": {
+      "message": "The recipe {recipe_id} can't be used as favorite because it belongs to another button of the cooker."
     }
   },
   "issues": {
@@ -231,6 +237,20 @@
         "device_id": {
           "name": "Cooker",
           "description": "The cooker which should be stopped. All cookers are stopped if empty."
+        }
+      }
+    },
+    "set_favorite": {
+      "name": "Set favorite",
+      "description": "Assign a profile to the favorite button of the cooker. Cooking isn't started. The cooker must be idle.",
+      "fields": {
+        "device_id": {
+          "name": "Cooker",
+          "description": "The cooker which should store the profile. Required if there is more than one cooker."
+        },
+        "profile": {
+          "name": "Profile",
+          "description": "Profile data which describes the temperature curve. The id of the recipe must be 256 or higher."
         }
       }
     }
