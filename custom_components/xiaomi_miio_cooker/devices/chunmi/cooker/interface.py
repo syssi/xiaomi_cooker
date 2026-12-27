@@ -53,11 +53,11 @@ class CookingStage(Protocol):
         """Return the description of the stage."""
 
     @property
-    def rice_id(self) -> int:
+    def rice_id(self) -> int | None:
         """Return the id of the rice."""
 
     @property
-    def taste(self) -> int:
+    def taste(self) -> int | None:
         """Return the taste."""
 
     @property
@@ -93,12 +93,12 @@ class CookerStatus(Protocol):
         """Return the current temperature."""
 
     @property
-    def remaining(self) -> int:
-        """Return the remaining minutes."""
+    def remaining(self) -> int | None:
+        """Return the remaining minutes or None if they are unknown."""
 
     @property
-    def duration(self) -> int:
-        """Return the cooking duration in minutes."""
+    def duration(self) -> int | None:
+        """Return the cooking duration in minutes or None if it's unknown."""
 
     @property
     def stage(self) -> CookingStage | None:

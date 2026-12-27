@@ -20,7 +20,6 @@ from .conftest import (
     FINISHED,
     IDLE,
     KEEP_WARM,
-    MODEL_INDUCTION,
     MODEL_MULTI,
     MODEL_NORMAL2,
     RUNNING,
@@ -31,6 +30,7 @@ from .test_controls import (
     COOKING,
     DURATION,
     FAVORITE,
+    MODELS_WITH_PROGRAMS,
     PROGRAM,
     START,
     START_DELAY,
@@ -133,7 +133,7 @@ async def test_states_of_multi_cooker(
     assert get_states(hass) == snapshot
 
 
-@pytest.mark.parametrize("model", [m for m in SUPPORTED_MODELS if m != MODEL_INDUCTION])
+@pytest.mark.parametrize("model", MODELS_WITH_PROGRAMS)
 async def test_programs(
     hass: HomeAssistant, cooker: FakeCooker, snapshot: SnapshotAssertion, model: str
 ) -> None:
@@ -182,7 +182,7 @@ async def test_communication(
 
     cooker.properties = RUNNING
     cooker.multi_properties["status"] = 2
-    if model != MODEL_INDUCTION:
+    if hass.states.get(COOKING):
         await switch(hass, "on", COOKING)
     await press(hass, STOP)
     assert cooker.requests == snapshot

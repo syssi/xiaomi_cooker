@@ -25,8 +25,11 @@ Credits: Thanks to [Rytilahti](https://github.com/rytilahti/python-miio) for all
 |                           | chunmi.cooker.press2   | |
 | Mi Smart Multi Cooker     | chunmi.cooker.eh1      | |
 | Mi Induction Cooker       | chunmi.ihcooker.exp1   | DCL01CM. Experimental, not tested yet. State and stop only |
+| Cooking robot             | imibar.cooker.mbihr3   | Experimental, not tested yet |
 
 The `chunmi.ihcooker.exp1` is an induction cooker. For safety reasons, it can be monitored and stopped but not started by this integration. The entities to start and adjust a program are not available.
+
+The `imibar.cooker.mbihr3` can't be started by Home Assistant. The state and the stop button are provided only.
 
 This integration supports devices which use the legacy miIO protocol only. Support for devices which use the newer MIoT protocol is not planned. Please try [Xiaomi Miot Auto](https://github.com/al-one/hass-xiaomi-miot) for these models.
 

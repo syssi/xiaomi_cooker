@@ -29,19 +29,23 @@ from custom_components.xiaomi_miio_cooker.const import (
     SUPPORTED_MODELS,
 )
 from custom_components.xiaomi_miio_cooker.devices import COOKERS
+from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.classic import (
+    ClassicCooker,
+)
 
 from .conftest import (
     HOST,
     IDLE,
     KEEP_WARM,
-    MODEL_INDUCTION,
     MODEL_MULTI,
-    MODELS_OF_OTHER_PROTOCOLS,
     RUNNING,
     TOKEN,
     UNIQUE_ID,
     FakeCooker,
 )
+
+CLASSIC_MODELS = [m for m in SUPPORTED_MODELS if issubclass(COOKERS[m], ClassicCooker)]
+MODELS_WITH_PROGRAMS = [m for m in SUPPORTED_MODELS if COOKERS[m].programs]
 
 PROGRAM = "select.xiaomi_miio_cooker_program"
 DURATION = "number.xiaomi_miio_cooker_duration"
@@ -156,7 +160,7 @@ async def test_unique_ids(
     }
 
 
-@pytest.mark.parametrize("model", [m for m in SUPPORTED_MODELS if m != MODEL_INDUCTION])
+@pytest.mark.parametrize("model", MODELS_WITH_PROGRAMS)
 async def test_all_programs(
     hass: HomeAssistant, cooker: FakeCooker, model: str
 ) -> None:
@@ -240,9 +244,7 @@ async def test_restore_taste(
     assert value(hass, TASTE) == expected
 
 
-@pytest.mark.parametrize(
-    "model", [m for m in SUPPORTED_MODELS if m not in MODELS_OF_OTHER_PROTOCOLS]
-)
+@pytest.mark.parametrize("model", CLASSIC_MODELS)
 async def test_adjustable_duration(
     hass: HomeAssistant, cooker: FakeCooker, model: str
 ) -> None:
@@ -262,9 +264,7 @@ async def test_adjustable_duration(
         assert (state.attributes["min"], state.attributes["max"]) == limits, program
 
 
-@pytest.mark.parametrize(
-    "model", [m for m in SUPPORTED_MODELS if m not in MODELS_OF_OTHER_PROTOCOLS]
-)
+@pytest.mark.parametrize("model", CLASSIC_MODELS)
 async def test_steaming(hass: HomeAssistant, cooker: FakeCooker, model: str) -> None:
     """Test the start can be delayed and the heating curve isn't shifted."""
     await setup(hass, cooker, model)
@@ -732,9 +732,7 @@ def with_favorite(favorite: str) -> list[str]:
     return [*IDLE[:10], favorite, IDLE[11]]
 
 
-@pytest.mark.parametrize(
-    "model", [m for m in SUPPORTED_MODELS if m not in MODELS_OF_OTHER_PROTOCOLS]
-)
+@pytest.mark.parametrize("model", CLASSIC_MODELS)
 async def test_favorite_options(
     hass: HomeAssistant, cooker: FakeCooker, model: str
 ) -> None:
