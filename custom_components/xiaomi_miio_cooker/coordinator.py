@@ -44,6 +44,15 @@ COOKING_MODES = [
     OperationModeMultiCooker.AutoKeepWarm,
 ]
 
+# The cooker isn't cooking while it's adjusted at the device (set01, set02 and set03)
+IDLE_MODES = [
+    OperationMode.Waiting,
+    OperationModeMultiCooker.Waiting,
+    "set01",
+    "set02",
+    "set03",
+]
+
 # A cooker which was started less than two seconds ago confirms the stop command but
 # continues cooking
 MIN_SECONDS_BETWEEN_START_AND_STOP = 3

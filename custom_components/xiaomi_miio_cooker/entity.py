@@ -66,6 +66,22 @@ class XiaomiCookerEntity(CoordinatorEntity[XiaomiCookerCoordinator]):
                 },
             ) from err
 
+    async def _async_start_cooking(self) -> None:
+        """Send the program and its settings to the cooker."""
+        await self._async_send(
+            lambda: self.coordinator.start_cooking(self.settings.build_profile())
+        )
+        # The delay is intended for a single start. Reset it before the refresh to
+        # not overwrite a new delay.
+        self.settings.start_delay = 0
+        self.coordinator.async_update_listeners()
+        await self.coordinator.async_request_refresh()
+
+    async def _async_stop_cooking(self) -> None:
+        """Stop cooking."""
+        await self._async_send(self.coordinator.stop_cooking)
+        await self.coordinator.async_request_refresh()
+
 
 class XiaomiCookerDeviceSettingEntity(XiaomiCookerEntity):
     """Representation of a setting which is stored at the cooker."""

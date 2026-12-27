@@ -12,11 +12,12 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .cooker_multi import MODEL_MULTI
-from .coordinator import XiaomiCookerConfigEntry
+from .coordinator import IDLE_MODES, XiaomiCookerConfigEntry
 from .entity import XiaomiCookerDeviceSettingEntity, XiaomiCookerEntity
 
 PARALLEL_UPDATES = 0
 
+COOKING = SwitchEntityDescription(key="cooking", icon="mdi:pot-steam")
 AUTO_KEEP_WARM = SwitchEntityDescription(key="auto_keep_warm", icon="mdi:heat-wave")
 DEVICE_SETTINGS = (
     SwitchEntityDescription(
@@ -40,7 +41,8 @@ async def async_setup_entry(
     """Set up the switches of a config entry."""
     coordinator = entry.runtime_data
     entities: list[SwitchEntity] = [
-        XiaomiCookerAutoKeepWarmSwitch(coordinator, AUTO_KEEP_WARM)
+        XiaomiCookerCookingSwitch(coordinator, COOKING),
+        XiaomiCookerAutoKeepWarmSwitch(coordinator, AUTO_KEEP_WARM),
     ]
     if coordinator.model != MODEL_MULTI:
         entities.extend(
@@ -48,6 +50,26 @@ async def async_setup_entry(
             for description in DEVICE_SETTINGS
         )
     async_add_entities(entities)
+
+
+class XiaomiCookerCookingSwitch(XiaomiCookerEntity, SwitchEntity):
+    """Start and stop cooking."""
+
+    _entity_id_format = ENTITY_ID_FORMAT
+
+    @property
+    def is_on(self) -> bool:
+        """Return True unless the cooker is idle."""
+        return self.coordinator.data.mode not in IDLE_MODES
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        """Start cooking the selected program. Don't restart a running one."""
+        if not self.is_on:
+            await self._async_start_cooking()
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        """Stop cooking or keeping warm."""
+        await self._async_stop_cooking()
 
 
 class XiaomiCookerAutoKeepWarmSwitch(XiaomiCookerEntity, SwitchEntity):
