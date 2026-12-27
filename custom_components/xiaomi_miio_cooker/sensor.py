@@ -19,7 +19,7 @@ from miio.cooker import CookerCustomizations
 from .cooker_multi import MODEL_MULTI
 from .coordinator import CookerData, XiaomiCookerConfigEntry
 from .entity import XiaomiCookerEntity
-from .settings import get_program_names
+from .settings import get_program_name
 
 PARALLEL_UPDATES = 0
 
@@ -149,15 +149,10 @@ class XiaomiCookerSensor(XiaomiCookerEntity, SensorEntity):
         if self.entity_description.key == "program_id":
             return data.program_id
         if self.entity_description.key == "program":
-            return self._get_program_name(data.program_id)
+            return get_program_name(self.coordinator.model, data.program_id)
         if self.entity_description.key == "favorite":
-            return self._get_program_name(data.status.favorite)
+            return get_program_name(self.coordinator.model, data.status.favorite)
 
         source = data.status.stage if self.entity_description.is_stage else data.status
         value = getattr(source, self.entity_description.attribute, None)
         return value.name if isinstance(value, Enum) else value
-
-    def _get_program_name(self, recipe_id: int) -> str:
-        """Return the name of the program or the recipe id if it's unknown."""
-        names = get_program_names(self.coordinator.model)
-        return names.get(recipe_id, f"Recipe {recipe_id}")

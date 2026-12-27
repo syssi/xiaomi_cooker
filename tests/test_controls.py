@@ -495,6 +495,7 @@ async def test_favorite_options(
     hass: HomeAssistant, cooker: FakeCooker, model: str
 ) -> None:
     """Test the programs of the other buttons can't be replaced."""
+    cooker.properties = with_favorite("0103")
     await setup(hass, cooker, model)
     state = hass.states.get(FAVORITE)
     assert state is not None
@@ -509,8 +510,7 @@ async def test_favorite_options(
         ("0101", "yogurt"),
         ("0103", "cooking"),
         # Recipe which isn't provided by the integration
-        ("0abc", STATE_UNKNOWN),
-        ("0001", STATE_UNKNOWN),
+        ("0123", "Recipe 291"),
     ],
 )
 async def test_favorite_state(
@@ -520,6 +520,28 @@ async def test_favorite_state(
     cooker.properties = with_favorite(favorite)
     await setup(hass, cooker)
     assert value(hass, FAVORITE) == expected
+
+
+async def test_unknown_favorite(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test an unknown recipe is offered as long as it's stored at the cooker."""
+
+    def options() -> list[str]:
+        state = hass.states.get(FAVORITE)
+        assert state is not None
+        return state.attributes["options"]
+
+    cooker.properties = with_favorite("0123")
+    await setup(hass, cooker)
+    assert options() == ["cake", "yogurt", "cooking", "Recipe 291"]
+
+    # It's stored already
+    await select_favorite(hass, "Recipe 291")
+    assert not cooker.sent
+
+    cooker.properties = with_favorite("0101")
+    await select_favorite(hass, "yogurt")
+    assert len(cooker.sent) == 1
+    assert options() == ["cake", "yogurt", "cooking"]
 
 
 async def select_favorite(hass: HomeAssistant, program: str) -> None:
