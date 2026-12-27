@@ -12,7 +12,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import MODEL_MULTI
-from .coordinator import IDLE_MODES, XiaomiCookerConfigEntry
+from .coordinator import XiaomiCookerConfigEntry
 from .entity import XiaomiCookerDeviceSettingEntity, XiaomiCookerEntity
 
 PARALLEL_UPDATES = 0
@@ -60,7 +60,7 @@ class XiaomiCookerCookingSwitch(XiaomiCookerEntity, SwitchEntity):
     @property
     def is_on(self) -> bool:
         """Return True unless the cooker is idle."""
-        return self.coordinator.data.mode not in IDLE_MODES
+        return not self.coordinator.data.status.is_idle
 
     async def async_turn_on(self, **kwargs: Any) -> None:
         """Start cooking the selected program. Don't restart a running one."""

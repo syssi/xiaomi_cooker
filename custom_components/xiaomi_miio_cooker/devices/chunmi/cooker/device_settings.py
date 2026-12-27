@@ -4,7 +4,6 @@ from dataclasses import dataclass
 from typing import Self
 
 from miio import DeviceException
-from miio.cooker import CookerStatus
 
 # Flags of the reported settings
 DISPLAY_ALWAYS_ON = 0x02
@@ -24,13 +23,11 @@ class DeviceSettings:
     lid_warning_time: int
 
     @classmethod
-    def from_status(cls, status: CookerStatus) -> Self:
+    def from_properties(cls, setting: str, delay: str) -> Self:
         """Decode the settings, 0204 and 050415 for example."""
         try:
-            flags = bytes.fromhex(status.data["setting"])[0]
-            display_timeout, lid_open_timeout, lid_warning_time = bytes.fromhex(
-                status.data["delay"]
-            )
+            flags = bytes.fromhex(setting)[0]
+            display_timeout, lid_open_timeout, lid_warning_time = bytes.fromhex(delay)
         except (IndexError, TypeError, ValueError) as err:
             raise DeviceException("Unable to decode the device settings") from err
 

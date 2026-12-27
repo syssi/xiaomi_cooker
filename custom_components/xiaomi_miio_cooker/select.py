@@ -9,11 +9,10 @@ from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoredExtraData, RestoreEntity
-from miio import Cooker
-from miio.cooker import OperationMode
 
 from .const import MODEL_MULTI
 from .coordinator import XiaomiCookerConfigEntry, XiaomiCookerCoordinator
+from .devices.chunmi.cooker.interface import Mode
 from .devices.chunmi.cooker.profile import FIRST_FAVORITE_ID
 from .entity import XiaomiCookerEntity
 from .settings import TASTES
@@ -114,7 +113,7 @@ class XiaomiCookerFavoriteSelect(XiaomiCookerEntity, SelectEntity):
     @property
     def available(self) -> bool:
         """Return if the cooker is idle. It doesn't respond to the command otherwise."""
-        return super().available and self.coordinator.data.mode == OperationMode.Waiting
+        return super().available and self.coordinator.data.status.mode == Mode.WAITING
 
     @property
     def options(self) -> list[str]:
@@ -134,8 +133,6 @@ class XiaomiCookerFavoriteSelect(XiaomiCookerEntity, SelectEntity):
             return
         cooker = self.coordinator.cooker
         profile = cooker.parse_profile(cooker.programs[option])
-        profile.mark_as_favorite()
-        assert isinstance(cooker, Cooker)
-        await self._async_send(cooker.set_menu, profile.to_hex())
+        await self._async_send(cooker.set_favorite, profile)
         # Not debounced to show the result of successive changes immediately
         await self.coordinator.async_refresh()

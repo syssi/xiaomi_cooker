@@ -10,13 +10,17 @@ from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import device_registry as dr
 import homeassistant.helpers.config_validation as cv
 from homeassistant.util import dt as dt_util
-from miio import Cooker, DeviceException
-from miio.cooker import CookerException, OperationMode
+from miio import DeviceException
 import voluptuous as vol
 
 from .const import DOMAIN, MODEL_MULTI
 from .coordinator import XiaomiCookerCoordinator
-from .devices.chunmi.cooker.profile import FIRST_FAVORITE_ID, MINUTES_PER_DAY
+from .devices.chunmi.cooker.interface import Mode
+from .devices.chunmi.cooker.profile import (
+    FIRST_FAVORITE_ID,
+    MINUTES_PER_DAY,
+    CookerException,
+)
 
 ATTR_PROFILE = "profile"
 ATTR_DURATION = "duration"
@@ -162,7 +166,7 @@ async def _async_set_favorite(call: ServiceCall) -> None:
         # The eh1 has no favorite. The others don't respond unless they are idle.
         if (
             coordinator.model == MODEL_MULTI
-            or coordinator.data.mode != OperationMode.Waiting
+            or coordinator.data.status.mode != Mode.WAITING
         ):
             raise ServiceValidationError(
                 translation_domain=DOMAIN,
@@ -177,15 +181,11 @@ async def _async_set_favorite(call: ServiceCall) -> None:
             translation_key="invalid_favorite",
             translation_placeholders={"recipe_id": str(profile.recipe_id)},
         )
-    profile.mark_as_favorite()
 
     results = []
     for coordinator in coordinators:
-        assert isinstance(coordinator.cooker, Cooker)
         results.append(
-            await _async_send(
-                coordinator, coordinator.cooker.set_menu, profile.to_hex()
-            )
+            await _async_send(coordinator, coordinator.cooker.set_favorite, profile)
         )
         await coordinator.async_refresh()
     _raise_on_errors(results)
