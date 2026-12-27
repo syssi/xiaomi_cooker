@@ -9,9 +9,8 @@ from miio.cooker import CookerException
 import pytest
 
 from custom_components.xiaomi_miio_cooker.const import DOMAIN
-from custom_components.xiaomi_miio_cooker.cooker_multi import MODEL_MULTI
 
-from .conftest import IDLE, KEEP_WARM, RUNNING, FakeCooker
+from .conftest import IDLE, KEEP_WARM, MODEL_MULTI, RUNNING, FakeCooker
 from .test_controls import FAVORITE, setup, value
 from .test_services import (  # noqa: F401
     MULTI,

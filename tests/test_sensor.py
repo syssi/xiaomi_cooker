@@ -15,13 +15,13 @@ from custom_components.xiaomi_miio_cooker.const import (
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
 )
-from custom_components.xiaomi_miio_cooker.cooker_multi import MODEL_MULTI
 
 from .conftest import (
     FINISHED,
     HOST,
     IDLE,
     KEEP_WARM,
+    MODEL_MULTI,
     RUNNING,
     TOKEN,
     UNIQUE_ID,

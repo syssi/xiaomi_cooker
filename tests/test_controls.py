@@ -28,10 +28,18 @@ from custom_components.xiaomi_miio_cooker.const import (
     DOMAIN,
     SUPPORTED_MODELS,
 )
-from custom_components.xiaomi_miio_cooker.cooker_multi import MODEL_MULTI
 from custom_components.xiaomi_miio_cooker.programs import PROGRAMS
 
-from .conftest import HOST, IDLE, KEEP_WARM, RUNNING, TOKEN, UNIQUE_ID, FakeCooker
+from .conftest import (
+    HOST,
+    IDLE,
+    KEEP_WARM,
+    MODEL_MULTI,
+    RUNNING,
+    TOKEN,
+    UNIQUE_ID,
+    FakeCooker,
+)
 
 PROGRAM = "select.xiaomi_miio_cooker_program"
 DURATION = "number.xiaomi_miio_cooker_duration"
