@@ -39,6 +39,7 @@ START_DELAY = "number.xiaomi_miio_cooker_start_delay"
 AUTO_KEEP_WARM = "switch.xiaomi_miio_cooker_auto_keep_warm"
 TASTE = "select.xiaomi_miio_cooker_taste"
 FAVORITE = "select.xiaomi_miio_cooker_favorite"
+COOKING = "switch.xiaomi_miio_cooker_cooking"
 START = "button.xiaomi_miio_cooker_start"
 STOP = "button.xiaomi_miio_cooker_stop"
 MODE = "sensor.xiaomi_miio_cooker_mode"
@@ -93,10 +94,12 @@ async def set_number(hass: HomeAssistant, entity_id: str, number: int) -> None:
     )
 
 
-async def switch(hass: HomeAssistant, state: str) -> None:
-    """Turn auto keep warm on or off."""
+async def switch(
+    hass: HomeAssistant, state: str, entity_id: str = AUTO_KEEP_WARM
+) -> None:
+    """Turn a switch on or off."""
     await hass.services.async_call(
-        "switch", f"turn_{state}", {"entity_id": AUTO_KEEP_WARM}, blocking=True
+        "switch", f"turn_{state}", {"entity_id": entity_id}, blocking=True
     )
 
 
@@ -125,6 +128,7 @@ async def test_unique_ids(
         FAVORITE: f"{UNIQUE_ID}_favorite",
         DURATION: f"{UNIQUE_ID}_duration",
         START_DELAY: f"{UNIQUE_ID}_start_delay",
+        COOKING: f"{UNIQUE_ID}_cooking",
         AUTO_KEEP_WARM: f"{UNIQUE_ID}_auto_keep_warm",
         START: f"{UNIQUE_ID}_start",
         STOP: f"{UNIQUE_ID}_stop",
@@ -514,6 +518,69 @@ async def test_refresh(
     assert value(hass, MODE) != mode
     await press(hass, button)
     assert value(hass, MODE) == mode
+
+
+@pytest.mark.parametrize(
+    ("properties", "state"),
+    [
+        (IDLE, STATE_OFF),
+        (["set01", *IDLE[1:]], STATE_OFF),
+        (["precook", *IDLE[1:]], STATE_ON),
+        (RUNNING, STATE_ON),
+        (KEEP_WARM, STATE_ON),
+    ],
+    ids=["waiting", "set01", "precook", "running", "autokeepwarm"],
+)
+async def test_cooking_switch_state(
+    hass: HomeAssistant, cooker: FakeCooker, properties: list[str], state: str
+) -> None:
+    """Test the switch is off only if the cooker is idle."""
+    cooker.properties = properties
+    await setup(hass, cooker)
+    assert value(hass, COOKING) == state
+
+
+@pytest.mark.parametrize(
+    ("status", "state"), [(1, STATE_OFF), (2, STATE_ON), (3, STATE_ON), (4, STATE_ON)]
+)
+async def test_cooking_switch_state_of_multi_cooker(
+    hass: HomeAssistant, cooker: FakeCooker, status: int, state: str
+) -> None:
+    """Test the switch of the eh1 is off only if the cooker is idle."""
+    cooker.multi_properties["status"] = status
+    await setup(hass, cooker, MODEL_MULTI)
+    assert value(hass, COOKING) == state
+
+
+async def test_cooking_switch_starts(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test the switch starts the selected program and is on afterwards."""
+    await setup(hass, cooker)
+    await select(hass, "quick_rice")
+    cooker.properties = RUNNING
+    await switch(hass, "on", COOKING)
+    recipe = bytes.fromhex(PROGRAMS[cooker.model]["quick_rice"])
+    assert sent_profile(cooker)[:4] == recipe[:4]
+    assert value(hass, COOKING) == STATE_ON
+
+
+async def test_cooking_switch_does_not_restart(
+    hass: HomeAssistant, cooker: FakeCooker
+) -> None:
+    """Test a running cooking process isn't restarted."""
+    cooker.properties = RUNNING
+    await setup(hass, cooker)
+    await switch(hass, "on", COOKING)
+    assert not cooker.sent
+
+
+async def test_cooking_switch_stops(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test the switch stops cooking and is off afterwards."""
+    cooker.properties = RUNNING
+    await setup(hass, cooker)
+    cooker.properties = IDLE
+    await switch(hass, "off", COOKING)
+    assert cooker.sent == [("set_func", ["end02"])]
+    assert value(hass, COOKING) == STATE_OFF
 
 
 async def test_impossible_delay(hass: HomeAssistant, cooker: FakeCooker) -> None:

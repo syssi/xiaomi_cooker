@@ -169,6 +169,9 @@
       }
     },
     "switch": {
+      "cooking": {
+        "name": "Cooking"
+      },
       "auto_keep_warm": {
         "name": "Auto keep warm"
       },

@@ -48,6 +48,8 @@ An existing `xiaomi_miio_cooker` configuration is imported automatically. The en
 2. Adjust the **cooking duration**, **start delay**, **auto keep warm** and **taste** if required. A setting is unavailable if it isn't supported by the program.
 3. Press **start**. The settings are sent to the cooker and it starts heating. Changing them afterwards doesn't affect the running cooking process.
 
+The switch **cooking** is an alternative to the buttons. Turning it on starts the selected program unless the cooker is busy already. It's on until the cooker is idle again, that is also during the start delay and while keeping warm. Turning it off stops the cooker.
+
 The **taste** is the hardness of the rice: soft, moderate (default) or rigid. It's supported by the program fine rice only.
 
 The start delay is used once and reset afterwards. All models except the `chunmi.cooker.eh1` are programmed with a time of day: the clock of the cooker must match the time zone of Home Assistant and the meal must be ready within the next 24 hours.
@@ -60,7 +62,7 @@ The **favorite** is the program which is started by the favorite button of the c
 |--------|----------|
 | Select | program, taste, favorite (taste and favorite are not available for `chunmi.cooker.eh1`) |
 | Number | cooking duration, start delay |
-| Switch | auto keep warm |
+| Switch | cooking, auto keep warm |
 | Number (device settings) | display timeout, lid open timeout, lid warning time (not available for `chunmi.cooker.eh1`) |
 | Switch (device settings) | display always on, delayed lid warning (not available for `chunmi.cooker.eh1`) |
 | Button | start, stop |
@@ -69,7 +71,7 @@ The **favorite** is the program which is started by the favorite button of the c
 
 The sensors **program** and **favorite** provide the name of the selected program and of the favorite, `cake` for example. The sensors **program id** and **favorite id** provide the number. Unknown programs are shown as `Recipe 291` for example.
 
-The stop button and the service `stop` select the command which is supported by the model and the firmware version of the cooker.
+The stop button, the switch and the service `stop` select the command which is supported by the model and the firmware version of the cooker.
 
 The device settings are stored at the cooker and independent of the selected program:
 
