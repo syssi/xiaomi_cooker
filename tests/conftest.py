@@ -24,6 +24,9 @@ MODEL_MULTI = "chunmi.cooker.eh1"
 MODEL_INDUCTION = "chunmi.ihcooker.exp1"
 MODEL_IHCOOKER_V1 = "chunmi.ihcooker.v1"
 MODEL_ROBOT = "imibar.cooker.mbihr3"
+MODEL_EH402 = "chunmi.cooker.eh402"
+# Models which report each property separately
+MULTI_MODELS = (MODEL_MULTI, MODEL_EH402)
 
 HOST = "192.168.1.15"
 TOKEN = "0123456789abcdef0123456789abcdef"
@@ -116,7 +119,7 @@ class FakeCooker:
         if command == "get_setting":
             return [self.setting]
         if command == "get_prop":
-            if self.model == MODEL_MULTI:
+            if self.model in MULTI_MODELS:
                 return [self.multi_properties.get(name, 0) for name in parameters]
             return {
                 MODEL_INDUCTION: self.induction_properties,

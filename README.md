@@ -24,6 +24,7 @@ Credits: Thanks to [Rytilahti](https://github.com/rytilahti/python-miio) for all
 | Mi Smart Pressure Cooker  | chunmi.cooker.press1   | YLIH01CM  |
 |                           | chunmi.cooker.press2   | |
 | Mi Smart Multi Cooker     | chunmi.cooker.eh1      | |
+|                           | chunmi.cooker.eh402    | Experimental, not tested yet |
 | Mi Induction Cooker       | chunmi.ihcooker.exp1   | DCL01CM. Experimental, not tested yet. State and stop only |
 |                           | chunmi.ihcooker.v1     | Experimental, not tested yet |
 | Cooking robot             | imibar.cooker.mbihr3   | Experimental, not tested yet |
@@ -62,7 +63,7 @@ The switch **cooking** is an alternative to the buttons. Turning it on starts th
 
 The **taste** is the hardness of the rice: soft, moderate (default) or rigid. It's supported by the program fine rice only.
 
-The start delay is used once and reset afterwards. All models except the `chunmi.cooker.eh1` are programmed with a time of day: the clock of the cooker must match the time zone of Home Assistant and the meal must be ready within the next 24 hours.
+The start delay is used once and reset afterwards. All models except the `chunmi.cooker.eh1` and `chunmi.cooker.eh402` are programmed with a time of day: the clock of the cooker must match the time zone of Home Assistant. The meal must be ready within the next 24 hours unless you use the `chunmi.cooker.eh1`.
 
 The button **synchronize clock** sets the clock of the `chunmi.cooker.normal2` and `chunmi.cooker.normal3` to the time of Home Assistant. It's available only while the cooker is idle. Press it if the display shows the wrong time and after the change to or from daylight saving time.
 
@@ -72,17 +73,17 @@ The **favorite** is the program which is started by the favorite button of the c
 
 | Type   | Entities |
 |--------|----------|
-| Select | program, taste, favorite (taste and favorite are not available for `chunmi.cooker.eh1`) |
+| Select | program, taste, favorite (taste and favorite are not available for `chunmi.cooker.eh1` and `chunmi.cooker.eh402`) |
 | Number | cooking duration, start delay (not available for `chunmi.ihcooker.v1`) |
 | Number (`chunmi.ihcooker.v1` only) | power level, target temperature |
 | Switch | cooking, auto keep warm (not available for `chunmi.ihcooker.v1`) |
 | Switch (`chunmi.ihcooker.v1` only) | Wi-Fi light |
-| Number (device settings) | display timeout, lid open timeout, lid warning time (not available for `chunmi.cooker.eh1`) |
-| Switch (device settings) | display always on, delayed lid warning (not available for `chunmi.cooker.eh1`) |
+| Number (device settings) | display timeout, lid open timeout, lid warning time (not available for `chunmi.cooker.eh1` and `chunmi.cooker.eh402`) |
+| Switch (device settings) | display always on, delayed lid warning (not available for `chunmi.cooker.eh1` and `chunmi.cooker.eh402`) |
 | Button | start, stop |
 | Button (`chunmi.ihcooker.v1` only) | pause, resume |
 | Button (device settings) | synchronize clock (`chunmi.cooker.normal2` and `chunmi.cooker.normal3` only) |
-| Sensor | mode, program, program id, temperature, remaining, duration, favorite (not available for `chunmi.cooker.eh1`), favorite id |
+| Sensor | mode, program, program id, temperature, remaining, duration, favorite (not available for `chunmi.cooker.eh1` and `chunmi.cooker.eh402`), favorite id |
 | Sensor (`chunmi.ihcooker.v1` only) | recipe name, power level, target temperature, error, voltage, electronics temperature |
 | Sensor (available while cooking) | state, rice_id, taste, taste_phase, stage_name, stage_description |
 
@@ -165,7 +166,7 @@ data:
 | `profile`   |       no | Profile data. The first two bytes are the id of the recipe: `0100` or higher. |
 | `device_id` |      yes | Cooker(s) to change. Required if there is more than one cooker.             |
 
-The cooker must be idle. The service isn't available for the `chunmi.cooker.eh1`.
+The cooker must be idle. The service isn't available for the `chunmi.cooker.eh1` and `chunmi.cooker.eh402`.
 
 ## Debugging
 

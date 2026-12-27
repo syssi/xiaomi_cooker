@@ -20,6 +20,7 @@ from .conftest import (
     FINISHED,
     IDLE,
     KEEP_WARM,
+    MODEL_EH402,
     MODEL_MULTI,
     MODEL_NORMAL2,
     RUNNING,
@@ -133,6 +134,18 @@ async def test_states_of_multi_cooker(
     assert get_states(hass) == snapshot
 
 
+@pytest.mark.parametrize("status", [1, 2, 3, 4, 6, 8, 10])
+async def test_states_of_eh402(
+    hass: HomeAssistant, cooker: FakeCooker, snapshot: SnapshotAssertion, status: int
+) -> None:
+    """Test the states of the chunmi.cooker.eh402."""
+    cooker.multi_properties.update(status=status, phase=status, t_pre=17)
+    cooker.multi_properties["favs"] = "00000123"
+    cooker.history = "262d2eaa"
+    await setup(hass, cooker, MODEL_EH402)
+    assert get_states(hass) == snapshot
+
+
 @pytest.mark.parametrize("model", MODELS_WITH_PROGRAMS)
 async def test_programs(
     hass: HomeAssistant, cooker: FakeCooker, snapshot: SnapshotAssertion, model: str
@@ -149,7 +162,11 @@ async def test_programs(
         if value(hass, DURATION) != STATE_UNAVAILABLE:
             duration = hass.states.get(DURATION)
             assert duration is not None
-            await set_number(hass, DURATION, duration.attributes["max"])
+            maximum = duration.attributes["max"]
+            if (model, program) == (MODEL_EH402, "keep_warm"):
+                # There must be time left for the start delay
+                maximum = 600
+            await set_number(hass, DURATION, maximum)
         if (
             hass.states.get(START_DELAY)
             and value(hass, START_DELAY) != STATE_UNAVAILABLE
