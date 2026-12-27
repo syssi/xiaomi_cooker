@@ -40,7 +40,7 @@ What a user can do:
 | Start and stop a program | ✔ | |
 | Duration, start delay, taste, auto keep warm | ✔ | If supported by the program |
 | Show and change the favorite | ✔ | |
-| Display timeout, display always on, lid timeout, lid warning time | ✔ | |
+| Display timeout, display always on, delayed lid warning, lid timeout, lid warning time | ✔ | |
 | Programs warm up rice and stewed soup | ✘ | It isn't known whether the profiles of the other models are suitable |
 | Show the error number | ✘ | Reported by `get_prop`, see [stage](#stage) |
 | Turn the lid warning on or off | ✘ | The current value is retained, see [set_interaction](#set_interaction-) |
@@ -66,7 +66,7 @@ There are always 12 values in this order. Names of single properties aren't supp
 | 3 | `stage` | `01000064ff` | Cooking stage, see below | ◐ |
 | 4 | `temp` | `29` | Temperature or start time, see below | ◐ |
 | 5 | `t_func` | `58` | Remaining minutes. Elapsed minutes while keeping warm | ✔ sensor remaining |
-| 6 | `t_precook` | `-1` | Related to the delayed start, `-1` if there is none. The exact meaning is unknown | ✘ |
+| 6 | `t_precook` | `1009` | Probably the time at which the meal is ready in minutes since midnight (`1009`: 16:49), `-1` or `0` if there is none | ✘ |
 | 7 | `t_cook` | `60` | Cooking duration in minutes | ✔ sensor duration |
 | 8 | `setting` | `060d` | Flags of the device settings, see below | ◐ |
 | 9 | `delay` | `050415` | Times of the device settings, see below | ✔ |
@@ -110,7 +110,7 @@ The stages 0 to 7, 10, 11 and 16 (keep warm) were observed one after another at 
 |---|---|---|
 | `29` | Current temperature if the cooker is idle | ✔ |
 | `0c1a0c20` | Month, day, hour and minute of the start (26 December, 12:32) while cooking | ✘ |
-| `0c1b12370c1b` | Same, followed by two bytes, while keeping warm and afterwards | ✘ |
+| `0c1b12370c1b` | Same, followed by another month and day, while keeping warm and afterwards | ✘ |
 
 The temperature is taken from `get_temp_history` or `custom` if this property contains a time.
 
@@ -325,4 +325,4 @@ sensors, missing pot, too high or too low voltage, meal is ready. The end of coo
 2. Replace the examples of this document by the ones of the device.
 3. Find suitable profiles for warm up rice and stewed soup.
 4. Optional: sensor for the error number, switch for the lid warning, sensor for the start time.
-5. Optional: find out the meaning of `get_cook_data`, `t_precook` and the remaining bytes of `custom` and `setting`.
+5. Optional: find out the meaning of `get_cook_data` and the remaining bytes of `custom` and `setting`.
