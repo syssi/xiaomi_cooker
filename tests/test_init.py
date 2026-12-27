@@ -25,7 +25,12 @@ from custom_components.xiaomi_miio_cooker import (
     IMPORT_RETRY_INTERVAL,
     ISSUE_IMPORT_FAILED,
 )
-from custom_components.xiaomi_miio_cooker.const import CONF_MODEL, DOMAIN
+from custom_components.xiaomi_miio_cooker.const import (
+    CONF_FIRMWARE_VERSION,
+    CONF_MCU_FIRMWARE_VERSION,
+    CONF_MODEL,
+    DOMAIN,
+)
 
 from .conftest import HOST, TOKEN, UNIQUE_ID, FakeCooker
 
@@ -49,11 +54,81 @@ async def test_setup_and_unload(
     assert device is not None
     assert device.connections == {(dr.CONNECTION_NETWORK_MAC, UNIQUE_ID)}
     assert device.model == "chunmi.cooker.normal2"
-    assert device.sw_version == "1.2.8"
+    assert device.sw_version == "1.2.8 (MCU 0026)"
 
     assert await hass.config_entries.async_unload(config_entry.entry_id)
     await hass.async_block_till_done()
     assert config_entry.state is ConfigEntryState.NOT_LOADED
+
+
+async def test_firmware_versions(
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    config_entry: MockConfigEntry,
+    device_registry: dr.DeviceRegistry,
+) -> None:
+    """Test the firmware versions are persisted and updated on reload."""
+
+    def assert_versions(firmware: str, mcu: str) -> None:
+        assert config_entry.data == {
+            **data,
+            CONF_FIRMWARE_VERSION: firmware,
+            CONF_MCU_FIRMWARE_VERSION: mcu,
+        }
+        device = device_registry.async_get_device(identifiers={(DOMAIN, UNIQUE_ID)})
+        assert device is not None
+        assert device.sw_version == f"{firmware} (MCU {mcu})"
+
+    data = dict(config_entry.data)
+    assert await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+    assert_versions("1.2.8", "0026")
+
+    cooker.firmware_version = "1.3.9"
+    cooker.mcu_firmware_version = "0027"
+    assert await hass.config_entries.async_reload(config_entry.entry_id)
+    await hass.async_block_till_done()
+    assert_versions("1.3.9", "0027")
+
+    # The last known version is kept
+    cooker.mcu_firmware_version = None
+    assert await hass.config_entries.async_reload(config_entry.entry_id)
+    await hass.async_block_till_done()
+    assert_versions("1.3.9", "0027")
+
+
+async def test_firmware_versions_kept_if_unreachable(
+    hass: HomeAssistant, cooker: FakeCooker, config_entry: MockConfigEntry
+) -> None:
+    """Test the persisted versions aren't overwritten if the cooker is unreachable."""
+    assert await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+    data = dict(config_entry.data)
+    assert data[CONF_FIRMWARE_VERSION] == "1.2.8"
+    assert data[CONF_MCU_FIRMWARE_VERSION] == "0026"
+
+    cooker.disconnect()
+    assert not await hass.config_entries.async_reload(config_entry.entry_id)
+    await hass.async_block_till_done()
+    assert config_entry.state is ConfigEntryState.SETUP_RETRY
+    assert config_entry.data == data
+
+
+async def test_mcu_firmware_version_unknown(
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    config_entry: MockConfigEntry,
+    device_registry: dr.DeviceRegistry,
+) -> None:
+    """Test a cooker which never reported the version of the microcontroller."""
+    cooker.mcu_firmware_version = None
+    assert await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert CONF_MCU_FIRMWARE_VERSION not in config_entry.data
+    device = device_registry.async_get_device(identifiers={(DOMAIN, UNIQUE_ID)})
+    assert device is not None
+    assert device.sw_version == "1.2.8"
 
 
 async def test_setup_retry(

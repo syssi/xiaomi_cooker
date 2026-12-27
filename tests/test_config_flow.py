@@ -11,6 +11,8 @@ import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.xiaomi_miio_cooker.const import (
+    CONF_FIRMWARE_VERSION,
+    CONF_MCU_FIRMWARE_VERSION,
     CONF_MODEL,
     DEFAULT_NAME,
     DOMAIN,
@@ -220,7 +222,12 @@ async def test_reconfigure(
 
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "reconfigure_successful"
-    assert config_entry.data == {**new_data, CONF_MODEL: MODEL_NORMAL2}
+    assert config_entry.data == {
+        **new_data,
+        CONF_MODEL: MODEL_NORMAL2,
+        CONF_FIRMWARE_VERSION: "1.2.8",
+        CONF_MCU_FIRMWARE_VERSION: "0026",
+    }
 
 
 @pytest.mark.parametrize(("state", "error"), ERRORS)

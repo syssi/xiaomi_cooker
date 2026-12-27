@@ -51,6 +51,8 @@ class FakeCooker:
         """Initialize an idle cooker."""
         self.model: str = MODEL_NORMAL2
         self.mac: str | None = MAC
+        self.firmware_version: str | None = "1.2.8"
+        self.mcu_firmware_version: str | None = "0026"
         self.properties: list[str] = IDLE
         self.multi_properties: dict[str, Any] = {
             "status": 1, "phase": 0, "menu": "0" * 39 + "1", "t_cook": 60,
@@ -70,7 +72,8 @@ class FakeCooker:
             return {
                 "model": self.model,
                 "mac": self.mac,
-                "fw_ver": "1.2.8",
+                "fw_ver": self.firmware_version,
+                "mcu_fw_ver": self.mcu_firmware_version,
                 "hw_ver": "ESP8266",
             }
         if command == "get_temp_history":

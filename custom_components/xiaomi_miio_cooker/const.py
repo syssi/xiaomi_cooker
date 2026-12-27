@@ -21,6 +21,8 @@ MIN_SCAN_INTERVAL = 1
 MAX_SCAN_INTERVAL = 24 * 60 * 60
 
 CONF_MODEL = "model"
+CONF_FIRMWARE_VERSION = "firmware_version"
+CONF_MCU_FIRMWARE_VERSION = "mcu_firmware_version"
 
 MODEL_PRESSURE1 = "chunmi.cooker.press1"
 MODEL_PRESSURE2 = "chunmi.cooker.press2"

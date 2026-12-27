@@ -29,6 +29,10 @@ class XiaomiCookerEntity(CoordinatorEntity[XiaomiCookerCoordinator]):
         mac = entry.unique_id
         assert mac is not None
 
+        sw_version = coordinator.firmware_version
+        if coordinator.mcu_firmware_version:
+            sw_version = f"{sw_version} (MCU {coordinator.mcu_firmware_version})"
+
         self.entity_description = description
         self._attr_translation_key = description.key
         self._attr_unique_id = f"{mac}_{description.key}"
@@ -40,7 +44,7 @@ class XiaomiCookerEntity(CoordinatorEntity[XiaomiCookerCoordinator]):
             name=entry.title,
             manufacturer=MANUFACTURER,
             model=coordinator.model,
-            sw_version=coordinator.device_info.firmware_version,
+            sw_version=sw_version,
             hw_version=coordinator.device_info.hardware_version,
         )
 
