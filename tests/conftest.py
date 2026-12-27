@@ -22,6 +22,7 @@ from custom_components.xiaomi_miio_cooker.const import (
 MODEL_NORMAL2 = "chunmi.cooker.normal2"
 MODEL_MULTI = "chunmi.cooker.eh1"
 MODEL_INDUCTION = "chunmi.ihcooker.exp1"
+MODEL_IHCOOKER_V1 = "chunmi.ihcooker.v1"
 MODEL_ROBOT = "imibar.cooker.mbihr3"
 
 HOST = "192.168.1.15"
@@ -59,6 +60,12 @@ ROBOT_IDLE = [
     "1", "0", "0", "0", "0", "?", "0", "0", "0", "0", "0",
     "0", "0", "6", "1", "3", "0", "0", "1", "1", "0",
 ]  # fmt: skip
+# Response of a chunmi.ihcooker.v1
+IHCOOKER_V1_IDLE = [
+    "waiting", "02537465616d2f626f696c000000000002", "0013000000", "0100010000000000",
+    "001b0a04", "00000001000000020000000300000004000000050000a4e000000dcc00000000",
+    "00", "0000e60a0017130f00",
+]  # fmt: skip
 
 
 class FakeCooker:
@@ -79,6 +86,7 @@ class FakeCooker:
         self.induction_properties: list[str] = INDUCTION_SHUTDOWN
         self.robot_properties: list[Any] = [*ROBOT_IDLE]
         self.stop_response: list[Any] = ["0", "0"]
+        self.ihcooker_properties: list[str] = IHCOOKER_V1_IDLE
         self.history = "0"
         self.setting = "0000"
         self.error: Exception | None = None
@@ -112,6 +120,7 @@ class FakeCooker:
                 return [self.multi_properties.get(name, 0) for name in parameters]
             return {
                 MODEL_INDUCTION: self.induction_properties,
+                MODEL_IHCOOKER_V1: self.ihcooker_properties,
                 MODEL_ROBOT: self.robot_properties,
             }.get(self.model, self.properties)
 
