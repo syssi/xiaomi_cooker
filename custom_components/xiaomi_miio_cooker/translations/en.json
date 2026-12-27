@@ -49,6 +49,9 @@
       },
       "stop": {
         "name": "Stop"
+      },
+      "synchronize_clock": {
+        "name": "Synchronize clock"
       }
     },
     "number": {
