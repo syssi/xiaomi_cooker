@@ -7,6 +7,14 @@ from .cooking_profile import CookerProfile, CookingProfile, MultiCookerProfile
 from .programs import PROGRAMS
 
 
+def get_program_names(model: str) -> dict[int, str]:
+    """Return the names of the programs by recipe id. Not supported by the eh1."""
+    return {
+        CookerProfile(profile).recipe_id: program
+        for program, profile in PROGRAMS[model].items()
+    }
+
+
 class CookingSettings:
     """Settings which are sent to the cooker as soon as cooking is started."""
 

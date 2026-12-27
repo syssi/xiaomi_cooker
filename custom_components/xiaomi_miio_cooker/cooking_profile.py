@@ -164,11 +164,6 @@ class CookerProfile(CookingProfile):
         """Return True if the food can be kept warm after cooking."""
         return bool(self._data[2] & 0x20)
 
-    @property
-    def is_favorite_supported(self) -> bool:
-        """Return True if the recipe can be assigned to the favorite button."""
-        return self.recipe_id >= FIRST_FAVORITE_ID
-
     def mark_as_favorite(self) -> None:
         """Mark the recipe as favorite."""
         self._data[2] |= 0x80

@@ -27,6 +27,7 @@ from .conftest import (
     UNIQUE_ID,
     FakeCooker,
 )
+from .test_controls import setup
 
 PREFIX = "sensor.xiaomi_miio_cooker_"
 # The entity ids of the YAML setup must never change
@@ -203,3 +204,43 @@ async def test_multi_cooker(
     assert get_state(hass, "temperature") == "47"
     assert get_state(hass, "taste") == "3"
     assert get_state(hass, "rice_id") == "7"
+
+
+@pytest.mark.parametrize(
+    ("model", "menu", "state", "program"),
+    [
+        ("chunmi.cooker.normal2", "0001", "1", "fine_rice"),
+        ("chunmi.cooker.normal2", "0004", "4", "keep_warm"),
+        ("chunmi.cooker.normal2", "0100", "256", "cake"),
+        ("chunmi.cooker.normal2", "0103", "259", "cooking"),
+        ("chunmi.cooker.normal2", "0123", "291", 291),
+        ("chunmi.cooker.press1", "0003", "3", "congee"),
+        # Not provided for this model
+        ("chunmi.cooker.press1", "0100", "256", 256),
+    ],
+)
+async def test_program_of_menu(
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    model: str,
+    menu: str,
+    state: str,
+    program: str | int,
+) -> None:
+    """Test the name of the program or the recipe id is provided as attribute."""
+    cooker.properties = [IDLE[0], menu, *IDLE[2:]]
+    await setup(hass, cooker, model)
+    sensor = hass.states.get(f"{PREFIX}menu")
+    assert sensor is not None
+    assert sensor.state == state
+    assert sensor.attributes["program"] == program
+
+
+async def test_no_program_of_multi_cooker(
+    hass: HomeAssistant, cooker: FakeCooker
+) -> None:
+    """Test the eh1 provides the name as state only."""
+    await setup(hass, cooker, MODEL_MULTI)
+    sensor = hass.states.get(f"{PREFIX}menu")
+    assert sensor is not None
+    assert "program" not in sensor.attributes

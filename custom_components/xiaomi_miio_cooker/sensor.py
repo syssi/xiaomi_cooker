@@ -16,8 +16,10 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from miio.cooker import CookerCustomizations
 
+from .cooker_multi import MODEL_MULTI
 from .coordinator import CookerData, XiaomiCookerConfigEntry
 from .entity import XiaomiCookerEntity
+from .settings import get_program_names
 
 PARALLEL_UPDATES = 0
 
@@ -137,3 +139,13 @@ class XiaomiCookerSensor(XiaomiCookerEntity, SensorEntity):
         source = data.status.stage if self.entity_description.is_stage else data.status
         value = getattr(source, self.entity_description.attribute, None)
         return value.name if isinstance(value, Enum) else value
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        """Return the program of the menu or the recipe id if it's unknown."""
+        model = self.coordinator.model
+        # The eh1 reports a name instead of the recipe id
+        if self.entity_description.key != "menu" or model == MODEL_MULTI:
+            return None
+        recipe_id = self.native_value
+        return {"program": get_program_names(model).get(recipe_id, recipe_id)}

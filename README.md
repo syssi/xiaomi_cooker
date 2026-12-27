@@ -63,6 +63,8 @@ The **favorite** is the program which is started by the favorite button of the c
 | Sensor | mode, menu, temperature, remaining, duration, favorite |
 | Sensor (available while cooking) | state, rice_id, taste, taste_phase, stage_name, stage_description |
 
+The attribute `program` of the menu sensor provides the name of the program, `cake` instead of 256 for example. It contains the number if the recipe is unknown. The `chunmi.cooker.eh1` provides the name as state of the sensor.
+
 The stop button and the service `stop` select the command which is supported by the model and the firmware version of the cooker.
 
 The device settings are stored at the cooker and independent of the selected program:
