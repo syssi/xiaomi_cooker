@@ -47,7 +47,12 @@ def test_programs(model: str) -> None:
     cooker = COOKERS[model]("127.0.0.1", "0" * 32)
     for profile in cooker.programs.values():
         assert cooker.parse_profile(profile).to_hex() == profile
-    assert set(cooker.program_names.values()) == set(cooker.programs)
+    if cooker.programs:
+        assert set(cooker.program_names.values()) == set(cooker.programs)
+    else:
+        # The names are used to show the program which was started at the cooker
+        names = cooker.program_names.values()
+        assert len(set(names)) == len(names)
 
 
 def test_no_model_names() -> None:
@@ -56,6 +61,7 @@ def test_no_model_names() -> None:
         assert "chunmi.cooker." not in path.read_text().replace(
             ".devices.chunmi.cooker.", ""
         ), path
+        assert "imibar." not in path.read_text(), path
 
 
 def test_independent_models() -> None:

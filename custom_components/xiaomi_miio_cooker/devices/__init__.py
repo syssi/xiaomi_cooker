@@ -14,6 +14,7 @@ from .chunmi.cooker.normal5 import Normal5
 from .chunmi.cooker.press1 import Press1
 from .chunmi.cooker.press2 import Press2
 from .chunmi.ihcooker.exp1 import Exp1
+from .imibar.cooker.mbihr3 import Mbihr3
 
 _COOKERS: tuple[type[Cooker], ...] = (
     Press1,
@@ -25,6 +26,7 @@ _COOKERS: tuple[type[Cooker], ...] = (
     Normal5,
     Najpn1,
     Exp1,
+    Mbihr3,
     Eh1,
 )
 COOKERS: dict[str, type[Cooker]] = {

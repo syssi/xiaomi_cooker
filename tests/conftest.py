@@ -22,8 +22,7 @@ from custom_components.xiaomi_miio_cooker.const import (
 MODEL_NORMAL2 = "chunmi.cooker.normal2"
 MODEL_MULTI = "chunmi.cooker.eh1"
 MODEL_INDUCTION = "chunmi.ihcooker.exp1"
-# Models which don't use the protocol and the programs of the other rice cookers
-MODELS_OF_OTHER_PROTOCOLS = (MODEL_MULTI, MODEL_INDUCTION)
+MODEL_ROBOT = "imibar.cooker.mbihr3"
 
 HOST = "192.168.1.15"
 TOKEN = "0123456789abcdef0123456789abcdef"
@@ -55,6 +54,12 @@ INDUCTION_SHUTDOWN = [
     "0000f00a0019131300",
 ]  # fmt: skip
 
+# Properties of an idle imibar.cooker.mbihr3 which weren't recorded at a device
+ROBOT_IDLE = [
+    "1", "0", "0", "0", "0", "?", "0", "0", "0", "0", "0",
+    "0", "0", "6", "1", "3", "0", "0", "1", "1", "0",
+]  # fmt: skip
+
 
 class FakeCooker:
     """Answer the commands sent to the cooker."""
@@ -72,6 +77,8 @@ class FakeCooker:
             "favs": "0", "akw": 1,
         }  # fmt: skip
         self.induction_properties: list[str] = INDUCTION_SHUTDOWN
+        self.robot_properties: list[Any] = [*ROBOT_IDLE]
+        self.stop_response: list[Any] = ["0", "0"]
         self.history = "0"
         self.setting = "0000"
         self.error: Exception | None = None
@@ -103,11 +110,13 @@ class FakeCooker:
         if command == "get_prop":
             if self.model == MODEL_MULTI:
                 return [self.multi_properties.get(name, 0) for name in parameters]
-            is_induction = self.model == MODEL_INDUCTION
-            return self.induction_properties if is_induction else self.properties
+            return {
+                MODEL_INDUCTION: self.induction_properties,
+                MODEL_ROBOT: self.robot_properties,
+            }.get(self.model, self.properties)
 
         self.sent.append((command, parameters))
-        return ["ok"]
+        return self.stop_response if command == "Set_Off" else ["ok"]
 
     def disconnect(self) -> None:
         """Simulate an unplugged cooker."""
