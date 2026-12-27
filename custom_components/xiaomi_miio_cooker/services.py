@@ -13,9 +13,9 @@ from homeassistant.util import dt as dt_util
 from miio import DeviceException
 import voluptuous as vol
 
-from .const import DOMAIN, MODEL_MULTI
+from .const import DOMAIN
 from .coordinator import XiaomiCookerCoordinator
-from .devices.chunmi.cooker.interface import Mode
+from .devices.chunmi.cooker.interface import Feature, Mode
 from .devices.chunmi.cooker.profile import (
     FIRST_FAVORITE_ID,
     MINUTES_PER_DAY,
@@ -140,7 +140,7 @@ async def _async_start(call: ServiceCall) -> None:
     profiles = [_build_profile(coordinator, call) for coordinator in coordinators]
     _raise_on_errors(
         [
-            await _async_send(coordinator, coordinator.start_cooking, profile)
+            await _async_send(coordinator, coordinator.cooker.start, profile)
             for coordinator, profile in zip(coordinators, profiles, strict=True)
         ]
     )
@@ -152,7 +152,7 @@ async def _async_stop(call: ServiceCall) -> None:
     _raise_on_errors(
         await asyncio.gather(
             *(
-                _async_send(coordinator, coordinator.stop_cooking)
+                _async_send(coordinator, coordinator.cooker.stop)
                 for coordinator in _get_coordinators(call)
             )
         )
@@ -163,9 +163,9 @@ async def _async_set_favorite(call: ServiceCall) -> None:
     """Assign a recipe to the favorite button. Cooking isn't started."""
     coordinators = _get_selected_coordinators(call)
     for coordinator in coordinators:
-        # The eh1 has no favorite. The others don't respond unless they are idle.
+        # A cooker doesn't respond to the command unless it's idle
         if (
-            coordinator.model == MODEL_MULTI
+            Feature.FAVORITE not in coordinator.cooker.features
             or coordinator.data.status.mode != Mode.WAITING
         ):
             raise ServiceValidationError(

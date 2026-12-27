@@ -8,9 +8,10 @@ from homeassistant.components.button import (
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.util import dt as dt_util
 
-from .coordinator import CLOCK_MODELS, XiaomiCookerConfigEntry
-from .devices.chunmi.cooker.interface import Mode
+from .coordinator import XiaomiCookerConfigEntry
+from .devices.chunmi.cooker.interface import Feature, Mode
 from .entity import XiaomiCookerEntity
 
 PARALLEL_UPDATES = 1
@@ -35,7 +36,7 @@ async def async_setup_entry(
         XiaomiCookerStartButton(coordinator, START),
         XiaomiCookerStopButton(coordinator, STOP),
     ]
-    if coordinator.model in CLOCK_MODELS:
+    if Feature.CLOCK in coordinator.cooker.features:
         entities.append(
             XiaomiCookerSynchronizeClockButton(coordinator, SYNCHRONIZE_CLOCK)
         )
@@ -74,4 +75,4 @@ class XiaomiCookerSynchronizeClockButton(XiaomiCookerEntity, ButtonEntity):
 
     async def async_press(self) -> None:
         """Set the clock."""
-        await self._async_send(self.coordinator.synchronize_clock)
+        await self._async_send(self.coordinator.cooker.set_clock, dt_util.now())

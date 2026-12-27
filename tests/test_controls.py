@@ -390,7 +390,7 @@ async def test_stop_after_start(
     sleep.side_effect = lambda _: cooker.sent.append(("sleep", None))
 
     with patch(
-        "custom_components.xiaomi_miio_cooker.coordinator.time.monotonic",
+        "custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.interface.time.monotonic",
         side_effect=[100, 100 + elapsed],
     ):
         await press(hass, START)

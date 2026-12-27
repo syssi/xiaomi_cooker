@@ -11,8 +11,8 @@ from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import MODEL_MULTI
 from .coordinator import XiaomiCookerConfigEntry
+from .devices.chunmi.cooker.interface import Feature
 from .entity import XiaomiCookerDeviceSettingEntity, XiaomiCookerEntity
 
 PARALLEL_UPDATES = 0
@@ -44,7 +44,7 @@ async def async_setup_entry(
         XiaomiCookerCookingSwitch(coordinator, COOKING),
         XiaomiCookerAutoKeepWarmSwitch(coordinator, AUTO_KEEP_WARM),
     ]
-    if coordinator.model != MODEL_MULTI:
+    if Feature.DEVICE_SETTINGS in coordinator.cooker.features:
         entities.extend(
             XiaomiCookerDeviceSettingSwitch(coordinator, description)
             for description in DEVICE_SETTINGS

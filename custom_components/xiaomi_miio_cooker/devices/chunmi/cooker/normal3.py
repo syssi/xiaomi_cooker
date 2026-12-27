@@ -1,12 +1,17 @@
 """Support for the chunmi.cooker.normal3."""
 
+from datetime import datetime
+
 from .classic import ClassicCooker
+from .interface import Feature
 
 
 class Normal3(ClassicCooker):
     """The chunmi.cooker.normal3."""
 
     _supported_models = ["chunmi.cooker.normal3"]
+    features = ClassicCooker.features | {Feature.CLOCK}
+    min_mcu_firmware_of_current_stop_command = 9
     programs = {
         "fine_rice": "0001e101000000000000800200500069030103690000085a020000af006b0401036c0000095a04000119006e0701046f00000a5a0401ffff00700801047100000c5a0401052d0a0f3c0a1e91ff820e01ff05ff78826eff10ff786e02690f0fff826eff691000ff826eff69100069ff55ff000000000000ac60",
         "quick_rice": "0002e1002800000000008002008c0069030103690000075a020000f5006b0401036c0000075a02000164006e0700046f0000075a0401ffff0070080004710000075a040100280a063c0d1e91ff820e01ff05ff78826eff10ff786e02690f0cff826eff69100082826eff69100069ff55ff0000000000004edd",
@@ -19,3 +24,11 @@ class Normal3(ClassicCooker):
         "tasty_rice": "0104e1010a0000000000800200730069030102780000085a020000af006b040102780000085a04000119006e0701027d0000065a0400ffff00700801037d0000065a0400052d0a0f3c0a1e91ff820e01ff05ff78826eff10ff786e02690f1eff826eff691400ff826eff69100069ff55ff0000000000009bb7",
         "stewed_soup": "064fe2010004000100008000018255280601002800000000000001b855280601002800000000000001e0562806000028000000000000ffff57280600002800000000000000280a0082001e914e730e01001e82ff736e0610ff756e02690a1e75826e0469100f75826e0469100069005a00000000000000d42d",
     }
+
+    def set_clock(self, now: datetime) -> None:
+        """Set the clock of the cooker."""
+        # The first byte is another setting which must be retained
+        setting = self.send("get_setting")[0]
+        # The cooker expects the values at fixed positions. Three parameters don't work
+        # because python-miio separates them by an additional space.
+        self.send("set_setting", [f"{setting[:2]},,,01,,,{now:%y%m%d%H%M}"])

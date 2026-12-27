@@ -14,8 +14,8 @@ from homeassistant.const import UnitOfTemperature, UnitOfTime
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import MODEL_MULTI
 from .coordinator import XiaomiCookerConfigEntry
+from .devices.chunmi.cooker.interface import Feature
 from .entity import XiaomiCookerEntity
 
 PARALLEL_UPDATES = 0
@@ -99,8 +99,9 @@ async def async_setup_entry(
     async_add_entities(
         XiaomiCookerSensor(entry.runtime_data, description)
         for description in SENSORS
-        # The format of the favorite of the eh1 is unknown
-        if description.key != "favorite" or entry.runtime_data.model != MODEL_MULTI
+        # The recipe can't be identified otherwise
+        if description.key != "favorite"
+        or Feature.FAVORITE in entry.runtime_data.cooker.features
     )
 
 
