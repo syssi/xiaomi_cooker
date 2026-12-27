@@ -37,6 +37,7 @@ from .conftest import (
     HOST,
     IDLE,
     KEEP_WARM,
+    MODEL_K1PRO1,
     MODEL_MULTI,
     MODEL_NORMALCD1,
     RUNNING,
@@ -123,7 +124,8 @@ def sent_profile(cooker: FakeCooker) -> bytes:
     """Return the only profile sent to the cooker."""
     ((command, (profile,)),) = cooker.sent
     assert command == "set_start"
-    data = bytes.fromhex(profile)
+    # Some models expect the name of the recipe in front of the profile
+    data = bytes.fromhex(profile.split(",,,")[-1])
     assert crc_hqx(data, 0) == 0
     return data
 
@@ -246,7 +248,7 @@ async def test_restore_taste(
     assert value(hass, TASTE) == expected
 
 
-@pytest.mark.parametrize("model", [*CLASSIC_MODELS, MODEL_NORMALCD1])
+@pytest.mark.parametrize("model", [*CLASSIC_MODELS, MODEL_NORMALCD1, MODEL_K1PRO1])
 async def test_adjustable_duration(
     hass: HomeAssistant, cooker: FakeCooker, model: str
 ) -> None:
@@ -254,7 +256,7 @@ async def test_adjustable_duration(
     await setup(hass, cooker, model)
     for program, limits in {
         "congee": (40, 240),
-        "cake": (50, 60),
+        "cake": (40 if model == MODEL_K1PRO1 else 50, 60),
         "yogurt": (360, 720),
         "stewed_soup": (60, 240),
     }.items():
@@ -266,7 +268,7 @@ async def test_adjustable_duration(
         assert (state.attributes["min"], state.attributes["max"]) == limits, program
 
 
-@pytest.mark.parametrize("model", [*CLASSIC_MODELS, MODEL_NORMALCD1])
+@pytest.mark.parametrize("model", [*CLASSIC_MODELS, MODEL_NORMALCD1, MODEL_K1PRO1])
 async def test_steaming(hass: HomeAssistant, cooker: FakeCooker, model: str) -> None:
     """Test the start can be delayed and the heating curve isn't shifted."""
     await setup(hass, cooker, model)
@@ -721,7 +723,7 @@ async def test_restore_settings(
     sent_profile(cooker)
 
 
-# Provided for all models except the eh1
+# Provided for the normal and press models only
 FAVORITES = [
     "cake",
     "yogurt",
