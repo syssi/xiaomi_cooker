@@ -1,19 +1,17 @@
 """Data update coordinator of the Xiaomi Miio Cooker integration."""
 
 import asyncio
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field
 from datetime import timedelta
 import logging
 import time
-from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_SCAN_INTERVAL, CONF_TOKEN
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
-from miio import Cooker, DeviceException
-from miio.cooker import CookerStatus, OperationMode, TemperatureHistory
+from miio import DeviceException
 from miio.device import DeviceInfo
 
 from .const import (
@@ -26,29 +24,12 @@ from .const import (
     MODEL_NORMAL3,
     MODEL_PRESSURE1,
 )
-from .device_settings import DeviceSettings
 from .devices import COOKERS
-from .devices.chunmi.cooker.eh1 import MultiCookerStatus, OperationModeMultiCooker
+from .devices.chunmi.cooker.classic import ClassicCooker
+from .devices.chunmi.cooker.interface import CookerStatus
 from .settings import CookingSettings
 
 _LOGGER = logging.getLogger(__name__)
-
-# The temperature history is available in these modes only
-COOKING_MODES = [
-    OperationMode.Running,
-    OperationMode.AutoKeepWarm,
-    OperationModeMultiCooker.Running,
-    OperationModeMultiCooker.AutoKeepWarm,
-]
-
-# The cooker isn't cooking while it's adjusted at the device (set01, set02 and set03)
-IDLE_MODES = [
-    OperationMode.Waiting,
-    OperationModeMultiCooker.Waiting,
-    "set01",
-    "set02",
-    "set03",
-]
 
 # A cooker which was started less than two seconds ago confirms the stop command but
 # continues cooking
@@ -73,35 +54,9 @@ type XiaomiCookerConfigEntry = ConfigEntry[XiaomiCookerCoordinator]
 class CookerData:
     """Data of a single update."""
 
-    status: CookerStatus | MultiCookerStatus
-    temperature_history: TemperatureHistory | None = None
-
-    @property
-    def mode(self) -> OperationMode | OperationModeMultiCooker | str:
-        """Return the operation mode or the raw value if python-miio doesn't know it.
-
-        The cooker reports set01, set02 or set03 while it's adjusted at the device.
-        """
-        if isinstance(self.status, MultiCookerStatus):
-            return self.status.mode
-        try:
-            return self.status.mode
-        except ValueError:
-            return str(self.status.data["func"])
-
-    @property
-    def program_id(self) -> int:
-        """Return the recipe id. It's the end of the menu property of all models."""
-        return int(self.status.data["menu"][-4:], 16)
-
-    @property
-    def device_settings(self) -> DeviceSettings | None:
-        """Return the settings stored at the cooker. Not supported by the eh1."""
-        assert isinstance(self.status, CookerStatus)
-        try:
-            return DeviceSettings.from_status(self.status)
-        except DeviceException:
-            return None
+    status: CookerStatus
+    # Empty unless the cooker records the temperature
+    temperature_history: list[int] = field(default_factory=list)
 
 
 class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
@@ -190,21 +145,13 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
             elapsed = time.monotonic() - self._last_start
             if elapsed < MIN_SECONDS_BETWEEN_START_AND_STOP:
                 time.sleep(MIN_SECONDS_BETWEEN_START_AND_STOP - elapsed)
-        if isinstance(self.cooker, Cooker) and self._is_former_stop_command_required:
+        if (
+            isinstance(self.cooker, ClassicCooker)
+            and self._is_former_stop_command_required
+        ):
             self.cooker.stop_outdated_firmware()
         else:
             self.cooker.stop()
-
-    def change_device_setting(self, key: str, value: bool | int) -> None:
-        """Change a setting of the cooker. Must be executed in the executor.
-
-        The cooker accepts all settings at once only. The current ones are fetched to
-        keep changes which were made in the meantime.
-        """
-        assert isinstance(self.cooker, Cooker)
-        changes: dict[str, Any] = {key: value}
-        settings = replace(DeviceSettings.from_status(self.cooker.status()), **changes)
-        self.cooker.send("set_interaction", [settings.to_parameter()])
 
     def synchronize_clock(self) -> None:
         """Set the clock to the local time. Must be executed in the executor."""
@@ -224,8 +171,8 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
 
     def _fetch(self) -> CookerData:
         """Fetch the status and the temperature history if there is any."""
-        data = CookerData(self.cooker.status())
-        if data.mode not in COOKING_MODES:
-            return data
+        status = self.cooker.status()
+        if not status.is_temperature_history_available:
+            return CookerData(status)
 
-        return CookerData(data.status, self.cooker.get_temperature_history())
+        return CookerData(status, self.cooker.get_temperature_history())

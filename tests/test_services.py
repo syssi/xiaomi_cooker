@@ -9,12 +9,14 @@ from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import device_registry as dr
 from homeassistant.setup import async_setup_component
 from miio import Device, DeviceException
-from miio.cooker import CookerException
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 import voluptuous as vol
 
 from custom_components.xiaomi_miio_cooker.const import CONF_MODEL, DOMAIN
+from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.profile import (
+    CookerException,
+)
 
 from .conftest import HOST, MODEL_MULTI, TOKEN, UNIQUE_ID, FakeCooker
 

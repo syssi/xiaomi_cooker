@@ -8,9 +8,9 @@ from homeassistant.components.button import (
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from miio.cooker import OperationMode
 
 from .coordinator import CLOCK_MODELS, XiaomiCookerConfigEntry
+from .devices.chunmi.cooker.interface import Mode
 from .entity import XiaomiCookerEntity
 
 PARALLEL_UPDATES = 1
@@ -70,7 +70,7 @@ class XiaomiCookerSynchronizeClockButton(XiaomiCookerEntity, ButtonEntity):
     @property
     def available(self) -> bool:
         """Return if the cooker is idle to not affect a delayed start."""
-        return super().available and self.coordinator.data.mode == OperationMode.Waiting
+        return super().available and self.coordinator.data.status.mode == Mode.WAITING
 
     async def async_press(self) -> None:
         """Set the clock."""

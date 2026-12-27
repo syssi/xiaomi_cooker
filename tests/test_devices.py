@@ -26,6 +26,8 @@ def test_no_home_assistant(path: Path) -> None:
         else:
             continue
         assert not any(module.startswith("homeassistant") for module in modules)
+        # The classes of the cookers aren't used
+        assert not any(module.startswith("miio.cooker") for module in modules)
 
 
 @pytest.mark.parametrize("model", COOKERS)

@@ -3,12 +3,16 @@
 from binascii import crc_hqx
 from datetime import datetime
 
-from miio.cooker import CookerException
+from miio import DeviceException
 
 MINUTES_PER_DAY = 24 * 60
 # The recipes below are assigned to the other buttons of the cooker
 FIRST_FAVORITE_ID = 0x0100
 CHECKSUM_LENGTH = 2
+
+
+class CookerException(DeviceException):
+    """The cooking profile is invalid or doesn't support an option."""
 
 
 def correct_checksum(profile: str) -> str:

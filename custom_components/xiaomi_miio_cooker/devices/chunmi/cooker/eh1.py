@@ -5,34 +5,23 @@ of the library which supports the device.
 """
 
 from collections import defaultdict
-from enum import Enum
 from typing import Any
 
-from miio.cooker import TemperatureHistory
 from miio.device import DeviceStatus
 
-from .interface import Cooker
+from .interface import Cooker, Mode
 from .profile import CookingProfile
 from .stages import COOKING_STAGES_MULTI, UNKNOWN_STAGE
 
-
-class OperationModeMultiCooker(Enum):
-    """Operation mode enum for MultiCooker."""
-
-    Waiting = 1
-    Running = 2
-    AutoKeepWarm = 3
-    PreCook = 4
-
-    Unknown = "unknown"
-
-    @classmethod
-    def _missing_(cls, value):
-        """Map all undocumented values to unknown."""
-        return cls.Unknown
+MODES = {
+    1: Mode.WAITING,
+    2: Mode.RUNNING,
+    3: Mode.AUTO_KEEP_WARM,
+    4: Mode.PRE_COOK,
+}
 
 
-class MultiCookerStage(DeviceStatus):
+class Eh1Stage(DeviceStatus):
     """Container for the cooking stage of the MultiCooker."""
 
     def __init__(self, data: dict[str, Any]) -> None:
@@ -64,8 +53,13 @@ class MultiCookerStage(DeviceStatus):
         """Return the taste id."""
         return self.data["taste"]
 
+    @property
+    def taste_phase(self) -> None:
+        """Return None because it isn't supported."""
+        return None
 
-class MultiCookerStatus(DeviceStatus):
+
+class Eh1Status(DeviceStatus):
     """Container for status reports for MultiCooker."""
 
     def __init__(self, data: dict[str, Any]) -> None:
@@ -73,14 +67,29 @@ class MultiCookerStatus(DeviceStatus):
         self.data = data
 
     @property
-    def mode(self) -> OperationModeMultiCooker:
-        """Return the current operation mode."""
-        return OperationModeMultiCooker(self.data["status"])
+    def mode(self) -> str:
+        """Return the operation mode."""
+        return MODES.get(self.data["status"], "Unknown")
 
     @property
-    def stage(self) -> MultiCookerStage:
+    def is_idle(self) -> bool:
+        """Return True if the cooker neither cooks nor waits for a delayed start."""
+        return self.mode == Mode.WAITING
+
+    @property
+    def is_temperature_history_available(self) -> bool:
+        """Return True if the cooker records the temperature."""
+        return self.mode in (Mode.RUNNING, Mode.AUTO_KEEP_WARM)
+
+    @property
+    def program_id(self) -> int:
+        """Return the recipe id of the selected program."""
+        return int(self.data["menu"][-4:], 16)
+
+    @property
+    def stage(self) -> Eh1Stage:
         """Return the current cooking stage."""
-        return MultiCookerStage(self.data)
+        return Eh1Stage(self.data)
 
     @property
     def temperature(self) -> int:
@@ -90,9 +99,9 @@ class MultiCookerStatus(DeviceStatus):
     @property
     def remaining(self) -> int:
         """Return the remaining minutes including the optional precook phase."""
-        if self.mode == OperationModeMultiCooker.PreCook:
+        if self.mode == Mode.PRE_COOK:
             return int(self.data["t_pre"])
-        if self.mode == OperationModeMultiCooker.Running:
+        if self.mode == Mode.RUNNING:
             return int(self.data["t_left"] / 60)
 
         return 0
@@ -103,9 +112,9 @@ class MultiCookerStatus(DeviceStatus):
         return int(self.data["t_cook"])
 
     @property
-    def keep_warm(self) -> bool:
-        """Return True if keep warm after cooking is enabled."""
-        return self.data["akw"] == 1
+    def device_settings(self) -> None:
+        """Return None because the cooker doesn't report its settings."""
+        return None
 
     @property
     def favorite(self) -> Any:
@@ -141,7 +150,7 @@ class Eh1(Cooker):
         9: "cake",
     }
 
-    def status(self) -> MultiCookerStatus:
+    def status(self) -> Eh1Status:
         """Retrieve properties."""
         properties = [
             "status",
@@ -170,16 +179,8 @@ class Eh1(Cooker):
         # The device must be asked for each property separately
         values = {prop: self.send("get_prop", [prop])[0] for prop in properties}
 
-        return MultiCookerStatus(defaultdict(lambda: None, values))
-
-    def start(self, profile: str) -> None:
-        """Start cooking a profile."""
-        self.send("set_start", [profile])
+        return Eh1Status(defaultdict(lambda: None, values))
 
     def stop(self) -> None:
         """Stop cooking."""
         self.send("cancel_cooking", [])
-
-    def get_temperature_history(self) -> TemperatureHistory:
-        """Retrieve the temperature history. Only available while cooking."""
-        return TemperatureHistory(self.send("get_temp_history")[0])

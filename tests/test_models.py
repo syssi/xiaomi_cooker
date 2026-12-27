@@ -62,7 +62,7 @@ CLASSIC_STATUS = {
     "set01": ["set01", "0001", "clocktime", *IDLE[3:]],
     # Never observed but known by python-miio
     "finish": ["finish", *IDLE[1:]],
-    "Отмена": ["Отмена", *IDLE[1:]],
+    "cancel": ["cancel", *IDLE[1:]],
     # The custom property of the press1 is shorter
     "short_custom": [*RUNNING[:11], RUNNING[11][:24]],
 }  # fmt: skip
