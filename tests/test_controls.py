@@ -497,7 +497,7 @@ async def test_new_delay_while_refreshing(
         refreshing.set()
         await proceed.wait()
 
-    with patch.object(entry.runtime_data, "async_request_refresh", refresh):
+    with patch.object(entry.runtime_data, "async_refresh", refresh):
         task = hass.async_create_task(press(hass, START))
         await refreshing.wait()
         assert value(hass, START_DELAY) == "0"
@@ -621,6 +621,18 @@ async def test_synchronize_clock_of_busy_cooker(
     cooker.properties = properties
     await setup(hass, cooker)
     assert value(hass, SYNCHRONIZE_CLOCK) == STATE_UNAVAILABLE
+
+
+async def test_successive_actions(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test the state is up to date and no action is ignored."""
+    await setup(hass, cooker)
+    for state, properties in (("on", RUNNING), ("off", IDLE), ("on", RUNNING)):
+        cooker.properties = properties
+        await switch(hass, state, COOKING)
+        assert value(hass, COOKING) == state
+
+    commands = [command for command, _ in cooker.sent]
+    assert commands == ["set_start", "set_func", "set_start"]
 
 
 async def test_impossible_delay(hass: HomeAssistant, cooker: FakeCooker) -> None:
