@@ -57,11 +57,11 @@ The **favorite** is the program which is started by the favorite button of the c
 | Select | program, favorite (not available for `chunmi.cooker.eh1`) |
 | Number | cooking duration, start delay |
 | Switch | auto keep warm |
-| Button | start, stop, stop (outdated firmware) |
+| Button | start, stop |
 | Sensor | mode, menu, temperature, remaining, duration, favorite |
 | Sensor (available while cooking) | state, rice_id, taste, taste_phase, stage_name, stage_description |
 
-The button **stop (outdated firmware)** is disabled by default and not available for `chunmi.cooker.eh1`. Enable it at the settings of the entity if the regular stop button has no effect because of an old firmware of the cooker.
+The stop button and the service `stop` select the command which is supported by the model and the firmware version of the cooker.
 
 Dashboard example:
 

@@ -20,6 +20,9 @@ from .const import (
     CONF_MODEL,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
+    MODEL_NORMAL2,
+    MODEL_NORMAL3,
+    MODEL_PRESSURE1,
 )
 from .cooker_multi import (
     MODEL_MULTI,
@@ -42,6 +45,15 @@ COOKING_MODES = [
 # A cooker which was started less than two seconds ago confirms the stop command but
 # continues cooking
 MIN_SECONDS_BETWEEN_START_AND_STOP = 3
+
+# First firmware version of the microcontroller which should receive the current stop
+# command. Older versions may ignore it and need the former one. No such
+# version of the other models is known.
+MIN_MCU_FIRMWARE_OF_CURRENT_STOP_COMMAND = {
+    MODEL_PRESSURE1: 39,
+    MODEL_NORMAL2: 22,
+    MODEL_NORMAL3: 9,
+}
 
 type XiaomiCookerConfigEntry = ConfigEntry[XiaomiCookerCoordinator]
 
@@ -127,6 +139,18 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
         """Return the firmware version of the microcontroller."""
         return self.config_entry.data.get(CONF_MCU_FIRMWARE_VERSION)
 
+    @property
+    def _is_former_stop_command_required(self) -> bool:
+        """Return True if the firmware may not support the current stop command."""
+        min_version = MIN_MCU_FIRMWARE_OF_CURRENT_STOP_COMMAND.get(self.model)
+        if min_version is None:
+            return False
+        try:
+            return int(self.mcu_firmware_version or "") < min_version
+        except ValueError:
+            # Unknown version: The former command is understood by more versions
+            return True
+
     def start_cooking(self, *args: Any) -> None:
         """Start cooking. Must be executed in the executor."""
         try:
@@ -135,14 +159,13 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
             # The cooker may have been started even if the response is missing
             self._last_start = time.monotonic()
 
-    def stop_cooking(self, outdated_firmware: bool = False) -> None:
+    def stop_cooking(self) -> None:
         """Stop cooking as soon as possible. Must be executed in the executor."""
         if self._last_start is not None:
             elapsed = time.monotonic() - self._last_start
             if elapsed < MIN_SECONDS_BETWEEN_START_AND_STOP:
                 time.sleep(MIN_SECONDS_BETWEEN_START_AND_STOP - elapsed)
-        if outdated_firmware:
-            assert isinstance(self.cooker, Cooker)
+        if isinstance(self.cooker, Cooker) and self._is_former_stop_command_required:
             self.cooker.stop_outdated_firmware()
         else:
             self.cooker.stop()
