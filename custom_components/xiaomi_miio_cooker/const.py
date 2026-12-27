@@ -2,7 +2,7 @@
 
 from homeassistant.const import Platform
 
-from .cooker_multi import MODEL_MULTI
+from .devices import COOKERS
 
 DOMAIN = "xiaomi_miio_cooker"
 DEFAULT_NAME = "Xiaomi Miio Cooker"
@@ -31,14 +31,6 @@ MODEL_NORMAL2 = "chunmi.cooker.normal2"
 MODEL_NORMAL3 = "chunmi.cooker.normal3"
 MODEL_NORMAL4 = "chunmi.cooker.normal4"
 MODEL_NORMAL5 = "chunmi.cooker.normal5"
+MODEL_MULTI = "chunmi.cooker.eh1"
 
-SUPPORTED_MODELS = [
-    MODEL_PRESSURE1,
-    MODEL_PRESSURE2,
-    MODEL_NORMAL1,
-    MODEL_NORMAL2,
-    MODEL_NORMAL3,
-    MODEL_NORMAL4,
-    MODEL_NORMAL5,
-    MODEL_MULTI,
-]
+SUPPORTED_MODELS = list(COOKERS)

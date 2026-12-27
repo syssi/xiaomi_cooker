@@ -12,12 +12,11 @@ from homeassistant.helpers.restore_state import RestoredExtraData, RestoreEntity
 from miio import Cooker
 from miio.cooker import OperationMode
 
-from .cooker_multi import MODEL_MULTI
-from .cooking_profile import FIRST_FAVORITE_ID, CookerProfile
+from .const import MODEL_MULTI
 from .coordinator import XiaomiCookerConfigEntry, XiaomiCookerCoordinator
+from .devices.chunmi.cooker.profile import FIRST_FAVORITE_ID
 from .entity import XiaomiCookerEntity
-from .programs import PROGRAMS
-from .settings import TASTES, get_program_name, get_program_names
+from .settings import TASTES
 
 PARALLEL_UPDATES = 0
 
@@ -108,7 +107,7 @@ class XiaomiCookerFavoriteSelect(XiaomiCookerEntity, SelectEntity):
         super().__init__(coordinator, description)
         self._programs = [
             program
-            for recipe_id, program in get_program_names(coordinator.model).items()
+            for recipe_id, program in coordinator.cooker.program_names.items()
             if recipe_id >= FIRST_FAVORITE_ID
         ]
 
@@ -126,16 +125,16 @@ class XiaomiCookerFavoriteSelect(XiaomiCookerEntity, SelectEntity):
     def current_option(self) -> str:
         """Return the favorite of the cooker."""
         favorite = self.coordinator.data.status.favorite
-        return get_program_name(self.coordinator.model, favorite)
+        return self.coordinator.cooker.get_program_name(favorite)
 
     async def async_select_option(self, option: str) -> None:
         """Store the program at the cooker. Cooking isn't started."""
         if option not in self._programs:
             # The other recipe is stored already
             return
-        profile = CookerProfile(PROGRAMS[self.coordinator.model][option])
-        profile.mark_as_favorite()
         cooker = self.coordinator.cooker
+        profile = cooker.parse_profile(cooker.programs[option])
+        profile.mark_as_favorite()
         assert isinstance(cooker, Cooker)
         await self._async_send(cooker.set_menu, profile.to_hex())
         # Not debounced to show the result of successive changes immediately

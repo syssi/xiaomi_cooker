@@ -2,48 +2,22 @@
 
 from typing import Any
 
-from .cooker_multi import MODEL_MULTI
-from .cooking_profile import CookerProfile, CookingProfile, MultiCookerProfile
-from .programs import PROGRAMS
+from homeassistant.util import dt as dt_util
 
-# The profiles of the eh1 don't start with the recipe id
-MULTI_COOKER_PROGRAMS = {
-    1: "fine_rice",
-    2: "quick_rice",
-    3: "congee",
-    4: "keep_warm",
-    9: "cake",
-}
+from .devices.chunmi.cooker.interface import Cooker
 
 # Hardness of the rice in percent
 TASTES = {"soft": 33, "moderate": 66, "rigid": 100}
 DEFAULT_TASTE = "moderate"
 
 
-def get_program_names(model: str) -> dict[int, str]:
-    """Return the names of the programs by recipe id."""
-    if model == MODEL_MULTI:
-        return MULTI_COOKER_PROGRAMS
-    return {
-        CookerProfile(profile).recipe_id: program
-        for program, profile in PROGRAMS[model].items()
-    }
-
-
-def get_program_name(model: str, recipe_id: int) -> str:
-    """Return the name of the program or the recipe id if it's unknown."""
-    return get_program_names(model).get(recipe_id, f"Recipe {recipe_id}")
-
-
 class CookingSettings:
     """Settings which are sent to the cooker as soon as cooking is started."""
 
-    def __init__(self, model: str) -> None:
+    def __init__(self, cooker: Cooker) -> None:
         """Select the first program."""
-        self._profile_class: type[CookingProfile] = (
-            MultiCookerProfile if model == MODEL_MULTI else CookerProfile
-        )
-        self._programs = PROGRAMS[model]
+        self._profile_class = cooker.profile_class
+        self._programs = cooker.programs
         self.select_program(self.programs[0])
 
     @property
@@ -67,10 +41,10 @@ class CookingSettings:
         if self.duration is not None and self.duration != profile.duration:
             profile.set_duration(self.duration)
         if self.start_delay:
-            profile.set_schedule(self.start_delay)
+            profile.set_schedule(self.start_delay, dt_util.now())
         if self.auto_keep_warm != profile.auto_keep_warm:
             profile.set_auto_keep_warm(self.auto_keep_warm)
-        if isinstance(profile, CookerProfile) and profile.is_taste_supported:
+        if profile.is_taste_supported:
             profile.set_taste(TASTES[self.taste])
         return profile.to_hex()
 
