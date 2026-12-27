@@ -13,38 +13,9 @@ from miio.cooker import TemperatureHistory
 from miio.device import DeviceStatus
 
 from .cooking_profile import MultiCookerProfile
+from .stages import COOKING_STAGES_MULTI, UNKNOWN_STAGE
 
 MODEL_MULTI = "chunmi.cooker.eh1"
-
-_BOILING = (
-    "Operate at full load to boil rice",
-    "Keep heating at high temperature. Let rice to receive thermal energy uniformly.",
-)
-_SLOW_FIRE = (
-    "Cook rice over a slow fire",
-    "Keep rice warm uniformly to lock lateral heat inside. So the rice will get gelatinized sufficiently.",
-)
-
-COOKING_STAGES = {
-    1: (
-        "Quickly preheat",
-        "Increase temperature in a controlled manner to soften rice",
-    ),
-    2: (
-        "Absorb water at moderate temp.",
-        "Increase temperature steadily and let rice absorb enough water to provide full grains and a taste of fragrance and sweetness.",
-    ),
-    3: _BOILING,
-    4: _BOILING,
-    5: _BOILING,
-    6: _BOILING,
-    7: (
-        "Ultra high",
-        "High-temperature steam generates crystal clear rice grains and saves its original sweet taste.",
-    ),
-    9: _SLOW_FIRE,
-    10: _SLOW_FIRE,
-}
 
 
 class OperationModeMultiCooker(Enum):
@@ -78,12 +49,12 @@ class MultiCookerStage(DeviceStatus):
     @property
     def name(self) -> str:
         """Return the name of the current stage."""
-        return COOKING_STAGES.get(self.state, ("Unknown stage", ""))[0]
+        return COOKING_STAGES_MULTI.get(self.state, UNKNOWN_STAGE)[0]
 
     @property
     def description(self) -> str:
         """Return the description of the current stage."""
-        return COOKING_STAGES.get(self.state, ("Unknown stage", ""))[1]
+        return COOKING_STAGES_MULTI.get(self.state, UNKNOWN_STAGE)[1]
 
     @property
     def rice_id(self) -> Any:
