@@ -47,6 +47,19 @@ class CookerData:
     status: CookerStatus | MultiCookerStatus
     temperature_history: TemperatureHistory | None = None
 
+    @property
+    def mode(self) -> OperationMode | OperationModeMultiCooker | str:
+        """Return the operation mode or the raw value if python-miio doesn't know it.
+
+        The cooker reports set01, set02 or set03 while it's adjusted at the device.
+        """
+        if isinstance(self.status, MultiCookerStatus):
+            return self.status.mode
+        try:
+            return self.status.mode
+        except ValueError:
+            return str(self.status.data["func"])
+
 
 class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
     """Fetch the state of a cooker."""
@@ -107,8 +120,8 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
 
     def _fetch(self) -> CookerData:
         """Fetch the status and the temperature history if there is any."""
-        status = self.cooker.status()
-        if status.mode not in COOKING_MODES:
-            return CookerData(status)
+        data = CookerData(self.cooker.status())
+        if data.mode not in COOKING_MODES:
+            return data
 
-        return CookerData(status, self.cooker.get_temperature_history())
+        return CookerData(data.status, self.cooker.get_temperature_history())

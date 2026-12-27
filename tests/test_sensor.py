@@ -119,6 +119,37 @@ async def test_update_and_availability(
 
 
 @pytest.mark.parametrize(
+    ("mode", "stage"),
+    [("set01", "clocktime"), ("set02", "precook"), ("set03", "cooktime")],
+)
+async def test_unknown_mode(
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    config_entry: MockConfigEntry,
+    freezer: FrozenDateTimeFactory,
+    mode: str,
+    stage: str,
+) -> None:
+    """Test the entities stay available if python-miio doesn't know the mode."""
+    assert await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    cooker.properties = [mode, IDLE[1], stage, *IDLE[3:]]
+    await update(hass, freezer)
+    assert get_state(hass, "mode") == mode
+    assert get_state(hass, "temperature") == "29"
+    assert get_state(hass, "stage_name") == STATE_UNKNOWN
+    # The favorite can be changed in idle mode only
+    favorite = hass.states.get("select.xiaomi_miio_cooker_favorite")
+    assert favorite is not None
+    assert favorite.state == STATE_UNAVAILABLE
+
+    cooker.properties = IDLE
+    await update(hass, freezer)
+    assert get_state(hass, "mode") == "Waiting"
+
+
+@pytest.mark.parametrize(
     ("properties", "history", "temperature"),
     [
         pytest.param(IDLE, "0", "29", id="idle"),

@@ -131,6 +131,8 @@ class XiaomiCookerSensor(XiaomiCookerEntity, SensorEntity):
         data = self.coordinator.data
         if self.entity_description.key == "temperature":
             return _get_temperature(data)
+        if self.entity_description.key == "mode":
+            return data.mode.name if isinstance(data.mode, Enum) else data.mode
 
         source = data.status.stage if self.entity_description.is_stage else data.status
         value = getattr(source, self.entity_description.attribute, None)
