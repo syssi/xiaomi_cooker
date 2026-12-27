@@ -10,9 +10,8 @@ from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 import pytest
 
 from custom_components.xiaomi_miio_cooker.const import SUPPORTED_MODELS
-from custom_components.xiaomi_miio_cooker.cooker_multi import MODEL_MULTI
 
-from .conftest import IDLE, FakeCooker
+from .conftest import IDLE, MODEL_MULTI, FakeCooker
 from .test_controls import setup, value
 
 DISPLAY_TIMEOUT = "number.xiaomi_miio_cooker_display_timeout"

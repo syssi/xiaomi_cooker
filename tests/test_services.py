@@ -15,9 +15,8 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 import voluptuous as vol
 
 from custom_components.xiaomi_miio_cooker.const import CONF_MODEL, DOMAIN
-from custom_components.xiaomi_miio_cooker.cooker_multi import MODEL_MULTI
 
-from .conftest import HOST, TOKEN, UNIQUE_ID, FakeCooker
+from .conftest import HOST, MODEL_MULTI, TOKEN, UNIQUE_ID, FakeCooker
 
 
 def build_profile(header: str, length: int) -> str:

@@ -10,14 +10,17 @@ from homeassistant.core import HomeAssistant
 from miio import Device, DeviceException
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
+from syrupy.assertion import SnapshotAssertion
+from syrupy.extensions.amber import AmberSnapshotExtension
 
 from custom_components.xiaomi_miio_cooker.const import (
     CONF_MODEL,
     DEFAULT_NAME,
     DOMAIN,
-    MODEL_NORMAL2,
 )
-from custom_components.xiaomi_miio_cooker.cooker_multi import MODEL_MULTI
+
+MODEL_NORMAL2 = "chunmi.cooker.normal2"
+MODEL_MULTI = "chunmi.cooker.eh1"
 
 HOST = "192.168.1.15"
 TOKEN = "0123456789abcdef0123456789abcdef"
@@ -62,13 +65,17 @@ class FakeCooker:
         self.history = "0"
         self.setting = "0000"
         self.error: Exception | None = None
+        # Commands which change something
         self.sent: list[tuple[str, Any]] = []
+        # All commands including the queries
+        self.requests: list[tuple[str, Any]] = []
 
     def send(self, command: str, parameters: Any = None) -> Any:
         """Return the response of a command."""
         if self.error:
             raise self.error
 
+        self.requests.append((command, parameters))
         if command == "miIO.info":
             return {
                 "model": self.model,
@@ -92,6 +99,12 @@ class FakeCooker:
     def disconnect(self) -> None:
         """Simulate an unplugged cooker."""
         self.error = DeviceException("No response from the device")
+
+
+@pytest.fixture
+def snapshot(snapshot: SnapshotAssertion) -> SnapshotAssertion:
+    """Use the same format and folder regardless of the order of the plugins."""
+    return snapshot.use_extension(AmberSnapshotExtension)
 
 
 @pytest.fixture(autouse=True)
