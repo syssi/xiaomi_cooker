@@ -34,7 +34,7 @@ PREFIX = "sensor.xiaomi_miio_cooker_"
 SENSORS = {
     "mode", "temperature", "remaining", "duration", "favorite", "state",
     "rice_id", "taste", "taste_phase", "stage_name", "stage_description",
-    "program", "program_id",
+    "program", "program_id", "favorite_id",
 }  # fmt: skip
 
 
@@ -97,7 +97,8 @@ async def test_update_and_availability(
     assert await hass.config_entries.async_setup(config_entry.entry_id)
     await hass.async_block_till_done()
     assert get_state(hass, "mode") == "Waiting"
-    assert get_state(hass, "favorite") == "256"
+    assert get_state(hass, "favorite") == "cake"
+    assert get_state(hass, "favorite_id") == "256"
     assert get_state(hass, "stage_name") == STATE_UNKNOWN
 
     cooker.properties = RUNNING
@@ -237,3 +238,36 @@ async def test_program(
     await setup(hass, cooker, model)
     assert get_state(hass, "program_id") == program_id
     assert get_state(hass, "program") == program
+
+
+@pytest.mark.parametrize(
+    ("model", "reported", "favorite_id", "favorite"),
+    [
+        ("chunmi.cooker.normal2", "0101", "257", "yogurt"),
+        ("chunmi.cooker.normal2", "0123", "291", "Recipe 291"),
+        # Not provided for this model
+        ("chunmi.cooker.press1", "0100", "256", "Recipe 256"),
+    ],
+)
+async def test_favorite(
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    model: str,
+    reported: str,
+    favorite_id: str,
+    favorite: str,
+) -> None:
+    """Test the number and the name of the favorite."""
+    cooker.properties = [*IDLE[:10], reported, *IDLE[11:]]
+    await setup(hass, cooker, model)
+    assert get_state(hass, "favorite_id") == favorite_id
+    assert get_state(hass, "favorite") == favorite
+
+
+async def test_favorite_of_multi_cooker(
+    hass: HomeAssistant, cooker: FakeCooker
+) -> None:
+    """Test the eh1 provides the reported value only."""
+    await setup(hass, cooker, MODEL_MULTI)
+    assert get_state(hass, "favorite_id") == "0"
+    assert hass.states.get(f"{PREFIX}favorite") is None

@@ -11,13 +11,13 @@ from homeassistant.core import HomeAssistant, ServiceCall, callback
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import device_registry as dr
 import homeassistant.helpers.config_validation as cv
-from miio import DeviceException
-from miio.cooker import CookerException
+from miio import Cooker, DeviceException
+from miio.cooker import CookerException, OperationMode
 import voluptuous as vol
 
 from .const import DOMAIN
 from .cooker_multi import MODEL_MULTI
-from .cooking_profile import MINUTES_PER_DAY, CookerProfile
+from .cooking_profile import FIRST_FAVORITE_ID, MINUTES_PER_DAY, CookerProfile
 from .coordinator import XiaomiCookerCoordinator
 
 _LOGGER = logging.getLogger(__name__)
@@ -29,6 +29,7 @@ ATTR_AUTO_KEEP_WARM = "auto_keep_warm"
 
 SERVICE_START = "start"
 SERVICE_STOP = "stop"
+SERVICE_SET_FAVORITE = "set_favorite"
 
 DEVICE_SCHEMA: dict[vol.Marker, Any] = {
     vol.Optional(ATTR_DEVICE_ID): vol.All(
@@ -47,6 +48,9 @@ SERVICE_SCHEMA_START = vol.Schema(
     }
 )
 SERVICE_SCHEMA_STOP = vol.Schema(DEVICE_SCHEMA)
+SERVICE_SCHEMA_SET_FAVORITE = vol.Schema(
+    {**DEVICE_SCHEMA, vol.Required(ATTR_PROFILE): cv.string}
+)
 
 
 def correct_checksum(profile: str) -> str:
@@ -104,6 +108,16 @@ def _get_coordinators(call: ServiceCall) -> list[XiaomiCookerCoordinator]:
     return coordinators
 
 
+def _get_selected_coordinators(call: ServiceCall) -> list[XiaomiCookerCoordinator]:
+    """Return the coordinators. The cooker must be selected if there are multiple."""
+    coordinators = _get_coordinators(call)
+    if len(coordinators) > 1 and ATTR_DEVICE_ID not in call.data:
+        raise ServiceValidationError(
+            translation_domain=DOMAIN, translation_key="device_required"
+        )
+    return coordinators
+
+
 def _prepare_arguments(model: str, call: ServiceCall) -> tuple[Any, ...]:
     """Return the validated arguments of the start command."""
     profile = call.data[ATTR_PROFILE]
@@ -150,11 +164,7 @@ def _raise_on_errors(results: list[str | None]) -> None:
 
 async def _async_start(call: ServiceCall) -> None:
     """Start cooking."""
-    coordinators = _get_coordinators(call)
-    if len(coordinators) > 1 and ATTR_DEVICE_ID not in call.data:
-        raise ServiceValidationError(
-            translation_domain=DOMAIN, translation_key="device_required"
-        )
+    coordinators = _get_selected_coordinators(call)
 
     # Don't start any cooker if the options are invalid
     arguments = [
@@ -181,6 +191,42 @@ async def _async_stop(call: ServiceCall) -> None:
     )
 
 
+async def _async_set_favorite(call: ServiceCall) -> None:
+    """Assign a recipe to the favorite button. Cooking isn't started."""
+    coordinators = _get_selected_coordinators(call)
+    for coordinator in coordinators:
+        # The eh1 has no favorite. The others don't respond unless they are idle.
+        if (
+            coordinator.model == MODEL_MULTI
+            or coordinator.data.mode != OperationMode.Waiting
+        ):
+            raise ServiceValidationError(
+                translation_domain=DOMAIN,
+                translation_key="favorite_not_changeable",
+                translation_placeholders={"cooker": coordinator.config_entry.title},
+            )
+
+    profile = CookerProfile(correct_checksum(call.data[ATTR_PROFILE]))
+    if profile.recipe_id < FIRST_FAVORITE_ID:
+        raise ServiceValidationError(
+            translation_domain=DOMAIN,
+            translation_key="invalid_favorite",
+            translation_placeholders={"recipe_id": str(profile.recipe_id)},
+        )
+    profile.mark_as_favorite()
+
+    results = []
+    for coordinator in coordinators:
+        assert isinstance(coordinator.cooker, Cooker)
+        results.append(
+            await _async_send(
+                coordinator, coordinator.cooker.set_menu, profile.to_hex()
+            )
+        )
+        await coordinator.async_refresh()
+    _raise_on_errors(results)
+
+
 @callback
 def async_setup_services(hass: HomeAssistant) -> None:
     """Register the services."""
@@ -189,4 +235,10 @@ def async_setup_services(hass: HomeAssistant) -> None:
     )
     hass.services.async_register(
         DOMAIN, SERVICE_STOP, _async_stop, schema=SERVICE_SCHEMA_STOP
+    )
+    hass.services.async_register(
+        DOMAIN,
+        SERVICE_SET_FAVORITE,
+        _async_set_favorite,
+        schema=SERVICE_SCHEMA_SET_FAVORITE,
     )

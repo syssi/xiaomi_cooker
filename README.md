@@ -60,10 +60,10 @@ The **favorite** is the program which is started by the favorite button of the c
 | Number (device settings) | display timeout, lid open timeout, lid warning time (not available for `chunmi.cooker.eh1`) |
 | Switch (device settings) | display always on, delayed lid warning (not available for `chunmi.cooker.eh1`) |
 | Button | start, stop |
-| Sensor | mode, program, program id, temperature, remaining, duration, favorite |
+| Sensor | mode, program, program id, temperature, remaining, duration, favorite (not available for `chunmi.cooker.eh1`), favorite id |
 | Sensor (available while cooking) | state, rice_id, taste, taste_phase, stage_name, stage_description |
 
-The sensor **program** provides the name of the selected program, `cake` for example, and **program id** its number. Unknown programs are shown as `Recipe 291` for example.
+The sensors **program** and **favorite** provide the name of the selected program and of the favorite, `cake` for example. The sensors **program id** and **favorite id** provide the number. Unknown programs are shown as `Recipe 291` for example.
 
 The stop button and the service `stop` select the command which is supported by the model and the firmware version of the cooker.
 
@@ -125,6 +125,23 @@ An option is rejected if it isn't supported by the profile. Profiles are model s
 | Attribute   | Optional | Description                                            |
 |-------------|----------|--------------------------------------------------------|
 | `device_id` |      yes | Cooker(s) to stop. All cookers are stopped if omitted. |
+
+### `xiaomi_miio_cooker.set_favorite`
+
+Assigns your own profile to the favorite button of the cooker. Cooking isn't started. The previous favorite is replaced and can't be read from the cooker. The cooker selects the recipe, too.
+
+```yaml
+action: xiaomi_miio_cooker.set_favorite
+data:
+  profile: "010088010001000028000012000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000280a003c00089178320600001e8278666e041000826e00690fff96666e0469100082826e0069100069005a00000000000000b267"
+```
+
+| Attribute   | Optional | Description                                                                 |
+|-------------|----------|-----------------------------------------------------------------------------|
+| `profile`   |       no | Profile data. The first two bytes are the id of the recipe: `0100` or higher. |
+| `device_id` |      yes | Cooker(s) to change. Required if there is more than one cooker.             |
+
+The cooker must be idle. The service isn't available for the `chunmi.cooker.eh1`.
 
 ## Debugging
 
