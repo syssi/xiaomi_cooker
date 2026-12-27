@@ -162,6 +162,24 @@ async def test_all_programs(
 
 
 @pytest.mark.parametrize("model", [m for m in SUPPORTED_MODELS if m != MODEL_MULTI])
+async def test_adjustable_duration(
+    hass: HomeAssistant, cooker: FakeCooker, model: str
+) -> None:
+    """Test the duration of the programs of all models."""
+    await setup(hass, cooker, model)
+    for program, limits in {
+        "congee": (40, 240),
+        "cake": (50, 60),
+        "yogurt": (360, 720),
+        "stewed_soup": (60, 240),
+    }.items():
+        await select(hass, program)
+        state = hass.states.get(DURATION)
+        assert state is not None
+        assert (state.attributes["min"], state.attributes["max"]) == limits, program
+
+
+@pytest.mark.parametrize("model", [m for m in SUPPORTED_MODELS if m != MODEL_MULTI])
 async def test_steaming(hass: HomeAssistant, cooker: FakeCooker, model: str) -> None:
     """Test the start can be delayed and the heating curve isn't shifted."""
     await setup(hass, cooker, model)
@@ -500,7 +518,14 @@ async def test_restore_settings(
 
 
 # Provided for all models except the eh1
-FAVORITES = ["steaming", "warm_up_rice", "tasty_rice", "stewed_soup"]
+FAVORITES = [
+    "cake",
+    "yogurt",
+    "steaming",
+    "warm_up_rice",
+    "tasty_rice",
+    "stewed_soup",
+]
 
 
 def with_favorite(favorite: str) -> list[str]:
@@ -517,8 +542,7 @@ async def test_favorite_options(
     await setup(hass, cooker, model)
     state = hass.states.get(FAVORITE)
     assert state is not None
-    expected = [] if "press" in model else ["cake", "yogurt"]
-    assert state.attributes["options"] == [*expected, *FAVORITES]
+    assert state.attributes["options"] == FAVORITES
 
 
 @pytest.mark.parametrize(
@@ -553,7 +577,7 @@ async def test_unknown_favorite(hass: HomeAssistant, cooker: FakeCooker) -> None
 
     cooker.properties = with_favorite("0123")
     await setup(hass, cooker)
-    assert options() == ["cake", "yogurt", *FAVORITES, "Recipe 291"]
+    assert options() == [*FAVORITES, "Recipe 291"]
 
     # It's stored already
     await select_favorite(hass, "Recipe 291")
@@ -562,7 +586,7 @@ async def test_unknown_favorite(hass: HomeAssistant, cooker: FakeCooker) -> None
     cooker.properties = with_favorite("0101")
     await select_favorite(hass, "yogurt")
     assert len(cooker.sent) == 1
-    assert options() == ["cake", "yogurt", *FAVORITES]
+    assert options() == FAVORITES
 
 
 async def select_favorite(hass: HomeAssistant, program: str) -> None:
