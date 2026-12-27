@@ -6,6 +6,7 @@ The code of this package doesn't depend on Home Assistant.
 from .chunmi.cooker.eh1 import Eh1
 from .chunmi.cooker.eh402 import Eh402
 from .chunmi.cooker.interface import Cooker
+from .chunmi.cooker.k1pro1 import K1Pro1
 from .chunmi.cooker.najpn1 import Najpn1
 from .chunmi.cooker.normal1 import Normal1
 from .chunmi.cooker.normal2 import Normal2
@@ -31,6 +32,7 @@ _COOKERS: tuple[type[Cooker], ...] = (
     Najpn1,
     Normalcd1,
     NormalCd2,
+    K1Pro1,
     Exp1,
     IhCookerV1,
     Mbihr3,

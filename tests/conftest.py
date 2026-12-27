@@ -29,6 +29,7 @@ MODEL_EH402 = "chunmi.cooker.eh402"
 MULTI_MODELS = (MODEL_MULTI, MODEL_EH402)
 MODEL_NORMALCD1 = "chunmi.cooker.normalcd1"
 MODEL_NORMALCD2 = "chunmi.cooker.normalcd2"
+MODEL_K1PRO1 = "chunmi.cooker.k1pro1"
 
 HOST = "192.168.1.15"
 TOKEN = "0123456789abcdef0123456789abcdef"
@@ -111,6 +112,10 @@ class FakeCooker:
         self.normalcd1_properties: list[Any] = NORMALCD1_IDLE
         # The same protocol is used
         self.normalcd2_properties: list[Any] = NORMALCD1_STOPPED
+        self.k1pro1_properties: dict[str, Any] = {
+            "status": 1, "phase": 11, "menu": "0000000001" + "beabd6f3b7b9" + "0" * 16,
+            "t_cook": 60, "t_left": 60, "taste": 1, "temp": 29, "rice": "0000",
+        }  # fmt: skip
         self.history = "0"
         self.setting = "0000"
         self.error: Exception | None = None
@@ -140,18 +145,25 @@ class FakeCooker:
         if command == "get_setting":
             return [self.setting]
         if command == "get_prop":
-            if self.model in MULTI_MODELS:
-                return [self.multi_properties.get(name, 0) for name in parameters]
-            return {
-                MODEL_INDUCTION: self.induction_properties,
-                MODEL_IHCOOKER_V1: self.ihcooker_properties,
-                MODEL_NORMALCD1: self.normalcd1_properties,
-                MODEL_NORMALCD2: self.normalcd2_properties,
-                MODEL_ROBOT: self.robot_properties,
-            }.get(self.model, self.properties)
+            return self.get_properties(parameters)
 
         self.sent.append((command, parameters))
         return self.stop_response if command == "Set_Off" else ["ok"]
+
+    def get_properties(self, names: list[str]) -> list[Any]:
+        """Return the state."""
+        if self.model in MULTI_MODELS:
+            return [self.multi_properties.get(name, 0) for name in names]
+        if self.model == MODEL_K1PRO1:
+            # Further names are ignored
+            return [self.k1pro1_properties[names[0]]]
+        return {
+            MODEL_INDUCTION: self.induction_properties,
+            MODEL_IHCOOKER_V1: self.ihcooker_properties,
+            MODEL_NORMALCD1: self.normalcd1_properties,
+            MODEL_NORMALCD2: self.normalcd2_properties,
+            MODEL_ROBOT: self.robot_properties,
+        }.get(self.model, self.properties)
 
     def disconnect(self) -> None:
         """Simulate an unplugged cooker."""

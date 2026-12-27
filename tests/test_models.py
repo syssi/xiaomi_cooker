@@ -235,6 +235,7 @@ async def test_communication(
     cooker.multi_properties["status"] = 2
     cooker.normalcd1_properties = NORMALCD1_RUNNING
     cooker.normalcd2_properties = NORMALCD1_RUNNING
+    cooker.k1pro1_properties["status"] = 2
     if hass.states.get(COOKING):
         await switch(hass, "on", COOKING)
     await press(hass, STOP)
