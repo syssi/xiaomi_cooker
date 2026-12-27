@@ -2,9 +2,12 @@
 
 from binascii import crc_hqx
 
-from homeassistant.const import STATE_UNAVAILABLE, STATE_UNKNOWN
-from homeassistant.core import HomeAssistant
+from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE, STATE_UNKNOWN
+from homeassistant.core import HomeAssistant, State
 import pytest
+from pytest_homeassistant_custom_component.common import (
+    mock_restore_cache_with_extra_data,
+)
 
 from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.profile import (
     CookerException,
@@ -16,10 +19,27 @@ from custom_components.xiaomi_miio_cooker.devices.chunmi.ihcooker.v1 import (
 )
 
 from .conftest import IHCOOKER_V1_IDLE, MODEL_IHCOOKER_V1, FakeCooker
-from .test_controls import START, STOP, press, setup, value
+from .test_controls import (
+    AUTO_KEEP_WARM,
+    DURATION,
+    PROGRAM,
+    START,
+    START_DELAY,
+    STOP,
+    press,
+    select,
+    sent_profile,
+    set_number,
+    setup,
+    switch,
+    value,
+)
 from .test_services import RICE, start
 
 SENSOR = "sensor.xiaomi_miio_cooker_"
+POWER_LEVEL = "number.xiaomi_miio_cooker_power_level"
+TARGET_TEMPERATURE = "number.xiaomi_miio_cooker_target_temperature"
+WIFI_LIGHT = "switch.xiaomi_miio_cooker_wifi_light"
 MENU = IHCOOKER_V1_IDLE[1]
 ACTION = "033c14083c"
 # Duration 1:30, recipe 1:10, timer 0:25, pause 2:30
@@ -64,6 +84,14 @@ async def test_modes(
     assert value(hass, f"{SENSOR}duration") == "90"
     assert value(hass, f"{SENSOR}temperature") == "60"
     assert value(hass, f"{SENSOR}state") == "3"
+    assert value(hass, f"{SENSOR}power_level") == ("0" if is_idle else "20")
+    assert value(hass, f"{SENSOR}target_temperature") == (
+        STATE_UNKNOWN if is_idle else "60"
+    )
+    assert value(hass, f"{SENSOR}recipe_name") == "Steam/boil"
+    assert value(hass, f"{SENSOR}error") == "none"
+    assert value(hass, f"{SENSOR}voltage") == "230"
+    assert value(hass, f"{SENSOR}electronics_temperature") == "23"
     assert value(hass, f"{SENSOR}program") == "Recipe 2"
     for name in ("favorite_id", "rice_id", "taste", "stage_name"):
         assert value(hass, SENSOR + name) == STATE_UNKNOWN
@@ -71,13 +99,137 @@ async def test_modes(
     assert {command for command, _ in cooker.requests} == {"miIO.info", "get_prop"}
 
 
-async def test_error(hass: HomeAssistant, cooker: FakeCooker) -> None:
+@pytest.mark.parametrize(
+    ("code", "error"),
+    [
+        ("2", "no_pot"),
+        ("6", "pot_too_hot"),
+        ("a", "bottom_sensor_failure"),
+        ("f", "Error f"),
+    ],
+)
+async def test_error(
+    hass: HomeAssistant, cooker: FakeCooker, code: str, error: str
+) -> None:
     """Test the values are unknown if the error code is reported instead of them."""
-    cooker.ihcooker_properties = build_response("error", action="2")
+    cooker.ihcooker_properties = build_response("error", action=code)
     await setup(hass, cooker, MODEL_IHCOOKER_V1)
     assert value(hass, f"{SENSOR}mode") == "Error"
-    assert value(hass, f"{SENSOR}temperature") == STATE_UNKNOWN
-    assert value(hass, f"{SENSOR}state") == STATE_UNKNOWN
+    assert value(hass, f"{SENSOR}error") == error
+    for name in ("temperature", "state", "power_level", "target_temperature"):
+        assert value(hass, SENSOR + name) == STATE_UNKNOWN
+
+
+async def test_fixed_power_level(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test there is no target temperature if the power level is fixed."""
+    cooker.ihcooker_properties = build_response("running", action="00503200c8")
+    await setup(hass, cooker, MODEL_IHCOOKER_V1)
+    assert value(hass, f"{SENSOR}power_level") == "50"
+    assert value(hass, f"{SENSOR}target_temperature") == STATE_UNKNOWN
+
+
+async def test_missing_values(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test the optional values may be missing."""
+    cooker.ihcooker_properties = IHCOOKER_V1_IDLE[:6]
+    await setup(hass, cooker, MODEL_IHCOOKER_V1)
+    assert value(hass, f"{SENSOR}mode") == "Waiting"
+    assert value(hass, f"{SENSOR}voltage") == STATE_UNKNOWN
+    assert value(hass, f"{SENSOR}electronics_temperature") == STATE_UNKNOWN
+    assert value(hass, WIFI_LIGHT) == STATE_UNAVAILABLE
+
+
+async def test_wifi_light(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test the Wi-Fi light can be switched."""
+    entry = await setup(hass, cooker, MODEL_IHCOOKER_V1)
+    assert value(hass, WIFI_LIGHT) == STATE_OFF
+    await switch(hass, "on", WIFI_LIGHT)
+    await switch(hass, "off", WIFI_LIGHT)
+    assert cooker.sent == [
+        ("set_wifi_state", ["030101"]),
+        ("set_wifi_state", ["030100"]),
+    ]
+    cooker.ihcooker_properties = [*IHCOOKER_V1_IDLE[:6], "01", IHCOOKER_V1_IDLE[7]]
+    await entry.runtime_data.async_refresh()
+    assert value(hass, WIFI_LIGHT) == STATE_ON
+
+
+async def test_power_level(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test the power level is applied as soon as heating is started."""
+    await setup(hass, cooker, MODEL_IHCOOKER_V1)
+    assert hass.states.get(START_DELAY) is None
+    assert hass.states.get(AUTO_KEEP_WARM) is None
+    assert value(hass, POWER_LEVEL) == STATE_UNAVAILABLE
+
+    await select(hass, "medium_heat")
+    assert value(hass, POWER_LEVEL) == "50"
+    assert value(hass, TARGET_TEMPERATURE) == STATE_UNAVAILABLE
+    await set_number(hass, POWER_LEVEL, 35)
+    await set_number(hass, DURATION, 45)
+    assert not cooker.sent
+
+    await press(hass, START)
+    expected = bytearray.fromhex(IhCookerV1.programs["medium_heat"])[:-2]
+    expected[43] = 35
+    expected[23] = expected[40] = 45
+    assert sent_profile(cooker)[:-2] == expected
+
+    # Selecting a program restores its defaults
+    await select(hass, "high_heat")
+    assert value(hass, POWER_LEVEL) == "80"
+
+
+async def test_target_temperature(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test the target temperature is applied as soon as heating is started."""
+    await setup(hass, cooker, MODEL_IHCOOKER_V1)
+    assert value(hass, TARGET_TEMPERATURE) == "90"
+    await set_number(hass, TARGET_TEMPERATURE, 75)
+    await press(hass, START)
+    expected = bytearray.fromhex(IhCookerV1.programs["simmer"])[:-2]
+    expected[41] = expected[42] = expected[50] = 75
+    assert sent_profile(cooker)[:-2] == expected
+
+
+@pytest.mark.parametrize(
+    ("data", "entity_id", "expected"),
+    [
+        ({"program": "low_heat", "power_level": 33}, POWER_LEVEL, "33"),
+        ({"program": "low_heat", "power_level": 100}, POWER_LEVEL, "20"),
+        ({"program": "low_heat", "power_level": None}, POWER_LEVEL, "20"),
+        ({"program": "simmer", "power_level": 33}, POWER_LEVEL, STATE_UNAVAILABLE),
+        ({"program": "simmer", "target_temperature": 70}, TARGET_TEMPERATURE, "70"),
+        ({"program": "simmer", "target_temperature": 230}, TARGET_TEMPERATURE, "90"),
+    ],
+)
+async def test_restore_settings(
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    data: dict,
+    entity_id: str,
+    expected: str,
+) -> None:
+    """Test valid settings are restored only."""
+    mock_restore_cache_with_extra_data(hass, [(State(PROGRAM, "simmer"), data)])
+    await setup(hass, cooker, MODEL_IHCOOKER_V1)
+    assert value(hass, entity_id) == expected
+
+
+def test_invalid_heat_settings() -> None:
+    """Test invalid and unsupported values are rejected."""
+    fixed = IhCookerV1Profile(IhCookerV1.programs["low_heat"])
+    controlled = IhCookerV1Profile(IhCookerV1.programs["simmer"])
+    for power_level in (0, 100):
+        with pytest.raises(CookerException, match="Invalid power level"):
+            fixed.set_power_level(power_level)
+    for temperature in (39, 191):
+        with pytest.raises(CookerException, match="Invalid target temperature"):
+            controlled.set_target_temperature(temperature)
+    with pytest.raises(CookerException, match="is fixed"):
+        controlled.set_power_level(50)
+    with pytest.raises(CookerException, match="is fixed"):
+        fixed.set_target_temperature(50)
+    multiple_steps = IhCookerV1Profile(modify(40, 5))
+    assert multiple_steps.power_level is None
+    assert multiple_steps.target_temperature is None
 
 
 async def test_incomplete_response(hass: HomeAssistant, cooker: FakeCooker) -> None:

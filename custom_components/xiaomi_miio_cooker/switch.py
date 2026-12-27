@@ -19,6 +19,9 @@ PARALLEL_UPDATES = 0
 
 COOKING = SwitchEntityDescription(key="cooking", icon="mdi:pot-steam")
 AUTO_KEEP_WARM = SwitchEntityDescription(key="auto_keep_warm", icon="mdi:heat-wave")
+WIFI_LIGHT = SwitchEntityDescription(
+    key="wifi_light", entity_category=EntityCategory.CONFIG, icon="mdi:wifi"
+)
 DEVICE_SETTINGS = (
     SwitchEntityDescription(
         key="display_always_on",
@@ -43,6 +46,9 @@ async def async_setup_entry(
     entities: list[SwitchEntity] = []
     if coordinator.cooker.programs:
         entities.append(XiaomiCookerCookingSwitch(coordinator, COOKING))
+    if Feature.INDUCTION_COOKER in coordinator.cooker.features:
+        entities.append(XiaomiCookerDeviceSettingSwitch(coordinator, WIFI_LIGHT))
+    elif coordinator.cooker.programs:
         entities.append(XiaomiCookerAutoKeepWarmSwitch(coordinator, AUTO_KEEP_WARM))
     if Feature.DEVICE_SETTINGS in coordinator.cooker.features:
         entities.extend(

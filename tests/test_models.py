@@ -150,9 +150,15 @@ async def test_programs(
             duration = hass.states.get(DURATION)
             assert duration is not None
             await set_number(hass, DURATION, duration.attributes["max"])
-        if value(hass, START_DELAY) != STATE_UNAVAILABLE:
+        if (
+            hass.states.get(START_DELAY)
+            and value(hass, START_DELAY) != STATE_UNAVAILABLE
+        ):
             await set_number(hass, START_DELAY, 90)
-        if value(hass, AUTO_KEEP_WARM) != STATE_UNAVAILABLE:
+        if (
+            hass.states.get(AUTO_KEEP_WARM)
+            and value(hass, AUTO_KEEP_WARM) != STATE_UNAVAILABLE
+        ):
             is_on = value(hass, AUTO_KEEP_WARM) == STATE_ON
             await switch(hass, "off" if is_on else "on")
         if hass.states.get(TASTE) and value(hass, TASTE) != STATE_UNAVAILABLE:

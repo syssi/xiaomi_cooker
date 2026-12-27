@@ -28,7 +28,7 @@ Support:
 | `set_sequence`, `set_delete` | Manage the stored recipes | ⊘ |
 | `set_recover`, `set_all_recover` | Probably restore the recipes | ⊘ |
 | `cancel_cooking`, `cancel_timing` | Probably stop heating and the timer | ⊘ `set_func` is used |
-| `set_wifi_state` | Probably the Wi-Fi light | ⊘ |
+| `set_wifi_state` | Wi-Fi light | ✔ |
 | `get_cook_data` | Unknown | ✘ |
 | `get_temp_history` | Temperatures | ⊘ not answered |
 | `set_factory_reset` | Factory reset | ⊘ dangerous |
@@ -39,12 +39,16 @@ What a user can do:
 | Function | Support | Remark |
 |---|---|---|
 | Show the mode, temperature, duration and remaining time | ✔ | |
-| Show the recipe | ◐ | Recipe id only |
+| Show the recipe | ✔ | Recipe id and name |
 | Show the current step | ◐ | Number only |
 | Stop heating | ✔ | |
-| Show the power level and the target temperature | ✘ | Reported by `action`, the integration has no sensors for them |
-| Start a program and select its duration | ✔ | |
-| Change the power level or the temperature while heating | ✘ | |
+| Show the power level and the target temperature | ✔ | |
+| Show the reason of a failure | ✔ | |
+| Show the voltage and the temperature of the electronics | ✔ | |
+| Start a program and select its duration, power level or target temperature | ✔ | |
+| Change the power level or the temperature while heating | ✘ | There is no known command |
+| Pause and continue | ✘ | See `set_func` |
+| Switch the Wi-Fi light | ✔ | |
 | Start delay | ⊘ | Heating must not start unattended |
 
 ## Reading
@@ -62,13 +66,13 @@ There are 8 values in this order. `["all"]` is the only supported parameter.
 | # | Name | Example | Meaning | Support |
 |---|---|---|---|---|
 | 1 | `func` | `waiting` | Operation mode, see below | ✔ sensor mode |
-| 2 | `menu` | `0253…0002` | Position at the menu (1 byte), name (GBK) and recipe id (last 4 bytes) | ◐ sensors program and program id, the name isn't used |
-| 3 | `action` | `0013000000` | Current step, see below | ◐ |
+| 2 | `menu` | `0253…0002` | Position at the menu (1 byte), name (GBK) and recipe id (last 4 bytes) | ✔ sensors program, program id and recipe name |
+| 3 | `action` | `0013000000` | Current step, see below | ✔ |
 | 4 | `t_func` | `0100010000000000` | Times, see below | ✔ |
 | 5 | `version` | `001b0a04` | Versions | ⊘ provided by `miIO.info` |
 | 6 | `profiles` | `0000000100000002…` | Probably the ids of the stored recipes | ⊘ |
-| 7 | `set_wifi_led` | `00` | Probably the setting of the Wi-Fi light | ⊘ |
-| 8 | `play` | `0000e60a0017130f00` | Live values, for example the current power level. The meaning is partly unknown | ✘ |
+| 7 | `set_wifi_led` | `00` | Wi-Fi light. `01`: stays on while the device is switched off | ✔ switch |
+| 8 | `play` | `0000e60a0017130f00` | Measured values, see below | ◐ |
 
 The names of the values 5 to 8 and the meaning of `action` follow
 [python-miio#832](https://github.com/rytilahti/python-miio/pull/832).
@@ -81,7 +85,7 @@ The names of the values 5 to 8 and the meaning of `action` follow
 | `timing` | The timer is running | ✔ `Timing` |
 | `pause`, `pause_time` | Paused, without and with a timer | ✔ `Pause`, `PauseTime` |
 | `finish` | Finished | ✔ `Finish`, handled as idle |
-| `error` | Failure, a missing pot for example | ◐ `Error`, without the error number |
+| `error` | Failure, a missing pot for example | ✔ `Error` and sensor error |
 | `set02`, `set03` | Adjusted at the device | ◐ shown as reported |
 
 | `action` | Meaning | Support |
@@ -89,10 +93,10 @@ The names of the values 5 to 8 and the meaning of `action` follow
 | Example | `033814083c`: step 3, 56 °C, power level 20, mode 8, target 60 °C | |
 | Byte 0 | Current step of the recipe | ✔ sensor state |
 | Byte 1 | Current temperature in °C (`13`: 19 °C) | ✔ sensor temperature |
-| Byte 2 | Selected power level | ✘ |
-| Byte 3 | Mode of the step | ✘ |
-| Byte 4 | Target temperature in °C | ✘ |
-| Single digit | Error number if `func` is `error` | ✘ |
+| Byte 2 | Selected power level | ✔ sensor power level |
+| Byte 3 | Mode of the step. Bit `08`: the temperature is controlled | ✔ |
+| Byte 4 | Target temperature or limit in °C | ✔ sensor target temperature if it's controlled |
+| Single digit | Error number if `func` is `error`, see below | ✔ sensor error |
 
 | `t_func` | Meaning | Support |
 |---|---|---|
@@ -100,6 +104,32 @@ The names of the values 5 to 8 and the meaning of `action` follow
 | Bytes 2-3 | Remaining time | ✔ sensor remaining |
 | Bytes 4-5 | Remaining time of the timer | ✔ sensor remaining if the timer is active |
 | Bytes 6-7 | Unknown | ✘ |
+
+| `play` | Meaning | Support |
+|---|---|---|
+| Byte 0 | Current step of the recipe | ⊘ see `action` |
+| Byte 1 | Unknown, `00` | ✘ |
+| Byte 2 | Mains voltage (`e6`: 230 V) | ✔ sensor voltage |
+| Byte 3 | Current, the unit is unknown | ✘ |
+| Byte 4 | Power level | ⊘ see `action` |
+| Byte 5 | Temperature of the electronics in °C (`17`: 23 °C) | ✔ sensor electronics temperature |
+| Byte 6 | Current temperature in °C | ⊘ see `action` |
+| Byte 7 | Second temperature, the meaning is unknown | ✘ |
+| Byte 8 | Unknown, `00` | ✘ |
+
+| Error number | Meaning |
+|---|---|
+| `2` | No pot |
+| `3`, `4` | Voltage too high, too low |
+| `5` | Device too hot |
+| `6` | Pot too hot |
+| `7` | Electronics too hot |
+| `8` | Temperature sensor of the electronics defective |
+| `a` | Temperature sensor of the pot defective |
+| `b` | Internal communication failed |
+| `c` | Electronics defective |
+
+Other numbers are shown as `Error 9` for example.
 
 ### `get_temp_history` ⊘
 
@@ -131,6 +161,8 @@ remove it before you publish the response.**
 Stops heating. The digits at the end identify the sender and the model. **`ok` is expected even if nothing was stopped**, in case of a
 failure for example. Please check the device itself.
 
+The function `pause` pauses heating and `run` continues it. Both aren't used. There is no function to change the power level.
+
 ### `set_start` ✔
 
 ```
@@ -154,7 +186,7 @@ The parts of the recipe which are used by the integration:
 | 22-23 | Duration (hours, minutes) | ✔ |
 | 24-25 | Longest duration | ✔ |
 | 26-27 | Shortest duration | ✔ |
-| 38-157 | 15 steps of 8 bytes, see below | ◐ duration only |
+| 38-157 | 15 steps of 8 bytes, see below | ◐ duration, power level and target temperature |
 | 177-178 | Checksum, CRC-16/XMODEM of the bytes 0-176 | ✔ |
 
 | Byte of a step | Meaning |
@@ -176,8 +208,21 @@ The format follows [python-miio#832](https://github.com/rytilahti/python-miio/pu
 | Medium heat | 65284 | Power level 50, up to 200 °C | 1-60 min (20) |
 | High heat | 65285 | Power level 80, up to 200 °C | 1-60 min (10) |
 
+The power level (1-99) of the programs low, medium and high heat and the target temperature (40-190 °C) of the programs
+simmer and keep warm can be changed before the start.
+
 A start delay is omitted intentionally: heating must not start unattended. Other recipes can be started by the service
 `xiaomi_miio_cooker.start`.
+
+### `set_wifi_state` ✔
+
+```
+→ set_wifi_state ["030101"]
+← ["ok"]                                      expected
+```
+
+The last two digits are the state: `01` keeps the Wi-Fi light on while the device is switched off, `00` doesn't. The
+digits in front of it identify the model. The connection isn't affected.
 
 ### `set_menu1` ⊘
 
@@ -212,5 +257,5 @@ These commands are answered by the Wi-Fi module and aren't specific to this devi
 
 1. **Test at a real device** ([#29](https://github.com/syssi/xiaomi_cooker/issues/29)): start each program with a pot of water, stop while heating, with a timer, paused and after a failure.
 2. Add example responses to this document while the device is heating and in case of a failure.
-3. Optional: sensors for the power level, the target temperature and the error number.
-4. Optional: show the name of the recipe, it's part of `menu`.
+3. Find out the unit of the current and the meaning of the second temperature.
+4. Optional: pause and continue.

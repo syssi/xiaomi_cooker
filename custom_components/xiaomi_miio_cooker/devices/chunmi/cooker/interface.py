@@ -8,7 +8,6 @@ from typing import Any, Protocol
 
 from miio import Device
 
-from .device_settings import DeviceSettings
 from .profile import CookerException, CookingProfile
 
 # A cooker which was started less than two seconds ago confirms the stop command but
@@ -26,6 +25,9 @@ class Feature(Enum):
     # Display and lid settings which are stored at the cooker
     DEVICE_SETTINGS = auto()
     CLOCK = auto()
+    # Power level, target temperature, name of the recipe, error, voltage, temperature
+    # of the electronics and Wi-Fi light. Neither a delayed start nor auto keep warm.
+    INDUCTION_COOKER = auto()
 
 
 class Mode(StrEnum):
@@ -105,7 +107,7 @@ class CookerStatus(Protocol):
         """Return the current cooking stage."""
 
     @property
-    def device_settings(self) -> DeviceSettings | None:
+    def device_settings(self) -> Any:
         """Return the settings stored at the cooker."""
 
 

@@ -9,6 +9,9 @@ MINUTES_PER_DAY = 24 * 60
 # The recipes below are assigned to the other buttons of the cooker
 FIRST_FAVORITE_ID = 0x0100
 CHECKSUM_LENGTH = 2
+# Supported by induction cookers only
+POWER_LEVELS = range(1, 100)
+TARGET_TEMPERATURES = range(40, 191)
 
 
 class CookerException(DeviceException):
@@ -105,12 +108,30 @@ class CookingProfile:
         return False
 
     @property
+    def power_level(self) -> int | None:
+        """Return the power level or None if it can't be changed."""
+        return None
+
+    @property
+    def target_temperature(self) -> int | None:
+        """Return the target temperature or None if it can't be changed."""
+        return None
+
+    @property
     def auto_keep_warm(self) -> bool:
         """Return True if auto keep warm is enabled."""
         return bool(self._data[self._offset + 7] & 0x80)
 
     def set_taste(self, hardness: int) -> None:
         """Set the hardness of the rice in percent."""
+        raise NotImplementedError
+
+    def set_power_level(self, power_level: int) -> None:
+        """Set the power level."""
+        raise NotImplementedError
+
+    def set_target_temperature(self, temperature: int) -> None:
+        """Set the target temperature."""
         raise NotImplementedError
 
     def mark_as_favorite(self) -> None:

@@ -670,6 +670,8 @@ async def test_saved_settings(hass: HomeAssistant, cooker: FakeCooker) -> None:
         "duration": 100,
         "auto_keep_warm": False,
         "taste": "moderate",
+        "power_level": None,
+        "target_temperature": None,
     }
 
 
