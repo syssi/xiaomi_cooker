@@ -11,7 +11,7 @@ import pytest
 
 from custom_components.xiaomi_miio_cooker.const import SUPPORTED_MODELS
 
-from .conftest import IDLE, MODEL_MULTI, FakeCooker
+from .conftest import IDLE, MODELS_OF_OTHER_PROTOCOLS, FakeCooker
 from .test_controls import setup, value
 
 DISPLAY_TIMEOUT = "number.xiaomi_miio_cooker_display_timeout"
@@ -208,7 +208,9 @@ async def test_unreachable(hass: HomeAssistant, cooker: SettingsCooker) -> None:
 
 @pytest.mark.parametrize("model", SUPPORTED_MODELS)
 async def test_models(hass: HomeAssistant, cooker: SettingsCooker, model: str) -> None:
-    """Test the settings are provided for all models except the eh1."""
+    """Test the settings are provided for all models except the eh1 and exp1."""
     await setup(hass, cooker, model)
     for entity_id in ENTITIES:
-        assert (hass.states.get(entity_id) is None) == (model == MODEL_MULTI)
+        assert (hass.states.get(entity_id) is None) == (
+            model in MODELS_OF_OTHER_PROTOCOLS
+        )
