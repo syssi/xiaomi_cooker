@@ -40,7 +40,6 @@ class XiaomiCookerSensorDescription(SensorEntityDescription):
 
 SENSORS = (
     XiaomiCookerSensorDescription(key="mode", attribute="mode", icon="mdi:bowl"),
-    XiaomiCookerSensorDescription(key="menu", attribute="menu", icon="mdi:menu"),
     XiaomiCookerSensorDescription(
         key="program", attribute="program", icon="mdi:chef-hat"
     ),

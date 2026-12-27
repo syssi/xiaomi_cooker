@@ -46,14 +46,6 @@ COOKING_STAGES = {
     10: _SLOW_FIRE,
 }
 
-COOKING_MENUS = {
-    "0000000000000000000000000000000000000001": "Fine Rice",
-    "0101000000000000000000000000000000000002": "Quick Rice",
-    "0202000000000000000000000000000000000003": "Congee",
-    "0303000000000000000000000000000000000004": "Keep warm",
-    "0505000000000000000000000000000000000009": "Cake",
-}
-
 
 class OperationModeMultiCooker(Enum):
     """Operation mode enum for MultiCooker."""
@@ -115,11 +107,6 @@ class MultiCookerStatus(DeviceStatus):
     def mode(self) -> OperationModeMultiCooker:
         """Return the current operation mode."""
         return OperationModeMultiCooker(self.data["status"])
-
-    @property
-    def menu(self) -> str:
-        """Return the name of the selected menu."""
-        return COOKING_MENUS.get(self.data["menu"], "Unknown menu")
 
     @property
     def stage(self) -> MultiCookerStage:

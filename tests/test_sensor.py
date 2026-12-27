@@ -32,7 +32,7 @@ from .test_controls import setup
 PREFIX = "sensor.xiaomi_miio_cooker_"
 # The entity ids of the YAML setup must never change
 SENSORS = {
-    "mode", "menu", "temperature", "remaining", "duration", "favorite", "state",
+    "mode", "temperature", "remaining", "duration", "favorite", "state",
     "rice_id", "taste", "taste_phase", "stage_name", "stage_description",
     "program", "program_id",
 }  # fmt: skip

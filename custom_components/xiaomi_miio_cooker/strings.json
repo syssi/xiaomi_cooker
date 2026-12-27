@@ -94,9 +94,6 @@
       "mode": {
         "name": "Mode"
       },
-      "menu": {
-        "name": "Menu"
-      },
       "program": {
         "name": "Program",
         "state": {
