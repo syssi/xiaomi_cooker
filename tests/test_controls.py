@@ -40,7 +40,6 @@ AUTO_KEEP_WARM = "switch.xiaomi_miio_cooker_auto_keep_warm"
 FAVORITE = "select.xiaomi_miio_cooker_favorite"
 START = "button.xiaomi_miio_cooker_start"
 STOP = "button.xiaomi_miio_cooker_stop"
-STOP_OUTDATED_FIRMWARE = "button.xiaomi_miio_cooker_stop_outdated_firmware"
 MODE = "sensor.xiaomi_miio_cooker_mode"
 
 
@@ -127,7 +126,6 @@ async def test_unique_ids(
         AUTO_KEEP_WARM: f"{UNIQUE_ID}_auto_keep_warm",
         START: f"{UNIQUE_ID}_start",
         STOP: f"{UNIQUE_ID}_stop",
-        STOP_OUTDATED_FIRMWARE: f"{UNIQUE_ID}_stop_outdated_firmware",
     }
 
 
@@ -305,40 +303,57 @@ async def test_stop_after_unconfirmed_start(
     assert cooker.sent == [("set_func", ["end02"])]
 
 
-async def test_stop_outdated_firmware(
+@pytest.mark.parametrize("stop", ["button", "service"])
+@pytest.mark.parametrize(
+    ("model", "version", "command"),
+    [
+        ("chunmi.cooker.press1", "0038", "end"),
+        ("chunmi.cooker.press1", "0039", "end02"),
+        ("chunmi.cooker.press1", None, "end"),
+        ("chunmi.cooker.press2", "0008", "end02"),
+        ("chunmi.cooker.press2", None, "end02"),
+        ("chunmi.cooker.normal1", "0020", "end02"),
+        ("chunmi.cooker.normal2", "0021", "end"),
+        ("chunmi.cooker.normal2", "0022", "end02"),
+        ("chunmi.cooker.normal2", "0026", "end02"),
+        ("chunmi.cooker.normal2", "unknown", "end"),
+        ("chunmi.cooker.normal3", "0008", "end"),
+        ("chunmi.cooker.normal3", "0009", "end02"),
+        ("chunmi.cooker.normal4", "0017", "end02"),
+        ("chunmi.cooker.normal5", "0008", "end02"),
+    ],
+)
+async def test_stop_command(
     hass: HomeAssistant,
     cooker: FakeCooker,
-    entity_registry: er.EntityRegistry,
-    sleep: MagicMock,
+    model: str,
+    version: str | None,
+    command: str,
+    stop: str,
 ) -> None:
-    """Test the button must be enabled by the user."""
-    entry = await setup(hass, cooker)
-    assert hass.states.get(STOP_OUTDATED_FIRMWARE) is None
-    entity = entity_registry.async_get(STOP_OUTDATED_FIRMWARE)
-    assert entity is not None
-    assert entity.disabled_by is er.RegistryEntryDisabler.INTEGRATION
+    """Test the command depends on the model and the firmware version."""
+    cooker.mcu_firmware_version = version
+    await setup(hass, cooker, model)
+    if stop == "button":
+        await press(hass, STOP)
+    else:
+        await hass.services.async_call(DOMAIN, "stop", {}, blocking=True)
+    assert cooker.sent == [("set_func", [command])]
 
-    entity_registry.async_update_entity(STOP_OUTDATED_FIRMWARE, disabled_by=None)
+
+async def test_stop_after_firmware_update(
+    hass: HomeAssistant, cooker: FakeCooker
+) -> None:
+    """Test the command is adapted as soon as the new firmware version is known."""
+    cooker.mcu_firmware_version = "0038"
+    entry = await setup(hass, cooker, "chunmi.cooker.press1")
+    await press(hass, STOP)
+
+    cooker.mcu_firmware_version = "0039"
     assert await hass.config_entries.async_reload(entry.entry_id)
     await hass.async_block_till_done()
-    await press(hass, STOP_OUTDATED_FIRMWARE)
-    assert cooker.sent == [("set_func", ["end"])]
-    sleep.assert_not_called()
-
-    # The cooker ignores the command shortly after the start
-    await press(hass, START)
-    await press(hass, STOP_OUTDATED_FIRMWARE)
-    sleep.assert_called_once()
-    assert [command for command, _ in cooker.sent[1:]] == ["set_start", "set_func"]
-
-
-async def test_no_outdated_firmware_of_multi_cooker(
-    hass: HomeAssistant, cooker: FakeCooker, entity_registry: er.EntityRegistry
-) -> None:
-    """Test the button isn't provided for the eh1."""
-    await setup(hass, cooker, MODEL_MULTI)
-    assert entity_registry.async_get(STOP) is not None
-    assert entity_registry.async_get(STOP_OUTDATED_FIRMWARE) is None
+    await press(hass, STOP)
+    assert cooker.sent == [("set_func", ["end"]), ("set_func", ["end02"])]
 
 
 @pytest.mark.parametrize("button", [START, STOP])
