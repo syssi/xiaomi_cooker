@@ -26,6 +26,11 @@ def get_program_names(model: str) -> dict[int, str]:
     }
 
 
+def get_program_name(model: str, recipe_id: int) -> str:
+    """Return the name of the program or the recipe id if it's unknown."""
+    return get_program_names(model).get(recipe_id, f"Recipe {recipe_id}")
+
+
 class CookingSettings:
     """Settings which are sent to the cooker as soon as cooking is started."""
 

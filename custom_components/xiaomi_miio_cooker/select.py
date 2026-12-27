@@ -17,7 +17,7 @@ from .cooking_profile import FIRST_FAVORITE_ID, CookerProfile
 from .coordinator import XiaomiCookerConfigEntry, XiaomiCookerCoordinator
 from .entity import XiaomiCookerEntity
 from .programs import PROGRAMS
-from .settings import get_program_names
+from .settings import get_program_name, get_program_names
 
 PARALLEL_UPDATES = 0
 
@@ -83,12 +83,11 @@ class XiaomiCookerFavoriteSelect(XiaomiCookerEntity, SelectEntity):
     ) -> None:
         """Initialize the programs which can be used as favorite."""
         super().__init__(coordinator, description)
-        self._programs = {
-            recipe_id: program
+        self._programs = [
+            program
             for recipe_id, program in get_program_names(coordinator.model).items()
             if recipe_id >= FIRST_FAVORITE_ID
-        }
-        self._attr_options = list(self._programs.values())
+        ]
 
     @property
     def available(self) -> bool:
@@ -96,12 +95,21 @@ class XiaomiCookerFavoriteSelect(XiaomiCookerEntity, SelectEntity):
         return super().available and self.coordinator.data.mode == OperationMode.Waiting
 
     @property
-    def current_option(self) -> str | None:
-        """Return the favorite of the cooker or None if it's another recipe."""
-        return self._programs.get(self.coordinator.data.status.favorite)
+    def options(self) -> list[str]:
+        """Return the programs and the favorite of the cooker if it's another recipe."""
+        return list(dict.fromkeys([*self._programs, self.current_option]))
+
+    @property
+    def current_option(self) -> str:
+        """Return the favorite of the cooker."""
+        favorite = self.coordinator.data.status.favorite
+        return get_program_name(self.coordinator.model, favorite)
 
     async def async_select_option(self, option: str) -> None:
         """Store the program at the cooker. Cooking isn't started."""
+        if option not in self._programs:
+            # The other recipe is stored already
+            return
         profile = CookerProfile(PROGRAMS[self.coordinator.model][option])
         profile.mark_as_favorite()
         cooker = self.coordinator.cooker
