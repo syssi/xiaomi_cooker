@@ -26,13 +26,9 @@ from .const import (
     MODEL_NORMAL3,
     MODEL_PRESSURE1,
 )
-from .cooker_multi import (
-    MODEL_MULTI,
-    MultiCooker,
-    MultiCookerStatus,
-    OperationModeMultiCooker,
-)
 from .device_settings import DeviceSettings
+from .devices import COOKERS
+from .devices.chunmi.cooker.eh1 import MultiCookerStatus, OperationModeMultiCooker
 from .settings import CookingSettings
 
 _LOGGER = logging.getLogger(__name__)
@@ -126,9 +122,8 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
             ),
         )
         self.model: str = entry.data[CONF_MODEL]
-        cooker_class = MultiCooker if self.model == MODEL_MULTI else Cooker
-        self.settings = CookingSettings(self.model)
-        self.cooker = cooker_class(entry.data[CONF_HOST], entry.data[CONF_TOKEN])
+        self.cooker = COOKERS[self.model](entry.data[CONF_HOST], entry.data[CONF_TOKEN])
+        self.settings = CookingSettings(self.cooker)
         self._last_start: float | None = None
         self.device_settings_lock = asyncio.Lock()
 
@@ -181,10 +176,10 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
             # Unknown version: The former command is understood by more versions
             return True
 
-    def start_cooking(self, *args: Any) -> None:
+    def start_cooking(self, profile: str) -> None:
         """Start cooking. Must be executed in the executor."""
         try:
-            self.cooker.start(*args)
+            self.cooker.start(profile)
         finally:
             # The cooker may have been started even if the response is missing
             self._last_start = time.monotonic()

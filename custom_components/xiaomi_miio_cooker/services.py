@@ -1,9 +1,7 @@
 """Services of the Xiaomi Miio Cooker integration."""
 
 import asyncio
-from binascii import crc_hqx
 from collections.abc import Callable
-import logging
 from typing import Any
 
 from homeassistant.const import ATTR_DEVICE_ID
@@ -11,16 +9,14 @@ from homeassistant.core import HomeAssistant, ServiceCall, callback
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import device_registry as dr
 import homeassistant.helpers.config_validation as cv
+from homeassistant.util import dt as dt_util
 from miio import Cooker, DeviceException
 from miio.cooker import CookerException, OperationMode
 import voluptuous as vol
 
-from .const import DOMAIN
-from .cooker_multi import MODEL_MULTI
-from .cooking_profile import FIRST_FAVORITE_ID, MINUTES_PER_DAY, CookerProfile
+from .const import DOMAIN, MODEL_MULTI
 from .coordinator import XiaomiCookerCoordinator
-
-_LOGGER = logging.getLogger(__name__)
+from .devices.chunmi.cooker.profile import FIRST_FAVORITE_ID, MINUTES_PER_DAY
 
 ATTR_PROFILE = "profile"
 ATTR_DURATION = "duration"
@@ -51,28 +47,6 @@ SERVICE_SCHEMA_STOP = vol.Schema(DEVICE_SCHEMA)
 SERVICE_SCHEMA_SET_FAVORITE = vol.Schema(
     {**DEVICE_SCHEMA, vol.Required(ATTR_PROFILE): cv.string}
 )
-
-
-def correct_checksum(profile: str) -> str:
-    """Return the profile with a valid checksum.
-
-    The last two bytes are the CRC-16/XMODEM of the profile.
-    """
-    try:
-        data = bytes.fromhex(profile)
-    except ValueError:
-        # Malformed profiles are rejected by python-miio
-        return profile
-
-    checksum = crc_hqx(data[:-2], 0)
-    if checksum == int.from_bytes(data[-2:], "big"):
-        return profile
-
-    _LOGGER.warning(
-        "The checksum of the cooking profile is invalid and will be corrected. "
-        "Please make sure the profile is complete and unaltered"
-    )
-    return f"{profile[:-4]}{checksum:04X}"
 
 
 def _get_coordinators(call: ServiceCall) -> list[XiaomiCookerCoordinator]:
@@ -118,24 +92,16 @@ def _get_selected_coordinators(call: ServiceCall) -> list[XiaomiCookerCoordinato
     return coordinators
 
 
-def _prepare_arguments(model: str, call: ServiceCall) -> tuple[Any, ...]:
-    """Return the validated arguments of the start command."""
-    profile = call.data[ATTR_PROFILE]
-    options = (
+def _build_profile(coordinator: XiaomiCookerCoordinator, call: ServiceCall) -> str:
+    """Return the validated profile including the options."""
+    profile = coordinator.cooker.parse_profile(call.data[ATTR_PROFILE])
+    profile.apply_options(
         call.data.get(ATTR_DURATION),
         call.data.get(ATTR_SCHEDULE),
         call.data.get(ATTR_AUTO_KEEP_WARM),
+        now=dt_util.now(),
     )
-
-    if model == MODEL_MULTI:
-        return (profile, *options)
-
-    profile = correct_checksum(profile)
-    if any(option is not None for option in options):
-        cooker_profile = CookerProfile(profile)
-        cooker_profile.apply_options(*options)
-        profile = cooker_profile.to_hex()
-    return (profile,)
+    return profile.to_hex()
 
 
 async def _async_send(
@@ -167,13 +133,11 @@ async def _async_start(call: ServiceCall) -> None:
     coordinators = _get_selected_coordinators(call)
 
     # Don't start any cooker if the options are invalid
-    arguments = [
-        _prepare_arguments(coordinator.model, call) for coordinator in coordinators
-    ]
+    profiles = [_build_profile(coordinator, call) for coordinator in coordinators]
     _raise_on_errors(
         [
-            await _async_send(coordinator, coordinator.start_cooking, *args)
-            for coordinator, args in zip(coordinators, arguments, strict=True)
+            await _async_send(coordinator, coordinator.start_cooking, profile)
+            for coordinator, profile in zip(coordinators, profiles, strict=True)
         ]
     )
 
@@ -206,7 +170,7 @@ async def _async_set_favorite(call: ServiceCall) -> None:
                 translation_placeholders={"cooker": coordinator.config_entry.title},
             )
 
-    profile = CookerProfile(correct_checksum(call.data[ATTR_PROFILE]))
+    profile = coordinators[0].cooker.parse_profile(call.data[ATTR_PROFILE])
     if profile.recipe_id < FIRST_FAVORITE_ID:
         raise ServiceValidationError(
             translation_domain=DOMAIN,
