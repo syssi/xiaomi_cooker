@@ -54,7 +54,8 @@ def sent_profile(cooker: FakeCooker) -> bytes:
     """Return the last profile sent to the cooker after checking its checksum."""
     command, (profile,) = cooker.sent[-1]
     assert command == "set_start"
-    data = bytes.fromhex(profile)
+    # The pre_cooker expects the name of the recipe in front of the profile
+    data = bytes.fromhex(profile.rpartition(",")[2])
     assert crc_hqx(data, 0) == 0
     return data
 

@@ -28,6 +28,7 @@ Credits: Thanks to [Rytilahti](https://github.com/rytilahti/python-miio) for all
 | Mi IH Rice Cooker 1S      | chunmi.cooker.k1pro1   | YLIH02CM. Experimental, not tested yet |
 | Mi Smart Multi Cooker     | chunmi.cooker.eh1      | |
 |                           | chunmi.cooker.eh402    | Experimental, not tested yet |
+| Mijia Smart Electric Pressure Cooker 5L | chunmi.pre_cooker.eh1 | YLG01CM. Experimental, not tested yet |
 | Mi Induction Cooker       | chunmi.ihcooker.exp1   | DCL01CM. Experimental, not tested yet. State and stop only |
 |                           | chunmi.ihcooker.v1     | Experimental, not tested yet |
 | Cooking robot             | imibar.cooker.mbihr3   | Experimental, not tested yet |
@@ -72,21 +73,31 @@ The button **synchronize clock** sets the clock of the `chunmi.cooker.normal2` a
 
 The **favorite** is the program which is started by the favorite button of the cooker. Selecting another favorite replaces the stored recipe but doesn't start cooking. It can be changed only while the cooker is idle. Your own favorite recipe is shown as `Recipe 291` for example. It can't be restored by the integration.
 
+### Pressure cooker `chunmi.pre_cooker.eh1`
+
+The support is experimental and wasn't tested yet. Please stay close to the cooker.
+
+* Cooking can be started only if the lid is closed and locked, the cooker is idle and the pressure is released completely.
+* The **cooking duration** is the time the pressure is held. Heating up and releasing the pressure takes additional time.
+* The start can't be delayed by the integration and the taste can't be changed. The service `start` accepts the provided programs only.
+* Stopping switches the heating off. The pot is still under pressure afterwards: the **mode** is `Pressurized` until the pressure is released. Don't open the lid before.
+* The modes `Finished` and `LidUnlocked` must be confirmed at the cooker or by the stop button before cooking can be started again.
+
 ## Entities
 
 | Type   | Entities |
 |--------|----------|
-| Select | program, taste, favorite (taste is not available for `chunmi.cooker.eh1` and `chunmi.cooker.eh402`, favorite is not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2` and `chunmi.cooker.k1pro1`) |
+| Select | program, taste, favorite (taste is not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402` and `chunmi.pre_cooker.eh1`, favorite is not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1` and `chunmi.pre_cooker.eh1`) |
 | Number | cooking duration, start delay (not available for `chunmi.ihcooker.v1`) |
 | Number (`chunmi.ihcooker.v1` only) | power level, target temperature |
 | Switch | cooking, auto keep warm (not available for `chunmi.ihcooker.v1`) |
 | Switch (`chunmi.ihcooker.v1` only) | Wi-Fi light |
-| Number (device settings) | display timeout, lid open timeout, lid warning time (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2` and `chunmi.cooker.k1pro1`) |
-| Switch (device settings) | display always on, delayed lid warning (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2` and `chunmi.cooker.k1pro1`) |
+| Number (device settings) | display timeout, lid open timeout, lid warning time (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1` and `chunmi.pre_cooker.eh1`) |
+| Switch (device settings) | display always on, delayed lid warning (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1` and `chunmi.pre_cooker.eh1`) |
 | Button | start, stop |
 | Button (`chunmi.ihcooker.v1` only) | pause, resume |
 | Button (device settings) | synchronize clock (`chunmi.cooker.normal2` and `chunmi.cooker.normal3` only) |
-| Sensor | mode, program, program id, temperature, remaining, duration, favorite (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2` and `chunmi.cooker.k1pro1`), favorite id |
+| Sensor | mode, program, program id, temperature, remaining, duration, favorite (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1` and `chunmi.pre_cooker.eh1`), favorite id |
 | Sensor (`chunmi.ihcooker.v1` only) | recipe name, power level, target temperature, error, voltage, electronics temperature |
 | Sensor (available while cooking) | state, rice_id, taste, taste_phase, stage_name, stage_description |
 
@@ -169,7 +180,7 @@ data:
 | `profile`   |       no | Profile data. The first two bytes are the id of the recipe: `0100` or higher. |
 | `device_id` |      yes | Cooker(s) to change. Required if there is more than one cooker.             |
 
-The cooker must be idle. The service isn't available for the `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2` and `chunmi.cooker.k1pro1`.
+The cooker must be idle. The service isn't available for the `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1` and `chunmi.pre_cooker.eh1`.
 
 ## Debugging
 

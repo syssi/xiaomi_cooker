@@ -30,6 +30,7 @@ MULTI_MODELS = (MODEL_MULTI, MODEL_EH402)
 MODEL_NORMALCD1 = "chunmi.cooker.normalcd1"
 MODEL_NORMALCD2 = "chunmi.cooker.normalcd2"
 MODEL_K1PRO1 = "chunmi.cooker.k1pro1"
+MODEL_PRE = "chunmi.pre_cooker.eh1"
 
 HOST = "192.168.1.15"
 TOKEN = "0123456789abcdef0123456789abcdef"
@@ -116,6 +117,13 @@ class FakeCooker:
             "status": 1, "phase": 11, "menu": "0000000001" + "beabd6f3b7b9" + "0" * 16,
             "t_cook": 60, "t_left": 60, "taste": 1, "temp": 29, "rice": "0000",
         }  # fmt: skip
+        self.pre_properties: dict[str, Any] = {
+            "status": 1, "menu": "0109" + "0" * 35 + "5" + "050505" + "0" * 10,
+            "s_cook1": 0, "t_left": 0, "t_cook": 15, "taste": 5, "temp": 24,
+            "kpa": 0, "favs": "0000000100000002", "c_lock": 1, "c_status": 2,
+        }  # fmt: skip
+        # Response of the pre_cooker to a command: 1 if it's accepted
+        self.pre_result = 1
         self.history = "0"
         self.setting = "0000"
         self.error: Exception | None = None
@@ -148,6 +156,8 @@ class FakeCooker:
             return self.get_properties(parameters)
 
         self.sent.append((command, parameters))
+        if self.model == MODEL_PRE:
+            return [self.pre_result]
         return self.stop_response if command == "Set_Off" else ["ok"]
 
     def get_properties(self, names: list[str]) -> list[Any]:
@@ -157,6 +167,8 @@ class FakeCooker:
         if self.model == MODEL_K1PRO1:
             # Further names are ignored
             return [self.k1pro1_properties[names[0]]]
+        if self.model == MODEL_PRE:
+            return [self.pre_properties[names[0]]]
         return {
             MODEL_INDUCTION: self.induction_properties,
             MODEL_IHCOOKER_V1: self.ihcooker_properties,

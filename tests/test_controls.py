@@ -125,7 +125,7 @@ def sent_profile(cooker: FakeCooker) -> bytes:
     ((command, (profile,)),) = cooker.sent
     assert command == "set_start"
     # Some models expect the name of the recipe in front of the profile
-    data = bytes.fromhex(profile.split(",,,")[-1])
+    data = bytes.fromhex(profile.rpartition(",")[2])
     assert crc_hqx(data, 0) == 0
     return data
 

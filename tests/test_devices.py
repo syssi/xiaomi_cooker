@@ -58,9 +58,7 @@ def test_programs(model: str) -> None:
 def test_no_model_names() -> None:
     """Test the other parts of the integration don't distinguish the models."""
     for path in DEVICES.parent.glob("*.py"):
-        assert "chunmi.cooker." not in path.read_text().replace(
-            ".devices.chunmi.cooker.", ""
-        ), path
+        assert "chunmi." not in path.read_text().replace(".devices.chunmi.", ""), path
         assert "imibar." not in path.read_text(), path
 
 
