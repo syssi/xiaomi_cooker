@@ -23,6 +23,10 @@ from .conftest import (
     MODEL_EH402,
     MODEL_MULTI,
     MODEL_NORMAL2,
+    MODEL_NORMALCD1,
+    NORMALCD1_IDLE,
+    NORMALCD1_RUNNING,
+    NORMALCD1_STOPPED,
     RUNNING,
     FakeCooker,
 )
@@ -68,6 +72,20 @@ CLASSIC_STATUS = {
     # The custom property of the press1 is shorter
     "short_custom": [*RUNNING[:11], RUNNING[11][:24]],
 }  # fmt: skip
+
+
+NORMALCD1_STATUS = {
+    "idle": NORMALCD1_IDLE,
+    "running": NORMALCD1_RUNNING,
+    "stopped": NORMALCD1_STOPPED,
+    # Never observed
+    "keep_warm": [3, *NORMALCD1_RUNNING[1:]],
+    "precook": [4, *NORMALCD1_IDLE[1:]],
+    "error": [8, *NORMALCD1_IDLE[1:]],
+    "unknown": [6, *NORMALCD1_IDLE[1:]],
+    # The elapsed time is reported
+    "keep_warm_program": [2, "0000000004", 0, 0, *NORMALCD1_RUNNING[4:]],
+}
 
 
 def get_entities(
@@ -146,6 +164,16 @@ async def test_states_of_eh402(
     assert get_states(hass) == snapshot
 
 
+@pytest.mark.parametrize("status", NORMALCD1_STATUS)
+async def test_states_of_normalcd1(
+    hass: HomeAssistant, cooker: FakeCooker, snapshot: SnapshotAssertion, status: str
+) -> None:
+    """Test the states of the chunmi.cooker.normalcd1."""
+    cooker.normalcd1_properties = NORMALCD1_STATUS[status]
+    await setup(hass, cooker, MODEL_NORMALCD1)
+    assert get_states(hass) == snapshot
+
+
 @pytest.mark.parametrize("model", MODELS_WITH_PROGRAMS)
 async def test_programs(
     hass: HomeAssistant, cooker: FakeCooker, snapshot: SnapshotAssertion, model: str
@@ -205,6 +233,7 @@ async def test_communication(
 
     cooker.properties = RUNNING
     cooker.multi_properties["status"] = 2
+    cooker.normalcd1_properties = NORMALCD1_RUNNING
     if hass.states.get(COOKING):
         await switch(hass, "on", COOKING)
     await press(hass, STOP)

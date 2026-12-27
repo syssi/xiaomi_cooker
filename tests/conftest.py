@@ -27,6 +27,7 @@ MODEL_ROBOT = "imibar.cooker.mbihr3"
 MODEL_EH402 = "chunmi.cooker.eh402"
 # Models which report each property separately
 MULTI_MODELS = (MODEL_MULTI, MODEL_EH402)
+MODEL_NORMALCD1 = "chunmi.cooker.normalcd1"
 
 HOST = "192.168.1.15"
 TOKEN = "0123456789abcdef0123456789abcdef"
@@ -70,6 +71,22 @@ IHCOOKER_V1_IDLE = [
     "00", "0000e60a0017130f00",
 ]  # fmt: skip
 
+# Responses of a chunmi.cooker.normalcd1 with firmware version 2.0.7_0007
+NORMALCD1_IDLE = [
+    1, "0000000001", 0, 60, "00000e1060bee2f2", "0000000060bee2f2", "0b1e",
+    1, 1, 30, 1, 2, 1, 0, 0, 1, 7, 0, 0, 0, 0, "0007570a", "00000007", 0,
+]  # fmt: skip
+NORMALCD1_RUNNING = [
+    2, "0000000001", 7, 60, "000005ce60becbce", "0000000060becbce", "1100",
+    1, 1, 102, 1, 2, 1, 0, 1, 1, 7, 1623114633, 0, 1623042485, 0, "0007570a",
+    "00000009", 0,
+]  # fmt: skip
+NORMALCD1_STOPPED = [
+    1, "0000000001", 11, 60, "00000de060bec0f1", "0000000060bec0f1", "1100",
+    1, 1, 31, 1, 2, 1, 0, 1, 1, 7, 1623039285, 1, 1623042485, 0, "0007570a",
+    "00000009", 0,
+]  # fmt: skip
+
 
 class FakeCooker:
     """Answer the commands sent to the cooker."""
@@ -90,6 +107,7 @@ class FakeCooker:
         self.robot_properties: list[Any] = [*ROBOT_IDLE]
         self.stop_response: list[Any] = ["0", "0"]
         self.ihcooker_properties: list[str] = IHCOOKER_V1_IDLE
+        self.normalcd1_properties: list[Any] = NORMALCD1_IDLE
         self.history = "0"
         self.setting = "0000"
         self.error: Exception | None = None
@@ -124,6 +142,7 @@ class FakeCooker:
             return {
                 MODEL_INDUCTION: self.induction_properties,
                 MODEL_IHCOOKER_V1: self.ihcooker_properties,
+                MODEL_NORMALCD1: self.normalcd1_properties,
                 MODEL_ROBOT: self.robot_properties,
             }.get(self.model, self.properties)
 
