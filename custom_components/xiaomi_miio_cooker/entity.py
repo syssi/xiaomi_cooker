@@ -65,3 +65,26 @@ class XiaomiCookerEntity(CoordinatorEntity[XiaomiCookerCoordinator]):
                     "errors": f"{self.coordinator.config_entry.title}: {err}"
                 },
             ) from err
+
+
+class XiaomiCookerDeviceSettingEntity(XiaomiCookerEntity):
+    """Representation of a setting which is stored at the cooker."""
+
+    @property
+    def available(self) -> bool:
+        """Return True if the cooker reports its settings."""
+        return super().available and self.coordinator.data.device_settings is not None
+
+    @property
+    def _device_setting(self) -> Any:
+        """Return the value reported by the cooker."""
+        settings = self.coordinator.data.device_settings
+        return getattr(settings, self.entity_description.key, None)
+
+    async def _async_change(self, value: bool | int) -> None:
+        """Store the value at the cooker."""
+        await self._async_send(
+            self.coordinator.change_device_setting, self.entity_description.key, value
+        )
+        # Not debounced to show the result of successive changes immediately
+        await self.coordinator.async_refresh()
