@@ -128,7 +128,7 @@ An option is rejected if it isn't supported by the profile. Profiles are model s
 
 ### `xiaomi_miio_cooker.set_favorite`
 
-Assigns your own profile to the favorite button of the cooker. Cooking isn't started. The previous favorite is replaced and can't be read from the cooker.
+Assigns your own profile to the favorite button of the cooker. Cooking isn't started. The previous favorite is replaced and can't be read from the cooker. The cooker selects the recipe, too.
 
 ```yaml
 action: xiaomi_miio_cooker.set_favorite
