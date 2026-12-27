@@ -14,12 +14,13 @@ from homeassistant.components.sensor import (
 from homeassistant.const import UnitOfTemperature, UnitOfTime
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from miio.cooker import CookerCustomizations
+from miio.cooker import CookerCustomizations, CookingStage
 
 from .cooker_multi import MODEL_MULTI
 from .coordinator import CookerData, XiaomiCookerConfigEntry
 from .entity import XiaomiCookerEntity
 from .settings import get_program_name
+from .stages import COOKING_STAGES, UNKNOWN_STAGE
 
 PARALLEL_UPDATES = 0
 
@@ -28,6 +29,9 @@ TEMPERATURE_HISTORY_MARKER = 0xAA
 
 # Position of the current temperature within the custom property
 CUSTOM_TEMPERATURE = 14
+
+# Position of the text within the definition of a cooking stage
+STAGE_TEXTS = {"stage_name": 0, "stage_description": 1}
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -153,6 +157,16 @@ class XiaomiCookerSensor(XiaomiCookerEntity, SensorEntity):
         if self.entity_description.key == "favorite":
             return get_program_name(self.coordinator.model, data.status.favorite)
 
-        source = data.status.stage if self.entity_description.is_stage else data.status
-        value = getattr(source, self.entity_description.attribute, None)
+        value: Any
+        stage = data.status.stage
+        if (
+            isinstance(stage, CookingStage)
+            and self.entity_description.key in STAGE_TEXTS
+        ):
+            # Some texts of python-miio are missing or misleading
+            texts = COOKING_STAGES.get(stage.state, UNKNOWN_STAGE)
+            value = texts[STAGE_TEXTS[self.entity_description.key]]
+        else:
+            source = stage if self.entity_description.is_stage else data.status
+            value = getattr(source, self.entity_description.attribute, None)
         return value.name if isinstance(value, Enum) else value

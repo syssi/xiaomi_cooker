@@ -122,6 +122,37 @@ async def test_update_and_availability(
 
 
 @pytest.mark.parametrize(
+    ("stage", "name"),
+    [
+        (0, "Quickly preheat"),
+        (1, "Absorb water at moderate temp."),
+        (2, "Absorb water at moderate temp."),
+        (3, "Operate at full load to boil rice"),
+        (6, "Operate at full load to boil rice"),
+        (7, "High temperature gelatinization"),
+        (9, "Unknown stage"),
+        (10, "Cook rice over a slow fire"),
+        (11, "Cook rice over a slow fire"),
+        (16, "Cooking finished"),
+        (17, "Cooking finished"),
+    ],
+)
+async def test_stage_name(
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    config_entry: MockConfigEntry,
+    stage: int,
+    name: str,
+) -> None:
+    """Test the names of the cooking stages."""
+    cooker.properties = [*RUNNING[:2], f"{stage:02x}000064ff", *RUNNING[3:]]
+    assert await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+    assert get_state(hass, "state") == str(stage)
+    assert get_state(hass, "stage_name") == name
+
+
+@pytest.mark.parametrize(
     ("mode", "stage"),
     [("set01", "clocktime"), ("set02", "precook"), ("set03", "cooktime")],
 )
