@@ -28,6 +28,7 @@ MODEL_EH402 = "chunmi.cooker.eh402"
 # Models which report each property separately
 MULTI_MODELS = (MODEL_MULTI, MODEL_EH402)
 MODEL_NORMALCD1 = "chunmi.cooker.normalcd1"
+MODEL_NORMALCD2 = "chunmi.cooker.normalcd2"
 
 HOST = "192.168.1.15"
 TOKEN = "0123456789abcdef0123456789abcdef"
@@ -108,6 +109,8 @@ class FakeCooker:
         self.stop_response: list[Any] = ["0", "0"]
         self.ihcooker_properties: list[str] = IHCOOKER_V1_IDLE
         self.normalcd1_properties: list[Any] = NORMALCD1_IDLE
+        # The same protocol is used
+        self.normalcd2_properties: list[Any] = NORMALCD1_STOPPED
         self.history = "0"
         self.setting = "0000"
         self.error: Exception | None = None
@@ -143,6 +146,7 @@ class FakeCooker:
                 MODEL_INDUCTION: self.induction_properties,
                 MODEL_IHCOOKER_V1: self.ihcooker_properties,
                 MODEL_NORMALCD1: self.normalcd1_properties,
+                MODEL_NORMALCD2: self.normalcd2_properties,
                 MODEL_ROBOT: self.robot_properties,
             }.get(self.model, self.properties)
 
