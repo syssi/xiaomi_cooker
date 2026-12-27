@@ -38,6 +38,7 @@ from .conftest import (
     IDLE,
     KEEP_WARM,
     MODEL_MULTI,
+    MODEL_NORMALCD1,
     MULTI_MODELS,
     RUNNING,
     TOKEN,
@@ -177,7 +178,8 @@ async def test_all_programs(
         assert not cooker.sent
         await press(hass, START)
         expected = bytearray.fromhex(profile)[:-2]
-        if program == "fine_rice" and model not in MULTI_MODELS:
+        # The moderate taste is part of the profile of the normalcd1
+        if program == "fine_rice" and model not in (*MULTI_MODELS, MODEL_NORMALCD1):
             expected[7] = 66
         assert sent_profile(cooker)[:-2] == expected
 
@@ -245,7 +247,7 @@ async def test_restore_taste(
     assert value(hass, TASTE) == expected
 
 
-@pytest.mark.parametrize("model", CLASSIC_MODELS)
+@pytest.mark.parametrize("model", [*CLASSIC_MODELS, MODEL_NORMALCD1])
 async def test_adjustable_duration(
     hass: HomeAssistant, cooker: FakeCooker, model: str
 ) -> None:
@@ -265,7 +267,7 @@ async def test_adjustable_duration(
         assert (state.attributes["min"], state.attributes["max"]) == limits, program
 
 
-@pytest.mark.parametrize("model", CLASSIC_MODELS)
+@pytest.mark.parametrize("model", [*CLASSIC_MODELS, MODEL_NORMALCD1])
 async def test_steaming(hass: HomeAssistant, cooker: FakeCooker, model: str) -> None:
     """Test the start can be delayed and the heating curve isn't shifted."""
     await setup(hass, cooker, model)
@@ -273,7 +275,8 @@ async def test_steaming(hass: HomeAssistant, cooker: FakeCooker, model: str) -> 
     assert value(hass, START_DELAY) == "0"
     if "normal" in model:
         profile = bytes.fromhex(COOKERS[model].programs["steaming"])
-        assert profile[69:73].hex() == "280a003c"
+        position = 87 if model == MODEL_NORMALCD1 else 69
+        assert profile[position : position + 4].hex() == "280a003c"
 
 
 @pytest.mark.parametrize(
