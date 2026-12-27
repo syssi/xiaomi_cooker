@@ -92,10 +92,7 @@ class XiaomiCookerFavoriteSelect(XiaomiCookerEntity, SelectEntity):
     @property
     def available(self) -> bool:
         """Return if the cooker is idle. It doesn't respond to the command otherwise."""
-        return (
-            super().available
-            and self.coordinator.data.status.mode == OperationMode.Waiting
-        )
+        return super().available and self.coordinator.data.mode == OperationMode.Waiting
 
     @property
     def current_option(self) -> str | None:
