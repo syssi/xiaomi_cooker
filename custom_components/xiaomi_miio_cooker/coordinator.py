@@ -81,6 +81,11 @@ class CookerData:
             return str(self.status.data["func"])
 
     @property
+    def program_id(self) -> int:
+        """Return the recipe id. It's the end of the menu property of all models."""
+        return int(self.status.data["menu"][-4:], 16)
+
+    @property
     def device_settings(self) -> DeviceSettings | None:
         """Return the settings stored at the cooker. Not supported by the eh1."""
         assert isinstance(self.status, CookerStatus)

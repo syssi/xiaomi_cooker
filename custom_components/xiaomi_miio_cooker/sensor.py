@@ -18,6 +18,7 @@ from miio.cooker import CookerCustomizations
 
 from .coordinator import CookerData, XiaomiCookerConfigEntry
 from .entity import XiaomiCookerEntity
+from .settings import get_program_names
 
 PARALLEL_UPDATES = 0
 
@@ -39,7 +40,12 @@ class XiaomiCookerSensorDescription(SensorEntityDescription):
 
 SENSORS = (
     XiaomiCookerSensorDescription(key="mode", attribute="mode", icon="mdi:bowl"),
-    XiaomiCookerSensorDescription(key="menu", attribute="menu", icon="mdi:menu"),
+    XiaomiCookerSensorDescription(
+        key="program", attribute="program", icon="mdi:chef-hat"
+    ),
+    XiaomiCookerSensorDescription(
+        key="program_id", attribute="program_id", icon="mdi:identifier"
+    ),
     XiaomiCookerSensorDescription(
         key="temperature",
         attribute="temperature",
@@ -133,6 +139,11 @@ class XiaomiCookerSensor(XiaomiCookerEntity, SensorEntity):
             return _get_temperature(data)
         if self.entity_description.key == "mode":
             return data.mode.name if isinstance(data.mode, Enum) else data.mode
+        if self.entity_description.key == "program_id":
+            return data.program_id
+        if self.entity_description.key == "program":
+            names = get_program_names(self.coordinator.model)
+            return names.get(data.program_id, f"Recipe {data.program_id}")
 
         source = data.status.stage if self.entity_description.is_stage else data.status
         value = getattr(source, self.entity_description.attribute, None)

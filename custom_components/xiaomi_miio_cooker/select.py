@@ -13,10 +13,11 @@ from miio import Cooker
 from miio.cooker import OperationMode
 
 from .cooker_multi import MODEL_MULTI
-from .cooking_profile import CookerProfile
+from .cooking_profile import FIRST_FAVORITE_ID, CookerProfile
 from .coordinator import XiaomiCookerConfigEntry, XiaomiCookerCoordinator
 from .entity import XiaomiCookerEntity
 from .programs import PROGRAMS
+from .settings import get_program_names
 
 PARALLEL_UPDATES = 0
 
@@ -82,11 +83,11 @@ class XiaomiCookerFavoriteSelect(XiaomiCookerEntity, SelectEntity):
     ) -> None:
         """Initialize the programs which can be used as favorite."""
         super().__init__(coordinator, description)
-        self._programs: dict[int, str] = {}
-        for program, profile in PROGRAMS[coordinator.model].items():
-            cooker_profile = CookerProfile(profile)
-            if cooker_profile.is_favorite_supported:
-                self._programs[cooker_profile.recipe_id] = program
+        self._programs = {
+            recipe_id: program
+            for recipe_id, program in get_program_names(coordinator.model).items()
+            if recipe_id >= FIRST_FAVORITE_ID
+        }
         self._attr_options = list(self._programs.values())
 
     @property
