@@ -21,6 +21,9 @@ from custom_components.xiaomi_miio_cooker.const import (
 
 MODEL_NORMAL2 = "chunmi.cooker.normal2"
 MODEL_MULTI = "chunmi.cooker.eh1"
+MODEL_INDUCTION = "chunmi.ihcooker.exp1"
+# Models which don't use the protocol and the programs of the other rice cookers
+MODELS_OF_OTHER_PROTOCOLS = (MODEL_MULTI, MODEL_INDUCTION)
 
 HOST = "192.168.1.15"
 TOKEN = "0123456789abcdef0123456789abcdef"
@@ -45,6 +48,12 @@ FINISHED = [
     "waiting", "0100", "1101000000", "0b1a10270b1a", "60", "0", "60",
     "0204", "050415", "0003001a", "0100", CUSTOM + "5761",
 ]  # fmt: skip
+# Response of a chunmi.ihcooker.exp1 with firmware version 1.3.6
+INDUCTION_SHUTDOWN = [
+    "shutdown", "01" + 32 * "00", "0013000000", "0100000000000000", "000d1404",
+    "000000010000000200000003000000040000000500004e6d0000000000000000", "01",
+    "0000f00a0019131300",
+]  # fmt: skip
 
 
 class FakeCooker:
@@ -62,6 +71,7 @@ class FakeCooker:
             "t_left": 5640, "t_pre": 0, "taste": 3, "temp": 29, "rice": 7,
             "favs": "0", "akw": 1,
         }  # fmt: skip
+        self.induction_properties: list[str] = INDUCTION_SHUTDOWN
         self.history = "0"
         self.setting = "0000"
         self.error: Exception | None = None
@@ -85,13 +95,16 @@ class FakeCooker:
                 "hw_ver": "ESP8266",
             }
         if command == "get_temp_history":
+            if self.model == MODEL_INDUCTION:
+                raise DeviceException("No response from the device")
             return [self.history]
         if command == "get_setting":
             return [self.setting]
         if command == "get_prop":
             if self.model == MODEL_MULTI:
                 return [self.multi_properties.get(name, 0) for name in parameters]
-            return self.properties
+            is_induction = self.model == MODEL_INDUCTION
+            return self.induction_properties if is_induction else self.properties
 
         self.sent.append((command, parameters))
         return ["ok"]

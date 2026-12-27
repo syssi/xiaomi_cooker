@@ -24,6 +24,9 @@ Credits: Thanks to [Rytilahti](https://github.com/rytilahti/python-miio) for all
 | Mi Smart Pressure Cooker  | chunmi.cooker.press1   | YLIH01CM  |
 |                           | chunmi.cooker.press2   | |
 | Mi Smart Multi Cooker     | chunmi.cooker.eh1      | |
+| Mi Induction Cooker       | chunmi.ihcooker.exp1   | DCL01CM. Experimental, not tested yet. State and stop only |
+
+The `chunmi.ihcooker.exp1` is an induction cooker. For safety reasons, it can be monitored and stopped but not started by this integration. The entities to start and adjust a program are not available.
 
 This integration supports devices which use the legacy miIO protocol only. Support for devices which use the newer MIoT protocol is not planned. Please try [Xiaomi Miot Auto](https://github.com/al-one/hass-xiaomi-miot) for these models.
 
