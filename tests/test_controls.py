@@ -39,7 +39,6 @@ from .conftest import (
     KEEP_WARM,
     MODEL_MULTI,
     MODEL_NORMALCD1,
-    MULTI_MODELS,
     RUNNING,
     TOKEN,
     UNIQUE_ID,
@@ -178,8 +177,8 @@ async def test_all_programs(
         assert not cooker.sent
         await press(hass, START)
         expected = bytearray.fromhex(profile)[:-2]
-        # The moderate taste is part of the profile of the normalcd1
-        if program == "fine_rice" and model not in (*MULTI_MODELS, MODEL_NORMALCD1):
+        # The moderate taste is part of the profiles of the other models
+        if program == "fine_rice" and model in CLASSIC_MODELS:
             expected[7] = 66
         assert sent_profile(cooker)[:-2] == expected
 
