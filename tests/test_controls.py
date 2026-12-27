@@ -250,6 +250,8 @@ async def test_adjustable_duration(
         "yogurt": (360, 720),
         "stewed_soup": (60, 240),
     }.items():
+        if program not in COOKERS[model].programs:
+            continue
         await select(hass, program)
         state = hass.states.get(DURATION)
         assert state is not None
@@ -733,7 +735,8 @@ async def test_favorite_options(
     await setup(hass, cooker, model)
     state = hass.states.get(FAVORITE)
     assert state is not None
-    assert state.attributes["options"] == FAVORITES
+    programs = COOKERS[model].programs
+    assert state.attributes["options"] == [p for p in FAVORITES if p in programs]
 
 
 @pytest.mark.parametrize(

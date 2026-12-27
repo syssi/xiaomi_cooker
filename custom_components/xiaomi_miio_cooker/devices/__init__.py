@@ -5,6 +5,7 @@ The code of this package doesn't depend on Home Assistant.
 
 from .chunmi.cooker.eh1 import Eh1
 from .chunmi.cooker.interface import Cooker
+from .chunmi.cooker.najpn1 import Najpn1
 from .chunmi.cooker.normal1 import Normal1
 from .chunmi.cooker.normal2 import Normal2
 from .chunmi.cooker.normal3 import Normal3
@@ -21,6 +22,7 @@ _COOKERS: tuple[type[Cooker], ...] = (
     Normal3,
     Normal4,
     Normal5,
+    Najpn1,
     Eh1,
 )
 COOKERS: dict[str, type[Cooker]] = {

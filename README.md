@@ -20,6 +20,7 @@ Credits: Thanks to [Rytilahti](https://github.com/rytilahti/python-miio) for all
 |                           | chunmi.cooker.normal3  | |
 |                           | chunmi.cooker.normal4  | |
 |                           | chunmi.cooker.normal5  | |
+|                           | chunmi.cooker.najpn1   | Experimental, not tested yet |
 | Mi Smart Pressure Cooker  | chunmi.cooker.press1   | YLIH01CM  |
 |                           | chunmi.cooker.press2   | |
 | Mi Smart Multi Cooker     | chunmi.cooker.eh1      | |
