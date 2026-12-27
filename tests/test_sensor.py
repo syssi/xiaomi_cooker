@@ -34,6 +34,7 @@ PREFIX = "sensor.xiaomi_miio_cooker_"
 SENSORS = {
     "mode", "menu", "temperature", "remaining", "duration", "favorite", "state",
     "rice_id", "taste", "taste_phase", "stage_name", "stage_description",
+    "program", "program_id",
 }  # fmt: skip
 
 
@@ -207,40 +208,32 @@ async def test_multi_cooker(
 
 
 @pytest.mark.parametrize(
-    ("model", "menu", "state", "program"),
+    ("model", "menu", "program_id", "program"),
     [
         ("chunmi.cooker.normal2", "0001", "1", "fine_rice"),
         ("chunmi.cooker.normal2", "0004", "4", "keep_warm"),
         ("chunmi.cooker.normal2", "0100", "256", "cake"),
         ("chunmi.cooker.normal2", "0103", "259", "cooking"),
-        ("chunmi.cooker.normal2", "0123", "291", 291),
+        ("chunmi.cooker.normal2", "0123", "291", "Recipe 291"),
         ("chunmi.cooker.press1", "0003", "3", "congee"),
         # Not provided for this model
-        ("chunmi.cooker.press1", "0100", "256", 256),
+        ("chunmi.cooker.press1", "0100", "256", "Recipe 256"),
+        (MODEL_MULTI, "0101" + "0" * 35 + "2", "2", "quick_rice"),
+        (MODEL_MULTI, "0505" + "0" * 35 + "9", "9", "cake"),
+        (MODEL_MULTI, "0606" + "0" * 35 + "a", "10", "Recipe 10"),
     ],
 )
-async def test_program_of_menu(
+async def test_program(
     hass: HomeAssistant,
     cooker: FakeCooker,
     model: str,
     menu: str,
-    state: str,
-    program: str | int,
+    program_id: str,
+    program: str,
 ) -> None:
-    """Test the name of the program or the recipe id is provided as attribute."""
+    """Test the number and the name of the program."""
     cooker.properties = [IDLE[0], menu, *IDLE[2:]]
+    cooker.multi_properties["menu"] = menu
     await setup(hass, cooker, model)
-    sensor = hass.states.get(f"{PREFIX}menu")
-    assert sensor is not None
-    assert sensor.state == state
-    assert sensor.attributes["program"] == program
-
-
-async def test_no_program_of_multi_cooker(
-    hass: HomeAssistant, cooker: FakeCooker
-) -> None:
-    """Test the eh1 provides the name as state only."""
-    await setup(hass, cooker, MODEL_MULTI)
-    sensor = hass.states.get(f"{PREFIX}menu")
-    assert sensor is not None
-    assert "program" not in sensor.attributes
+    assert get_state(hass, "program_id") == program_id
+    assert get_state(hass, "program") == program

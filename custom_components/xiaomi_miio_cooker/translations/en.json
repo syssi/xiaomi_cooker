@@ -97,6 +97,21 @@
       "menu": {
         "name": "Menu"
       },
+      "program": {
+        "name": "Program",
+        "state": {
+          "cake": "Cake",
+          "congee": "Congee",
+          "cooking": "Cooking",
+          "fine_rice": "Fine rice",
+          "keep_warm": "Keep warm",
+          "quick_rice": "Quick rice",
+          "yogurt": "Yogurt"
+        }
+      },
+      "program_id": {
+        "name": "Program Id"
+      },
       "temperature": {
         "name": "Temperature"
       },

@@ -6,9 +6,20 @@ from .cooker_multi import MODEL_MULTI
 from .cooking_profile import CookerProfile, CookingProfile, MultiCookerProfile
 from .programs import PROGRAMS
 
+# The profiles of the eh1 don't start with the recipe id
+MULTI_COOKER_PROGRAMS = {
+    1: "fine_rice",
+    2: "quick_rice",
+    3: "congee",
+    4: "keep_warm",
+    9: "cake",
+}
+
 
 def get_program_names(model: str) -> dict[int, str]:
-    """Return the names of the programs by recipe id. Not supported by the eh1."""
+    """Return the names of the programs by recipe id."""
+    if model == MODEL_MULTI:
+        return MULTI_COOKER_PROGRAMS
     return {
         CookerProfile(profile).recipe_id: program
         for program, profile in PROGRAMS[model].items()
