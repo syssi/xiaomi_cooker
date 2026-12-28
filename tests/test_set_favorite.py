@@ -59,7 +59,7 @@ async def test_invalid_profile(
 async def test_recipe_of_another_button(
     hass: HomeAssistant, cooker: FakeCooker
 ) -> None:
-    """Test the recipes of the other buttons are rejected."""
+    """Test the recipes of the other programs are rejected."""
     await setup(hass, cooker)
     with pytest.raises(ServiceValidationError, match="recipe 1 "):
         await set_favorite(hass, profile=RICE)

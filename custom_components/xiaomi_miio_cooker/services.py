@@ -160,7 +160,7 @@ async def _async_stop(call: ServiceCall) -> None:
 
 
 async def _async_set_favorite(call: ServiceCall) -> None:
-    """Assign a recipe to the favorite button. Cooking isn't started."""
+    """Store a recipe as favorite. Cooking isn't started."""
     coordinators = _get_selected_coordinators(call)
     for coordinator in coordinators:
         # A cooker doesn't respond to the command unless it's idle

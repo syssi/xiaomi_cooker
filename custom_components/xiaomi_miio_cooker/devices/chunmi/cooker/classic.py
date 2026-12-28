@@ -233,7 +233,7 @@ class ClassicCooker(Cooker):
         self.send("set_func", ["end" if is_former else "end02"])
 
     def set_favorite(self, profile: CookingProfile) -> None:
-        """Assign a profile to the favorite button. Cooking isn't started."""
+        """Store a profile as favorite. Cooking isn't started."""
         profile.mark_as_favorite()
         self.send("set_menu", [profile.to_hex()])
 

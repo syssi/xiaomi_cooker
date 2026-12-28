@@ -56,7 +56,7 @@ stop:
 
 set_favorite:
   name: Set favorite
-  description: Assign a profile to the favorite button of the cooker. Cooking isn't started. The cooker must be idle.
+  description: Store a profile as favorite of the cooker. Cooking isn't started. The cooker must be idle.
   fields:
     device_id:
       name: Cooker

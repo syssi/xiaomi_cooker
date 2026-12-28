@@ -73,7 +73,7 @@ The start delay is used once and reset afterwards. All models except the `chunmi
 
 The button **synchronize clock** sets the clock of the `chunmi.cooker.normal2` and `chunmi.cooker.normal3` to the time of Home Assistant. It's available only while the cooker is idle. Press it if the display shows the wrong time and after the change to or from daylight saving time.
 
-The **favorite** is the program which is started by the favorite button of the cooker. Selecting another favorite replaces the stored recipe but doesn't start cooking. It can be changed only while the cooker is idle. Your own favorite recipe is shown as `Recipe 291` for example. It can't be restored by the integration.
+The **favorite** is a program which is stored at the cooker and can be started without Home Assistant. At the `chunmi.cooker.normal2` it's the last entry of the menu (自选): Select it by the right button and press start. Selecting another favorite replaces the stored recipe but doesn't start cooking. It can be changed only while the cooker is idle. Your own favorite recipe is shown as `Recipe 291` for example. It can't be restored by the integration.
 
 ### Pressure cooker `chunmi.pre_cooker.eh1`
 
@@ -177,7 +177,7 @@ An option is rejected if it isn't supported by the profile. Profiles are model s
 
 ### `xiaomi_miio_cooker.set_favorite`
 
-Assigns your own profile to the favorite button of the cooker. Cooking isn't started. The previous favorite is replaced and can't be read from the cooker. The cooker selects the recipe, too.
+Stores your own profile as favorite of the cooker. Cooking isn't started. The previous favorite is replaced and can't be read from the cooker. The cooker selects the recipe, too.
 
 ```yaml
 action: xiaomi_miio_cooker.set_favorite

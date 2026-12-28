@@ -18,7 +18,7 @@ MIN_SECONDS_BETWEEN_START_AND_STOP = 3
 class Feature(Enum):
     """Optional features of a cooker."""
 
-    # Assign a program to the favorite button
+    # Store a program as favorite
     FAVORITE = auto()
     # Select the hardness of the rice
     TASTE = auto()
@@ -214,7 +214,7 @@ class Cooker(Device):
         raise NotImplementedError
 
     def set_favorite(self, profile: CookingProfile) -> None:
-        """Assign a profile to the favorite button. Cooking isn't started."""
+        """Store a profile as favorite. Cooking isn't started."""
         raise NotImplementedError
 
     def set_device_setting(self, key: str, value: bool | int) -> None:

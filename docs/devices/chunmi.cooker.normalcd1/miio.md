@@ -192,7 +192,7 @@ Stops cooking, keeping warm and a delayed start. `cancel_cooking []` is expected
 → set_menu ["<profile, 133 bytes hex>"]
 ```
 
-Stores a profile as favorite. The integration offers programs with a recipe id from 256 for the favorite button only,
+Stores a profile as favorite. The integration offers programs with a recipe id from 256 as favorite only,
 which don't exist at this model.
 
 ## Settings

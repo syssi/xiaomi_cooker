@@ -763,7 +763,7 @@ def with_favorite(favorite: str) -> list[str]:
 async def test_favorite_options(
     hass: HomeAssistant, cooker: FakeCooker, model: str
 ) -> None:
-    """Test the programs of the other buttons can't be replaced."""
+    """Test the recipes of the other programs can't be replaced."""
     cooker.properties = with_favorite("0103")
     await setup(hass, cooker, model)
     state = hass.states.get(FAVORITE)

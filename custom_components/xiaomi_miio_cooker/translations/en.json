@@ -307,7 +307,7 @@
       "message": "The favorite of {cooker} can't be changed. The cooker must be idle and support favorites."
     },
     "invalid_favorite": {
-      "message": "The recipe {recipe_id} can't be used as favorite because it belongs to another button of the cooker."
+      "message": "The recipe {recipe_id} can't be used as favorite because it belongs to another program of the cooker."
     }
   },
   "issues": {
@@ -380,7 +380,7 @@
     },
     "set_favorite": {
       "name": "Set favorite",
-      "description": "Assign a profile to the favorite button of the cooker. Cooking isn't started. The cooker must be idle.",
+      "description": "Store a profile as favorite of the cooker. Cooking isn't started. The cooker must be idle.",
       "fields": {
         "device_id": {
           "name": "Cooker",
