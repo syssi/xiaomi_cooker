@@ -3,7 +3,6 @@
 from typing import Any
 
 from homeassistant.components.switch import (
-    ENTITY_ID_FORMAT,
     SwitchEntity,
     SwitchEntityDescription,
 )
@@ -60,8 +59,6 @@ async def async_setup_entry(
 class XiaomiCookerCookingSwitch(XiaomiCookerEntity, SwitchEntity):
     """Start and stop cooking."""
 
-    _entity_id_format = ENTITY_ID_FORMAT
-
     @property
     def is_on(self) -> bool:
         """Return True unless the cooker is idle."""
@@ -79,8 +76,6 @@ class XiaomiCookerCookingSwitch(XiaomiCookerEntity, SwitchEntity):
 
 class XiaomiCookerAutoKeepWarmSwitch(XiaomiCookerEntity, SwitchEntity):
     """Keep the food warm after the next cooking process."""
-
-    _entity_id_format = ENTITY_ID_FORMAT
 
     @property
     def available(self) -> bool:
@@ -108,8 +103,6 @@ class XiaomiCookerAutoKeepWarmSwitch(XiaomiCookerEntity, SwitchEntity):
 
 class XiaomiCookerDeviceSettingSwitch(XiaomiCookerDeviceSettingEntity, SwitchEntity):
     """Switch which is stored at the cooker."""
-
-    _entity_id_format = ENTITY_ID_FORMAT
 
     @property
     def is_on(self) -> bool | None:

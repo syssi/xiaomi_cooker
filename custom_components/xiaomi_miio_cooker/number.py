@@ -1,7 +1,6 @@
 """Numbers of the Xiaomi rice cookers."""
 
 from homeassistant.components.number import (
-    ENTITY_ID_FORMAT,
     NumberDeviceClass,
     NumberEntity,
     NumberEntityDescription,
@@ -123,8 +122,6 @@ async def async_setup_entry(
 class XiaomiCookerDurationNumber(XiaomiCookerEntity, NumberEntity):
     """Duration of the next cooking process."""
 
-    _entity_id_format = ENTITY_ID_FORMAT
-
     @property
     def available(self) -> bool:
         """Return True if the duration of the program is adjustable."""
@@ -154,8 +151,6 @@ class XiaomiCookerDurationNumber(XiaomiCookerEntity, NumberEntity):
 class XiaomiCookerHeatNumber(XiaomiCookerEntity, NumberEntity):
     """Power level or target temperature of the next cooking process."""
 
-    _entity_id_format = ENTITY_ID_FORMAT
-
     @property
     def available(self) -> bool:
         """Return True if the program supports the setting."""
@@ -175,8 +170,6 @@ class XiaomiCookerHeatNumber(XiaomiCookerEntity, NumberEntity):
 class XiaomiCookerStartDelayNumber(XiaomiCookerEntity, NumberEntity):
     """Delay of the next cooking process."""
 
-    _entity_id_format = ENTITY_ID_FORMAT
-
     @property
     def available(self) -> bool:
         """Return True if the start of the program can be delayed."""
@@ -195,8 +188,6 @@ class XiaomiCookerStartDelayNumber(XiaomiCookerEntity, NumberEntity):
 
 class XiaomiCookerDeviceSettingNumber(XiaomiCookerDeviceSettingEntity, NumberEntity):
     """Number which is stored at the cooker."""
-
-    _entity_id_format = ENTITY_ID_FORMAT
 
     @property
     def native_value(self) -> int | None:

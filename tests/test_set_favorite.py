@@ -73,7 +73,7 @@ async def test_busy_cooker(
     """Test nothing is sent unless the cooker is idle."""
     cooker.properties = properties
     await setup(hass, cooker)
-    with pytest.raises(ServiceValidationError, match="Kitchen"):
+    with pytest.raises(ServiceValidationError, match="Xiaomi Miio Cooker"):
         await set_favorite(hass, profile=CUSTOM)
     assert not cooker.sent
 
@@ -81,7 +81,7 @@ async def test_busy_cooker(
 async def test_multi_cooker(hass: HomeAssistant, cooker: FakeCooker) -> None:
     """Test the eh1 isn't supported."""
     await setup(hass, cooker, MODEL_MULTI)
-    with pytest.raises(ServiceValidationError, match="Kitchen"):
+    with pytest.raises(ServiceValidationError, match="Xiaomi Miio Cooker"):
         await set_favorite(hass, profile=MULTI)
     assert not cooker.sent
 

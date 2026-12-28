@@ -57,7 +57,7 @@ Repeat the steps to add another cooker. Use *Reconfigure* at the menu of the int
 
 ### Migration from YAML
 
-An existing `xiaomi_miio_cooker` configuration is imported automatically. The entity ids don't change. Remove the configuration from your `configuration.yaml` afterwards and restart Home Assistant. All options including `scan_interval` are retained.
+An existing `xiaomi_miio_cooker` configuration is imported automatically. The ids of the sensors don't change. Remove the configuration from your `configuration.yaml` afterwards and restart Home Assistant. All options including `scan_interval` are retained.
 
 ## Cooking
 
@@ -145,7 +145,7 @@ type: entities
 title: Rice cooker
 entities:
   - select.xiaomi_miio_cooker_program
-  - number.xiaomi_miio_cooker_duration
+  - number.xiaomi_miio_cooker_cooking_duration
   - number.xiaomi_miio_cooker_start_delay
   - switch.xiaomi_miio_cooker_auto_keep_warm
   - select.xiaomi_miio_cooker_taste

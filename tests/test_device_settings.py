@@ -202,7 +202,7 @@ async def test_unreachable(hass: HomeAssistant, cooker: SettingsCooker) -> None:
     """Test the error of an unreachable cooker."""
     await setup(hass, cooker)
     cooker.disconnect()
-    with pytest.raises(HomeAssistantError, match="Kitchen"):
+    with pytest.raises(HomeAssistantError, match="Xiaomi Miio Cooker"):
         await change(hass, DISPLAY_ALWAYS_ON, STATE_OFF)
 
 

@@ -1,7 +1,6 @@
 """Program selection of the Xiaomi rice cookers."""
 
 from homeassistant.components.select import (
-    ENTITY_ID_FORMAT,
     SelectEntity,
     SelectEntityDescription,
 )
@@ -45,8 +44,6 @@ async def async_setup_entry(
 class XiaomiCookerProgramSelect(XiaomiCookerEntity, SelectEntity, RestoreEntity):
     """Select the program of the next cooking process."""
 
-    _entity_id_format = ENTITY_ID_FORMAT
-
     async def async_added_to_hass(self) -> None:
         """Restore all settings because they depend on the program."""
         await super().async_added_to_hass()
@@ -78,8 +75,6 @@ class XiaomiCookerProgramSelect(XiaomiCookerEntity, SelectEntity, RestoreEntity)
 class XiaomiCookerTasteSelect(XiaomiCookerEntity, SelectEntity):
     """Select the hardness of the rice of the next cooking process."""
 
-    _entity_id_format = ENTITY_ID_FORMAT
-
     @property
     def available(self) -> bool:
         """Return True if the program supports the setting."""
@@ -98,8 +93,6 @@ class XiaomiCookerTasteSelect(XiaomiCookerEntity, SelectEntity):
 
 class XiaomiCookerFavoriteSelect(XiaomiCookerEntity, SelectEntity):
     """Select the favorite of the cooker."""
-
-    _entity_id_format = ENTITY_ID_FORMAT
 
     def __init__(
         self, coordinator: XiaomiCookerCoordinator, description: SelectEntityDescription

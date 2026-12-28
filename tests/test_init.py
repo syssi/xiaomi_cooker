@@ -13,6 +13,7 @@ from homeassistant.const import (
 from homeassistant.core import DOMAIN as HOMEASSISTANT_DOMAIN
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.setup import async_setup_component
 import pytest
@@ -168,6 +169,24 @@ async def test_yaml_import(
     assert hass.states.get("sensor.xiaomi_miio_cooker_mode").state == "Waiting"
     assert issue_registry.async_get_issue(*DEPRECATED)
     assert not issue_registry.async_get_issue(*FAILED)
+
+
+async def test_entity_ids_of_yaml_import(
+    hass: HomeAssistant, cooker: FakeCooker, entity_registry: er.EntityRegistry
+) -> None:
+    """Test the sensors keep their ids if the YAML configuration contains a name."""
+    assert await async_setup_component(hass, DOMAIN, YAML)
+    await hass.async_block_till_done(wait_background_tasks=True)
+
+    for platform, key, entity_id in (
+        ("sensor", "mode", "sensor.xiaomi_miio_cooker_mode"),
+        ("sensor", "stage_name", "sensor.xiaomi_miio_cooker_stage_name"),
+        ("button", "start", "button.rice_start"),
+    ):
+        unique_id = f"{UNIQUE_ID}_{key}"
+        assert entity_registry.async_get_entity_id(platform, DOMAIN, unique_id) == (
+            entity_id
+        )
 
 
 async def test_yaml_already_imported(

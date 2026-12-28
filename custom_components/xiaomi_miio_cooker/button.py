@@ -1,7 +1,6 @@
 """Buttons of the Xiaomi rice cookers."""
 
 from homeassistant.components.button import (
-    ENTITY_ID_FORMAT,
     ButtonEntity,
     ButtonEntityDescription,
 )
@@ -55,8 +54,6 @@ async def async_setup_entry(
 class XiaomiCookerStartButton(XiaomiCookerEntity, ButtonEntity):
     """Start cooking the selected program."""
 
-    _entity_id_format = ENTITY_ID_FORMAT
-
     async def async_press(self) -> None:
         """Send the program and its settings to the cooker."""
         await self._async_start_cooking()
@@ -65,8 +62,6 @@ class XiaomiCookerStartButton(XiaomiCookerEntity, ButtonEntity):
 class XiaomiCookerStopButton(XiaomiCookerEntity, ButtonEntity):
     """Stop cooking."""
 
-    _entity_id_format = ENTITY_ID_FORMAT
-
     async def async_press(self) -> None:
         """Stop cooking."""
         await self._async_stop_cooking()
@@ -74,8 +69,6 @@ class XiaomiCookerStopButton(XiaomiCookerEntity, ButtonEntity):
 
 class XiaomiCookerPauseButton(XiaomiCookerEntity, ButtonEntity):
     """Pause heating."""
-
-    _entity_id_format = ENTITY_ID_FORMAT
 
     @property
     def available(self) -> bool:
@@ -91,8 +84,6 @@ class XiaomiCookerPauseButton(XiaomiCookerEntity, ButtonEntity):
 class XiaomiCookerResumeButton(XiaomiCookerEntity, ButtonEntity):
     """Continue heating after a pause."""
 
-    _entity_id_format = ENTITY_ID_FORMAT
-
     @property
     def available(self) -> bool:
         """Return True if the cooker is paused."""
@@ -106,8 +97,6 @@ class XiaomiCookerResumeButton(XiaomiCookerEntity, ButtonEntity):
 
 class XiaomiCookerSynchronizeClockButton(XiaomiCookerEntity, ButtonEntity):
     """Set the clock of the cooker to the time of Home Assistant."""
-
-    _entity_id_format = ENTITY_ID_FORMAT
 
     @property
     def available(self) -> bool:
