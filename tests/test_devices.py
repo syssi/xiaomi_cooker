@@ -1,6 +1,7 @@
 """Test the code of the devices is independent of Home Assistant."""
 
 import ast
+from datetime import datetime
 from pathlib import Path
 
 from homeassistant.core import HomeAssistant
@@ -11,6 +12,10 @@ from custom_components.xiaomi_miio_cooker import devices
 from custom_components.xiaomi_miio_cooker.devices import COOKERS
 from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.classic import (
     ClassicCooker,
+)
+from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.interface import Cooker
+from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.profile import (
+    ClassicProfile,
 )
 
 from .conftest import RUNNING, FakeCooker
@@ -103,3 +108,46 @@ async def test_without_programs(
     assert not cooker.sent
     await press(hass, STOP)
     assert cooker.sent == [("set_func", ["end02"])]
+
+
+def test_commands_of_other_models(cooker: FakeCooker) -> None:
+    """Test nothing is sent if a command isn't supported by the model."""
+    device = COOKERS["imibar.cooker.mbihr3"]("127.0.0.1", "0" * 32)
+    profile = ClassicProfile(RICE)
+    for command, *arguments in (
+        (device.pause,),
+        (device.resume,),
+        (device.set_favorite, profile),
+        (device.set_device_setting, "display_always_on", True),
+        (device.set_clock, datetime(2026, 1, 1)),
+    ):
+        with pytest.raises(NotImplementedError):
+            command(*arguments)
+    assert not cooker.requests
+    assert not cooker.sent
+
+
+def test_incomplete_model(cooker: FakeCooker) -> None:
+    """Test a model must provide its state and its command to stop."""
+    device = Cooker("127.0.0.1", "0" * 32)
+    for command in (device.status, device.stop):
+        with pytest.raises(NotImplementedError):
+            command()
+    assert not cooker.requests
+    assert not cooker.sent
+
+
+def test_options_of_other_profiles() -> None:
+    """Test a profile isn't changed by an option which it doesn't support."""
+    cooker = COOKERS["chunmi.cooker.eh402"]("127.0.0.1", "0" * 32)
+    profile = cooker.parse_profile(cooker.programs["fine_rice"])
+    original = profile.to_hex()
+    for change, *arguments in (
+        (profile.set_taste, 50),
+        (profile.set_power_level, 50),
+        (profile.set_target_temperature, 50),
+        (profile.mark_as_favorite,),
+    ):
+        with pytest.raises(NotImplementedError):
+            change(*arguments)
+    assert profile.to_hex() == original
