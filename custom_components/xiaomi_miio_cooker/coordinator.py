@@ -5,9 +5,11 @@ from dataclasses import dataclass, field
 from datetime import timedelta
 import logging
 
+from construct import ChecksumError
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_SCAN_INTERVAL, CONF_TOKEN
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import (
     DataUpdateCoordinator,
     UpdateFailed,
@@ -35,8 +37,17 @@ _LOGGER = logging.getLogger(__name__)
 type XiaomiCookerConfigEntry = ConfigEntry[XiaomiCookerCoordinator]
 
 
-def _update_failed(err: DeviceException) -> UpdateFailed:
+def is_token_rejected(err: DeviceException) -> bool:
+    """Return True if the response of the cooker is encrypted by another token."""
+    return isinstance(err.__cause__, ChecksumError)
+
+
+def _update_failed(err: DeviceException) -> UpdateFailed | ConfigEntryAuthFailed:
     """Return the error. An unplugged cooker isn't logged as an error."""
+    if is_token_rejected(err):
+        return ConfigEntryAuthFailed(
+            translation_domain=DOMAIN, translation_key="token_rejected"
+        )
     if isinstance(err, (CookerException, DeviceError)):
         return UpdateFailed(
             translation_domain=DOMAIN,

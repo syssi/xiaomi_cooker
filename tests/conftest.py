@@ -5,6 +5,7 @@ import time
 from typing import Any
 from unittest.mock import MagicMock, patch
 
+from construct import ChecksumError
 from homeassistant.const import CONF_HOST, CONF_TOKEN
 from homeassistant.core import HomeAssistant
 from miio import Device, DeviceException
@@ -183,6 +184,11 @@ class FakeCooker:
             MODEL_NORMALCD2: self.normalcd2_properties,
             MODEL_ROBOT: self.robot_properties,
         }.get(self.model, self.properties)
+
+    def reject_token(self) -> None:
+        """Simulate a cooker which was reset."""
+        self.error = DeviceException("Got checksum error")
+        self.error.__cause__ = ChecksumError()
 
     def disconnect(self) -> None:
         """Simulate an unplugged cooker."""
