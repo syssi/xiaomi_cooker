@@ -42,13 +42,9 @@ class XiaomiCookerSensorDescription(SensorEntityDescription):
 
 
 SENSORS = (
-    XiaomiCookerSensorDescription(key="mode", attribute="mode", icon="mdi:bowl"),
-    XiaomiCookerSensorDescription(
-        key="program", attribute="program", icon="mdi:chef-hat"
-    ),
-    XiaomiCookerSensorDescription(
-        key="program_id", attribute="program_id", icon="mdi:identifier"
-    ),
+    XiaomiCookerSensorDescription(key="mode", attribute="mode"),
+    XiaomiCookerSensorDescription(key="program", attribute="program"),
+    XiaomiCookerSensorDescription(key="program_id", attribute="program_id"),
     XiaomiCookerSensorDescription(
         key="temperature",
         attribute="temperature",
@@ -60,60 +56,43 @@ SENSORS = (
         key="remaining",
         attribute="remaining",
         native_unit_of_measurement=UnitOfTime.MINUTES,
-        icon="mdi:timer",
     ),
     XiaomiCookerSensorDescription(
         key="duration",
         attribute="duration",
         native_unit_of_measurement=UnitOfTime.MINUTES,
-        icon="mdi:timelapse",
     ),
     XiaomiCookerSensorDescription(
         # The recipe can't be identified otherwise
         key="favorite",
         attribute="favorite",
         feature=Feature.FAVORITE,
-        icon="mdi:star",
     ),
-    XiaomiCookerSensorDescription(
-        key="favorite_id", attribute="favorite", icon="mdi:identifier"
-    ),
-    XiaomiCookerSensorDescription(
-        key="state", attribute="state", is_stage=True, icon="mdi:playlist-check"
-    ),
-    XiaomiCookerSensorDescription(
-        key="rice_id", attribute="rice_id", is_stage=True, icon="mdi:rice"
-    ),
-    XiaomiCookerSensorDescription(
-        key="taste", attribute="taste", is_stage=True, icon="mdi:flash-outline"
-    ),
+    XiaomiCookerSensorDescription(key="favorite_id", attribute="favorite"),
+    XiaomiCookerSensorDescription(key="state", attribute="state", is_stage=True),
+    XiaomiCookerSensorDescription(key="rice_id", attribute="rice_id", is_stage=True),
+    XiaomiCookerSensorDescription(key="taste", attribute="taste", is_stage=True),
     XiaomiCookerSensorDescription(
         key="taste_phase",
         attribute="taste_phase",
         is_stage=True,
-        icon="mdi:flash-outline",
     ),
-    XiaomiCookerSensorDescription(
-        key="stage_name", attribute="name", is_stage=True, icon="mdi:stairs"
-    ),
+    XiaomiCookerSensorDescription(key="stage_name", attribute="name", is_stage=True),
     XiaomiCookerSensorDescription(
         key="stage_description",
         attribute="description",
         is_stage=True,
-        icon="mdi:stairs",
     ),
     XiaomiCookerSensorDescription(
         key="recipe_name",
         attribute="recipe_name",
         feature=Feature.HEATING_DETAILS,
-        icon="mdi:chef-hat",
     ),
     XiaomiCookerSensorDescription(
         key="power_level",
         attribute="power_level",
         feature=Feature.HEATING_DETAILS,
         state_class=SensorStateClass.MEASUREMENT,
-        icon="mdi:fire",
     ),
     XiaomiCookerSensorDescription(
         key="target_temperature",
@@ -126,7 +105,6 @@ SENSORS = (
         key="error",
         attribute="error",
         feature=Feature.ERROR,
-        icon="mdi:alert-circle-outline",
     ),
     XiaomiCookerSensorDescription(
         key="voltage",
@@ -160,13 +138,11 @@ SENSORS = (
         feature=Feature.RICE_BOX,
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement=PERCENTAGE,
-        icon="mdi:rice",
     ),
     XiaomiCookerSensorDescription(
         key="reminder",
         attribute="reminder",
         feature=Feature.RICE_BOX,
-        icon="mdi:bell-outline",
     ),
 )
 

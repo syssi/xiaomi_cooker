@@ -16,20 +16,18 @@ from .entity import XiaomiCookerDeviceSettingEntity, XiaomiCookerEntity
 
 PARALLEL_UPDATES = 0
 
-COOKING = SwitchEntityDescription(key="cooking", icon="mdi:pot-steam")
-AUTO_KEEP_WARM = SwitchEntityDescription(key="auto_keep_warm", icon="mdi:heat-wave")
+COOKING = SwitchEntityDescription(key="cooking")
+AUTO_KEEP_WARM = SwitchEntityDescription(key="auto_keep_warm")
 WIFI_LIGHT = SwitchEntityDescription(
-    key="wifi_light", entity_category=EntityCategory.CONFIG, icon="mdi:wifi"
+    key="wifi_light", entity_category=EntityCategory.CONFIG
 )
 DISPLAY_ALWAYS_ON = SwitchEntityDescription(
     key="display_always_on",
     entity_category=EntityCategory.CONFIG,
-    icon="mdi:monitor",
 )
 DELAYED_LID_WARNING = SwitchEntityDescription(
     key="delayed_lid_warning",
     entity_category=EntityCategory.CONFIG,
-    icon="mdi:bell-sleep",
 )
 
 

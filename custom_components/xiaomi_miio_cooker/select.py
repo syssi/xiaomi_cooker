@@ -17,10 +17,10 @@ from .settings import TASTES
 
 PARALLEL_UPDATES = 0
 
-PROGRAM = SelectEntityDescription(key="program", icon="mdi:chef-hat")
-TASTE = SelectEntityDescription(key="taste", icon="mdi:rice", options=list(TASTES))
+PROGRAM = SelectEntityDescription(key="program")
+TASTE = SelectEntityDescription(key="taste", options=list(TASTES))
 FAVORITE = SelectEntityDescription(
-    key="favorite", entity_category=EntityCategory.CONFIG, icon="mdi:star"
+    key="favorite", entity_category=EntityCategory.CONFIG
 )
 
 

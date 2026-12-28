@@ -54,7 +54,7 @@ from .test_controls import (
 
 ATTRIBUTES = (
     "options", "min", "max", "step", "unit_of_measurement", "device_class",
-    "state_class", "friendly_name", "icon",
+    "state_class", "friendly_name",
 )  # fmt: skip
 
 CLASSIC_STATUS = {
