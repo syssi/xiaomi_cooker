@@ -6,6 +6,7 @@ from typing import Any
 from miio import DeviceException
 from miio.device import DeviceStatus
 
+from .errors import ERRORS, get_error
 from .interface import Cooker, Feature, Mode
 from .profile import MINUTES_PER_DAY, CookerException, CookingProfile
 from .stages import UNKNOWN_STAGE
@@ -151,6 +152,11 @@ class Normalcd1Status(DeviceStatus):
         return None if self.is_idle else Normalcd1Stage(self.data)
 
     @property
+    def error(self) -> str | None:
+        """Return the reason of a failure or the number if it's unknown."""
+        return get_error(self.data["e_code"], ERRORS)
+
+    @property
     def device_settings(self) -> None:
         """Return None because the settings aren't supported."""
         return None
@@ -220,7 +226,7 @@ class Normalcd1(Cooker):
 
     _supported_models = ["chunmi.cooker.normalcd1"]
     profile_class = Normalcd1Profile
-    features = frozenset({Feature.TASTE})
+    features = frozenset({Feature.TASTE, Feature.ERROR})
     programs = {
         "fine_rice": "01100100000001e101000000000011800000010100aa000000000000000000a00069030103730000085a020000eb006b040103740000095a0400012d006e0501037400000a5a0401ffff00700601047600000c5a0401052d0a0f3c0a1e91ff820e01ff05ff78826eff10ff786e02690f0dff826eff691000ff826eff69100069ff5affc65d",
         "quick_rice": "01100200000002e100280000000011800000010000aa000000000000000000d20069030103730000075a0200012d006b040103740000075a02000182006e050003740000095a0401ffff0070060004760000095a040100280a063c0d1e91ff820e01ff05ff78826eff10ff786e02690f0dff826eff69100082826eff69100069ff5aff3d16",

@@ -8,6 +8,7 @@ DOMAIN = "xiaomi_miio_cooker"
 DEFAULT_NAME = "Xiaomi Miio Cooker"
 MANUFACTURER = "Xiaomi"
 PLATFORMS = [
+    Platform.BINARY_SENSOR,
     Platform.BUTTON,
     Platform.NUMBER,
     Platform.SELECT,

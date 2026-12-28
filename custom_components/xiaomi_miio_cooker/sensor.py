@@ -11,8 +11,10 @@ from homeassistant.components.sensor import (
     SensorStateClass,
 )
 from homeassistant.const import (
+    PERCENTAGE,
     EntityCategory,
     UnitOfElectricPotential,
+    UnitOfPressure,
     UnitOfTemperature,
     UnitOfTime,
 )
@@ -101,27 +103,27 @@ SENSORS = (
     XiaomiCookerSensorDescription(
         key="recipe_name",
         attribute="recipe_name",
-        feature=Feature.INDUCTION_COOKER,
+        feature=Feature.HEATING_DETAILS,
         icon="mdi:chef-hat",
     ),
     XiaomiCookerSensorDescription(
         key="power_level",
         attribute="power_level",
-        feature=Feature.INDUCTION_COOKER,
+        feature=Feature.HEATING_DETAILS,
         state_class=SensorStateClass.MEASUREMENT,
         icon="mdi:fire",
     ),
     XiaomiCookerSensorDescription(
         key="target_temperature",
         attribute="target_temperature",
-        feature=Feature.INDUCTION_COOKER,
+        feature=Feature.HEATING_DETAILS,
         device_class=SensorDeviceClass.TEMPERATURE,
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
     ),
     XiaomiCookerSensorDescription(
         key="error",
         attribute="error",
-        feature=Feature.INDUCTION_COOKER,
+        feature=Feature.ERROR,
         icon="mdi:alert-circle-outline",
     ),
     XiaomiCookerSensorDescription(
@@ -141,6 +143,28 @@ SENSORS = (
         device_class=SensorDeviceClass.TEMPERATURE,
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+    ),
+    XiaomiCookerSensorDescription(
+        key="pressure",
+        attribute="pressure",
+        feature=Feature.PRESSURE,
+        device_class=SensorDeviceClass.PRESSURE,
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=UnitOfPressure.KPA,
+    ),
+    XiaomiCookerSensorDescription(
+        key="remaining_rice",
+        attribute="remaining_rice",
+        feature=Feature.RICE_BOX,
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=PERCENTAGE,
+        icon="mdi:rice",
+    ),
+    XiaomiCookerSensorDescription(
+        key="reminder",
+        attribute="reminder",
+        feature=Feature.RICE_BOX,
+        icon="mdi:bell-outline",
     ),
 )
 

@@ -38,7 +38,8 @@ What a user can do:
 | Start and stop a program | ✔ | The lid must be locked and there must not be any pressure left |
 | Duration, auto keep warm | ✔ | If supported by the program |
 | Start delay | ⊘ | The clock of the cooker can't be verified |
-| Show the pressure and the state of the lid | ✘ | Used to protect the start, the mode shows remaining pressure |
+| Show the pressure and the state of the lid | ✔ | Used to protect the start, too |
+| Show the reason of a failure | ✔ | Sensor error |
 | Taste, favorite, device settings | ✘ | |
 
 ## Reading
@@ -63,18 +64,21 @@ The cooker must be asked for each property separately. The integration requests 
 | `t_cook` | Duration in minutes | ✔ sensor duration |
 | `taste` | Taste | ✔ sensor taste |
 | `temp` | Current temperature in °C | ✔ sensor temperature |
-| `kpa` | Pressure in kPa | ◐ mode `Pressurized` and protection of the start |
-| `c_lock` | `1`: the lid is locked | ◐ protection of the start |
-| `c_status` | `2`: the lid is closed | ◐ protection of the start |
+| `kpa` | Pressure in kPa | ✔ sensor pressure, mode `Pressurized` and protection of the start |
+| `c_lock` | `1`: the lid is locked | ✔ binary sensor lid lock and protection of the start |
+| `c_status` | `2`: the lid is closed | ✔ binary sensor lid and protection of the start |
 | `favs` | Recipe ids of the favorites | ◐ sensor favorite id |
 | `t_pre` | Time of day at which the meal is ready if the start is delayed | ✘ |
 | `t_kw` | Time of keeping warm | ✘ |
 | `akw` | Auto keep warm | ✘ |
-| `e_code` | Error number | ✘ |
+| `e_code` | Error number, `0` if there is none. See below | ✔ sensor error |
 | `setting` | Value of `set_info` | ✘ |
 | `c_push` | Push notifications of the vendor | ⊘ |
 | `version` | Firmware version | ⊘ provided by `miIO.info` |
 | `phase`, `c_enable`, `c_phase`, `s_cook2`, `s_cook3`, `t_start`, `t_finish`, `t_ccook`, `t_pre1` to `t_pre8`, `en_warm`, `e_press`, `cookPhase`, `profile` | Unknown | ⊘ |
+
+Expected error numbers: `9` and `10` if the temperature sensor of the lid or of the pot is defective, `11` if the internal
+communication failed. Other numbers are shown as `Error 2` for example.
 
 | `status` | Meaning | Support |
 |---|---|---|
@@ -222,5 +226,4 @@ recognizable by the mode.
 
 1. **Test at a real device** ([#16](https://github.com/syssi/xiaomi_cooker/issues/16)) with water only at first: state, lid, pressure, start and stop.
 2. Add example responses of the device to this document.
-3. Optional: sensors for the pressure and the lid, sensor for the error number.
-4. Optional: support the start delay as soon as the clock can be verified.
+3. Optional: support the start delay as soon as the clock can be verified.

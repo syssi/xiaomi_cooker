@@ -43,6 +43,7 @@ What a user can do:
 | Start and stop a program | ✔ | |
 | Duration, start delay, taste, auto keep warm | ✔ | If supported by the program |
 | Show the favorite | ✔ | |
+| Show the reason of a failure | ✔ | Sensor error |
 | Change the favorite | ✘ | |
 | Device settings, clock | ✘ | No command to set the clock is known |
 
@@ -86,7 +87,22 @@ multiple names, which isn't expected to work.
 | 21 | `sysFunction` | `0` | Unknown | ⊘ |
 | 22 | `version` | `0007570a` | Firmware version (`0007`) and another number | ⊘ provided by `miIO.info` |
 | 23 | `mylove` | `00000007` | Recipe id of the favorite | ✔ sensors favorite and favorite id |
-| 24 | `e_code` | `0` | Error number | ✘ |
+| 24 | `e_code` | `0` | Error number, `0` if there is none. See below | ✔ sensor error |
+
+The meaning of the error numbers wasn't verified at a real cooker:
+
+| Error number | Meaning |
+|---|---|
+| `1` | The lid is open |
+| `2` | No pot |
+| `3`, `4` | Voltage too high or too low |
+| `5`, `6` | Lid or pot too hot |
+| `7` | Electronics too hot |
+| `8` | Temperature sensor of the electronics defective |
+| `9`, `10` | Temperature sensor of the lid or of the pot defective |
+| `11` | Internal communication failed |
+
+Other numbers are shown as `Error 12` for example.
 
 | `status` | Meaning | Support |
 |---|---|---|
@@ -95,7 +111,7 @@ multiple names, which isn't expected to work.
 | `3` | Keeping warm | ✔ `AutoKeepWarm` |
 | `4` | Waiting for the delayed start | ✔ `PreCook`. The remaining time doesn't include the delay |
 | `6` | Adjusted at the cooker | ◐ handled as idle, shown as `Unknown` |
-| `8` | Failure | ◐ `Error`, without the error number |
+| `8` | Failure | ✔ `Error` and sensor error |
 
 ### `get_temp_history` ⊘
 
@@ -212,4 +228,4 @@ recognizable by the mode.
 1. **Test at a real device** ([#25](https://github.com/syssi/xiaomi_cooker/issues/25)): state, start, stop and start delay.
 2. Find out the names of the stages (`phase`).
 3. Support `set_menu` to change the favorite.
-4. Optional: switch for the display, sensors for the error number, the lid and the start time.
+4. Optional: switch for the display, sensors for the lid and the start time.

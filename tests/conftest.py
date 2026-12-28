@@ -116,11 +116,13 @@ class FakeCooker:
         self.k1pro1_properties: dict[str, Any] = {
             "status": 1, "phase": 11, "menu": "0000000001" + "beabd6f3b7b9" + "0" * 16,
             "t_cook": 60, "t_left": 60, "taste": 1, "temp": 29, "rice": "0000",
+            "errorcode": 0, "c_enable": 0,
         }  # fmt: skip
         self.pre_properties: dict[str, Any] = {
             "status": 1, "menu": "0109" + "0" * 35 + "5" + "050505" + "0" * 10,
             "s_cook1": 0, "t_left": 0, "t_cook": 15, "taste": 5, "temp": 24,
             "kpa": 0, "favs": "0000000100000002", "c_lock": 1, "c_status": 2,
+            "e_code": 0,
         }  # fmt: skip
         # Response of the pre_cooker to a command: 1 if it's accepted
         self.pre_result = 1

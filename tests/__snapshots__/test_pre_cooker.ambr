@@ -1,14 +1,18 @@
 # serializer version: 1
 # name: test_states[finished]
   dict({
+    'binary_sensor.xiaomi_miio_cooker_lid': 'off',
+    'binary_sensor.xiaomi_miio_cooker_lid_lock': 'off',
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'number.xiaomi_miio_cooker_duration': '15',
     'number.xiaomi_miio_cooker_start_delay': 'unavailable',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_duration': '15',
+    'sensor.xiaomi_miio_cooker_error': 'none',
     'sensor.xiaomi_miio_cooker_favorite_id': '0000000100000002',
     'sensor.xiaomi_miio_cooker_mode': 'Finished',
+    'sensor.xiaomi_miio_cooker_pressure': '0',
     'sensor.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_program_id': '5',
     'sensor.xiaomi_miio_cooker_remaining': '0',
@@ -25,14 +29,18 @@
 # ---
 # name: test_states[keep_warm]
   dict({
+    'binary_sensor.xiaomi_miio_cooker_lid': 'off',
+    'binary_sensor.xiaomi_miio_cooker_lid_lock': 'off',
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'number.xiaomi_miio_cooker_duration': '15',
     'number.xiaomi_miio_cooker_start_delay': 'unavailable',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_duration': '15',
+    'sensor.xiaomi_miio_cooker_error': 'none',
     'sensor.xiaomi_miio_cooker_favorite_id': '0000000100000002',
     'sensor.xiaomi_miio_cooker_mode': 'AutoKeepWarm',
+    'sensor.xiaomi_miio_cooker_pressure': '0',
     'sensor.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_program_id': '5',
     'sensor.xiaomi_miio_cooker_remaining': '0',
@@ -49,14 +57,18 @@
 # ---
 # name: test_states[lid_unlocked]
   dict({
+    'binary_sensor.xiaomi_miio_cooker_lid': 'on',
+    'binary_sensor.xiaomi_miio_cooker_lid_lock': 'on',
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'number.xiaomi_miio_cooker_duration': '15',
     'number.xiaomi_miio_cooker_start_delay': 'unavailable',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_duration': '15',
+    'sensor.xiaomi_miio_cooker_error': 'none',
     'sensor.xiaomi_miio_cooker_favorite_id': '0000000100000002',
     'sensor.xiaomi_miio_cooker_mode': 'LidUnlocked',
+    'sensor.xiaomi_miio_cooker_pressure': '0',
     'sensor.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_program_id': '5',
     'sensor.xiaomi_miio_cooker_remaining': '0',
@@ -73,14 +85,18 @@
 # ---
 # name: test_states[pre_cook]
   dict({
+    'binary_sensor.xiaomi_miio_cooker_lid': 'off',
+    'binary_sensor.xiaomi_miio_cooker_lid_lock': 'off',
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'number.xiaomi_miio_cooker_duration': '15',
     'number.xiaomi_miio_cooker_start_delay': 'unavailable',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_duration': '15',
+    'sensor.xiaomi_miio_cooker_error': 'none',
     'sensor.xiaomi_miio_cooker_favorite_id': '0000000100000002',
     'sensor.xiaomi_miio_cooker_mode': 'PreCook',
+    'sensor.xiaomi_miio_cooker_pressure': '0',
     'sensor.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_program_id': '5',
     'sensor.xiaomi_miio_cooker_remaining': 'unknown',
@@ -97,14 +113,18 @@
 # ---
 # name: test_states[pressurized]
   dict({
+    'binary_sensor.xiaomi_miio_cooker_lid': 'off',
+    'binary_sensor.xiaomi_miio_cooker_lid_lock': 'off',
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'number.xiaomi_miio_cooker_duration': '15',
     'number.xiaomi_miio_cooker_start_delay': 'unavailable',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_duration': '15',
+    'sensor.xiaomi_miio_cooker_error': 'none',
     'sensor.xiaomi_miio_cooker_favorite_id': '0000000100000002',
     'sensor.xiaomi_miio_cooker_mode': 'Pressurized',
+    'sensor.xiaomi_miio_cooker_pressure': '30',
     'sensor.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_program_id': '5',
     'sensor.xiaomi_miio_cooker_remaining': '0',
@@ -121,14 +141,18 @@
 # ---
 # name: test_states[running]
   dict({
+    'binary_sensor.xiaomi_miio_cooker_lid': 'off',
+    'binary_sensor.xiaomi_miio_cooker_lid_lock': 'off',
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'number.xiaomi_miio_cooker_duration': '15',
     'number.xiaomi_miio_cooker_start_delay': 'unavailable',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_duration': '15',
+    'sensor.xiaomi_miio_cooker_error': 'none',
     'sensor.xiaomi_miio_cooker_favorite_id': '0000000100000002',
     'sensor.xiaomi_miio_cooker_mode': 'Running',
+    'sensor.xiaomi_miio_cooker_pressure': '45',
     'sensor.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_program_id': '5',
     'sensor.xiaomi_miio_cooker_remaining': '35',
@@ -145,14 +169,18 @@
 # ---
 # name: test_states[unknown_stage]
   dict({
+    'binary_sensor.xiaomi_miio_cooker_lid': 'off',
+    'binary_sensor.xiaomi_miio_cooker_lid_lock': 'off',
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'number.xiaomi_miio_cooker_duration': '15',
     'number.xiaomi_miio_cooker_start_delay': 'unavailable',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_duration': '15',
+    'sensor.xiaomi_miio_cooker_error': 'none',
     'sensor.xiaomi_miio_cooker_favorite_id': '0000000100000002',
     'sensor.xiaomi_miio_cooker_mode': 'Running',
+    'sensor.xiaomi_miio_cooker_pressure': '0',
     'sensor.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_program_id': '5',
     'sensor.xiaomi_miio_cooker_remaining': '0',

@@ -39,6 +39,7 @@ What a user can do:
 | Duration, auto keep warm | ✔ | If supported by the program |
 | Start delay | ◐ | Not tested at a real cooker, see [set_start](#set_start-) |
 | Show the favorite | ◐ | Id only, the name isn't available |
+| Show the reason of a failure | ✔ | Sensor error |
 | Change the favorite, taste, device settings | ✘ | |
 
 ## Reading
@@ -67,11 +68,14 @@ The cooker must be asked for each property separately because python-miio adds a
 | `t_kw` | `0` | Time of keeping warm | ✘ requested but not shown |
 | `akw` | `1` | Auto keep warm. `1`: on, `2`: off | ✘ requested but not shown |
 | `setting` | `0` | Value of `set_info` | ✘ requested but not shown |
-| `code` | `0` | Probably the error code | ✘ requested but not shown |
+| `code` | `0` | Error number, `0` if there is none. See below | ✔ sensor error |
 | `t_start`, `t_finish` | `0` | Always `0` expected | ⊘ |
 | `version` | `13` | Firmware version (`0013`) | ⊘ provided by `miIO.info` |
 | `en_warm`, `t_congee`, `t_love`, `boil` | | Unknown | ⊘ |
 | `cookPhase`, `profile` | hex | Details of the current stage and the current profile | ✘ not requested |
+
+Expected error numbers: `9` and `10` if the temperature sensor of the lid or of the pot is defective, `11` if the internal
+communication failed. Other numbers are shown as `Error 2` for example.
 
 | `status` | Meaning | Support |
 |---|---|---|
@@ -206,4 +210,4 @@ sensors, meal is ready. The end of cooking is recognizable by the mode.
 1. **Test the start delay** at a real cooker: cooking should begin after the delay.
 2. Evaluate the responses of `set_start` and `cancel_cooking`.
 3. Show the names of the favorites and support `set_menu`.
-4. Optional: find out the meaning of `status` `6`, `code` and `setting`.
+4. Optional: find out the meaning of `status` `6` and `setting`.

@@ -9,6 +9,7 @@ from miio import DeviceException
 from miio.device import DeviceStatus
 
 from .device_settings import DeviceSettings
+from .errors import ERRORS, get_error
 from .interface import Cooker, Feature, Mode
 from .profile import ClassicProfile, CookingProfile, correct_checksum
 from .stages import COOKING_STAGES, UNKNOWN_STAGE
@@ -158,6 +159,13 @@ class ClassicStatus(DeviceStatus):
         """Return the current cooking stage."""
         stage = self.data["stage"]
         return ClassicStage(stage) if len(stage) == 10 else None
+
+    @property
+    def error(self) -> str | None:
+        """Return the reason of a failure or the number if it's unknown."""
+        # The number replaces the cooking stage
+        code = self.data["stage"] if self.data["func"] == "error" else 0
+        return get_error(code, ERRORS)
 
     @property
     def device_settings(self) -> DeviceSettings | None:

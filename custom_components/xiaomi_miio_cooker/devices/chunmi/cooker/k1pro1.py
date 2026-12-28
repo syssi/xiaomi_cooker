@@ -5,9 +5,14 @@ from typing import Any
 
 from miio.device import DeviceStatus
 
+from .errors import ERRORS, get_error
 from .interface import Cooker, Feature, Mode
 from .profile import MINUTES_PER_DAY, CookerException, CookingProfile
 from .stages import COOKING_STAGES, UNKNOWN_STAGE
+
+# Not essential
+OPTIONAL_PROPERTIES = ("errorcode", "c_enable")
+LID_OPEN = 1
 
 PROPERTIES = ("status", "menu", "phase", "temp", "t_left", "t_cook", "rice", "taste")
 
@@ -152,6 +157,18 @@ class K1Pro1Status(DeviceStatus):
         return K1Pro1Stage(self.data, self.program_id in (FINE_RICE_ID, QUICK_RICE_ID))
 
     @property
+    def error(self) -> str | None:
+        """Return the reason of a failure or the number if it's unknown."""
+        return get_error(self.data["errorcode"], ERRORS)
+
+    @property
+    def is_lid_open(self) -> bool | None:
+        """Return True if the lid is open. It's unknown unless the cooker is used."""
+        if self.mode == Mode.WAITING or self.data["c_enable"] is None:
+            return None
+        return int(self.data["c_enable"]) == LID_OPEN
+
+    @property
     def device_settings(self) -> None:
         """Return None because the settings aren't supported."""
         return None
@@ -220,7 +237,7 @@ class K1Pro1(Cooker):
 
     _supported_models = ["chunmi.cooker.k1pro1"]
     profile_class = K1Pro1Profile
-    features = frozenset({Feature.TASTE})
+    features = frozenset({Feature.TASTE, Feature.ERROR, Feature.LID})
     programs = {
         "fine_rice": "01050000000001e10100000000000c800200000100aa00000000000000006e10082b126e1412698caa555555550014280a6e0c02050506050505055a14040a0c0c0d00040505060a0f086e782000280a5a28036468686a04040405000078000018000102020204040405060707080c121218281e2d2d370000000000000000000000903f",
         "quick_rice": "01050100000002e10028000000000c800200000100aa00000000000000006e10082b056e1412698caa55555555001428145a10070707070e0e0e105a14060a0c0c0e00090909091e14046e78200028065a28036468686a03030303000078000018030203030304040405070c0c0c0e121218280f0f0f320000000000000000000000f993",
@@ -235,9 +252,10 @@ class K1Pro1(Cooker):
     def status(self) -> K1Pro1Status:
         """Fetch the state."""
         # The cooker must be asked for each property separately
-        return K1Pro1Status(
-            {name: self.send("get_prop", [name])[0] for name in PROPERTIES}
-        )
+        data = {name: self.send("get_prop", [name])[0] for name in PROPERTIES}
+        for name in OPTIONAL_PROPERTIES:
+            data[name] = self._get_optional_property(name)
+        return K1Pro1Status(data)
 
     def start(self, profile: str) -> None:
         """Start cooking a profile."""

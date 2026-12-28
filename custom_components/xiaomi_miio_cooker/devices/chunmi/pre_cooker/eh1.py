@@ -6,7 +6,8 @@ from typing import Any
 from miio import DeviceException
 from miio.device import DeviceStatus
 
-from ..cooker.interface import Cooker, Mode
+from ..cooker.errors import SENSOR_ERRORS, get_error
+from ..cooker.interface import Cooker, Feature, Mode
 from ..cooker.profile import CookerException, CookingProfile
 
 PROPERTIES = (
@@ -143,7 +144,17 @@ class PreEh1Status(DeviceStatus):
     @property
     def is_lid_locked(self) -> bool:
         """Return True if the lid is closed and locked."""
-        return self.data["c_status"] == LID_CLOSED and self.data["c_lock"] == LID_LOCKED
+        return not self.is_lid_open and not self.is_lid_unlocked
+
+    @property
+    def is_lid_open(self) -> bool:
+        """Return True unless the lid is closed."""
+        return self.data["c_status"] != LID_CLOSED
+
+    @property
+    def is_lid_unlocked(self) -> bool:
+        """Return True unless the lid is locked."""
+        return self.data["c_lock"] != LID_LOCKED
 
     @property
     def pressure(self) -> int:
@@ -178,6 +189,11 @@ class PreEh1Status(DeviceStatus):
     def duration(self) -> int:
         """Return the cooking duration in minutes."""
         return self.data["t_cook"]
+
+    @property
+    def error(self) -> str | None:
+        """Return the reason of a failure or the number if it's unknown."""
+        return get_error(self.data["e_code"], SENSOR_ERRORS)
 
     @property
     def device_settings(self) -> None:
@@ -260,6 +276,9 @@ class PreEh1(Cooker):
 
     _supported_models = ["chunmi.pre_cooker.eh1"]
     profile_class = PreEh1Profile
+    features = frozenset(
+        {Feature.ERROR, Feature.PRESSURE, Feature.LID, Feature.LID_LOCK}
+    )
     programs = {
         "fine_rice": "02010900000005e400140019000600800102050a0f00000000040091823218000000012300af507d20000000010100915a7d003205c8010d00af667dff3205ff000a00ffff91ff3205ff00ffffff8273ff3205ff00000091827d0000000000000091827d00000000020a0091827d00ffff0000000091827d000000000700180c7d0691060a001a0a8009910932001c0a86099109732001ff1e1e2d3c0f00000f00000f00000000000000000000006c04",
         "congee": "02010900000006e500210100000a0080010205061400000000000591827d00000000012400914b7d20000000010100915a7d003205c8011e00916578ff030fc8000a0091ff73ff0332c800ffff918273ff32050000000091827300050f000005009182730032050002230091826e00ffff0000000091826e0000000005000e0c910c91080a00100e910a910a0f001210910c910c732001ff1e28323c0c00000c00000c000000000000000000000036d2",
@@ -293,9 +312,9 @@ class PreEh1(Cooker):
     def status(self) -> PreEh1Status:
         """Fetch the state."""
         # The cooker must be asked for each property separately
-        return PreEh1Status(
-            {name: self.send("get_prop", [name])[0] for name in PROPERTIES}
-        )
+        data = {name: self.send("get_prop", [name])[0] for name in PROPERTIES}
+        data["e_code"] = self._get_optional_property("e_code")
+        return PreEh1Status(data)
 
     def start(self, profile: str) -> None:
         """Start cooking a profile if the cooker is ready."""
