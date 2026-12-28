@@ -214,6 +214,7 @@ A delayed start is a time of day. The clock of the cooker must be correct.
 | Steaming | `0103` | 10-60 min | yes | yes | no | ✔ |
 | Tasty rice | `0104` | 70 min | yes | yes | no | ✔ |
 | Stewed soup | `064f` | | | | | ✘ no suitable profile known |
+| Brown rice | 493 (`01ed`) | 105 min | yes | yes | no |
 
 The profiles are the ones of the `chunmi.cooker.normal1`. Other profiles can be started by the service `xiaomi_miio_cooker.start`.
 

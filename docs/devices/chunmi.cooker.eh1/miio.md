@@ -150,6 +150,11 @@ Supported programs (the default duration in brackets):
 | Baby congee | 7 (`0007`) | 150-240 min (180) | yes | yes | no |
 | Instant noodles | 8 (`0008`) | 20 min | yes | yes | no |
 | Reheat | 11 (`000b`) | 25-35 min (30) | yes | yes | no |
+| Stewed soup | 10 (`000a`) | 90-240 min (120) | yes | yes | no |
+| Oden | 12 (`000c`) | 90 min | yes | yes | no |
+| Warm up rice | 13 (`000d`) | 25-35 min (30) | yes | yes | no |
+| Tasty rice | 14 (`000e`) | 70 min | yes | yes | no |
+| Extra quick rice | 15 (`000f`) | 30 min | yes | yes | no |
 
 Start delay and auto keep warm are offered for all programs. It isn't known whether the cooker accepts them for each one.
 Other profiles can be started by the service `xiaomi_miio_cooker.start`.

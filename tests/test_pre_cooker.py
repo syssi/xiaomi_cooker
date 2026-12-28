@@ -122,6 +122,24 @@ async def test_start(hass: HomeAssistant, cooker: FakeCooker) -> None:
     assert cooker.sent[0][1][0].index(PROGRAMS["fine_rice"]) == 31
 
 
+@pytest.mark.parametrize(
+    ("program", "name", "minutes"),
+    [("warm_up_rice", "热米饭", "3"), ("reheat", "再加热", "8")],
+)
+async def test_fixed_duration(
+    hass: HomeAssistant, cooker: FakeCooker, program: str, name: str, minutes: str
+) -> None:
+    """Test the programs which hold the pressure for a fixed time."""
+    await setup(hass, cooker, MODEL_PRE)
+    await select(hass, program)
+    assert value(hass, DURATION) == STATE_UNAVAILABLE
+    await press(hass, START)
+    parameter = name.encode("gbk").ljust(14, b"\0").hex()
+    assert cooker.sent == [("set_start", [f"{parameter},,,{PROGRAMS[program]}"])]
+    profile = COOKERS[MODEL_PRE].profile_class(PROGRAMS[program])
+    assert str(profile.duration) == minutes
+
+
 async def test_settings(hass: HomeAssistant, cooker: FakeCooker) -> None:
     """Test the duration and auto keep warm."""
     await setup(hass, cooker, MODEL_PRE)

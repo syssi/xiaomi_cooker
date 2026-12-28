@@ -757,6 +757,7 @@ FAVORITES = [
     "tasty_rice",
     "extra_quick_rice",
     "stewed_soup",
+    "brown_rice",
 ]
 
 

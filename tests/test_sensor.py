@@ -291,7 +291,8 @@ async def test_multi_cooker(
         (MODEL_MULTI, "0101" + "0" * 35 + "2", "quick_rice"),
         (MODEL_MULTI, "0505" + "0" * 35 + "9", "cake"),
         (MODEL_MULTI, "0505" + "0" * 32 + "0afe", "cake"),
-        (MODEL_MULTI, "0606" + "0" * 35 + "a", "Recipe 10"),
+        (MODEL_MULTI, "0505" + "0" * 35 + "c", "oden"),
+        (MODEL_MULTI, "0606" + "0" * 34 + "10", "Recipe 16"),
     ],
 )
 async def test_program(

@@ -168,6 +168,7 @@ Supported programs (the default duration in brackets):
 | Yogurt | 8 (`0008`) | 360-720 min (480) | no | no | no |
 | Tasty rice | 9 (`0009`) | 75 min | yes | yes | no |
 | Reheat | 11 (`000b`) | 10-30 min (25) | no | yes | no |
+| Extra quick rice | 10 (`000a`) | 30 min | yes | yes | no |
 
 Other profiles can be started by the service `xiaomi_miio_cooker.start`.
 
