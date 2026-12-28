@@ -125,12 +125,18 @@ async def test_start_and_stop(hass: HomeAssistant, cooker: FakeCooker) -> None:
     assert cooker.sent == [("cancel_cooking", [])]
 
 
-async def test_brown_rice(hass: HomeAssistant, cooker: FakeCooker) -> None:
+@pytest.mark.parametrize(
+    ("program", "name"),
+    [("brown_rice", "糙米饭"), ("extra_quick_rice", "米饭极速煮")],
+)
+async def test_recipe_name(
+    hass: HomeAssistant, cooker: FakeCooker, program: str, name: str
+) -> None:
     """Test the name of the recipe which is sent to the cooker."""
     await setup(hass, cooker, MODEL_K1PRO1)
-    await select(hass, "brown_rice")
+    await select(hass, program)
     await press(hass, START)
-    assert sent(cooker) == ("糙米饭", bytes.fromhex(K1Pro1.programs["brown_rice"]))
+    assert sent(cooker) == (name, bytes.fromhex(K1Pro1.programs[program]))
 
 
 async def test_service(hass: HomeAssistant, cooker: FakeCooker) -> None:

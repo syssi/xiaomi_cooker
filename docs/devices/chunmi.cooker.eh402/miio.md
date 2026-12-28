@@ -147,6 +147,9 @@ Supported programs (the default duration in brackets):
 | Keep warm | 4 (`0004`) | 1-1440 min (1440) | yes | yes | no |
 | Stew | 5 (`0005`) | 30-240 min (60) | yes | yes | no |
 | Cake | 9 (`0009`) | 50-60 min (60) | no | no | no |
+| Yogurt | 10 (`000a`) | 360-720 min (480) | no | no | no |
+| Reheat | 13 (`000d`) | 25-35 min (30) | no | yes | no |
+| Warm up rice | 14 (`000e`) | 25-35 min (30) | no | yes | no |
 
 Other profiles can be started by the service `xiaomi_miio_cooker.start`.
 

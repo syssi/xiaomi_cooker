@@ -50,6 +50,7 @@ def test_recipe_ids() -> None:
         7: "cake",
         8: "yogurt",
         9: "brown_rice",
+        10: "tasty_rice",
         11: "warm_up_rice",
     }
 

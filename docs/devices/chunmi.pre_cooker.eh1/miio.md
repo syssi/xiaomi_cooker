@@ -163,6 +163,8 @@ Supported programs. The duration is the time the pressure is held (the default i
 | Beans and tendons | 4 (`0004`) | 15-60 min (40) | no | yes | no |
 | Stewed soup | 7 (`0007`) | 10-60 min (30) | no | yes | no |
 | Keep warm | 8 (`0008`) | - | no | no | no |
+| Warm up rice | 10 (`000a`) | 3 min | no | yes | no |
+| Reheat | 11 (`000b`) | 8 min | no | yes | no |
 
 Profiles of your own are rejected for safety reasons.
 
