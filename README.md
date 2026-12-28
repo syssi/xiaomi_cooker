@@ -126,6 +126,8 @@ The support is experimental and wasn't tested yet. Please stay close to the cook
 
 The sensors **program** and **favorite** provide the name of the selected program and of the favorite, `cake` for example. The sensors **program id** and **favorite id** provide the number. Unknown programs are shown as `Recipe 291` for example.
 
+The sensors program id, favorite id, state, rice_id, taste_phase, voltage and electronics temperature are disabled by default. Enable them at the settings of the entity if you need them. They are still enabled if the cooker was imported from YAML.
+
 The sensor **error** provides the reason of a failure, `no_pot` for example. Unknown numbers are shown as `Error 12` for example. It's `none` if there is no failure.
 
 The stop button, the switch and the service `stop` select the command which is supported by the model and the firmware version of the cooker.

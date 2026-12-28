@@ -44,7 +44,9 @@ class XiaomiCookerSensorDescription(SensorEntityDescription):
 SENSORS = (
     XiaomiCookerSensorDescription(key="mode", attribute="mode"),
     XiaomiCookerSensorDescription(key="program", attribute="program"),
-    XiaomiCookerSensorDescription(key="program_id", attribute="program_id"),
+    XiaomiCookerSensorDescription(
+        key="program_id", attribute="program_id", entity_registry_enabled_default=False
+    ),
     XiaomiCookerSensorDescription(
         key="temperature",
         attribute="temperature",
@@ -69,14 +71,27 @@ SENSORS = (
         attribute="favorite",
         feature=Feature.FAVORITE,
     ),
-    XiaomiCookerSensorDescription(key="favorite_id", attribute="favorite"),
-    XiaomiCookerSensorDescription(key="state", attribute="state", is_stage=True),
-    XiaomiCookerSensorDescription(key="rice_id", attribute="rice_id", is_stage=True),
+    XiaomiCookerSensorDescription(
+        key="favorite_id", attribute="favorite", entity_registry_enabled_default=False
+    ),
+    XiaomiCookerSensorDescription(
+        key="state",
+        attribute="state",
+        is_stage=True,
+        entity_registry_enabled_default=False,
+    ),
+    XiaomiCookerSensorDescription(
+        key="rice_id",
+        attribute="rice_id",
+        is_stage=True,
+        entity_registry_enabled_default=False,
+    ),
     XiaomiCookerSensorDescription(key="taste", attribute="taste", is_stage=True),
     XiaomiCookerSensorDescription(
         key="taste_phase",
         attribute="taste_phase",
         is_stage=True,
+        entity_registry_enabled_default=False,
     ),
     XiaomiCookerSensorDescription(key="stage_name", attribute="name", is_stage=True),
     XiaomiCookerSensorDescription(
@@ -115,6 +130,7 @@ SENSORS = (
         device_class=SensorDeviceClass.VOLTAGE,
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+        entity_registry_enabled_default=False,
     ),
     XiaomiCookerSensorDescription(
         key="electronics_temperature",
@@ -124,6 +140,7 @@ SENSORS = (
         device_class=SensorDeviceClass.TEMPERATURE,
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+        entity_registry_enabled_default=False,
     ),
     XiaomiCookerSensorDescription(
         key="pressure",
@@ -192,3 +209,9 @@ class XiaomiCookerSensor(XiaomiCookerEntity, SensorEntity):
 
         source = data.status.stage if self.entity_description.is_stage else data.status
         return getattr(source, self.entity_description.attribute, None)
+
+    @property
+    def entity_registry_enabled_default(self) -> bool:
+        """Return True for the sensors of the YAML setup because they were enabled."""
+        is_imported = self.coordinator.config_entry.source == SOURCE_IMPORT
+        return is_imported or super().entity_registry_enabled_default
