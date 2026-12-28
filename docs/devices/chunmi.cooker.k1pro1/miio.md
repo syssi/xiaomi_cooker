@@ -43,6 +43,8 @@ What a user can do:
 | Show the stage | ◐ | The names are known for fine rice and quick rice only |
 | Start and stop a program | ✔ | |
 | Duration, start delay, taste, auto keep warm | ✔ | If supported by the program |
+| Show the reason of a failure | ✔ | Sensor error |
+| Show whether the lid is open | ✔ | Unknown while the cooker is idle |
 | Favorite | ⊘ | The cooker has a menu of recipes instead |
 | Device settings | ✘ | See [get_interaction](#get_interaction-set_interaction-) |
 
@@ -72,11 +74,27 @@ integration requests the used properties only.
 | `t_kw` | Time of keeping warm | ✘ |
 | `autokw` | Auto keep warm | ✘ |
 | `favs` | Unknown | ✘ |
-| `errorcode` | Error number | ✘ |
+| `errorcode` | Error number, `0` if there is none. See below | ✔ sensor error |
 | `t_start`, `t_finish` | Start and end | ✘ |
-| `covertimeout`, `c_enable` | Probably related to the lid | ✘ |
+| `c_enable` | `1`: the lid is open. Evaluated unless the cooker is idle | ✔ binary sensor lid |
+| `covertimeout` | Probably the time until cooking is canceled because of the open lid | ✘ |
 | `fire`, `en_warm`, `t_pre1` to `t_pre8`, `t_cook1` to `t_cook8` | Unknown | ⊘ |
 | `version` | Firmware version | ⊘ provided by `miIO.info` |
+
+The meaning of the error numbers wasn't verified at a real cooker:
+
+| Error number | Meaning |
+|---|---|
+| `1` | The lid is open |
+| `2` | No pot |
+| `3`, `4` | Voltage too high or too low |
+| `5`, `6` | Lid or pot too hot |
+| `7` | Electronics too hot |
+| `8` | Temperature sensor of the electronics defective |
+| `9`, `10` | Temperature sensor of the lid or of the pot defective |
+| `11` | Internal communication failed |
+
+Other numbers are shown as `Error 12` for example.
 
 | `status` | Meaning | Support |
 |---|---|---|
@@ -85,7 +103,7 @@ integration requests the used properties only.
 | `3` | Keeping warm | ✔ `AutoKeepWarm` |
 | `4` | Waiting for the delayed start | ✔ `PreCook` |
 | `5`, `6` | Adjusted at the cooker | ✔ `Setting`, handled as idle |
-| `8` | Failure | ◐ `Error`, without the error number |
+| `8` | Failure | ✔ `Error` and sensor error |
 | `9` | Cooking is finished | ✔ `Finish`, handled as idle |
 
 ### `get_temp_history` ⊘
@@ -213,4 +231,4 @@ recognizable by the mode.
 1. **Test at a real device** ([#11](https://github.com/syssi/xiaomi_cooker/issues/11)): state, start, stop and start delay.
 2. Add example responses of the device to this document.
 3. Support the settings of `get_interaction` and `set_interaction`. The responses must be known before.
-4. Optional: calculate the remaining time of a delayed start from `t_pre`, sensor for the error number.
+4. Optional: calculate the remaining time of a delayed start from `t_pre`.

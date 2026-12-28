@@ -6,7 +6,7 @@ from functools import cached_property
 import time
 from typing import Any, Protocol
 
-from miio import Device
+from miio import Device, DeviceError
 
 from .profile import CookerException, CookingProfile
 
@@ -25,9 +25,21 @@ class Feature(Enum):
     # Display and lid settings which are stored at the cooker
     DEVICE_SETTINGS = auto()
     CLOCK = auto()
-    # Power level, target temperature, name of the recipe, error, voltage, temperature
-    # of the electronics, Wi-Fi light, pause and resume. Neither a delayed start nor auto keep warm.
+    # Heating can be controlled: power level, target temperature, Wi-Fi light, pause and
+    # resume. Reports the voltage and the temperature of the electronics. Neither a
+    # delayed start nor auto keep warm.
     INDUCTION_COOKER = auto()
+    # Report the name of the recipe, the power level and the target temperature
+    HEATING_DETAILS = auto()
+    # Report the reason of a failure
+    ERROR = auto()
+    PRESSURE = auto()
+    # Report whether the lid is open
+    LID = auto()
+    # Report whether the lid is locked
+    LID_LOCK = auto()
+    # Report the remaining rice and reminders
+    RICE_BOX = auto()
 
 
 class Mode(StrEnum):
@@ -154,6 +166,14 @@ class Cooker(Device):
     def status(self) -> CookerStatus:
         """Fetch the state."""
         raise NotImplementedError
+
+    def _get_optional_property(self, name: str) -> Any:
+        """Fetch a single property. None if the cooker doesn't know it."""
+        try:
+            values = self.send("get_prop", [name])
+        except DeviceError:
+            return None
+        return values[0] if values else None
 
     def get_temperature_history(self) -> list[int]:
         """Fetch the temperatures of the current cooking process."""

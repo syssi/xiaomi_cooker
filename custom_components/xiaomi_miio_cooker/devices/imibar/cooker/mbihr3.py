@@ -8,7 +8,8 @@ from typing import Any
 
 from miio.device import DeviceStatus
 
-from ...chunmi.cooker.interface import Cooker, Mode
+from ...chunmi.cooker.errors import get_error
+from ...chunmi.cooker.interface import Cooker, Feature, Mode
 from ...chunmi.cooker.profile import CookerException
 
 # The order of the values reported by the cooker
@@ -75,6 +76,28 @@ OTHER_PROGRAMS = 100
 SOUP = OTHER_PROGRAMS + 1
 # The duration of these programs can't be selected
 PROGRAMS_WITHOUT_DURATION = (112, 113, 114)
+
+# The remaining rice is reported in steps of 5 percent
+RICE_STEP = 5
+
+REMINDERS = {
+    0: "none",
+    1: "resetting",
+    2: "no_pot",
+    3: "lid_open",
+    4: "empty_pot",
+    5: "add_claypot_ingredients",
+    6: "water_boils",
+    7: "refill_rice",
+    8: "power_failure",
+    9: "check_water_supply",
+    10: "check_drain",
+    11: "rice_in_pot",
+    12: "add_baby_porridge_ingredients",
+    13: "add_porridge_ingredients",
+    14: "rice_box_emptied",
+    15: "best_within_two_hours",
+}
 
 # Responses to the stop command. The second one is a reminder that there is rice in
 # the pot already.
@@ -209,6 +232,23 @@ class Mbihr3Status(DeviceStatus):
         return Mbihr3Stage(self.data, self._state)
 
     @property
+    def error(self) -> str | None:
+        """Return the error number. The meaning of the numbers is unknown."""
+        return get_error(decode(self.data["Error"]), {})
+
+    @property
+    def remaining_rice(self) -> int | None:
+        """Return the remaining rice of the box in percent."""
+        steps = decode(self.data["Remain"])
+        return None if steps is None else steps * RICE_STEP
+
+    @property
+    def reminder(self) -> str | None:
+        """Return the reminder or its number if it's unknown."""
+        number = decode(self.data["Remind"])
+        return None if number is None else REMINDERS.get(number, f"Reminder {number}")
+
+    @property
     def device_settings(self) -> None:
         """Return None because they aren't supported."""
         return None
@@ -219,6 +259,7 @@ class Mbihr3(Cooker):
 
     _supported_models = ["imibar.cooker.mbihr3"]
     programs = {}
+    features = frozenset({Feature.ERROR, Feature.RICE_BOX})
     # Shown if the program was started at the cooker
     program_names = {
         1: "porridge",

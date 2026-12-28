@@ -6,7 +6,6 @@ provided programs are limited by time and temperature.
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Any
 
 from miio import DeviceException
 from miio.device import DeviceStatus
@@ -18,6 +17,7 @@ from ..cooker.profile import (
     CookerException,
     CookingProfile,
 )
+from .common import TEMPERATURE_CONTROL, IhCookerStage, get_error
 
 MODES: dict[str, str] = {
     "waiting": Mode.WAITING,
@@ -34,22 +34,6 @@ MODES: dict[str, str] = {
 IDLE_MODES = ("waiting", "finish", "shutdown")
 TIMER_MODES = ("timing", "pause_time")
 
-ERRORS = {
-    "2": "no_pot",
-    "3": "high_voltage",
-    "4": "low_voltage",
-    "5": "device_too_hot",
-    "6": "pot_too_hot",
-    "7": "electronics_too_hot",
-    "8": "electronics_sensor_failure",
-    "a": "bottom_sensor_failure",
-    "b": "communication_failure",
-    "c": "electronics_failure",
-}
-
-# Flag of the steps which control the temperature instead of the power level
-TEMPERATURE_CONTROL = 0x08
-
 
 @dataclass(frozen=True)
 class IhCookerV1Settings:
@@ -57,44 +41,6 @@ class IhCookerV1Settings:
 
     # Keep the Wi-Fi light on while the device is switched off
     wifi_light: bool
-
-
-class IhCookerV1Stage(DeviceStatus):
-    """Current step of the recipe. There is a number only."""
-
-    def __init__(self, state: int) -> None:
-        """Initialize."""
-        self._state = state
-
-    @property
-    def state(self) -> int:
-        """Return the number of the step."""
-        return self._state
-
-    @property
-    def name(self) -> Any:
-        """Return None because it isn't supported."""
-        return None
-
-    @property
-    def description(self) -> Any:
-        """Return None because it isn't supported."""
-        return None
-
-    @property
-    def rice_id(self) -> Any:
-        """Return None because it isn't supported."""
-        return None
-
-    @property
-    def taste(self) -> Any:
-        """Return None because it isn't supported."""
-        return None
-
-    @property
-    def taste_phase(self) -> None:
-        """Return None because it isn't supported."""
-        return None
 
 
 class IhCookerV1Status(DeviceStatus):
@@ -139,7 +85,7 @@ class IhCookerV1Status(DeviceStatus):
         """Return the reason of a failure or the reported code if it's unknown."""
         if self._func != "error":
             return "none"
-        return ERRORS.get(self._action.lower(), f"Error {self._action}")
+        return get_error(self._action)
 
     @property
     def favorite(self) -> None:
@@ -209,10 +155,10 @@ class IhCookerV1Status(DeviceStatus):
         return self._get_minutes(0)
 
     @property
-    def stage(self) -> IhCookerV1Stage | None:
+    def stage(self) -> IhCookerStage | None:
         """Return the current step of the recipe."""
         state = self._get_action(0)
-        return None if state is None else IhCookerV1Stage(state)
+        return None if state is None else IhCookerStage(state)
 
     @property
     def device_settings(self) -> IhCookerV1Settings | None:
@@ -339,7 +285,9 @@ class IhCookerV1(Cooker):
 
     _supported_models = ["chunmi.ihcooker.v1"]
     profile_class = IhCookerV1Profile
-    features = frozenset({Feature.INDUCTION_COOKER})
+    features = frozenset(
+        {Feature.INDUCTION_COOKER, Feature.HEATING_DETAILS, Feature.ERROR}
+    )
     programs = {
         "simmer": "03010953696d6d657200000000000000000000ff0121010004000001000001000000000000001a802d5a5a2d1414088100e65a011414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b9371414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b900141400ffffd2b9001414000000000000000000000000000000000000000e6f",
         "keep_warm": "0301094b6565700a7761726d00000000000000ff0221010004000001000001000000000000001a802d3c3c2d1414088100e63c011414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b95a1414008000d2b9371414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b9001414008000d2b900141400ffffd2b900141400000000000000000000000000000000000000c9d2",

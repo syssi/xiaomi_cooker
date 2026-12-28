@@ -39,10 +39,11 @@ What a user can do:
 | Function | Support | Remark |
 |---|---|---|
 | Show the mode, temperature, duration and remaining time | ✔ | |
-| Show the recipe | ◐ | Recipe id only |
-| Show the current step | ✘ | Reported by `action` |
+| Show the recipe | ✔ | Id and name |
+| Show the current step | ◐ | Number only |
+| Show the reason of a failure | ✔ | Sensor error |
 | Stop heating | ✔ | |
-| Show the power level and the target temperature | ✘ | Reported by `action`, the integration has no sensors for them |
+| Show the power level and the target temperature | ✔ | |
 | Start heating, change the power level | ⊘ | Dangerous |
 
 ## Reading
@@ -60,7 +61,7 @@ There are 8 values in this order. `["all"]` is the only supported parameter.
 | # | Name | Example | Meaning | Support |
 |---|---|---|---|---|
 | 1 | `func` | `shutdown` | Operation mode, see below | ✔ sensor mode |
-| 2 | `menu` | `0100…0000` | Position at the menu (1 byte), name (GBK) and recipe id (last 4 bytes) | ◐ sensors program and program id, the name isn't used |
+| 2 | `menu` | `0100…0000` | Position at the menu (1 byte), name (GBK) and recipe id (last 4 bytes) | ✔ sensors program, program id and recipe name |
 | 3 | `action` | `0013000000` | Current step, see below | ◐ |
 | 4 | `t_func` | `0100000000000000` | Times, see below | ✔ |
 | 5 | `version` | `000d1404` | Versions | ⊘ provided by `miIO.info` |
@@ -79,18 +80,18 @@ The names of the values 5 to 8 and the meaning of `action` follow
 | `timing` | The timer is running | ✔ `Timing` |
 | `pause`, `pause_time` | Paused, without and with a timer | ✔ `Pause`, `PauseTime` |
 | `finish` | Finished | ✔ `Finish`, handled as idle |
-| `error` | Failure, a missing pot for example | ◐ `Error`, without the error number |
+| `error` | Failure, a missing pot for example | ✔ `Error` and sensor error |
 | `set02`, `set03` | Adjusted at the device | ◐ shown as reported |
 
 | `action` | Meaning | Support |
 |---|---|---|
 | Example | `033814083c`: step 3, 56 °C, power level 20, mode 8, target 60 °C | |
-| Byte 0 | Current step of the recipe | ✘ |
+| Byte 0 | Current step of the recipe | ✔ sensor state |
 | Byte 1 | Current temperature in °C (`13`: 19 °C) | ✔ sensor temperature |
-| Byte 2 | Selected power level | ✘ |
-| Byte 3 | Mode of the step | ✘ |
-| Byte 4 | Target temperature in °C | ✘ |
-| Single digit | Error number if `func` is `error` | ✘ |
+| Byte 2 | Selected power level | ✔ sensor power level |
+| Byte 3 | Mode of the step. Bit `08`: the temperature is controlled | ✔ |
+| Byte 4 | Target temperature in °C | ✔ sensor target temperature |
+| Single digit | Error number if `func` is `error`. The meaning is expected to be the same as for the [chunmi.ihcooker.v1](../chunmi.ihcooker.v1/miio.md) | ✔ sensor error |
 
 | `t_func` | Meaning | Support |
 |---|---|---|
@@ -161,5 +162,3 @@ These commands are answered by the Wi-Fi module and aren't specific to this devi
 
 1. **Test at a real device** ([#26](https://github.com/syssi/xiaomi_cooker/issues/26)): stop while heating, with a timer, paused and after a failure.
 2. Add example responses to this document while the device is heating and in case of a failure.
-3. Optional: sensors for the power level, the target temperature and the error number.
-4. Optional: show the name of the recipe, it's part of `menu`.

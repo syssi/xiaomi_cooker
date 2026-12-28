@@ -40,7 +40,7 @@ What a user can do:
 | Show the variety of the rice | ◐ | Number only |
 | Stop the current process | ✔ | An error is shown if the cooker refuses to stop |
 | Start a program | ✘ | The device doesn't use the cooking profiles of the other cookers |
-| Show the remaining rice, reminders and the error number | ✘ | Reported by `get_prop` |
+| Show the remaining rice, reminders and the error number | ✔ | |
 | Temperature, taste, favorite, device settings | ✘ | Not reported by the device |
 
 ## Encoding of the numbers
@@ -65,8 +65,8 @@ All 21 values are reported in this order. The names aren't sent.
 | 2 | `State` | Current step, see below | ✔ sensors mode, state and stage name |
 | 3 | `Allow` | `1`: the start is delayed | ✘ |
 | 4, 5 | `Time_Ph`, `Time_Pm` | Hour and minute of the delayed start | ✘ |
-| 6 | `Remain` | Remaining rice of the box in steps of 5 percent (`?`: 75 %) | ✘ |
-| 7 | `Remind` | Number of a reminder, `0` if there is none | ✘ |
+| 6 | `Remain` | Remaining rice of the box in steps of 5 percent (`?`: 75 %) | ✔ sensor remaining rice |
+| 7 | `Remind` | Number of a reminder, `0` if there is none. See below | ✔ sensor reminder |
 | 8, 9 | `Time_Th`, `Time_Tm` | Probably the total time in hours and minutes | ✘ |
 | 10, 11 | `Time_Rh`, `Time_Rm` | Remaining hours and minutes | ✔ sensor remaining |
 | 12, 13 | `Time_Wh`, `Time_Wm` | Probably the time of keeping warm in hours and minutes | ✘ |
@@ -77,7 +77,25 @@ All 21 values are reported in this order. The names aren't sent.
 | 18 | `Cup` | Cups of the additional grain | ✘ |
 | 19 | `Cook` | Other program | ✔ sensors program and program id |
 | 20 | `Time_S` | Duration of the other program in minutes, hours if it's soup | ✔ sensor duration |
-| 21 | `Error` | Error number, `0` if there is none | ✘ |
+| 21 | `Error` | Error number, `0` if there is none. The meaning is unknown | ✔ sensor error |
+
+The reminders weren't verified at a real device:
+
+| Reminder | Meaning |
+|---|---|
+| `1` | The cooker is resetting |
+| `2` | The pot is missing |
+| `3` | The lid must be closed |
+| `4` | The pot must be emptied |
+| `5` | The ingredients of the claypot rice can be added |
+| `6` | The water boils, the ingredients can be added |
+| `7` | The rice must be refilled |
+| `8` | There was a power failure |
+| `9`, `10` | The water supply or the drain must be checked |
+| `11` | Canceled but there is rice in the pot already |
+| `12`, `13` | The ingredients of the (baby) porridge can be added |
+| `14` | The rice box is empty |
+| `15` | The rice tastes best within two hours |
 
 | `State` | Character | Meaning | Mode |
 |---|---|---|---|
@@ -189,5 +207,4 @@ These commands are answered by the Wi-Fi module and aren't specific to this devi
 
 1. **Test at a real device** ([#39](https://github.com/syssi/xiaomi_cooker/issues/39)): `get_prop []` in each mode, `Set_Off` while cooking, cleaning and waiting.
 2. Replace the example of this document by the ones of the device.
-3. Optional: sensors for the remaining rice, the reminder and the error number.
-4. Optional: buttons to start a program or cleaning.
+3. Optional: buttons to start a program or cleaning.

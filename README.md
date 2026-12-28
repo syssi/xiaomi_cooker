@@ -100,10 +100,17 @@ The support is experimental and wasn't tested yet. Please stay close to the cook
 | Button (`chunmi.ihcooker.v1` only) | pause, resume |
 | Button (device settings) | synchronize clock (`chunmi.cooker.normal2` and `chunmi.cooker.normal3` only) |
 | Sensor | mode, program, program id, temperature, remaining, duration, favorite (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1` and `chunmi.pre_cooker.eh1`), favorite id |
-| Sensor (`chunmi.ihcooker.v1` only) | recipe name, power level, target temperature, error, voltage, electronics temperature |
+| Sensor (`chunmi.ihcooker.v1` and `chunmi.ihcooker.exp1` only) | recipe name, power level, target temperature |
+| Sensor (`chunmi.ihcooker.v1` only) | voltage, electronics temperature |
+| Sensor | error (not available for `chunmi.cooker.normal2`, `chunmi.cooker.normal3`, `chunmi.cooker.press1` and `chunmi.cooker.press2`) |
+| Sensor (`chunmi.pre_cooker.eh1` only) | pressure |
+| Sensor (`imibar.cooker.mbihr3` only) | remaining rice, reminder |
+| Binary sensor | lid (`chunmi.pre_cooker.eh1` and `chunmi.cooker.k1pro1` only), lid lock (`chunmi.pre_cooker.eh1` only) |
 | Sensor (available while cooking) | state, rice_id, taste, taste_phase, stage_name, stage_description |
 
 The sensors **program** and **favorite** provide the name of the selected program and of the favorite, `cake` for example. The sensors **program id** and **favorite id** provide the number. Unknown programs are shown as `Recipe 291` for example.
+
+The sensor **error** provides the reason of a failure, `no_pot` for example. Unknown numbers are shown as `Error 12` for example. It's `none` if there is no failure.
 
 The stop button, the switch and the service `stop` select the command which is supported by the model and the firmware version of the cooker.
 

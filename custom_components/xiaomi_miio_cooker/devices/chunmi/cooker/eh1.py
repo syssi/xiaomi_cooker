@@ -10,7 +10,8 @@ from typing import Any
 
 from miio.device import DeviceStatus
 
-from .interface import Cooker, Mode
+from .errors import SENSOR_ERRORS, get_error
+from .interface import Cooker, Feature, Mode
 from .profile import MINUTES_PER_DAY, CookerException, CookingProfile
 from .stages import COOKING_STAGES_MULTI, UNKNOWN_STAGE
 
@@ -113,6 +114,11 @@ class Eh1Status(DeviceStatus):
         return int(self.data["t_cook"])
 
     @property
+    def error(self) -> str | None:
+        """Return the reason of a failure or the number if it's unknown."""
+        return get_error(self.data["code"], SENSOR_ERRORS)
+
+    @property
     def device_settings(self) -> None:
         """Return None because the cooker doesn't report its settings."""
         return None
@@ -150,6 +156,7 @@ class Eh1(Cooker):
 
     _supported_models = ["chunmi.cooker.eh1"]
     profile_class = Eh1Profile
+    features = frozenset({Feature.ERROR})
     programs = {
         "fine_rice": "02010000000001e101000000000000800101050814000000002091827d7800050091822d781c0a0091823c781c1e0091ff827820ffff91828278000500ffff8278ffffff91828278000d00ff828778ff000091827d7800000091827d7800ffff91826078ff0100490366780701086c0078090301af540266780801086c00780a02023c5701667b0e010a71007a0d02ffff5701667b0f010a73007d0d032005000000000000000000000000000000cf53",
         "quick_rice": "02010100000002e100280000000000800101050614000000002091827d7800000091823c7820000091823c781c1e0091ff827820ffff91828278000500ffff8278ffffff91828278000d00ff828778ff000082827d7800000091827d7800ffff91826078ff0164490366780701086c007409030200540266780801086c00760a0202785701667b0e010a7100780a02ffff5701667b0f010a73007b0a032005000000000000000000000000000000ddba",

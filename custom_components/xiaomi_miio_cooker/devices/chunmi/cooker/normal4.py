@@ -1,12 +1,14 @@
 """Support for the chunmi.cooker.normal4."""
 
 from .classic import ClassicCooker
+from .interface import Feature
 
 
 class Normal4(ClassicCooker):
     """The chunmi.cooker.normal4."""
 
     _supported_models = ["chunmi.cooker.normal4"]
+    features = ClassicCooker.features | {Feature.ERROR}
     programs = {
         "fine_rice": "0001e101000000000000800200500069030103690000085a020000af006b0401036c0000095a04000119006e0701046f00000a5a0401ffff00700801047100000c5a0401052d0a0f3c0a1e91ff820e01ff05ff78826eff10ff786e02690f0fff826eff691000ff826eff69100069ff55ff000000000000ac60",
         "quick_rice": "0002e1002800000000008002008c0069030103690000075a020000f5006b0401036c0000075a02000164006e0700046f0000075a0401ffff0070080004710000075a040100280a063c0d1e91ff820e01ff05ff78826eff10ff786e02690f0cff826eff69100082826eff69100069ff55ff0000000000004edd",

@@ -43,6 +43,14 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "lid": {
+        "name": "Lid"
+      },
+      "lid_lock": {
+        "name": "Lid lock"
+      }
+    },
     "button": {
       "start": {
         "name": "Start"
@@ -220,7 +228,10 @@
           "electronics_sensor_failure": "Temperature sensor of the electronics defective",
           "bottom_sensor_failure": "Temperature sensor of the pot defective",
           "communication_failure": "Internal communication failed",
-          "electronics_failure": "Electronics defective"
+          "electronics_failure": "Electronics defective",
+          "lid_open": "Lid open",
+          "lid_too_hot": "Lid too hot",
+          "top_sensor_failure": "Temperature sensor of the lid defective"
         }
       },
       "voltage": {
@@ -228,6 +239,33 @@
       },
       "electronics_temperature": {
         "name": "Electronics temperature"
+      },
+      "pressure": {
+        "name": "Pressure"
+      },
+      "remaining_rice": {
+        "name": "Remaining rice"
+      },
+      "reminder": {
+        "name": "Reminder",
+        "state": {
+          "none": "None",
+          "resetting": "Cooker is resetting",
+          "no_pot": "Insert the pot",
+          "lid_open": "Close the lid",
+          "empty_pot": "Empty the pot",
+          "add_claypot_ingredients": "Add the ingredients of the claypot rice",
+          "water_boils": "Water boils, add the ingredients",
+          "refill_rice": "Refill the rice",
+          "power_failure": "Power failure",
+          "check_water_supply": "Check the water supply",
+          "check_drain": "Check the drain",
+          "rice_in_pot": "Canceled, there is rice in the pot already",
+          "add_baby_porridge_ingredients": "Add the ingredients of the baby porridge",
+          "add_porridge_ingredients": "Add the ingredients of the porridge",
+          "rice_box_emptied": "Rice box is empty",
+          "best_within_two_hours": "Tastes best within two hours"
+        }
       }
     },
     "switch": {

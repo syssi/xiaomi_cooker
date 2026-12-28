@@ -40,7 +40,7 @@ What a user can do:
 | Display timeout, display always on, delayed lid warning, lid timeout, lid warning time | ✔ | |
 | Synchronize the clock | ✘ | No command is known |
 | Turn the lid warning on or off | ✘ | The current value is retained, see [set_interaction](#set_interaction-) |
-| Show the error number | ✘ | Expected at `get_prop`, see [stage](#stage) |
+| Show the reason of a failure | ✔ | Expected at `get_prop`, see [stage](#stage) |
 | Show the start time | ✘ | Reported by `get_prop`, see [temp](#temp) |
 
 ## Reading
@@ -87,7 +87,7 @@ Idle:          ["waiting", "0001", "null", "29", "60", "-1", "60", "0204", "0504
 | `precook` | Waiting for the delayed start | ✔ `PreCook` |
 | `autokeepwarm` | Keeping warm | ✔ `AutoKeepWarm` |
 | `set01`, `set02`, `set03` | The clock, the start time or the duration is adjusted at the cooker | ◐ handled as idle, shown as reported |
-| `error` | Failure, expected | ◐ shown as reported, without the error number |
+| `error` | Failure, expected | ✔ shown as reported, sensor error |
 
 #### stage
 
@@ -96,7 +96,22 @@ Idle:          ["waiting", "0001", "null", "29", "60", "-1", "60", "0204", "0504
 | `null` | No cooking process since the cooker was switched on | ✔ |
 | 5 bytes, `01000064ff` for example | Stage (byte 0), rice id (bytes 1-2), taste in percent (byte 3) and an unknown byte | ✔ sensors state, stage name, rice id and taste |
 | `precook`, `cooktime`, `clocktime` | Text while the cooker waits or is adjusted | ⊘ same information as `func` |
-| Decimal number | Error number if `func` is `error`, expected | ✘ |
+| Decimal number | Error number if `func` is `error`, expected. See below | ✔ sensor error |
+
+The meaning of the error numbers wasn't verified at a real cooker:
+
+| Error number | Meaning |
+|---|---|
+| `1` | The lid is open |
+| `2` | No pot |
+| `3`, `4` | Voltage too high or too low |
+| `5`, `6` | Lid or pot too hot |
+| `7` | Electronics too hot |
+| `8` | Temperature sensor of the electronics defective |
+| `9`, `10` | Temperature sensor of the lid or of the pot defective |
+| `11` | Internal communication failed |
+
+Other numbers are shown as `Error 12` for example.
 
 The stages 0 to 7, 10 and 16 (keep warm) were observed one after another at a `normal2`, 17 after cooking was stopped.
 
@@ -275,5 +290,5 @@ sensors, missing pot, too high or too low voltage, meal is ready. The end of coo
 ## To do
 
 1. Replace the examples of this document by the ones of a real device.
-2. Optional: sensor for the error number, switch for the lid warning, sensor for the start time.
+2. Optional: switch for the lid warning, sensor for the start time.
 3. Optional: find out the meaning of `get_cook_data` and the remaining bytes of `custom` and `setting`.

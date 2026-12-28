@@ -5,7 +5,8 @@ from typing import Any
 
 from miio.device import DeviceStatus
 
-from .interface import Cooker, Mode
+from .errors import SENSOR_ERRORS, get_error
+from .interface import Cooker, Feature, Mode
 from .profile import MINUTES_PER_DAY, CookerException, CookingProfile
 from .stages import UNKNOWN_STAGE
 
@@ -131,6 +132,11 @@ class Eh402Status(DeviceStatus):
         return Eh402Stage(self.data)
 
     @property
+    def error(self) -> str | None:
+        """Return the reason of a failure or the number if it's unknown."""
+        return get_error(self.data["code"], SENSOR_ERRORS)
+
+    @property
     def device_settings(self) -> None:
         """Return None because they aren't supported."""
         return None
@@ -189,6 +195,7 @@ class Eh402(Cooker):
 
     _supported_models = ["chunmi.cooker.eh402"]
     profile_class = Eh402Profile
+    features = frozenset({Feature.ERROR})
     programs = {
         "fine_rice": "01020000000001e1010000000000008001000000000000000020a0827d69000500a0822d691c0a00a0823c691c2800a0ff85691effffa0828569000500ffff8569ffffffa0828569000d00ff828769ff000091827d6900000091827d6900ffff91826269ff01114e0266820c01066d0078090301d9530166821001067100780a03023c5601668213010774007a0c03ffff5801668216010875007d0c0320200500000f000000000000121212121890e9",
         "quick_rice": "01020100000002e1002800000000008001000000000000000020a0828269000000a0823c69200000a0823c691c2800a0ff85691effffa0828569000500ffff8569ffffffa0828569000d00ff828769ff000082827d6900000091827d6900ffff91826269ff01914c0266820b01066d007807030278530166820f01067100780703032d560166821201087500780703ffff58016682160109760078070320200500000a0000000000001212121218be3a",
@@ -199,9 +206,9 @@ class Eh402(Cooker):
     def status(self) -> Eh402Status:
         """Fetch the state."""
         # The cooker doesn't accept the spaces python-miio adds between properties
-        return Eh402Status(
-            {name: self.send("get_prop", [name])[0] for name in PROPERTIES}
-        )
+        data = {name: self.send("get_prop", [name])[0] for name in PROPERTIES}
+        data["code"] = self._get_optional_property("code")
+        return Eh402Status(data)
 
     def _send_stop_command(self) -> None:
         """Stop cooking."""

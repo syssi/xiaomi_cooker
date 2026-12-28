@@ -40,6 +40,7 @@ What a user can do:
 | Start and stop a program | ✔ | Four programs |
 | Duration, start delay, auto keep warm | ✔ | If supported by the program |
 | Show the favorite | ✔ | |
+| Show the reason of a failure | ✔ | Sensor error |
 | Change the favorite, taste, device settings | ✘ | |
 
 ## Reading
@@ -69,10 +70,13 @@ integration requests the used properties only.
 | `t_kw` | Time of keeping warm | ✘ |
 | `akw` | Auto keep warm | ✘ |
 | `setting` | Value of `set_info` | ✘ |
-| `code` | Probably the error code | ✘ |
+| `code` | Error number, `0` if there is none. See below | ✔ sensor error |
 | `cookPhase`, `profile` | Details of the current stage and the current profile | ✘ |
 | `version` | Firmware version | ⊘ provided by `miIO.info` |
 | `t_start`, `t_finish`, `en_warm`, `t_congee`, `t_love`, `boil`, `cook_mode` | Unknown | ⊘ |
+
+Expected error numbers: `9` and `10` if the temperature sensor of the lid or of the pot is defective, `11` if the internal
+communication failed. Other numbers are shown as `Error 2` for example.
 
 | `status` | Meaning | Support |
 |---|---|---|
