@@ -7,7 +7,7 @@ from unittest.mock import MagicMock, patch
 from miio.protocol import Message
 
 from custom_components.xiaomi_miio_cooker.devices import COOKERS
-from custom_components.xiaomi_miio_cooker.devices.connection import ConnectedDevice
+from custom_components.xiaomi_miio_cooker.devices.connection import Device
 
 from .conftest import HOST, TOKEN
 
@@ -57,9 +57,9 @@ def test_sequence_is_continued() -> None:
     with (
         patch("miio.miioprotocol.socket.socket", return_value=socket),
         patch("miio.miioprotocol.MiIOProtocol.discover", return_value=handshake),
-        patch.object(ConnectedDevice, "_connections", {}),
+        patch.object(Device, "_connections", {}),
     ):
-        for device_class in (ConnectedDevice, COOKERS["chunmi.cooker.normal2"]):
+        for device_class in (Device, COOKERS["chunmi.cooker.normal2"]):
             device = device_class(HOST, TOKEN)
             assert device.send("get_prop", ["all"]) == ["ok"]
             assert device.send("get_prop", ["all"]) == ["ok"]

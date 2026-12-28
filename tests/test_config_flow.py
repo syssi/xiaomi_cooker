@@ -58,6 +58,18 @@ async def test_user(hass: HomeAssistant, cooker: FakeCooker) -> None:
     assert result["result"].unique_id == UNIQUE_ID
 
 
+async def test_no_warning_about_the_model(
+    hass: HomeAssistant, cooker: FakeCooker, caplog: pytest.LogCaptureFixture
+) -> None:
+    """The library must not report a supported cooker as unsupported."""
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_USER}, data=USER_INPUT
+    )
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert "unsupported model" not in caplog.text
+
+
 @pytest.mark.parametrize(
     ("state", "error"), [*ERRORS, ({"model": OTHER_MODEL}, "unsupported_model")]
 )
