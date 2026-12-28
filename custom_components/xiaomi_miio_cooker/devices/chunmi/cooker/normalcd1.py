@@ -136,11 +136,9 @@ class Normalcd1Status(DeviceStatus):
         if self.mode == Mode.PRE_COOK:
             # The delay isn't included
             return None
-        if self.mode != Mode.RUNNING:
+        # The elapsed time is reported while keeping warm
+        if self.mode != Mode.RUNNING or self.program_id == KEEP_WARM_ID:
             return 0
-        # The elapsed time is reported instead
-        if self.program_id == KEEP_WARM_ID:
-            return None
         # Seconds followed by a timestamp
         return int(self.data["t_left"][:8], 16) // 60
 

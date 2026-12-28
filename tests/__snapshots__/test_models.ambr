@@ -10205,7 +10205,7 @@
     'sensor.xiaomi_miio_cooker_mode': 'Running',
     'sensor.xiaomi_miio_cooker_program': 'keep_warm',
     'sensor.xiaomi_miio_cooker_program_id': '4',
-    'sensor.xiaomi_miio_cooker_remaining': 'unknown',
+    'sensor.xiaomi_miio_cooker_remaining': '0',
     'sensor.xiaomi_miio_cooker_rice_id': '1',
     'sensor.xiaomi_miio_cooker_stage_description': '',
     'sensor.xiaomi_miio_cooker_stage_name': 'Unknown stage',
