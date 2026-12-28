@@ -81,8 +81,8 @@ async def test_running(hass: HomeAssistant, cooker: FakeCooker) -> None:
         "remaining": "24",
         "duration": "60",
         "favorite_id": "9",
-        "state": "7",
-        "stage_name": "Unknown stage",
+        "program_phase_id": "7",
+        "program_phase": "Unknown stage",
         "rice_id": "1",
         "taste": "1",
         "taste_phase": "1",
@@ -116,7 +116,7 @@ async def test_modes(
     assert value(hass, COOKING) == cooking
     assert value(hass, f"{PREFIX}remaining") == remaining
     assert value(hass, f"{PREFIX}temperature") == "31"
-    assert value(hass, f"{PREFIX}state") == "unknown"
+    assert value(hass, f"{PREFIX}program_phase_id") == "unknown"
 
 
 async def test_keep_warm_program(hass: HomeAssistant, cooker: FakeCooker) -> None:

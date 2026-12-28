@@ -79,7 +79,7 @@ async def test_states(
     entry = await setup(hass, cooker, MODEL_ROBOT)
     assert value(hass, MODE) == mode
     assert sensor(hass, "remaining") == remaining
-    assert sensor(hass, "stage_name") == stage
+    assert sensor(hass, "program_phase") == stage
     assert sensor(hass, "temperature") == STATE_UNKNOWN
     assert entry.runtime_data.data.status.is_idle == (state == "0")
 

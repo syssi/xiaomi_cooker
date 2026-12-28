@@ -39,7 +39,7 @@ from .test_services import sent_profile, start
 
 PROGRAMS = COOKERS[MODEL_PRE].programs
 REMAINING = "sensor.xiaomi_miio_cooker_remaining"
-STAGE = "sensor.xiaomi_miio_cooker_stage_name"
+STAGE = "sensor.xiaomi_miio_cooker_program_phase"
 
 STATUS = {
     "running": {

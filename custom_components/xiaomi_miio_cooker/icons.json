@@ -91,13 +91,13 @@
       "rice_id": {
         "default": "mdi:rice"
       },
-      "stage_description": {
+      "program_phase": {
         "default": "mdi:stairs"
       },
-      "stage_name": {
+      "program_phase_description": {
         "default": "mdi:stairs"
       },
-      "state": {
+      "program_phase_id": {
         "default": "mdi:playlist-check"
       },
       "taste": {

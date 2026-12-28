@@ -219,7 +219,7 @@ async def test_induction_cooker(
     menu = (b"\x01" + name + (30).to_bytes(4, "big")).hex()
     cooker.induction_properties = [func, menu, action, *INDUCTION_SHUTDOWN[3:]]
     await setup(hass, cooker, MODEL_INDUCTION)
-    keys = ("state", "power_level", "target_temperature", "error")
+    keys = ("program_phase_id", "power_level", "target_temperature", "error")
     assert tuple(value(hass, SENSOR + key) for key in keys) == expected
     assert value(hass, f"{SENSOR}recipe_name") == "Steam boil"
 

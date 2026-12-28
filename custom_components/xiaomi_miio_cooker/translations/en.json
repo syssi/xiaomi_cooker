@@ -265,8 +265,8 @@
       "favorite_id": {
         "name": "Favorite Id"
       },
-      "state": {
-        "name": "State"
+      "program_phase_id": {
+        "name": "Program phase ID"
       },
       "rice_id": {
         "name": "Rice Id"
@@ -277,11 +277,11 @@
       "taste_phase": {
         "name": "Taste Phase"
       },
-      "stage_name": {
-        "name": "Stage Name"
+      "program_phase": {
+        "name": "Program phase"
       },
-      "stage_description": {
-        "name": "Stage Description"
+      "program_phase_description": {
+        "name": "Program phase description"
       },
       "recipe_name": {
         "name": "Recipe name"

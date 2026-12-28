@@ -60,7 +60,7 @@ The cooker must be asked for each property separately. The integration requests 
 |---|---|---|
 | `status` | Operation mode, see below | ✔ sensor mode |
 | `menu` | Two bytes, name (GBK, 14 bytes), recipe id (4 bytes) and further values, hex | ✔ sensors program and program id, the name isn't used |
-| `s_cook1` | Cooking stage, see below | ✔ sensors state and stage name |
+| `s_cook1` | Cooking stage, see below | ✔ sensors program phase and program phase id |
 | `t_left` | Remaining seconds | ✔ sensor remaining |
 | `t_cook` | Duration in minutes | ✔ sensor duration |
 | `taste` | Taste | ✔ sensor taste |

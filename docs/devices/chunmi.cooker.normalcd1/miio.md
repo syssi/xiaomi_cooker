@@ -67,7 +67,7 @@ multiple names, which isn't expected to work.
 |---|---|---|---|---|
 | 1 | `status` | `2` | Operation mode, see below | ✔ sensor mode |
 | 2 | `menu` | `0000000001` | Position at the menu (1 byte) and recipe id (4 bytes) | ✔ sensors program and program id |
-| 3 | `phase` | `7` | Cooking stage | ◐ sensor state, number only |
+| 3 | `phase` | `7` | Cooking stage | ◐ sensor program phase id, number only |
 | 4 | `t_cook` | `60` | Cooking duration in minutes | ✔ sensor duration |
 | 5 | `t_left` | `000005ce60becbce` | Remaining seconds (`05ce`: 24 minutes) and a timestamp. The elapsed time while keeping warm | ✔ sensor remaining |
 | 6 | `t_kw` | `0000000060becbce` | Time of keeping warm and a timestamp | ✘ |

@@ -86,7 +86,7 @@ async def test_modes(
     assert value(hass, f"{SENSOR}remaining") == str(remaining)
     assert value(hass, f"{SENSOR}duration") == "90"
     assert value(hass, f"{SENSOR}temperature") == "60"
-    assert value(hass, f"{SENSOR}state") == "3"
+    assert value(hass, f"{SENSOR}program_phase_id") == "3"
     assert value(hass, f"{SENSOR}power_level") == ("0" if is_idle else "20")
     assert value(hass, f"{SENSOR}target_temperature") == (
         STATE_UNKNOWN if is_idle else "60"
@@ -96,7 +96,7 @@ async def test_modes(
     assert value(hass, f"{SENSOR}voltage") == "230"
     assert value(hass, f"{SENSOR}electronics_temperature") == "23"
     assert value(hass, f"{SENSOR}program") == "Recipe 2"
-    for name in ("favorite_id", "rice_id", "taste", "stage_name"):
+    for name in ("favorite_id", "rice_id", "taste", "program_phase"):
         assert value(hass, SENSOR + name) == STATE_UNKNOWN
     # The device doesn't answer other queries
     assert {command for command, _ in cooker.requests} == {"miIO.info", "get_prop"}
@@ -119,7 +119,12 @@ async def test_error(
     await setup(hass, cooker, MODEL_IHCOOKER_V1)
     assert value(hass, f"{SENSOR}mode") == "Error"
     assert value(hass, f"{SENSOR}error") == error
-    for name in ("temperature", "state", "power_level", "target_temperature"):
+    for name in (
+        "temperature",
+        "program_phase_id",
+        "power_level",
+        "target_temperature",
+    ):
         assert value(hass, SENSOR + name) == STATE_UNKNOWN
 
 
