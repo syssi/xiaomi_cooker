@@ -129,8 +129,11 @@ class Eh1Status(DeviceStatus):
 
     @property
     def favorite(self) -> int | None:
-        """Return the recipe id of the favorite."""
-        return int(self.data["favs"], 16) or None
+        """Return the recipe id of the favorite or None if it's missing or invalid."""
+        try:
+            return int(self.data["favs"], 16) or None
+        except (TypeError, ValueError):
+            return None
 
 
 class Eh1Profile(CookingProfile):

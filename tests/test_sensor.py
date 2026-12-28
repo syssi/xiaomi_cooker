@@ -340,10 +340,14 @@ async def test_favorite(
         ("00000009", "cake"),
         ("00000afe", "cake"),
         ("00000123", "Recipe 291"),
+        # Not a hexadecimal number
+        ("null", STATE_UNKNOWN),
+        ("", STATE_UNKNOWN),
+        (None, STATE_UNKNOWN),
     ],
 )
 async def test_favorite_of_multi_cooker(
-    hass: HomeAssistant, cooker: FakeCooker, reported: str, favorite: str
+    hass: HomeAssistant, cooker: FakeCooker, reported: str | None, favorite: str
 ) -> None:
     """Test the favorite of the eh1. There is none by default."""
     cooker.multi_properties["favs"] = reported
