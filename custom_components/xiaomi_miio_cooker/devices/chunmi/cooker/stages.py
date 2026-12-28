@@ -12,6 +12,7 @@ _BOILING = (
     "Operate at full load to boil rice",
     "Keep heating at high temperature. Let rice to receive thermal energy uniformly.",
 )
+_STEAMING = ("Steaming", "Keep the water boiling to steam the food.")
 _SLOW_FIRE = (
     "Cook rice over a slow fire",
     "Keep rice warm uniformly to lock lateral heat inside. So the rice will get gelatinized sufficiently.",
@@ -22,7 +23,7 @@ _GELATINIZATION = (
 )
 _FINISHED = ("Cooking finished", "")
 
-# The stages 8 and 9 were never observed
+# The stage 9 was never observed
 COOKING_STAGES = {
     0: _PREHEAT,
     1: _ABSORB_WATER,
@@ -32,6 +33,7 @@ COOKING_STAGES = {
     5: _BOILING,
     6: _BOILING,
     7: _GELATINIZATION,
+    8: _STEAMING,
     10: _SLOW_FIRE,
     11: _SLOW_FIRE,
     16: _FINISHED,

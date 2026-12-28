@@ -114,6 +114,7 @@ The meaning of the error numbers wasn't verified at a real cooker:
 Other numbers are shown as `Error 12` for example.
 
 The stages 0 to 7, 10 and 16 (keep warm) were observed one after another at a `normal2`, 17 after cooking was stopped.
+The program steaming consists of the stages 0, 3, 8 (steaming) and 17.
 
 #### temp
 

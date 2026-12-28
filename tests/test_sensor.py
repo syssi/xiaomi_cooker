@@ -146,6 +146,7 @@ async def test_update_and_availability(
         (3, "Operate at full load to boil rice"),
         (6, "Operate at full load to boil rice"),
         (7, "High temperature gelatinization"),
+        (8, "Steaming"),
         (9, "Unknown stage"),
         (10, "Cook rice over a slow fire"),
         (11, "Cook rice over a slow fire"),
