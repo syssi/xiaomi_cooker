@@ -1,8 +1,10 @@
 {
   "domain": "xiaomi_miio_cooker",
   "name": "Xiaomi Mi Electric Rice Cooker",
+  "categories": ["appliances_cleaning.cooking"],
   "codeowners": ["@syssi"],
   "config_flow": true,
+  "connectivity": ["network"],
   "dependencies": [],
   "dhcp": [
     { "registered_devices": true },
