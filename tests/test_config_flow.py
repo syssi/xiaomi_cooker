@@ -4,6 +4,7 @@ from datetime import timedelta
 
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.config_entries import (
+    SOURCE_DHCP,
     SOURCE_IMPORT,
     SOURCE_REAUTH,
     SOURCE_USER,
@@ -12,6 +13,7 @@ from homeassistant.config_entries import (
 from homeassistant.const import CONF_HOST, CONF_NAME, CONF_SCAN_INTERVAL, CONF_TOKEN
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType, InvalidData
+from homeassistant.helpers.service_info.dhcp import DhcpServiceInfo
 from miio import DeviceException
 import pytest
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
@@ -393,3 +395,81 @@ async def test_options(
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert config_entry.options == {CONF_SCAN_INTERVAL: 10}
     assert config_entry.runtime_data.update_interval == timedelta(seconds=10)
+
+
+async def discover(hass: HomeAssistant, host: str, hostname: str) -> dict:
+    """Simulate a DHCP request."""
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN,
+        context={"source": SOURCE_DHCP},
+        data=DhcpServiceInfo(
+            ip=host, hostname=hostname, macaddress=UNIQUE_ID.replace(":", "")
+        ),
+    )
+    await hass.async_block_till_done()
+    return result
+
+
+@pytest.mark.parametrize("is_reachable", [True, False])
+async def test_dhcp_updates_the_host(
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    config_entry: MockConfigEntry,
+    caplog: pytest.LogCaptureFixture,
+    is_reachable: bool,
+) -> None:
+    """Test the new IP address is used immediately whatever the host name is."""
+    if not is_reachable:
+        cooker.disconnect()
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+    cooker.error = None
+
+    result = await discover(hass, "192.168.1.99", "rice")
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    assert config_entry.data[CONF_HOST] == "192.168.1.99"
+    assert config_entry.state is ConfigEntryState.LOADED
+    assert config_entry.runtime_data.cooker.ip == "192.168.1.99"
+    assert "update listener" not in caplog.text
+
+
+async def test_dhcp_new_cooker(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test a discovered cooker requires the token only."""
+    result = await discover(hass, HOST, "chunmi-cooker-normal2_miio12345678")
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "user"
+    (host,) = (key for key in result["data_schema"].schema if key == CONF_HOST)
+    assert host.description == {"suggested_value": HOST}
+    (flow,) = hass.config_entries.flow.async_progress()
+    assert flow["context"]["title_placeholders"] == {
+        "name": f"chunmi.cooker.normal2 ({HOST})"
+    }
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], USER_INPUT
+    )
+    await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["result"].unique_id == UNIQUE_ID
+
+
+async def test_user_ignores_discovery(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test a discovered cooker can be added by the user, too."""
+    await discover(hass, HOST, "chunmi-cooker-normal2_miio12345678")
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_USER}, data=USER_INPUT
+    )
+    await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert not hass.config_entries.flow.async_progress()
+
+
+@pytest.mark.parametrize("hostname", ["chunmi-cooker-r2_miio12345678", "rice", ""])
+async def test_dhcp_unsupported_model(
+    hass: HomeAssistant, cooker: FakeCooker, hostname: str
+) -> None:
+    """Test other devices of the manufacturer aren't suggested."""
+    result = await discover(hass, HOST, hostname)
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "unsupported_model"

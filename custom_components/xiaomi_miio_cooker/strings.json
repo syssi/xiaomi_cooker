@@ -18,6 +18,7 @@
       "unknown": "Unexpected error. Check the Home Assistant logs.",
       "unsupported_model": "The model {model} isn't supported. Please create an issue at {issue_url} and provide the model."
     },
+    "flow_title": "{name}",
     "step": {
       "user": {
         "title": "Set up the cooker",
