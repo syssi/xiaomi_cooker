@@ -25,6 +25,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '24',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'off',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states[keep_warm]
@@ -53,6 +54,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '68',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'on',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states[lid_unlocked]
@@ -81,6 +83,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '24',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'off',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states[pre_cook]
@@ -109,6 +112,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '24',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'on',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states[pressurized]
@@ -137,6 +141,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '105',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'off',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states[running]
@@ -165,6 +170,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '112',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'on',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states[unknown_stage]
@@ -193,5 +199,6 @@
     'sensor.xiaomi_miio_cooker_temperature': '24',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'on',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---

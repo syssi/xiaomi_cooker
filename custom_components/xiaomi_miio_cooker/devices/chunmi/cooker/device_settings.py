@@ -51,3 +51,20 @@ class DeviceSettings:
             f"{flags:x},{self.display_timeout:x},"
             f"{self.lid_open_timeout:x},{self.lid_warning_time:x}"
         )
+
+
+@dataclass(frozen=True)
+class DisplaySettings:
+    """Settings of the models which provide the display setting only."""
+
+    display_always_on: bool
+
+    @classmethod
+    def from_flags(cls, setting: int | None, flag: int) -> Self | None:
+        """Decode the reported byte. None if the cooker doesn't report it."""
+        return None if setting is None else cls(bool(setting & flag))
+
+
+def change_flag(setting: int, flag: int, enabled: bool) -> str:
+    """Return the byte expected by set_info. The other flags are retained."""
+    return f"{setting | flag if enabled else setting & ~flag:02x}"

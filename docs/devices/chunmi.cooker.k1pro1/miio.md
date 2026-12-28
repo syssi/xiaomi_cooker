@@ -22,7 +22,7 @@ Support:
 | `set_start` | Start a cooking profile | ✔ |
 | `cancel_cooking` | Stop cooking | ✔ |
 | `miIO.info` | Model and firmware version | ✔ |
-| `get_interaction`, `set_interaction` | Display and tone settings | ✘ |
+| `get_interaction`, `set_interaction` | Display and tone settings | ◐ |
 | `recover_cooking` | Unknown, probably continue cooking | ✘ |
 | `get_step_cookdata` | Unknown, probably data of the cooking process | ✘ |
 | `set_menu` | Store a recipe at the menu of the cooker | ✘ |
@@ -46,7 +46,8 @@ What a user can do:
 | Show the reason of a failure | ✔ | Sensor error |
 | Show whether the lid is open | ✔ | Unknown while the cooker is idle |
 | Favorite | ⊘ | The cooker has a menu of recipes instead |
-| Device settings | ✘ | See [get_interaction](#get_interaction-set_interaction-) |
+| Keep the display switched on | ✔ | Switch display always on |
+| Other device settings | ✘ | See [get_interaction](#get_interaction-set_interaction-) |
 
 ## Reading
 
@@ -188,20 +189,23 @@ Stores a recipe at the menu without starting it. The last value turns the tone o
 
 ## Settings
 
-### `get_interaction`, `set_interaction` ✘
+### `get_interaction`, `set_interaction` ◐
 
 ```
-→ get_interaction ["en_backlit", "en_coverbell", "en_endbell", "en_push", "t_covercancel"]
-→ set_interaction [backlit, coverBell, endBell, push, duration]
+→ get_interaction ["en_backlit"]
+→ set_interaction [1, 1, 0, 1, 4]
 ```
+
+The cooker must be asked for each setting separately. All of them are written at once in the order of the table. The
+integration retains the other ones.
 
 | Name | Meaning | Support |
 |---|---|---|
-| `en_backlit` | Backlight of the display | ✘ |
+| `en_backlit` | `1`: the display is always on, `0`: it's switched off after 5 minutes | ✔ switch display always on |
 | `en_coverbell` | Tone if the lid is open | ✘ |
 | `en_endbell` | Tone if the meal is ready | ✘ |
 | `en_push` | Push notifications of the vendor | ⊘ Home Assistant provides notifications on its own |
-| `t_covercancel` | Time until cooking is canceled if the lid is open | ✘ |
+| `t_covercancel` | Minutes until cooking is canceled if the lid is open, 2-10 | ✘ |
 
 ### `set_delete`, `set_sequence`, `set_factory_reset` ⊘
 
@@ -230,5 +234,5 @@ recognizable by the mode.
 
 1. **Test at a real device** ([#11](https://github.com/syssi/xiaomi_cooker/issues/11)): state, start, stop and start delay.
 2. Add example responses of the device to this document.
-3. Support the settings of `get_interaction` and `set_interaction`. The responses must be known before.
+3. Support the other settings of `get_interaction` and `set_interaction`.
 4. Optional: calculate the remaining time of a delayed start from `t_pre`.

@@ -6,6 +6,7 @@ from typing import Any
 from miio import DeviceException
 from miio.device import DeviceStatus
 
+from ..cooker.device_settings import DisplaySettings, change_flag
 from ..cooker.errors import SENSOR_ERRORS, get_error
 from ..cooker.interface import Cooker, Feature, Mode
 from ..cooker.profile import CookerException, CookingProfile
@@ -23,6 +24,12 @@ PROPERTIES = (
     "c_lock",
     "c_status",
 )
+
+# Not essential
+OPTIONAL_PROPERTIES = ("e_code", "setting")
+
+# Flag of the reported settings
+DISPLAY_ALWAYS_ON = 0x02
 
 STATUS_WAITING = 1
 MODES: dict[int, str] = {
@@ -196,9 +203,9 @@ class PreEh1Status(DeviceStatus):
         return get_error(self.data["e_code"], SENSOR_ERRORS)
 
     @property
-    def device_settings(self) -> None:
-        """Return None because the settings aren't supported."""
-        return None
+    def device_settings(self) -> DisplaySettings | None:
+        """Return the settings or None if they aren't reported."""
+        return DisplaySettings.from_flags(self.data["setting"], DISPLAY_ALWAYS_ON)
 
     @property
     def favorite(self) -> Any:
@@ -277,7 +284,13 @@ class PreEh1(Cooker):
     _supported_models = ["chunmi.pre_cooker.eh1"]
     profile_class = PreEh1Profile
     features = frozenset(
-        {Feature.ERROR, Feature.PRESSURE, Feature.LID, Feature.LID_LOCK}
+        {
+            Feature.ERROR,
+            Feature.PRESSURE,
+            Feature.LID,
+            Feature.LID_LOCK,
+            Feature.DISPLAY_ALWAYS_ON,
+        }
     )
     programs = {
         "fine_rice": "02010900000005e400140019000600800102050a0f00000000040091823218000000012300af507d20000000010100915a7d003205c8010d00af667dff3205ff000a00ffff91ff3205ff00ffffff8273ff3205ff00000091827d0000000000000091827d00000000020a0091827d00ffff0000000091827d000000000700180c7d0691060a001a0a8009910932001c0a86099109732001ff1e1e2d3c0f00000f00000f00000000000000000000006c04",
@@ -313,7 +326,8 @@ class PreEh1(Cooker):
         """Fetch the state."""
         # The cooker must be asked for each property separately
         data = {name: self.send("get_prop", [name])[0] for name in PROPERTIES}
-        data["e_code"] = self._get_optional_property("e_code")
+        for name in OPTIONAL_PROPERTIES:
+            data[name] = self._get_optional_property(name)
         return PreEh1Status(data)
 
     def start(self, profile: str) -> None:
@@ -345,3 +359,14 @@ class PreEh1(Cooker):
             # The command isn't answered properly if it confirms the end of cooking
             if not self.status().is_idle:
                 raise
+
+    def set_device_setting(self, key: str, value: bool | int) -> None:
+        """Change the display setting which is the only one."""
+        status = self.status()
+        # The command is confirmed but ignored otherwise
+        if not status.is_idle:
+            raise CookerException("The cooker must be idle to change its settings")
+        if (setting := status.data["setting"]) is None:
+            raise CookerException("The cooker doesn't report its settings")
+        parameter = change_flag(setting, DISPLAY_ALWAYS_ON, bool(value))
+        self.send("set_info", [parameter])

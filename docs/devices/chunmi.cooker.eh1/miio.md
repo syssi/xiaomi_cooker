@@ -23,7 +23,7 @@ Support:
 | `cancel_cooking` | Stop cooking | ✔ |
 | `miIO.info` | Model and firmware version | ✔ |
 | `set_menu` | Store a profile as favorite | ✘ |
-| `set_info` | Change a setting of the cooker | ✘ |
+| `set_info` | Keep the display switched on | ◐ |
 | `set_cancel` | Stop cooking | ⊘ `cancel_cooking` is used |
 | `set_cookmenu`, `set_cookstart` | Select and start a built-in program | ⊘ `set_start` is used |
 | `set_delete` | Delete a recipe | ⊘ |
@@ -40,7 +40,8 @@ What a user can do:
 | Start delay | ◐ | Not tested at a real cooker, see [set_start](#set_start-) |
 | Show the favorite | ◐ | Id only, the name isn't available |
 | Show the reason of a failure | ✔ | Sensor error |
-| Change the favorite, taste, device settings | ✘ | |
+| Keep the display switched on | ✔ | Switch display always on, the cooker must be idle |
+| Change the favorite, taste | ✘ | |
 
 ## Reading
 
@@ -67,7 +68,7 @@ The cooker must be asked for each property separately because python-miio adds a
 | `favs` | `00000afe` | Favorite | ◐ sensor favorite id |
 | `t_kw` | `0` | Time of keeping warm | ✘ requested but not shown |
 | `akw` | `1` | Auto keep warm. `1`: on, `2`: off | ✘ requested but not shown |
-| `setting` | `0` | Value of `set_info` | ✘ requested but not shown |
+| `setting` | `0` | Value of `set_info` | ✔ switch display always on |
 | `code` | `0` | Error number, `0` if there is none. See below | ✔ sensor error |
 | `t_start`, `t_finish` | `0` | Always `0` expected | ⊘ |
 | `version` | `13` | Firmware version (`0013`) | ⊘ provided by `miIO.info` |
@@ -173,14 +174,23 @@ built-in programs and `set_cookstart []` starts it. `set_start` supports all opt
 
 ## Settings
 
-### `set_info` ✘
+### `set_info` ◐
 
 ```
-→ set_info ["00"]
+→ set_info ["01"]
 ← [1]
 ```
 
-Stores a single byte which is reported as property `setting`. The meaning is unknown, for this reason it isn't provided.
+Stores a single byte (two hex digits) which is reported as decimal number by the property `setting`. It's changed only
+while the cooker is idle. The command is confirmed but ignored otherwise.
+
+| Flag | Meaning | Support |
+|---|---|---|
+| `0x01` | The display is always on instead of being switched off after some minutes | ✔ switch display always on |
+| `0x02` | Disables the push notifications of the vendor | ⊘ retained |
+| `0x04` | Changes which programs are shown by the display | ✘ retained |
+
+All flags are written at once. The integration retains the other ones.
 
 ### `set_delete`, `set_factory_reset` ⊘
 
@@ -210,4 +220,4 @@ sensors, meal is ready. The end of cooking is recognizable by the mode.
 1. **Test the start delay** at a real cooker: cooking should begin after the delay.
 2. Evaluate the responses of `set_start` and `cancel_cooking`.
 3. Show the names of the favorites and support `set_menu`.
-4. Optional: find out the meaning of `status` `6` and `setting`.
+4. Optional: find out the meaning of `status` `6`.

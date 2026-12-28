@@ -23,7 +23,7 @@ Support:
 | `cancel_cooking` | Stop heating | ✔ |
 | `miIO.info` | Model and firmware version | ✔ |
 | `set_menu` | Store a recipe as favorite | ✘ |
-| `set_info` | Change a setting of the cooker | ✘ |
+| `set_info` | Keep the display switched on | ◐ |
 | `set_delete` | Delete a recipe | ⊘ |
 | `get_inspection_data` | Probably used by the manufacturer only | ⊘ |
 | `set_factory_reset` | Factory reset | ⊘ dangerous |
@@ -40,7 +40,8 @@ What a user can do:
 | Start delay | ⊘ | The clock of the cooker can't be verified |
 | Show the pressure and the state of the lid | ✔ | Used to protect the start, too |
 | Show the reason of a failure | ✔ | Sensor error |
-| Taste, favorite, device settings | ✘ | |
+| Keep the display switched on | ✔ | Switch display always on, the cooker must be idle |
+| Taste, favorite | ✘ | |
 
 ## Reading
 
@@ -72,7 +73,7 @@ The cooker must be asked for each property separately. The integration requests 
 | `t_kw` | Time of keeping warm | ✘ |
 | `akw` | Auto keep warm | ✘ |
 | `e_code` | Error number, `0` if there is none. See below | ✔ sensor error |
-| `setting` | Value of `set_info` | ✘ |
+| `setting` | Value of `set_info` | ✔ switch display always on |
 | `c_push` | Push notifications of the vendor | ⊘ |
 | `version` | Firmware version | ⊘ provided by `miIO.info` |
 | `phase`, `c_enable`, `c_phase`, `s_cook2`, `s_cook3`, `t_start`, `t_finish`, `t_ccook`, `t_pre1` to `t_pre8`, `en_warm`, `e_press`, `cookPhase`, `profile` | Unknown | ⊘ |
@@ -185,9 +186,27 @@ Stores a recipe as favorite without starting it.
 
 ## Settings
 
+### `set_info` ◐
+
+```
+→ set_info ["02"]
+```
+
+Stores a single byte (two hex digits) which is reported as decimal number by the property `setting`. It's changed only
+while the cooker is idle. The command is confirmed but ignored otherwise.
+
+| Flag | Meaning | Support |
+|---|---|---|
+| `0x01` | Disables the hint to add ingredients | ✘ retained |
+| `0x02` | The display is always on instead of being switched off after some minutes | ✔ switch display always on |
+| `0x04` | Disables the push notifications of the vendor | ⊘ retained |
+
+All flags are written at once. The integration retains the other ones.
+
+### Other commands ⊘
+
 | Command | Meaning | Support |
 |---|---|---|
-| `set_info` | Stores a value which is reported as property `setting`. The meaning is unknown | ✘ |
 | `set_delete` | Deletes a recipe | ⊘ not useful for Home Assistant |
 | `set_factory_reset` | Factory reset | ⊘ **dangerous**, won't be implemented |
 

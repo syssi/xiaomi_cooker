@@ -184,7 +184,14 @@ class ClassicCooker(Cooker):
     """Base of all models which use this protocol."""
 
     profile_class = ClassicProfile
-    features = frozenset({Feature.FAVORITE, Feature.TASTE, Feature.DEVICE_SETTINGS})
+    features = frozenset(
+        {
+            Feature.FAVORITE,
+            Feature.TASTE,
+            Feature.DEVICE_SETTINGS,
+            Feature.DISPLAY_ALWAYS_ON,
+        }
+    )
     # First firmware version of the microcontroller which should receive the current
     # stop command. Older versions may ignore it and need the former one. None if no
     # such version is known.

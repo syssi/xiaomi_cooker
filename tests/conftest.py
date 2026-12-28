@@ -122,7 +122,12 @@ class FakeCooker:
             "status": 1, "menu": "0109" + "0" * 35 + "5" + "050505" + "0" * 10,
             "s_cook1": 0, "t_left": 0, "t_cook": 15, "taste": 5, "temp": 24,
             "kpa": 0, "favs": "0000000100000002", "c_lock": 1, "c_status": 2,
-            "e_code": 0,
+            "e_code": 0, "setting": 0,
+        }  # fmt: skip
+        # Display always on, tones, push notification and lid open timeout
+        self.k1pro1_settings: dict[str, Any] = {
+            "en_backlit": 0, "en_coverbell": 1, "en_endbell": 0, "en_push": 1,
+            "t_covercancel": 6,
         }  # fmt: skip
         # Response of the pre_cooker to a command: 1 if it's accepted
         self.pre_result = 1
@@ -154,7 +159,7 @@ class FakeCooker:
             return [self.history]
         if command == "get_setting":
             return [self.setting]
-        if command == "get_prop":
+        if command in ("get_prop", "get_interaction"):
             return self.get_properties(parameters)
 
         self.sent.append((command, parameters))
@@ -168,7 +173,7 @@ class FakeCooker:
             return [self.multi_properties.get(name, 0) for name in names]
         if self.model == MODEL_K1PRO1:
             # Further names are ignored
-            return [self.k1pro1_properties[names[0]]]
+            return [{**self.k1pro1_properties, **self.k1pro1_settings}[names[0]]]
         if self.model == MODEL_PRE:
             return [self.pre_properties[names[0]]]
         return {

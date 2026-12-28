@@ -22,8 +22,10 @@ class Feature(Enum):
     FAVORITE = auto()
     # Select the hardness of the rice
     TASTE = auto()
-    # Display and lid settings which are stored at the cooker
+    # Display timeout and lid settings which are stored at the cooker
     DEVICE_SETTINGS = auto()
+    # Keep the display switched on, stored at the cooker
+    DISPLAY_ALWAYS_ON = auto()
     CLOCK = auto()
     # Heating can be controlled: power level, target temperature, Wi-Fi light, pause and
     # resume. Reports the voltage and the temperature of the electronics. Neither a
@@ -167,10 +169,10 @@ class Cooker(Device):
         """Fetch the state."""
         raise NotImplementedError
 
-    def _get_optional_property(self, name: str) -> Any:
+    def _get_optional_property(self, name: str, command: str = "get_prop") -> Any:
         """Fetch a single property. None if the cooker doesn't know it."""
         try:
-            values = self.send("get_prop", [name])
+            values = self.send(command, [name])
         except DeviceError:
             return None
         return values[0] if values else None

@@ -10,10 +10,14 @@ from typing import Any
 
 from miio.device import DeviceStatus
 
+from .device_settings import DisplaySettings, change_flag
 from .errors import SENSOR_ERRORS, get_error
 from .interface import Cooker, Feature, Mode
 from .profile import MINUTES_PER_DAY, CookerException, CookingProfile
 from .stages import COOKING_STAGES_MULTI, UNKNOWN_STAGE
+
+# Flag of the reported settings
+DISPLAY_ALWAYS_ON = 0x01
 
 MODES = {
     1: Mode.WAITING,
@@ -119,9 +123,9 @@ class Eh1Status(DeviceStatus):
         return get_error(self.data["code"], SENSOR_ERRORS)
 
     @property
-    def device_settings(self) -> None:
-        """Return None because the cooker doesn't report its settings."""
-        return None
+    def device_settings(self) -> DisplaySettings | None:
+        """Return the settings or None if they aren't reported."""
+        return DisplaySettings.from_flags(self.data["setting"], DISPLAY_ALWAYS_ON)
 
     @property
     def favorite(self) -> Any:
@@ -156,7 +160,7 @@ class Eh1(Cooker):
 
     _supported_models = ["chunmi.cooker.eh1"]
     profile_class = Eh1Profile
-    features = frozenset({Feature.ERROR})
+    features = frozenset({Feature.ERROR, Feature.DISPLAY_ALWAYS_ON})
     programs = {
         "fine_rice": "02010000000001e101000000000000800101050814000000002091827d7800050091822d781c0a0091823c781c1e0091ff827820ffff91828278000500ffff8278ffffff91828278000d00ff828778ff000091827d7800000091827d7800ffff91826078ff0100490366780701086c0078090301af540266780801086c00780a02023c5701667b0e010a71007a0d02ffff5701667b0f010a73007d0d032005000000000000000000000000000000cf53",
         "quick_rice": "02010100000002e100280000000000800101050614000000002091827d7800000091823c7820000091823c781c1e0091ff827820ffff91828278000500ffff8278ffffff91828278000d00ff828778ff000082827d7800000091827d7800ffff91826078ff0164490366780701086c007409030200540266780801086c00760a0202785701667b0e010a7100780a02ffff5701667b0f010a73007b0a032005000000000000000000000000000000ddba",
@@ -207,3 +211,14 @@ class Eh1(Cooker):
     def _send_stop_command(self) -> None:
         """Stop cooking."""
         self.send("cancel_cooking", [])
+
+    def set_device_setting(self, key: str, value: bool | int) -> None:
+        """Change the display setting which is the only one."""
+        status = self.status()
+        # The command is confirmed but ignored otherwise
+        if not status.is_idle:
+            raise CookerException("The cooker must be idle to change its settings")
+        if (setting := status.data["setting"]) is None:
+            raise CookerException("The cooker doesn't report its settings")
+        parameter = change_flag(setting, DISPLAY_ALWAYS_ON, bool(value))
+        self.send("set_info", [parameter])
