@@ -120,13 +120,13 @@ class Eh402Status(DeviceStatus):
         return cast(int, self.data["temp"])
 
     @property
-    def remaining(self) -> int | None:
+    def remaining(self) -> int:
         """Return the remaining minutes until the meal is ready."""
         if self.mode == Mode.PRE_COOK:
             return cast(int, self.data["t_pre"])
         if self.mode == Mode.RUNNING:
             return cast(int, self.data["t_left"] // 60)
-        return None
+        return 0
 
     @property
     def duration(self) -> int:

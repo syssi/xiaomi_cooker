@@ -133,9 +133,11 @@ class Normalcd1Status(DeviceStatus):
     @property
     def remaining(self) -> int | None:
         """Return the remaining minutes of the cooking process."""
-        # The delay isn't included before a delayed start
-        if self.mode != Mode.RUNNING:
+        if self.mode == Mode.PRE_COOK:
+            # The delay isn't included
             return None
+        if self.mode != Mode.RUNNING:
+            return 0
         # The elapsed time is reported instead
         if self.program_id == KEEP_WARM_ID:
             return None

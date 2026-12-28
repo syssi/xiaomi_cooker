@@ -141,11 +141,11 @@ class IhCookerV1Status(DeviceStatus):
         return hours * 60 + minutes
 
     @property
-    def remaining(self) -> int | None:
+    def remaining(self) -> int:
         """Return the remaining minutes of the timer or the recipe."""
         # The previous value is retained afterwards
         if self.is_idle:
-            return None
+            return 0
         return self._get_minutes(4 if self._func in TIMER_MODES else 2)
 
     @property

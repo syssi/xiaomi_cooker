@@ -160,7 +160,7 @@ class ClassicStatus(DeviceStatus):
             ready, now = int(self.data["t_precook"]), int(self.data["t_func"])
             return (ready - now) % MINUTES_PER_DAY
         # The elapsed time or the duration of the program is reported otherwise
-        return int(self.data["t_func"]) if self.mode == Mode.RUNNING else None
+        return int(self.data["t_func"]) if self.mode == Mode.RUNNING else 0
 
     @property
     def duration(self) -> int:

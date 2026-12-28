@@ -334,8 +334,8 @@ async def test_favorite_of_multi_cooker(
         ({"func": "precook", "stage": "00010000ff", "t_func": "1151"}, "309"),
         ({"func": "precook", "stage": "00010000ff", "t_func": "5"}, "15"),
         ({"func": "running", "stage": "00010000ff", "t_func": "9"}, "9"),
-        ({"func": "autokeepwarm", "stage": "1001000000", "t_func": "3"}, STATE_UNKNOWN),
-        ({"func": "waiting", "stage": "null", "t_func": "70"}, STATE_UNKNOWN),
+        ({"func": "autokeepwarm", "stage": "1001000000", "t_func": "3"}, "0"),
+        ({"func": "waiting", "stage": "null", "t_func": "70"}, "0"),
     ],
 )
 async def test_remaining(

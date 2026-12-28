@@ -199,7 +199,9 @@ class Mbihr3Status(DeviceStatus):
     @property
     def remaining(self) -> int | None:
         """Return the minutes until the meal is ready. None if it's unknown."""
-        # The time isn't related to other modes, cleaning for example
+        if self._state in (IDLE, KEEP_WARM):
+            return 0
+        # The time isn't related to cleaning
         if self.mode not in (Mode.PRE_COOK, Mode.RUNNING):
             return None
 

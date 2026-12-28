@@ -4,7 +4,7 @@ from binascii import crc_hqx
 from typing import Any
 
 from freezegun.api import FrozenDateTimeFactory
-from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE
+from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
 import pytest
@@ -91,14 +91,14 @@ async def test_running(hass: HomeAssistant, cooker: FakeCooker) -> None:
 
 
 @pytest.mark.parametrize(
-    ("status", "mode", "cooking"),
+    ("status", "mode", "cooking", "remaining"),
     [
-        (1, "Waiting", STATE_OFF),
-        (3, "AutoKeepWarm", STATE_ON),
-        (4, "PreCook", STATE_ON),
-        (6, "Unknown", STATE_OFF),
-        (8, "Error", STATE_ON),
-        (99, "Unknown", STATE_ON),
+        (1, "Waiting", STATE_OFF, "0"),
+        (3, "AutoKeepWarm", STATE_ON, "0"),
+        (4, "PreCook", STATE_ON, STATE_UNKNOWN),
+        (6, "Unknown", STATE_OFF, "0"),
+        (8, "Error", STATE_ON, "0"),
+        (99, "Unknown", STATE_ON, "0"),
     ],
 )
 async def test_modes(
@@ -107,13 +107,14 @@ async def test_modes(
     status: int,
     mode: str,
     cooking: str,
+    remaining: str,
 ) -> None:
     """Test the other modes. The stage of the last cooking process is hidden."""
     cooker.normalcd2_properties = with_values(NORMALCD1_STOPPED, status=status)
     await setup(hass, cooker, MODEL_NORMALCD2)
     assert value(hass, MODE) == mode
     assert value(hass, COOKING) == cooking
-    assert value(hass, f"{PREFIX}remaining") == "unknown"
+    assert value(hass, f"{PREFIX}remaining") == remaining
     assert value(hass, f"{PREFIX}temperature") == "31"
     assert value(hass, f"{PREFIX}state") == "unknown"
 

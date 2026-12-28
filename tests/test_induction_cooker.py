@@ -34,21 +34,17 @@ def with_state(func: str, times: str, action: str = "033c14083c") -> list[str]:
 @pytest.mark.parametrize(
     ("properties", "expected", "is_idle"),
     [
-        (INDUCTION_SHUTDOWN, ("Shutdown", "Recipe 0", "19", STATE_UNKNOWN, "60"), True),
-        (
-            SHUTDOWN_10_MINUTES,
-            ("Shutdown", "Recipe 0", "19", STATE_UNKNOWN, "10"),
-            True,
-        ),
+        (INDUCTION_SHUTDOWN, ("Shutdown", "Recipe 0", "19", "0", "60"), True),
+        (SHUTDOWN_10_MINUTES, ("Shutdown", "Recipe 0", "19", "0", "10"), True),
         (RUNNING, ("Running", "Recipe 30", "60", "4", "15"), False),
         (
             with_state("waiting", "000f000100000000", "012b000000"),
-            ("Waiting", "Recipe 30", "43", STATE_UNKNOWN, "15"),
+            ("Waiting", "Recipe 30", "43", "0", "15"),
             True,
         ),
         (
             with_state("finish", "010f000000000000"),
-            ("Finish", "Recipe 30", "60", STATE_UNKNOWN, "75"),
+            ("Finish", "Recipe 30", "60", "0", "75"),
             True,
         ),
         (
