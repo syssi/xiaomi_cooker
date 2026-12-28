@@ -85,22 +85,22 @@ async def test_states(
 
 
 @pytest.mark.parametrize(
-    ("changes", "program", "program_id", "duration", "rice_id"),
+    ("changes", "program", "duration", "rice_id"),
     [
-        ({"PALATE": "6"}, "sweet_rice", "6", STATE_UNKNOWN, "1"),
-        ({"PALATE": "5"}, "Recipe 5", "5", STATE_UNKNOWN, "1"),
-        ({"RICE_COOK": "2", "TIME_S": "3"}, "soup", "101", "180", STATE_UNKNOWN),
+        ({"PALATE": "6"}, "sweet_rice", STATE_UNKNOWN, "1"),
+        ({"PALATE": "5"}, "Recipe 5", STATE_UNKNOWN, "1"),
+        ({"RICE_COOK": "2", "TIME_S": "3"}, "soup", "180", STATE_UNKNOWN),
         (
             {"RICE_COOK": "2", "COOK": "4", "TIME_S": "?"},
-            "steamed_fish", "104", "15", STATE_UNKNOWN,
+            "steamed_fish", "15", STATE_UNKNOWN,
         ),
         (
             {"RICE_COOK": "2", "COOK": "4", "TIME_S": "~"},
-            "steamed_fish", "104", STATE_UNKNOWN, STATE_UNKNOWN,
+            "steamed_fish", STATE_UNKNOWN, STATE_UNKNOWN,
         ),
         (
             {"RICE_COOK": "2", "COOK": "=", "TIME_S": "5"},
-            "warm_up_rice", "113", STATE_UNKNOWN, STATE_UNKNOWN,
+            "warm_up_rice", STATE_UNKNOWN, STATE_UNKNOWN,
         ),
     ],
 )  # fmt: skip
@@ -109,7 +109,6 @@ async def test_program(
     cooker: FakeCooker,
     changes: dict[str, Any],
     program: str,
-    program_id: str,
     duration: str,
     rice_id: str,
 ) -> None:
@@ -117,7 +116,6 @@ async def test_program(
     cooker.robot_properties = robot(STATE="4", **changes)
     await setup(hass, cooker, MODEL_ROBOT)
     assert sensor(hass, "program") == program
-    assert sensor(hass, "program_id") == program_id
     assert sensor(hass, "duration") == duration
     assert sensor(hass, "rice_id") == rice_id
 

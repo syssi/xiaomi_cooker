@@ -22,6 +22,8 @@ class Feature(Enum):
     OWN_RECIPES = auto()
     # Store a program as favorite
     FAVORITE = auto()
+    # Report the recipe id of the favorite
+    SHOW_FAVORITE = auto()
     # Select the hardness of the rice
     TASTE = auto()
     # Display timeout and lid settings which are stored at the cooker
@@ -112,7 +114,7 @@ class CookerStatus(Protocol):
 
     @property
     def favorite(self) -> Any:
-        """Return the recipe id of the favorite."""
+        """Return the recipe id of the favorite or None if there is none."""
 
     @property
     def temperature(self) -> int | None:

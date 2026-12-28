@@ -150,7 +150,7 @@ async def test_favorite(hass: HomeAssistant, cooker: FakeCooker) -> None:
     """Test the favorite is shown but can't be changed."""
     await setup(hass, cooker, MODEL_NORMALCD1)
     assert hass.states.get(FAVORITE) is None
-    assert value(hass, "sensor.xiaomi_miio_cooker_favorite_id") == "7"
+    assert value(hass, "sensor.xiaomi_miio_cooker_favorite") == "cake"
 
 
 def test_unexpected_response(cooker: FakeCooker) -> None:

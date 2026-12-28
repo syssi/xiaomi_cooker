@@ -38,7 +38,7 @@ What a user can do:
 | Start and stop a program | ✔ | |
 | Duration, auto keep warm | ✔ | If supported by the program |
 | Start delay | ◐ | Not tested at a real cooker, see [set_start](#set_start-) |
-| Show the favorite | ◐ | Id only, the name isn't available |
+| Show the favorite | ✔ | |
 | Show the reason of a failure | ✔ | Sensor error |
 | Keep the display switched on | ✔ | Switch display always on, the cooker must be idle |
 | Change the favorite, taste | ✘ | |
@@ -58,14 +58,14 @@ The cooker must be asked for each property separately because python-miio adds a
 |---|---|---|---|
 | `status` | `1` | Operation mode, see below | ✔ sensor mode |
 | `phase` | `0` | Cooking stage | ✔ sensors program phase and program phase id |
-| `menu` | `0101000000000000000000000000000000000002` | The last bytes are the recipe id | ✔ sensors program and program id |
+| `menu` | `0101000000000000000000000000000000000002` | The last bytes are the recipe id | ✔ sensor program |
 | `t_cook` | `60` | Cooking duration in minutes | ✔ sensor duration |
 | `t_left` | `3600` | Remaining seconds while cooking | ✔ sensor remaining |
 | `t_pre` | `0` | Minutes until the meal is ready if the start is delayed | ✔ sensor remaining |
 | `taste` | `8` | Taste | ✔ sensor taste |
 | `temp` | `27` | Current temperature in °C | ✔ sensor temperature |
 | `rice` | `60` | Rice id | ✔ sensor rice id |
-| `favs` | `00000afe` | Favorite | ◐ sensor favorite id |
+| `favs` | `00000afe` | Recipe id of the favorite, hex | ✔ sensor favorite |
 | `t_kw` | `0` | Time of keeping warm | ✘ requested but not shown |
 | `akw` | `1` | Auto keep warm. `1`: on, `2`: off | ✘ requested but not shown |
 | `setting` | `0` | Value of `set_info` | ✔ switch display always on |
@@ -224,5 +224,5 @@ sensors, meal is ready. The end of cooking is recognizable by the mode.
 
 1. **Test the start delay** at a real cooker: cooking should begin after the delay.
 2. Evaluate the responses of `set_start` and `cancel_cooking`.
-3. Show the names of the favorites and support `set_menu`.
+3. Support `set_menu`.
 4. Optional: find out the meaning of `status` `6`.

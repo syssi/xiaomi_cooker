@@ -174,6 +174,8 @@ async def test_favorite(hass: HomeAssistant, cooker: FakeCooker) -> None:
     assert [command for command, _ in cooker.sent] == ["set_menu"]
     assert value(hass, FAVORITE) == "Own"
     assert value(hass, "sensor.xiaomi_miio_cooker_favorite") == "Own"
+    assert "Own" in options(hass, "sensor.xiaomi_miio_cooker_favorite")
+    assert "Own" in options(hass, "sensor.xiaomi_miio_cooker_program")
 
 
 @pytest.mark.parametrize(

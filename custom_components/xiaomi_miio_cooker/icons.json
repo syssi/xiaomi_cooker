@@ -61,9 +61,6 @@
       "favorite": {
         "default": "mdi:star"
       },
-      "favorite_id": {
-        "default": "mdi:identifier"
-      },
       "mode": {
         "default": "mdi:bowl"
       },
@@ -72,9 +69,6 @@
       },
       "program": {
         "default": "mdi:chef-hat"
-      },
-      "program_id": {
-        "default": "mdi:identifier"
       },
       "recipe_name": {
         "default": "mdi:chef-hat"

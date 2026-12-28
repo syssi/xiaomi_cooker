@@ -132,7 +132,7 @@ The support is experimental and wasn't tested yet. Please stay close to the cook
 | Button | start, stop |
 | Button (`chunmi.ihcooker.v1` only) | pause, resume |
 | Button (device settings) | synchronize clock (`chunmi.cooker.normal2` and `chunmi.cooker.normal3` only) |
-| Sensor | mode, program, program id, temperature, remaining, duration, favorite (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1` and `chunmi.pre_cooker.eh1`), favorite id |
+| Sensor | mode, program, temperature, remaining, duration, favorite (not available for `chunmi.cooker.k1pro1` and `chunmi.pre_cooker.eh1`) |
 | Sensor (`chunmi.ihcooker.v1` and `chunmi.ihcooker.exp1` only) | recipe name, power level, target temperature |
 | Sensor (`chunmi.ihcooker.v1` only) | voltage, electronics temperature |
 | Sensor | error (not available for `chunmi.cooker.normal2`, `chunmi.cooker.normal3`, `chunmi.cooker.press1` and `chunmi.cooker.press2`) |
@@ -141,9 +141,9 @@ The support is experimental and wasn't tested yet. Please stay close to the cook
 | Binary sensor | lid (`chunmi.pre_cooker.eh1` and `chunmi.cooker.k1pro1` only), lid lock (`chunmi.pre_cooker.eh1` only) |
 | Sensor (available while cooking) | program phase, program phase id, program phase description, rice_id, taste, taste_phase |
 
-The sensors **program** and **favorite** provide the name of the selected program and of the favorite, `cake` for example. The sensors **program id** and **favorite id** provide the number. Unknown programs are shown as `Recipe 291` for example.
+The sensors **program** and **favorite** provide the name of the selected program and of the favorite, `cake` for example. Your own recipes are shown by their name. Unknown programs are shown by their number, `Recipe 291` for example.
 
-The sensors program id, favorite id, program phase id, rice_id, taste_phase, voltage and electronics temperature are disabled by default. Enable them at the settings of the entity if you need them. They are still enabled if the cooker was imported from YAML.
+The sensors program phase id, rice_id, taste_phase, voltage and electronics temperature are disabled by default. Enable them at the settings of the entity if you need them. They are still enabled if the cooker was imported from YAML.
 
 The sensor **remaining** provides the minutes until the meal is ready. It's `0` if the cooker is idle or keeps the food warm automatically. Some models don't report it while they wait for a delayed start: It's unknown until cooking starts.
 

@@ -92,7 +92,7 @@ async def test_state(
         )
         == expected
     )
-    assert value(hass, "sensor.xiaomi_miio_cooker_favorite_id") == STATE_UNKNOWN
+    assert hass.states.get("sensor.xiaomi_miio_cooker_favorite") is None
     status = entry.runtime_data.data.status
     assert status.is_idle == is_idle
     assert status.device_settings is None
