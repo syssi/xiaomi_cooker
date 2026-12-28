@@ -271,6 +271,7 @@ async def test_multi_cooker(
         ("chunmi.cooker.normal2", "0105", "261", "Recipe 261"),
         (MODEL_MULTI, "0101" + "0" * 35 + "2", "2", "quick_rice"),
         (MODEL_MULTI, "0505" + "0" * 35 + "9", "9", "cake"),
+        (MODEL_MULTI, "0505" + "0" * 32 + "0afe", "2814", "cake"),
         (MODEL_MULTI, "0606" + "0" * 35 + "a", "10", "Recipe 10"),
     ],
 )
