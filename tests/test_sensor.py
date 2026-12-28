@@ -6,7 +6,7 @@ from homeassistant.const import CONF_HOST, CONF_TOKEN, STATE_UNAVAILABLE, STATE_
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 import pytest
-from pytest_homeassistant_custom_component.common import (
+from pytest_homeassistant.common import (
     MockConfigEntry,
     async_fire_time_changed,
 )

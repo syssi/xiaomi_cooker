@@ -34,7 +34,8 @@ force-sort-within-sections = true
 known-first-party = ["custom_components.xiaomi_miio_cooker"]
 
 [tool.pytest.ini_options]
-addopts = "--cov=custom_components.xiaomi_miio_cooker --cov-report=term-missing --cov-fail-under=95"
+addopts = "-p no:respx --cov=custom_components.xiaomi_miio_cooker --cov-report=term-missing --cov-fail-under=95"
+asyncio_default_fixture_loop_scope = "function"
 asyncio_mode = "auto"
 testpaths = ["tests"]
 

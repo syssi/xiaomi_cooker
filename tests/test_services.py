@@ -11,7 +11,7 @@ from homeassistant.setup import async_setup_component
 from miio import Device, DeviceException
 import probatio as vol
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.xiaomi_miio_cooker.const import CONF_MODEL, DOMAIN
 
