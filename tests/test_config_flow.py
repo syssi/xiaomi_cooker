@@ -2,19 +2,26 @@
 
 from datetime import timedelta
 
-from homeassistant.config_entries import SOURCE_IMPORT, SOURCE_USER
+from freezegun.api import FrozenDateTimeFactory
+from homeassistant.config_entries import (
+    SOURCE_IMPORT,
+    SOURCE_REAUTH,
+    SOURCE_USER,
+    ConfigEntryState,
+)
 from homeassistant.const import CONF_HOST, CONF_NAME, CONF_SCAN_INTERVAL, CONF_TOKEN
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType, InvalidData
 from miio import DeviceException
 import pytest
-from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 
 from custom_components.xiaomi_miio_cooker.const import (
     CONF_FIRMWARE_VERSION,
     CONF_MCU_FIRMWARE_VERSION,
     CONF_MODEL,
     DEFAULT_NAME,
+    DEFAULT_SCAN_INTERVAL,
     DOMAIN,
 )
 
@@ -205,6 +212,74 @@ async def test_import_error(
     )
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == reason
+
+
+async def test_rejected_token(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test a rejected token is reported at its field."""
+    cooker.reject_token()
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_USER}, data=USER_INPUT
+    )
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {CONF_TOKEN: "invalid_auth"}
+
+
+@pytest.mark.parametrize("is_loaded", [False, True])
+async def test_reauth(
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    config_entry: MockConfigEntry,
+    freezer: FrozenDateTimeFactory,
+    is_loaded: bool,
+) -> None:
+    """Test a new token is requested if the current one is rejected."""
+    if not is_loaded:
+        cooker.reject_token()
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+    if is_loaded:
+        assert not hass.config_entries.flow.async_progress()
+        cooker.reject_token()
+        freezer.tick(DEFAULT_SCAN_INTERVAL)
+        async_fire_time_changed(hass)
+        await hass.async_block_till_done(wait_background_tasks=True)
+    else:
+        assert config_entry.state is ConfigEntryState.SETUP_ERROR
+
+    (flow,) = hass.config_entries.flow.async_progress()
+    assert flow["context"]["source"] == SOURCE_REAUTH
+    assert flow["step_id"] == "reauth_confirm"
+
+    result = await hass.config_entries.flow.async_configure(
+        flow["flow_id"], {CONF_TOKEN: "e" * 32}
+    )
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {CONF_TOKEN: "invalid_auth"}
+
+    cooker.error = None
+    result = await hass.config_entries.flow.async_configure(
+        flow["flow_id"], {CONF_TOKEN: "f" * 32}
+    )
+    await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "reauth_successful"
+    assert config_entry.data[CONF_TOKEN] == "f" * 32
+    assert config_entry.data[CONF_HOST] == HOST
+    assert config_entry.state is ConfigEntryState.LOADED
+
+
+async def test_reauth_different_device(
+    hass: HomeAssistant, cooker: FakeCooker, config_entry: MockConfigEntry
+) -> None:
+    """Test the token of another cooker isn't accepted."""
+    result = await config_entry.start_reauth_flow(hass)
+    cooker.mac = "11:22:33:44:55:66"
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_TOKEN: "f" * 32}
+    )
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "different_device"
+    assert config_entry.data[CONF_TOKEN] == TOKEN
 
 
 async def test_reconfigure(

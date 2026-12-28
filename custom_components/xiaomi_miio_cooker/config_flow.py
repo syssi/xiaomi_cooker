@@ -1,5 +1,6 @@
 """Config flow of the Xiaomi Miio Cooker integration."""
 
+from collections.abc import Mapping
 import logging
 import re
 from typing import Any
@@ -44,6 +45,7 @@ from .const import (
     SUBENTRY_TYPE_RECIPE,
     SUPPORTED_MODELS,
 )
+from .coordinator import is_token_rejected
 from .devices import COOKERS
 from .devices.chunmi.cooker.interface import Cooker, Feature
 from .devices.chunmi.cooker.profile import CookerException, correct_checksum
@@ -55,6 +57,7 @@ CONF_CORRECT_CHECKSUM = "correct_checksum"
 MAX_RECIPE_NAME_LENGTH = 100
 TOKEN_PATTERN = re.compile(r"[0-9a-fA-F]{32}")
 
+STEP_REAUTH_DATA_SCHEMA = vol.Schema({vol.Required(CONF_TOKEN): str})
 STEP_USER_DATA_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_HOST): str,
@@ -89,7 +92,9 @@ async def _async_get_device_info(
 
     try:
         device_info = await hass.async_add_executor_job(Device(host, token).info)
-    except DeviceException:
+    except DeviceException as err:
+        if is_token_rejected(err):
+            return None, {CONF_TOKEN: "invalid_auth"}
         return None, {"base": "cannot_connect"}
     except Exception:
         _LOGGER.exception("Unexpected exception")
@@ -199,12 +204,7 @@ class XiaomiCookerConfigFlow(ConfigFlow, domain=DOMAIN):
             if device_info:
                 await self.async_set_unique_id(format_mac(device_info.mac_address))
                 self._abort_if_unique_id_mismatch(reason="different_device")
-                if entry.update_listeners:
-                    # Reloaded by the listener
-                    return self.async_update_and_abort(entry, data_updates=user_input)
-                return self.async_update_reload_and_abort(
-                    entry, data_updates=user_input
-                )
+                return self._async_update_entry(entry, user_input)
 
         return self.async_show_form(
             step_id="reconfigure",
@@ -214,6 +214,45 @@ class XiaomiCookerConfigFlow(ConfigFlow, domain=DOMAIN):
             ),
             errors=errors,
         )
+
+    async def async_step_reauth(
+        self, entry_data: Mapping[str, Any]
+    ) -> ConfigFlowResult:
+        """Handle a token which was rejected by the cooker."""
+        return await self.async_step_reauth_confirm()
+
+    async def async_step_reauth_confirm(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Ask for the new token."""
+        entry = self._get_reauth_entry()
+        errors: dict[str, str] = {}
+
+        if user_input is not None:
+            device_info, errors = await _async_get_device_info(
+                self.hass, entry.data[CONF_HOST], user_input[CONF_TOKEN]
+            )
+            if device_info:
+                await self.async_set_unique_id(format_mac(device_info.mac_address))
+                self._abort_if_unique_id_mismatch(reason="different_device")
+                return self._async_update_entry(entry, user_input)
+
+        return self.async_show_form(
+            step_id="reauth_confirm",
+            data_schema=STEP_REAUTH_DATA_SCHEMA,
+            errors=errors,
+            description_placeholders={"host": entry.data[CONF_HOST]},
+        )
+
+    @callback
+    def _async_update_entry(
+        self, entry: ConfigEntry, data_updates: dict[str, Any]
+    ) -> ConfigFlowResult:
+        """Store the data and reload the entry."""
+        if entry.update_listeners:
+            # Reloaded by the listener
+            return self.async_update_and_abort(entry, data_updates=data_updates)
+        return self.async_update_reload_and_abort(entry, data_updates=data_updates)
 
 
 class RecipeSubentryFlow(ConfigSubentryFlow):

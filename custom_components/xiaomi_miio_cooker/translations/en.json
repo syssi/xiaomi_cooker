@@ -4,13 +4,16 @@
       "already_configured": "This cooker is already configured.",
       "cannot_connect": "Unable to connect to the cooker. Check the host and the token.",
       "different_device": "The host and token belong to a different cooker.",
+      "invalid_auth": "The cooker rejected the token. It changes if the cooker is reset or set up again by the app.",
       "invalid_token": "The token must consist of 32 hexadecimal characters.",
+      "reauth_successful": "The token was updated.",
       "reconfigure_successful": "The cooker was reconfigured.",
       "unknown": "Unexpected error. Check the Home Assistant logs.",
       "unsupported_model": "The model of the cooker isn't supported."
     },
     "error": {
       "cannot_connect": "Unable to connect to the cooker. Check the host and the token.",
+      "invalid_auth": "The cooker rejected the token. It changes if the cooker is reset or set up again by the app.",
       "invalid_token": "The token must consist of 32 hexadecimal characters.",
       "unknown": "Unexpected error. Check the Home Assistant logs.",
       "unsupported_model": "The model {model} isn't supported. Please create an issue at {issue_url} and provide the model."
@@ -37,6 +40,16 @@
         },
         "data_description": {
           "host": "The IP address of the cooker.",
+          "token": "The access token of the cooker (32 characters)."
+        }
+      },
+      "reauth_confirm": {
+        "title": "New token required",
+        "description": "The cooker at {host} rejects the stored token. The token changes if the cooker is reset or set up again by the app.",
+        "data": {
+          "token": "Token"
+        },
+        "data_description": {
           "token": "The access token of the cooker (32 characters)."
         }
       }
@@ -369,6 +382,9 @@
     },
     "invalid_favorite": {
       "message": "The recipe {recipe_id} can't be used as favorite because it belongs to another program of the cooker."
+    },
+    "token_rejected": {
+      "message": "The cooker rejected the token."
     }
   },
   "issues": {
@@ -387,6 +403,10 @@
     "deprecated_yaml_import_failed_unsupported_model": {
       "title": "The configuration of the Xiaomi Miio Cooker couldn't be imported",
       "description": "The model of the cooker at {host} isn't supported.\n\nRemove the `xiaomi_miio_cooker` configuration from your configuration.yaml and restart Home Assistant."
+    },
+    "deprecated_yaml_import_failed_invalid_auth": {
+      "title": "The configuration of the Xiaomi Miio Cooker couldn't be imported",
+      "description": "The cooker at {host} rejected the token. The token changes if the cooker is reset or set up again by the app.\n\nCorrect the token of your configuration.yaml and restart Home Assistant."
     }
   },
   "options": {

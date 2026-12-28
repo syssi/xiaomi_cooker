@@ -3,6 +3,7 @@
 from datetime import timedelta
 import logging
 
+from construct import ChecksumError
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import (
@@ -42,6 +43,8 @@ from .test_controls import setup
 YAML = {DOMAIN: {CONF_HOST: HOST, CONF_TOKEN: TOKEN, CONF_NAME: "Rice"}}
 DEPRECATED = (HOMEASSISTANT_DOMAIN, f"deprecated_yaml_{DOMAIN}")
 FAILED = (DOMAIN, ISSUE_IMPORT_FAILED)
+REJECTED = DeviceException("Got checksum error")
+REJECTED.__cause__ = ChecksumError()
 
 
 async def test_setup_and_unload(
@@ -309,6 +312,7 @@ async def test_yaml_import_retry(
         ({"model": "chunmi.cooker.r2"}, TOKEN, "unsupported_model"),
         ({"error": RuntimeError("bug")}, TOKEN, "unknown"),
         ({}, "z" * 32, "invalid_token"),
+        ({"error": REJECTED}, TOKEN, "invalid_auth"),
     ],
 )
 async def test_yaml_import_failed(
