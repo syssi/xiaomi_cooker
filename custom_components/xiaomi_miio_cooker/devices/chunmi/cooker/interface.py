@@ -2,11 +2,11 @@
 
 from datetime import datetime
 from enum import Enum, StrEnum, auto
-from functools import cached_property
 import time
 from typing import Any, Protocol
 
 from miio import Device, DeviceError
+from propcache.api import cached_property
 
 from .profile import CookerException, CookingProfile
 
