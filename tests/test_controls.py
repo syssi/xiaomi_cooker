@@ -371,7 +371,8 @@ async def test_multi_cooker(hass: HomeAssistant, cooker: FakeCooker) -> None:
     await press(hass, START)
     data = sent_profile(cooker)
     assert data[8:10] == bytes([1, 40])
-    assert data[14:16] == bytes([0x80 | 1, 0x80 | 30])
+    # The meal is ready after 190 minutes
+    assert data[14:16] == bytes([0x80 | 3, 0x80 | 10])
 
     cooker.sent.clear()
     await press(hass, STOP)

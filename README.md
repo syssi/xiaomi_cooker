@@ -69,7 +69,7 @@ The switch **cooking** is an alternative to the buttons. Turning it on starts th
 
 The **taste** is the hardness of the rice: soft, moderate (default) or rigid. It's supported by the program fine rice only.
 
-The start delay is used once and reset afterwards. All models except the `chunmi.cooker.eh1` and `chunmi.cooker.eh402` are programmed with a time of day: the clock of the cooker must match the time zone of Home Assistant. The meal must be ready within the next 24 hours unless you use the `chunmi.cooker.eh1`.
+The start delay is used once and reset afterwards. All models except the `chunmi.cooker.eh1` and `chunmi.cooker.eh402` are programmed with a time of day: the clock of the cooker must match the time zone of Home Assistant. The meal must be ready within the next 24 hours.
 
 The button **synchronize clock** sets the clock of the `chunmi.cooker.normal2` and `chunmi.cooker.normal3` to the time of Home Assistant. It's available only while the cooker is idle. Press it if the display shows the wrong time and after the change to or from daylight saving time.
 

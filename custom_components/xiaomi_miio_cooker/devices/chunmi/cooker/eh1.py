@@ -5,12 +5,13 @@ of the library which supports the device.
 """
 
 from collections import defaultdict
+from datetime import datetime
 from typing import Any
 
 from miio.device import DeviceStatus
 
 from .interface import Cooker, Mode
-from .profile import CookingProfile
+from .profile import MINUTES_PER_DAY, CookerException, CookingProfile
 from .stages import COOKING_STAGES_MULTI, UNKNOWN_STAGE
 
 MODES = {
@@ -127,6 +128,21 @@ class Eh1Profile(CookingProfile):
 
     _lengths = (176,)
     _offset = 8
+
+    def set_schedule(self, minutes: int, now: datetime) -> None:
+        """Start cooking after a delay in minutes. Zero disables the schedule."""
+        if minutes == 0:
+            super().set_schedule(minutes, now)
+            return
+
+        # The cooker expects the minutes until the meal should be ready
+        if not 0 < minutes < MINUTES_PER_DAY - self.duration:
+            raise CookerException(
+                f"Invalid schedule: {minutes}. "
+                "The meal must be ready within the next 24 hours"
+            )
+
+        self._write_schedule(minutes + self.duration, enabled=True)
 
 
 class Eh1(Cooker):
