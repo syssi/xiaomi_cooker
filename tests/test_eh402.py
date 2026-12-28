@@ -2,12 +2,10 @@
 
 from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ServiceValidationError
 import pytest
 
 from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.eh402 import Eh402
-from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.profile import (
-    CookerException,
-)
 
 from .conftest import MODEL_EH402, FakeCooker
 from .test_controls import (
@@ -126,6 +124,6 @@ async def test_rejected(
 ) -> None:
     """Test nothing is sent if the profile is invalid or doesn't support an option."""
     await setup(hass, cooker, MODEL_EH402)
-    with pytest.raises(CookerException):
+    with pytest.raises(ServiceValidationError):
         await start(hass, profile=profile, **options)
     assert not cooker.sent

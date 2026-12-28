@@ -4,7 +4,7 @@ from binascii import crc_hqx
 
 from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import HomeAssistant, State
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 import pytest
 from pytest_homeassistant_custom_component.common import (
     mock_restore_cache_with_extra_data,
@@ -269,8 +269,10 @@ async def test_start_of_busy_cooker(
     """Test the current state is requested and nothing is sent to a busy cooker."""
     await setup(hass, cooker, MODEL_IHCOOKER_V1)
     cooker.ihcooker_properties = build_response(func)
-    with pytest.raises(CookerException, match="isn't ready"):
+    with pytest.raises(HomeAssistantError, match="isn't ready") as error:
         await start(hass, profile=IhCookerV1.programs["simmer"])
+    # The profile is valid
+    assert error.value.translation_key == "command_failed"
     assert not cooker.sent
 
 
@@ -328,7 +330,7 @@ async def test_invalid_profile(
 ) -> None:
     """Test unsuitable recipes are rejected."""
     await setup(hass, cooker, MODEL_IHCOOKER_V1)
-    with pytest.raises(CookerException, match=error):
+    with pytest.raises(ServiceValidationError, match=error):
         await start(hass, profile=profile)
     assert not cooker.sent
 
@@ -338,10 +340,10 @@ async def test_options(hass: HomeAssistant, cooker: FakeCooker) -> None:
     await setup(hass, cooker, MODEL_IHCOOKER_V1)
     recipe = IhCookerV1.programs["low_heat"]
     for option in ({"schedule": 30}, {"auto_keep_warm": True}):
-        with pytest.raises(CookerException, match="doesn't support"):
+        with pytest.raises(ServiceValidationError, match="doesn't support"):
             await start(hass, profile=recipe, **option)
     # The duration is made up of multiple steps
-    with pytest.raises(CookerException, match="is fixed"):
+    with pytest.raises(ServiceValidationError, match="is fixed"):
         await start(hass, profile=modify(40, 5), duration=20)
     assert not cooker.sent
 

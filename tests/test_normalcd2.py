@@ -12,9 +12,6 @@ import pytest
 from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.normalcd2 import (
     NormalCd2,
 )
-from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.profile import (
-    CookerException,
-)
 
 from .conftest import (
     MODEL_NORMALCD2,
@@ -219,7 +216,7 @@ async def test_rejected_options(
 ) -> None:
     """Test nothing is sent if an option isn't supported."""
     await setup(hass, cooker, MODEL_NORMALCD2)
-    with pytest.raises(CookerException, match=error):
+    with pytest.raises(ServiceValidationError, match=error):
         await start(hass, profile=PROGRAMS[program], **options)
     assert not cooker.sent
 
@@ -240,7 +237,7 @@ async def test_rejected_profiles(
 ) -> None:
     """Test invalid profiles and the ones of other models aren't sent."""
     await setup(hass, cooker, MODEL_NORMALCD2)
-    with pytest.raises(CookerException, match=error):
+    with pytest.raises(ServiceValidationError, match=error):
         await start(hass, profile=profile)
     assert not cooker.sent
 

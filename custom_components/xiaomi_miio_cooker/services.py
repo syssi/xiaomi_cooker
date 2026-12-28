@@ -20,6 +20,7 @@ from .devices.chunmi.cooker.profile import (
     FIRST_FAVORITE_ID,
     MINUTES_PER_DAY,
     CookerException,
+    CookingProfile,
 )
 
 ATTR_PROFILE = "profile"
@@ -96,27 +97,51 @@ def _get_selected_coordinators(call: ServiceCall) -> list[XiaomiCookerCoordinato
     return coordinators
 
 
+def _parse_profile(
+    coordinator: XiaomiCookerCoordinator, call: ServiceCall
+) -> CookingProfile:
+    """Return the validated profile."""
+    try:
+        return coordinator.cooker.parse_profile(call.data[ATTR_PROFILE])
+    except CookerException as err:
+        raise ServiceValidationError(
+            translation_domain=DOMAIN,
+            translation_key="invalid_profile",
+            translation_placeholders={
+                "cooker": coordinator.config_entry.title,
+                "error": str(err),
+            },
+        ) from err
+
+
 def _build_profile(coordinator: XiaomiCookerCoordinator, call: ServiceCall) -> str:
     """Return the validated profile including the options."""
-    profile = coordinator.cooker.parse_profile(call.data[ATTR_PROFILE])
-    profile.apply_options(
-        call.data.get(ATTR_DURATION),
-        call.data.get(ATTR_SCHEDULE),
-        call.data.get(ATTR_AUTO_KEEP_WARM),
-        now=dt_util.now(),
-    )
+    profile = _parse_profile(coordinator, call)
+    try:
+        profile.apply_options(
+            call.data.get(ATTR_DURATION),
+            call.data.get(ATTR_SCHEDULE),
+            call.data.get(ATTR_AUTO_KEEP_WARM),
+            now=dt_util.now(),
+        )
+    except CookerException as err:
+        raise ServiceValidationError(
+            translation_domain=DOMAIN,
+            translation_key="invalid_option",
+            translation_placeholders={
+                "cooker": coordinator.config_entry.title,
+                "error": str(err),
+            },
+        ) from err
     return profile.to_hex()
 
 
 async def _async_send(
     coordinator: XiaomiCookerCoordinator, command: Callable[..., None], *args: Any
 ) -> str | None:
-    """Send a command and return the error if the cooker doesn't respond."""
+    """Send a command and return the error if it fails."""
     try:
         await coordinator.hass.async_add_executor_job(command, *args)
-    except CookerException:
-        # Invalid profile
-        raise
     except DeviceException as err:
         return f"{coordinator.config_entry.title} ({coordinator.cooker.ip}): {err}"
     return None
@@ -174,7 +199,7 @@ async def _async_set_favorite(call: ServiceCall) -> None:
                 translation_placeholders={"cooker": coordinator.config_entry.title},
             )
 
-    profile = coordinators[0].cooker.parse_profile(call.data[ATTR_PROFILE])
+    profile = _parse_profile(coordinators[0], call)
     if profile.recipe_id < FIRST_FAVORITE_ID:
         raise ServiceValidationError(
             translation_domain=DOMAIN,

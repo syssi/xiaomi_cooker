@@ -7,7 +7,7 @@ from homeassistant.const import (
     STATE_UNKNOWN,
 )
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from miio import DeviceException
 import pytest
 from syrupy.assertion import SnapshotAssertion
@@ -214,7 +214,7 @@ async def test_invalid_profile(
 ) -> None:
     """Test profiles which aren't known to be safe are rejected."""
     await setup(hass, cooker, MODEL_PRE)
-    with pytest.raises(CookerException):
+    with pytest.raises(ServiceValidationError):
         await start(hass, profile=profile)
     assert not cooker.sent
 
@@ -222,9 +222,9 @@ async def test_invalid_profile(
 async def test_service(hass: HomeAssistant, cooker: FakeCooker) -> None:
     """Test the options of the service."""
     await setup(hass, cooker, MODEL_PRE)
-    with pytest.raises(CookerException, match="schedule"):
+    with pytest.raises(ServiceValidationError, match="schedule"):
         await start(hass, profile=PROGRAMS["pork"], schedule=60)
-    with pytest.raises(CookerException, match="auto keep warm"):
+    with pytest.raises(ServiceValidationError, match="auto keep warm"):
         await start(hass, profile=PROGRAMS["keep_warm"], auto_keep_warm=True)
     assert not cooker.sent
 
