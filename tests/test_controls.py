@@ -309,6 +309,24 @@ async def test_supported_settings(
     assert value(hass, AUTO_KEEP_WARM) == auto_keep_warm
 
 
+@pytest.mark.parametrize("model", ["chunmi.cooker.press1", "chunmi.cooker.press2"])
+async def test_extra_quick_rice(
+    hass: HomeAssistant, cooker: FakeCooker, model: str
+) -> None:
+    """Test the program of the pressure cookers is sent as provided."""
+    await setup(hass, cooker, model)
+    await select(hass, "extra_quick_rice")
+    assert value(hass, DURATION) == STATE_UNAVAILABLE
+    assert value(hass, START_DELAY) == "0"
+    assert value(hass, AUTO_KEEP_WARM) == STATE_ON
+
+    await press(hass, START)
+    profile = sent_profile(cooker)
+    assert profile == bytes.fromhex(COOKERS[model].programs["extra_quick_rice"])
+    # Recipe id, supported options and the duration of 30 minutes
+    assert profile[:5].hex() == "010561001e"
+
+
 async def test_settings(
     hass: HomeAssistant, cooker: FakeCooker, freezer: FrozenDateTimeFactory
 ) -> None:
@@ -731,6 +749,7 @@ FAVORITES = [
     "steaming",
     "warm_up_rice",
     "tasty_rice",
+    "extra_quick_rice",
     "stewed_soup",
 ]
 
@@ -785,7 +804,9 @@ async def test_unknown_favorite(hass: HomeAssistant, cooker: FakeCooker) -> None
 
     cooker.properties = with_favorite("0123")
     await setup(hass, cooker)
-    assert options() == [*FAVORITES, "Recipe 291"]
+    programs = COOKERS["chunmi.cooker.normal2"].programs
+    favorites = [p for p in FAVORITES if p in programs]
+    assert options() == [*favorites, "Recipe 291"]
 
     # It's stored already
     await select_favorite(hass, "Recipe 291")
@@ -794,7 +815,7 @@ async def test_unknown_favorite(hass: HomeAssistant, cooker: FakeCooker) -> None
     cooker.properties = with_favorite("0101")
     await select_favorite(hass, "yogurt")
     assert len(cooker.sent) == 1
-    assert options() == FAVORITES
+    assert options() == favorites
 
 
 async def select_favorite(hass: HomeAssistant, program: str) -> None:

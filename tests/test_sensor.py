@@ -249,7 +249,9 @@ async def test_multi_cooker(
         ("chunmi.cooker.normal2", "064f", "1615", "stewed_soup"),
         ("chunmi.cooker.normal2", "0123", "291", "Recipe 291"),
         ("chunmi.cooker.press1", "0003", "3", "congee"),
-        ("chunmi.cooker.press1", "0105", "261", "Recipe 261"),
+        ("chunmi.cooker.press1", "0105", "261", "extra_quick_rice"),
+        # Not provided for this model
+        ("chunmi.cooker.normal2", "0105", "261", "Recipe 261"),
         (MODEL_MULTI, "0101" + "0" * 35 + "2", "2", "quick_rice"),
         (MODEL_MULTI, "0505" + "0" * 35 + "9", "9", "cake"),
         (MODEL_MULTI, "0606" + "0" * 35 + "a", "10", "Recipe 10"),
@@ -276,7 +278,9 @@ async def test_program(
     [
         ("chunmi.cooker.normal2", "0101", "257", "yogurt"),
         ("chunmi.cooker.normal2", "0123", "291", "Recipe 291"),
-        ("chunmi.cooker.press1", "0105", "261", "Recipe 261"),
+        ("chunmi.cooker.press1", "0105", "261", "extra_quick_rice"),
+        # Not provided for this model
+        ("chunmi.cooker.normal2", "0105", "261", "Recipe 261"),
     ],
 )
 async def test_favorite(
