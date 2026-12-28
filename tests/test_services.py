@@ -9,9 +9,9 @@ from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import device_registry as dr
 from homeassistant.setup import async_setup_component
 from miio import Device, DeviceException
+import probatio as vol
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
-import voluptuous as vol
 
 from custom_components.xiaomi_miio_cooker.const import CONF_MODEL, DOMAIN
 from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.profile import (
@@ -220,7 +220,11 @@ async def two_cookers(
 
 def device_id(hass: HomeAssistant, mac: str) -> str:
     """Return the device id of a cooker."""
-    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, mac)})
+    entry = hass.config_entries.async_entry_for_domain_unique_id(DOMAIN, mac)
+    assert entry is not None
+    device = dr.async_get(hass).async_get_device_by_identifier(
+        (DOMAIN, mac), entry.entry_id
+    )
     assert device is not None
     return device.id
 

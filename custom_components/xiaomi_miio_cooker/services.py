@@ -11,7 +11,7 @@ from homeassistant.helpers import device_registry as dr
 import homeassistant.helpers.config_validation as cv
 from homeassistant.util import dt as dt_util
 from miio import DeviceException
-import voluptuous as vol
+import probatio as vol
 
 from .const import DOMAIN
 from .coordinator import XiaomiCookerCoordinator
@@ -71,7 +71,7 @@ def _get_coordinators(call: ServiceCall) -> list[XiaomiCookerCoordinator]:
             (
                 entry
                 for entry in entries
-                if device is not None and entry.entry_id in device.config_entries
+                if device is not None and entry.entry_id == device.config_entry_id
             ),
             None,
         )

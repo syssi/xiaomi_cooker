@@ -17,7 +17,7 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.event import async_call_later
 from homeassistant.helpers.typing import ConfigType
-import voluptuous as vol
+import probatio as vol
 
 from .const import CONF_MODEL, DEFAULT_NAME, DOMAIN, PLATFORMS, SUPPORTED_MODELS
 from .coordinator import XiaomiCookerConfigEntry, XiaomiCookerCoordinator

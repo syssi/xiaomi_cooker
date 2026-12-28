@@ -50,7 +50,9 @@ async def test_setup_and_unload(
     await hass.async_block_till_done()
     assert config_entry.state is ConfigEntryState.LOADED
 
-    device = device_registry.async_get_device(identifiers={(DOMAIN, UNIQUE_ID)})
+    device = device_registry.async_get_device_by_identifier(
+        (DOMAIN, UNIQUE_ID), config_entry.entry_id
+    )
     assert device is not None
     assert device.connections == {(dr.CONNECTION_NETWORK_MAC, UNIQUE_ID)}
     assert device.model == "chunmi.cooker.normal2"
@@ -75,7 +77,9 @@ async def test_firmware_versions(
             CONF_FIRMWARE_VERSION: firmware,
             CONF_MCU_FIRMWARE_VERSION: mcu,
         }
-        device = device_registry.async_get_device(identifiers={(DOMAIN, UNIQUE_ID)})
+        device = device_registry.async_get_device_by_identifier(
+            (DOMAIN, UNIQUE_ID), config_entry.entry_id
+        )
         assert device is not None
         assert device.sw_version == f"{firmware} (MCU {mcu})"
 
@@ -126,7 +130,9 @@ async def test_mcu_firmware_version_unknown(
     await hass.async_block_till_done()
 
     assert CONF_MCU_FIRMWARE_VERSION not in config_entry.data
-    device = device_registry.async_get_device(identifiers={(DOMAIN, UNIQUE_ID)})
+    device = device_registry.async_get_device_by_identifier(
+        (DOMAIN, UNIQUE_ID), config_entry.entry_id
+    )
     assert device is not None
     assert device.sw_version == "1.2.8"
 
