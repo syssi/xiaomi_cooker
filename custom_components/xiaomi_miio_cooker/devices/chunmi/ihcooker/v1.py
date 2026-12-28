@@ -7,7 +7,6 @@ provided programs are limited by time and temperature.
 from dataclasses import dataclass
 from datetime import datetime
 
-from miio import DeviceException
 from miio.device import DeviceStatus
 
 from ..cooker.interface import ACTIVE_MODES, PAUSED_MODES, Cooker, Feature, Mode
@@ -49,7 +48,7 @@ class IhCookerV1Status(DeviceStatus):
     def __init__(self, values: list[str]) -> None:
         """Initialize."""
         if len(values) < 4:
-            raise DeviceException(f"Unexpected state: {values}")
+            raise CookerException(f"Unexpected state: {values}")
         self._func, self._menu, self._action, self._time = values[:4]
         self._settings = values[6] if len(values) > 6 else None
         self._play = values[7] if len(values) > 7 else ""
