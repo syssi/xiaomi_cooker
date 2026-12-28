@@ -96,6 +96,7 @@
         "name": "Favorite",
         "state": {
           "cake": "Cake",
+          "extra_quick_rice": "Extra quick rice",
           "steaming": "Steaming",
           "stewed_soup": "Stewed soup",
           "tasty_rice": "Tasty rice",
@@ -110,6 +111,7 @@
           "beef_and_lamb": "Beef and lamb",
           "cake": "Cake",
           "congee": "Congee",
+          "extra_quick_rice": "Extra quick rice",
           "fine_rice": "Fine rice",
           "high_heat": "High heat",
           "keep_warm": "Keep warm",
@@ -146,6 +148,7 @@
           "beef_and_lamb": "Beef and lamb",
           "cake": "Cake",
           "congee": "Congee",
+          "extra_quick_rice": "Extra quick rice",
           "fine_rice": "Fine rice",
           "high_heat": "High heat",
           "keep_warm": "Keep warm",
@@ -178,6 +181,7 @@
         "name": "Favorite",
         "state": {
           "cake": "Cake",
+          "extra_quick_rice": "Extra quick rice",
           "steaming": "Steaming",
           "stewed_soup": "Stewed soup",
           "tasty_rice": "Tasty rice",
