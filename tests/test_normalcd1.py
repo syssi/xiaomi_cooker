@@ -46,8 +46,10 @@ def test_recipe_ids() -> None:
         3: "congee",
         4: "keep_warm",
         5: "steaming",
+        6: "stewed_soup",
         7: "cake",
         8: "yogurt",
+        9: "brown_rice",
         11: "warm_up_rice",
     }
 

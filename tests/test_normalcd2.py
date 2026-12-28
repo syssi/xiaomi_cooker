@@ -183,6 +183,7 @@ async def test_unsupported_options(hass: HomeAssistant, cooker: FakeCooker) -> N
         "cake": (50, 60),
         "yogurt": (360, 720),
         "steaming": (10, 60),
+        "stewed_soup": (60, 240),
         "warm_up_rice": (25, 35),
     }.items():
         await select(hass, program)

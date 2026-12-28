@@ -37,7 +37,7 @@ What a user can do:
 |---|---|---|
 | Show the mode, program, remaining time, duration and temperature | ✔ | |
 | Show the stage | ◐ | Number only, the names are unknown |
-| Start and stop a program | ✔ | Four programs |
+| Start and stop a program | ✔ | |
 | Duration, start delay, auto keep warm | ✔ | If supported by the program |
 | Show the favorite | ✔ | |
 | Show the reason of a failure | ✔ | Sensor error |
@@ -145,9 +145,10 @@ Supported programs (the default duration in brackets):
 | Quick rice | 2 (`0002`) | 40 min | yes | yes | no |
 | Congee | 3 (`0003`) | 40-240 min (90) | yes | yes | no |
 | Keep warm | 4 (`0004`) | 1-1440 min (1440) | yes | yes | no |
+| Stew | 5 (`0005`) | 30-240 min (60) | yes | yes | no |
+| Cake | 9 (`0009`) | 50-60 min (60) | no | no | no |
 
-There is a fifth built-in program (30 to 240 minutes). Its name is unknown, for this reason it isn't provided. Other
-profiles can be started by the service `xiaomi_miio_cooker.start`.
+Other profiles can be started by the service `xiaomi_miio_cooker.start`.
 
 ### `cancel_cooking` ✔
 
@@ -215,5 +216,5 @@ recognizable by the mode.
 
 1. **Test at a real device** ([#36](https://github.com/syssi/xiaomi_cooker/issues/36)): state, start, stop and start delay.
 2. Add example responses of the device to this document.
-3. Find out the names of the stages (`phase`) and of the fifth program.
+3. Find out the names of the stages (`phase`).
 4. Optional: evaluate the response of `set_start`, support `set_menu`.
