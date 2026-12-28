@@ -110,7 +110,16 @@ async def async_setup_entry(
     entry.runtime_data = coordinator
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    # Registered at the end because the firmware versions are stored during the setup
+    entry.async_on_unload(entry.add_update_listener(_async_reload_entry))
     return True
+
+
+async def _async_reload_entry(
+    hass: HomeAssistant, entry: XiaomiCookerConfigEntry
+) -> None:
+    """Apply changed options and recipes."""
+    hass.config_entries.async_schedule_reload(entry.entry_id)
 
 
 async def async_unload_entry(

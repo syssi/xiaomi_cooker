@@ -8,7 +8,9 @@ from homeassistant.config_entries import (
     ConfigEntry,
     ConfigFlow,
     ConfigFlowResult,
-    OptionsFlowWithReload,
+    ConfigSubentryFlow,
+    OptionsFlow,
+    SubentryFlowResult,
 )
 from homeassistant.const import (
     CONF_HOST,
@@ -20,9 +22,14 @@ from homeassistant.const import (
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.device_registry import format_mac
 from homeassistant.helpers.selector import (
+    BooleanSelector,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
+    SelectSelector,
+    SelectSelectorConfig,
+    TextSelector,
+    TextSelectorConfig,
 )
 from miio import Device, DeviceException
 from miio.device import DeviceInfo
@@ -30,17 +37,25 @@ import voluptuous as vol
 
 from .const import (
     CONF_MODEL,
+    CONF_PROFILE,
     DEFAULT_NAME,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
     MAX_SCAN_INTERVAL,
     MIN_SCAN_INTERVAL,
+    SUBENTRY_TYPE_RECIPE,
     SUPPORTED_MODELS,
 )
+from .devices import COOKERS
+from .devices.chunmi.cooker.interface import Cooker, Feature
+from .devices.chunmi.cooker.profile import CookerException, correct_checksum
 
 _LOGGER = logging.getLogger(__name__)
 
 ISSUE_URL = "https://github.com/syssi/xiaomi_cooker/issues"
+CONF_TEMPLATE = "template"
+CONF_CORRECT_CHECKSUM = "correct_checksum"
+MAX_RECIPE_NAME_LENGTH = 100
 TOKEN_PATTERN = re.compile(r"[0-9a-fA-F]{32}")
 
 STEP_USER_DATA_SCHEMA = vol.Schema(
@@ -97,9 +112,19 @@ class XiaomiCookerConfigFlow(ConfigFlow, domain=DOMAIN):
 
     @staticmethod
     @callback
-    def async_get_options_flow(config_entry: ConfigEntry) -> OptionsFlowWithReload:
+    def async_get_options_flow(config_entry: ConfigEntry) -> OptionsFlow:
         """Return the options flow."""
         return XiaomiCookerOptionsFlow()
+
+    @classmethod
+    @callback
+    def async_get_supported_subentry_types(
+        cls, config_entry: ConfigEntry
+    ) -> dict[str, type[ConfigSubentryFlow]]:
+        """Return the flow of the recipes if the model supports them."""
+        if Feature.OWN_RECIPES not in COOKERS[config_entry.data[CONF_MODEL]].features:
+            return {}
+        return {SUBENTRY_TYPE_RECIPE: RecipeSubentryFlow}
 
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
@@ -177,6 +202,9 @@ class XiaomiCookerConfigFlow(ConfigFlow, domain=DOMAIN):
             if device_info:
                 await self.async_set_unique_id(format_mac(device_info.mac_address))
                 self._abort_if_unique_id_mismatch(reason="different_device")
+                if entry.update_listeners:
+                    # Reloaded by the listener
+                    return self.async_update_and_abort(entry, data_updates=user_input)
                 return self.async_update_reload_and_abort(
                     entry, data_updates=user_input
                 )
@@ -191,7 +219,133 @@ class XiaomiCookerConfigFlow(ConfigFlow, domain=DOMAIN):
         )
 
 
-class XiaomiCookerOptionsFlow(OptionsFlowWithReload):
+class RecipeSubentryFlow(ConfigSubentryFlow):
+    """Add or change a recipe of the user."""
+
+    _template: str
+
+    @property
+    def _cooker(self) -> type[Cooker]:
+        """Return the model of the cooker."""
+        return COOKERS[self._get_entry().data[CONF_MODEL]]
+
+    async def async_step_user(
+        self, user_input: dict[str, Any] | None = None
+    ) -> SubentryFlowResult:
+        """Select a provided program to start with."""
+        if user_input is not None:
+            self._template = self._cooker.programs[user_input[CONF_TEMPLATE]]
+            return await self.async_step_recipe()
+
+        programs = list(self._cooker.programs)
+        selector = SelectSelector(
+            SelectSelectorConfig(options=programs, translation_key="program")
+        )
+        return self.async_show_form(
+            step_id="user",
+            data_schema=vol.Schema(
+                {vol.Required(CONF_TEMPLATE, default=programs[0]): selector}
+            ),
+        )
+
+    async def async_step_recipe(
+        self, user_input: dict[str, Any] | None = None
+    ) -> SubentryFlowResult:
+        """Add a recipe."""
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            name, profile, errors = self._validate(user_input)
+            if not errors:
+                return self.async_create_entry(title=name, data={CONF_PROFILE: profile})
+
+        return self._async_show_recipe_form(
+            "recipe", user_input or {CONF_PROFILE: self._template}, errors
+        )
+
+    async def async_step_reconfigure(
+        self, user_input: dict[str, Any] | None = None
+    ) -> SubentryFlowResult:
+        """Change a recipe."""
+        subentry = self._get_reconfigure_subentry()
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            name, profile, errors = self._validate(user_input, subentry.subentry_id)
+            if not errors:
+                return self.async_update_and_abort(
+                    self._get_entry(),
+                    subentry,
+                    title=name,
+                    data={CONF_PROFILE: profile},
+                )
+
+        return self._async_show_recipe_form(
+            "reconfigure",
+            user_input or {CONF_NAME: subentry.title, **subentry.data},
+            errors,
+        )
+
+    def _async_show_recipe_form(
+        self, step_id: str, values: dict[str, Any], errors: dict[str, str]
+    ) -> SubentryFlowResult:
+        """Ask for the name and the profile."""
+        schema: dict[vol.Marker, Any] = {
+            vol.Required(CONF_NAME): TextSelector(),
+            vol.Required(CONF_PROFILE): TextSelector(
+                TextSelectorConfig(multiline=True)
+            ),
+        }
+        # Offered on demand because a wrong checksum may be caused by a mistake
+        if "invalid_checksum" in errors.values() or CONF_CORRECT_CHECKSUM in values:
+            schema[vol.Required(CONF_CORRECT_CHECKSUM, default=False)] = (
+                BooleanSelector()
+            )
+        return self.async_show_form(
+            step_id=step_id,
+            data_schema=self.add_suggested_values_to_schema(vol.Schema(schema), values),
+            errors=errors,
+        )
+
+    def _validate(
+        self, user_input: dict[str, Any], subentry_id: str | None = None
+    ) -> tuple[str, str, dict[str, str]]:
+        """Return the name, the profile and the errors."""
+        errors: dict[str, str] = {}
+
+        name = user_input[CONF_NAME].strip()
+        names = {
+            subentry.title.casefold()
+            for subentry in self._get_entry().subentries.values()
+            if subentry.subentry_id != subentry_id
+        }
+        if not 0 < len(name) <= MAX_RECIPE_NAME_LENGTH:
+            errors[CONF_NAME] = "invalid_name"
+        elif (
+            name.casefold() in names
+            or name.casefold().replace(" ", "_") in self._cooker.programs
+        ):
+            errors[CONF_NAME] = "name_exists"
+
+        entered = "".join(user_input[CONF_PROFILE].split()).lower()
+        profile = correct_checksum(entered)
+        assert self._cooker.profile_class is not None
+        try:
+            parsed = self._cooker.profile_class(profile)
+        except CookerException:
+            errors[CONF_PROFILE] = "invalid_profile"
+        else:
+            # The duration isn't limited by default if it's zero
+            duration = parsed.duration or parsed.min_duration
+            if parsed.is_duration_adjustable and not (
+                parsed.min_duration <= duration <= parsed.max_duration
+            ):
+                errors[CONF_PROFILE] = "invalid_duration"
+            elif profile != entered and not user_input.get(CONF_CORRECT_CHECKSUM):
+                errors[CONF_PROFILE] = "invalid_checksum"
+
+        return name, profile, errors
+
+
+class XiaomiCookerOptionsFlow(OptionsFlow):
     """Handle the options of a cooker."""
 
     async def async_step_init(

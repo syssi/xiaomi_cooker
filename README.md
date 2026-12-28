@@ -75,6 +75,22 @@ The button **synchronize clock** sets the clock of the `chunmi.cooker.normal2` a
 
 The **favorite** is a program which is stored at the cooker and can be started without Home Assistant. At the `chunmi.cooker.normal2` it's the last entry of the menu (自选): Select it by the right button and press start. Selecting another favorite replaces the stored recipe but doesn't start cooking. It can be changed only while the cooker is idle. Your own favorite recipe is shown as `Recipe 291` for example. It can't be restored by the integration.
 
+### Own recipes
+
+You can add your own recipes to the program selection. They are stored by Home Assistant, belong to a single cooker and are retained by updates of the integration.
+
+1. Open *Settings > Devices & services > Xiaomi Miio Cooker* and select *Add recipe* at the menu of the cooker.
+2. Select the provided program which is used as **template**. The provided program isn't changed.
+3. Enter a **name** and adjust the **profile**. It can be replaced by another profile of the same model, too.
+
+The recipe is available immediately. It can be changed or deleted at the same page. The integration is reloaded for a moment, a running cooking process isn't affected.
+
+* The length, the duration and the checksum of the profile are checked. The checksum doesn't match anymore if you change the profile: Submit the form, enable *Correct the checksum* and submit it again.
+* **The effect of the profile on the food and the cooker isn't checked.** Stay close to the cooker if you use it for the first time.
+* The cooker reports the number of a recipe only. For this reason a recipe is shown by the name of the provided program unless it has got its own number. It can be used as **favorite** only if it has got its own number of 256 or higher. The number is stored at the first two bytes of the profile of the `chunmi.cooker.normal1` to `normal5`, `najpn1`, `press1` and `press2`: Replace `0100` (cake) by `0123` for example.
+* The `chunmi.cooker.eh1` doesn't show the names of own recipes while cooking.
+* Own recipes aren't available for the `chunmi.pre_cooker.eh1`, `chunmi.ihcooker.exp1` and `imibar.cooker.mbihr3`.
+
 ### Pressure cooker `chunmi.pre_cooker.eh1`
 
 The support is experimental and wasn't tested yet. Please stay close to the cooker.

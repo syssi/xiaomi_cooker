@@ -247,7 +247,13 @@ class K1Pro1(Cooker):
     _supported_models = ["chunmi.cooker.k1pro1"]
     profile_class = K1Pro1Profile
     features = frozenset(
-        {Feature.TASTE, Feature.ERROR, Feature.LID, Feature.DISPLAY_ALWAYS_ON}
+        {
+            Feature.OWN_RECIPES,
+            Feature.TASTE,
+            Feature.ERROR,
+            Feature.LID,
+            Feature.DISPLAY_ALWAYS_ON,
+        }
     )
     programs = {
         "fine_rice": "01050000000001e10100000000000c800200000100aa00000000000000006e10082b126e1412698caa555555550014280a6e0c02050506050505055a14040a0c0c0d00040505060a0f086e782000280a5a28036468686a04040405000078000018000102020204040405060707080c121218281e2d2d370000000000000000000000903f",
