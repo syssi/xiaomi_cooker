@@ -37,7 +37,8 @@ class Eh1Stage(DeviceStatus):
     @property
     def state(self) -> int:
         """Return the number of the current stage."""
-        return self.data["phase"]
+        value: int = self.data["phase"]
+        return value
 
     @property
     def name(self) -> str:
@@ -100,7 +101,8 @@ class Eh1Status(DeviceStatus):
     @property
     def temperature(self) -> int:
         """Return the current temperature, if idle."""
-        return self.data["temp"]
+        value: int = self.data["temp"]
+        return value
 
     @property
     def remaining(self) -> int:

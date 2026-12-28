@@ -96,7 +96,8 @@ class PreEh1Stage(DeviceStatus):
     @property
     def state(self) -> int:
         """Return the number of the stage."""
-        return self.data["s_cook1"]
+        value: int = self.data["s_cook1"]
+        return value
 
     @property
     def name(self) -> str:
@@ -156,17 +157,18 @@ class PreEh1Status(DeviceStatus):
     @property
     def is_lid_open(self) -> bool:
         """Return True unless the lid is closed."""
-        return self.data["c_status"] != LID_CLOSED
+        return bool(self.data["c_status"] != LID_CLOSED)
 
     @property
     def is_lid_unlocked(self) -> bool:
         """Return True unless the lid is locked."""
-        return self.data["c_lock"] != LID_LOCKED
+        return bool(self.data["c_lock"] != LID_LOCKED)
 
     @property
     def pressure(self) -> int:
         """Return the pressure in kPa."""
-        return self.data["kpa"]
+        value: int = self.data["kpa"]
+        return value
 
     @property
     def program_id(self) -> int:
@@ -182,7 +184,8 @@ class PreEh1Status(DeviceStatus):
     @property
     def temperature(self) -> int:
         """Return the current temperature."""
-        return self.data["temp"]
+        value: int = self.data["temp"]
+        return value
 
     @property
     def remaining(self) -> int | None:
@@ -195,7 +198,8 @@ class PreEh1Status(DeviceStatus):
     @property
     def duration(self) -> int:
         """Return the cooking duration in minutes."""
-        return self.data["t_cook"]
+        value: int = self.data["t_cook"]
+        return value
 
     @property
     def error(self) -> str | None:

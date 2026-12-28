@@ -64,7 +64,8 @@ class Normalcd1Stage(DeviceStatus):
     @property
     def state(self) -> int:
         """Return the number of the stage."""
-        return self.data["phase"]
+        value: int = self.data["phase"]
+        return value
 
     @property
     def name(self) -> str:
@@ -79,12 +80,14 @@ class Normalcd1Stage(DeviceStatus):
     @property
     def rice_id(self) -> int:
         """Return the id of the rice."""
-        return self.data["ricekind"]
+        value: int = self.data["ricekind"]
+        return value
 
     @property
     def taste(self) -> int:
         """Return the hardness of the rice in three steps."""
-        return self.data["taste"]
+        value: int = self.data["taste"]
+        return value
 
     @property
     def taste_phase(self) -> int:
@@ -128,7 +131,8 @@ class Normalcd1Status(DeviceStatus):
     @property
     def temperature(self) -> int:
         """Return the current temperature."""
-        return self.data["temp"]
+        value: int = self.data["temp"]
+        return value
 
     @property
     def remaining(self) -> int:
@@ -144,7 +148,8 @@ class Normalcd1Status(DeviceStatus):
     @property
     def duration(self) -> int:
         """Return the cooking duration in minutes."""
-        return self.data["t_cook"]
+        value: int = self.data["t_cook"]
+        return value
 
     @property
     def stage(self) -> Normalcd1Stage | None:

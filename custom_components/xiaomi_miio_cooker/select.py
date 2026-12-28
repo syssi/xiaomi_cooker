@@ -6,7 +6,7 @@ from homeassistant.components.select import (
 )
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.restore_state import RestoredExtraData, RestoreEntity
 
 from .coordinator import XiaomiCookerConfigEntry, XiaomiCookerCoordinator
@@ -27,7 +27,7 @@ FAVORITE = SelectEntityDescription(
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: XiaomiCookerConfigEntry,
-    async_add_entities: AddEntitiesCallback,
+    async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up the program selection of a config entry."""
     coordinator = entry.runtime_data

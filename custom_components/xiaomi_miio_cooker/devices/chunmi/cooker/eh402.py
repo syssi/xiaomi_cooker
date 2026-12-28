@@ -54,7 +54,8 @@ class Eh402Stage(DeviceStatus):
     @property
     def state(self) -> int:
         """Return the number of the stage."""
-        return self.data["phase"]
+        value: int = self.data["phase"]
+        return value
 
     @property
     def name(self) -> str:
@@ -69,12 +70,14 @@ class Eh402Stage(DeviceStatus):
     @property
     def rice_id(self) -> int:
         """Return the id of the rice."""
-        return self.data["rice"]
+        value: int = self.data["rice"]
+        return value
 
     @property
     def taste(self) -> int:
         """Return the id of the taste."""
-        return self.data["taste"]
+        value: int = self.data["taste"]
+        return value
 
     @property
     def taste_phase(self) -> None:
@@ -117,21 +120,24 @@ class Eh402Status(DeviceStatus):
     @property
     def temperature(self) -> int:
         """Return the current temperature."""
-        return self.data["temp"]
+        value: int = self.data["temp"]
+        return value
 
     @property
     def remaining(self) -> int:
         """Return the remaining minutes until the meal is ready."""
+        value: int = 0
         if self.mode == Mode.PRE_COOK:
-            return self.data["t_pre"]
-        if self.mode == Mode.RUNNING:
-            return self.data["t_left"] // 60
-        return 0
+            value = self.data["t_pre"]
+        elif self.mode == Mode.RUNNING:
+            value = self.data["t_left"] // 60
+        return value
 
     @property
     def duration(self) -> int:
         """Return the cooking duration in minutes."""
-        return self.data["t_cook"]
+        value: int = self.data["t_cook"]
+        return value
 
     @property
     def stage(self) -> Eh402Stage:
