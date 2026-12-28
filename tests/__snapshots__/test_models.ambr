@@ -477,6 +477,12 @@
       ]),
     ),
     tuple(
+      'get_prop',
+      list([
+        'setting',
+      ]),
+    ),
+    tuple(
       'set_start',
       list([
         '01020000000001e1010000000000008001000000000000000020a0827d69000500a0822d691c0a00a0823c691c2800a0ff85691effffa0828569000500ffff8569ffffffa0828569000d00ff828769ff000091827d6900000091827d6900ffff91826269ff01114e0266820c01066d0078090301d9530166821001067100780a03023c5601668213010774007a0c03ffff5801668216010875007d0c0320200500000f000000000000121212121890e9',
@@ -546,6 +552,12 @@
       'get_prop',
       list([
         'code',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'setting',
       ]),
     ),
     tuple(
@@ -621,6 +633,12 @@
       'get_prop',
       list([
         'code',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'setting',
       ]),
     ),
     tuple(
@@ -696,6 +714,12 @@
       ]),
     ),
     tuple(
+      'get_interaction',
+      list([
+        'en_backlit',
+      ]),
+    ),
+    tuple(
       'set_start',
       list([
         'beabd6f3b7b9000000000000000000000000000000000000000000000000,,,01050000000001e10100000000000c800200000100aa00000000000000006e10082b126e1412698caa555555550014280a6e0c02050506050505055a14040a0c0c0d00040505060a0f086e782000280a5a28036468686a04040405000078000018000102020204040405060707080c121218281e2d2d370000000000000000000000903f',
@@ -762,6 +786,12 @@
       ]),
     ),
     tuple(
+      'get_interaction',
+      list([
+        'en_backlit',
+      ]),
+    ),
+    tuple(
       'cancel_cooking',
       list([
       ]),
@@ -824,6 +854,12 @@
       'get_prop',
       list([
         'c_enable',
+      ]),
+    ),
+    tuple(
+      'get_interaction',
+      list([
+        'en_backlit',
       ]),
     ),
   ])
@@ -1681,6 +1717,12 @@
     tuple(
       'get_prop',
       list([
+        'setting',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
         'status',
       ]),
     ),
@@ -1748,6 +1790,12 @@
       'get_prop',
       list([
         'e_code',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'setting',
       ]),
     ),
     tuple(
@@ -1829,6 +1877,12 @@
       ]),
     ),
     tuple(
+      'get_prop',
+      list([
+        'setting',
+      ]),
+    ),
+    tuple(
       'cancel_cooking',
       list([
       ]),
@@ -1903,6 +1957,12 @@
       'get_prop',
       list([
         'e_code',
+      ]),
+    ),
+    tuple(
+      'get_prop',
+      list([
+        'setting',
       ]),
     ),
   ])
@@ -2233,6 +2293,20 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_cooking',
       'unit_of_measurement': None,
     }),
+    'switch.xiaomi_miio_cooker_display_always_on': dict({
+      'device_class': None,
+      'entity_category': <EntityCategory.CONFIG: 'config'>,
+      'friendly_name': 'Kitchen Display always on',
+      'icon': 'mdi:monitor',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'off',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_display_always_on',
+      'unit_of_measurement': None,
+    }),
   })
 # ---
 # name: test_entities[chunmi.cooker.eh402]
@@ -2534,6 +2608,20 @@
       'state_class': None,
       'step': None,
       'unique_id': 'aa:bb:cc:dd:ee:ff_cooking',
+      'unit_of_measurement': None,
+    }),
+    'switch.xiaomi_miio_cooker_display_always_on': dict({
+      'device_class': None,
+      'entity_category': <EntityCategory.CONFIG: 'config'>,
+      'friendly_name': 'Kitchen Display always on',
+      'icon': 'mdi:monitor',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'off',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_display_always_on',
       'unit_of_measurement': None,
     }),
   })
@@ -2873,6 +2961,20 @@
       'state_class': None,
       'step': None,
       'unique_id': 'aa:bb:cc:dd:ee:ff_cooking',
+      'unit_of_measurement': None,
+    }),
+    'switch.xiaomi_miio_cooker_display_always_on': dict({
+      'device_class': None,
+      'entity_category': <EntityCategory.CONFIG: 'config'>,
+      'friendly_name': 'Kitchen Display always on',
+      'icon': 'mdi:monitor',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'off',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_display_always_on',
       'unit_of_measurement': None,
     }),
   })
@@ -5788,6 +5890,20 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_cooking',
       'unit_of_measurement': None,
     }),
+    'switch.xiaomi_miio_cooker_display_always_on': dict({
+      'device_class': None,
+      'entity_category': <EntityCategory.CONFIG: 'config'>,
+      'friendly_name': 'Kitchen Display always on',
+      'icon': 'mdi:monitor',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'off',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_display_always_on',
+      'unit_of_measurement': None,
+    }),
   })
 # ---
 # name: test_entities[chunmi.cooker.normalcd2]
@@ -6111,6 +6227,20 @@
       'state_class': None,
       'step': None,
       'unique_id': 'aa:bb:cc:dd:ee:ff_cooking',
+      'unit_of_measurement': None,
+    }),
+    'switch.xiaomi_miio_cooker_display_always_on': dict({
+      'device_class': None,
+      'entity_category': <EntityCategory.CONFIG: 'config'>,
+      'friendly_name': 'Kitchen Display always on',
+      'icon': 'mdi:monitor',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'off',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_display_always_on',
       'unit_of_measurement': None,
     }),
   })
@@ -7972,6 +8102,20 @@
       'state_class': None,
       'step': None,
       'unique_id': 'aa:bb:cc:dd:ee:ff_cooking',
+      'unit_of_measurement': None,
+    }),
+    'switch.xiaomi_miio_cooker_display_always_on': dict({
+      'device_class': None,
+      'entity_category': <EntityCategory.CONFIG: 'config'>,
+      'friendly_name': 'Kitchen Display always on',
+      'icon': 'mdi:monitor',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'off',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_display_always_on',
       'unit_of_measurement': None,
     }),
   })
@@ -10110,6 +10254,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '29',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'off',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states_of_eh402[1]
@@ -10135,6 +10280,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '29',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'off',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states_of_eh402[2]
@@ -10160,6 +10306,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '46',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'on',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states_of_eh402[3]
@@ -10185,6 +10332,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '46',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'on',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states_of_eh402[4]
@@ -10210,6 +10358,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '29',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'on',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states_of_eh402[6]
@@ -10235,6 +10384,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '29',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'off',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states_of_eh402[8]
@@ -10260,6 +10410,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '29',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'on',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states_of_multi_cooker[1]
@@ -10285,6 +10436,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '29',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'off',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states_of_multi_cooker[2]
@@ -10310,6 +10462,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '46',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'on',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states_of_multi_cooker[3]
@@ -10335,6 +10488,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '46',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'on',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states_of_multi_cooker[4]
@@ -10360,6 +10514,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '29',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'on',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states_of_multi_cooker[6]
@@ -10385,6 +10540,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '29',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'on',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states_of_normalcd1[error]
@@ -10411,6 +10567,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '30',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'on',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states_of_normalcd1[idle]
@@ -10437,6 +10594,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '30',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'off',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states_of_normalcd1[keep_warm]
@@ -10463,6 +10621,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '102',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'on',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states_of_normalcd1[keep_warm_program]
@@ -10489,6 +10648,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '102',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'on',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states_of_normalcd1[precook]
@@ -10515,6 +10675,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '30',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'on',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states_of_normalcd1[running]
@@ -10541,6 +10702,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '102',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'on',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states_of_normalcd1[stopped]
@@ -10567,6 +10729,7 @@
     'sensor.xiaomi_miio_cooker_temperature': '31',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'off',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
 # name: test_states_of_normalcd1[unknown]
@@ -10593,5 +10756,6 @@
     'sensor.xiaomi_miio_cooker_temperature': '30',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
     'switch.xiaomi_miio_cooker_cooking': 'off',
+    'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---

@@ -5,6 +5,7 @@ from typing import Any
 
 from miio.device import DeviceStatus
 
+from .device_settings import DisplaySettings
 from .errors import ERRORS, get_error
 from .interface import Cooker, Feature, Mode
 from .profile import MINUTES_PER_DAY, CookerException, CookingProfile
@@ -13,6 +14,12 @@ from .stages import COOKING_STAGES, UNKNOWN_STAGE
 # Not essential
 OPTIONAL_PROPERTIES = ("errorcode", "c_enable")
 LID_OPEN = 1
+
+# Settings which are always written together: display always on, tone if the lid is open,
+# tone at the end, push notification and minutes until cooking is canceled if the lid is
+# open
+SETTINGS = ("en_backlit", "en_coverbell", "en_endbell", "en_push", "t_covercancel")
+LID_OPEN_TIMEOUTS = range(2, 11)
 
 PROPERTIES = ("status", "menu", "phase", "temp", "t_left", "t_cook", "rice", "taste")
 
@@ -169,9 +176,11 @@ class K1Pro1Status(DeviceStatus):
         return int(self.data["c_enable"]) == LID_OPEN
 
     @property
-    def device_settings(self) -> None:
-        """Return None because the settings aren't supported."""
-        return None
+    def device_settings(self) -> DisplaySettings | None:
+        """Return the settings or None if they aren't reported."""
+        if self.data["en_backlit"] is None:
+            return None
+        return DisplaySettings(display_always_on=self.data["en_backlit"] == 1)
 
 
 class K1Pro1Profile(CookingProfile):
@@ -237,7 +246,9 @@ class K1Pro1(Cooker):
 
     _supported_models = ["chunmi.cooker.k1pro1"]
     profile_class = K1Pro1Profile
-    features = frozenset({Feature.TASTE, Feature.ERROR, Feature.LID})
+    features = frozenset(
+        {Feature.TASTE, Feature.ERROR, Feature.LID, Feature.DISPLAY_ALWAYS_ON}
+    )
     programs = {
         "fine_rice": "01050000000001e10100000000000c800200000100aa00000000000000006e10082b126e1412698caa555555550014280a6e0c02050506050505055a14040a0c0c0d00040505060a0f086e782000280a5a28036468686a04040405000078000018000102020204040405060707080c121218281e2d2d370000000000000000000000903f",
         "quick_rice": "01050100000002e10028000000000c800200000100aa00000000000000006e10082b056e1412698caa55555555001428145a10070707070e0e0e105a14060a0c0c0e00090909091e14046e78200028065a28036468686a03030303000078000018030203030304040405070c0c0c0e121218280f0f0f320000000000000000000000f993",
@@ -255,6 +266,9 @@ class K1Pro1(Cooker):
         data = {name: self.send("get_prop", [name])[0] for name in PROPERTIES}
         for name in OPTIONAL_PROPERTIES:
             data[name] = self._get_optional_property(name)
+        data["en_backlit"] = self._get_optional_property(
+            "en_backlit", "get_interaction"
+        )
         return K1Pro1Status(data)
 
     def start(self, profile: str) -> None:
@@ -269,3 +283,15 @@ class K1Pro1(Cooker):
     def _send_stop_command(self) -> None:
         """Stop cooking or cancel the delayed start."""
         self.send("cancel_cooking", [])
+
+    def set_device_setting(self, key: str, value: bool | int) -> None:
+        """Change the display setting and retain the other ones."""
+        # The cooker must be asked for each setting separately
+        settings = [self.send("get_interaction", [name])[0] for name in SETTINGS]
+        *flags, timeout = settings
+        # The cooker replaces invalid values
+        if any(flag not in (0, 1) for flag in flags) or (
+            timeout not in LID_OPEN_TIMEOUTS
+        ):
+            raise CookerException(f"Unexpected settings: {settings}")
+        self.send("set_interaction", [int(value), *settings[1:]])

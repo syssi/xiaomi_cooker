@@ -210,5 +210,6 @@ async def test_unreachable(hass: HomeAssistant, cooker: SettingsCooker) -> None:
 async def test_models(hass: HomeAssistant, cooker: SettingsCooker, model: str) -> None:
     """Test the settings are provided for the normal and press models only."""
     await setup(hass, cooker, model)
-    for entity_id in ENTITIES:
+    # The display setting is supported by further models
+    for entity_id in set(ENTITIES) - {DISPLAY_ALWAYS_ON}:
         assert (hass.states.get(entity_id) is None) == (model not in CLASSIC_MODELS)

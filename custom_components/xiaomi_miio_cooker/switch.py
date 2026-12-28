@@ -22,17 +22,15 @@ AUTO_KEEP_WARM = SwitchEntityDescription(key="auto_keep_warm", icon="mdi:heat-wa
 WIFI_LIGHT = SwitchEntityDescription(
     key="wifi_light", entity_category=EntityCategory.CONFIG, icon="mdi:wifi"
 )
-DEVICE_SETTINGS = (
-    SwitchEntityDescription(
-        key="display_always_on",
-        entity_category=EntityCategory.CONFIG,
-        icon="mdi:monitor",
-    ),
-    SwitchEntityDescription(
-        key="delayed_lid_warning",
-        entity_category=EntityCategory.CONFIG,
-        icon="mdi:bell-sleep",
-    ),
+DISPLAY_ALWAYS_ON = SwitchEntityDescription(
+    key="display_always_on",
+    entity_category=EntityCategory.CONFIG,
+    icon="mdi:monitor",
+)
+DELAYED_LID_WARNING = SwitchEntityDescription(
+    key="delayed_lid_warning",
+    entity_category=EntityCategory.CONFIG,
+    icon="mdi:bell-sleep",
 )
 
 
@@ -50,10 +48,11 @@ async def async_setup_entry(
         entities.append(XiaomiCookerDeviceSettingSwitch(coordinator, WIFI_LIGHT))
     elif coordinator.cooker.programs:
         entities.append(XiaomiCookerAutoKeepWarmSwitch(coordinator, AUTO_KEEP_WARM))
+    if Feature.DISPLAY_ALWAYS_ON in coordinator.cooker.features:
+        entities.append(XiaomiCookerDeviceSettingSwitch(coordinator, DISPLAY_ALWAYS_ON))
     if Feature.DEVICE_SETTINGS in coordinator.cooker.features:
-        entities.extend(
-            XiaomiCookerDeviceSettingSwitch(coordinator, description)
-            for description in DEVICE_SETTINGS
+        entities.append(
+            XiaomiCookerDeviceSettingSwitch(coordinator, DELAYED_LID_WARNING)
         )
     async_add_entities(entities)
 

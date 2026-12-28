@@ -24,7 +24,7 @@ Support:
 | `cancel_cooking` | Stop cooking | ✔ |
 | `miIO.info` | Model and firmware version | ✔ |
 | `set_menu` | Store a profile as favorite | ✘ |
-| `set_info` | Change a setting of the cooker | ✘ |
+| `set_info` | Keep the display switched on | ✔ |
 | `set_cancel` | Stop cooking | ⊘ `cancel_cooking` is used |
 | `set_cookmenu`, `set_cookstart`, `start_cook` | Select and start a built-in program | ⊘ `set_start` is used |
 | `set_delete` | Delete a recipe | ⊘ |
@@ -41,7 +41,8 @@ What a user can do:
 | Duration, start delay, auto keep warm | ✔ | If supported by the program |
 | Show the favorite | ✔ | |
 | Show the reason of a failure | ✔ | Sensor error |
-| Change the favorite, taste, device settings | ✘ | |
+| Keep the display switched on | ✔ | Switch display always on, the cooker must be idle |
+| Change the favorite, taste | ✘ | |
 
 ## Reading
 
@@ -69,7 +70,7 @@ integration requests the used properties only.
 | `favs` | Recipe id of the favorite, hex | ✔ sensors favorite and favorite id |
 | `t_kw` | Time of keeping warm | ✘ |
 | `akw` | Auto keep warm | ✘ |
-| `setting` | Value of `set_info` | ✘ |
+| `setting` | Value of `set_info` | ✔ switch display always on |
 | `code` | Error number, `0` if there is none. See below | ✔ sensor error |
 | `cookPhase`, `profile` | Details of the current stage and the current profile | ✘ |
 | `version` | Firmware version | ⊘ provided by `miIO.info` |
@@ -171,9 +172,21 @@ Probably stores a profile as favorite.
 
 ## Settings
 
-### `set_info` ✘
+### `set_info` ✔
 
-Stores a single byte (hex) which is reported as property `setting`. The meaning is unknown.
+```
+→ set_info ["01"]
+```
+
+Stores a single byte (two hex digits) which is reported as decimal number by the property `setting`. It's changed only
+while the cooker is idle. The command is confirmed but ignored otherwise.
+
+| Flag | Meaning | Support |
+|---|---|---|
+| `0x01` | The display is always on instead of being switched off after some minutes | ✔ switch display always on |
+| `0x02` | Disables the push notifications of the vendor | ⊘ retained |
+
+All flags are written at once. The integration retains the other ones.
 
 ### `set_delete`, `set_factory_reset` ⊘
 
@@ -203,4 +216,4 @@ recognizable by the mode.
 1. **Test at a real device** ([#36](https://github.com/syssi/xiaomi_cooker/issues/36)): state, start, stop and start delay.
 2. Add example responses of the device to this document.
 3. Find out the names of the stages (`phase`) and of the fifth program.
-4. Optional: evaluate the response of `set_start`, support `set_menu` and `set_info`.
+4. Optional: evaluate the response of `set_start`, support `set_menu`.

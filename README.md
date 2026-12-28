@@ -95,7 +95,8 @@ The support is experimental and wasn't tested yet. Please stay close to the cook
 | Switch | cooking, auto keep warm (not available for `chunmi.ihcooker.v1`) |
 | Switch (`chunmi.ihcooker.v1` only) | Wi-Fi light |
 | Number (device settings) | display timeout, lid open timeout, lid warning time (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1` and `chunmi.pre_cooker.eh1`) |
-| Switch (device settings) | display always on, delayed lid warning (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1` and `chunmi.pre_cooker.eh1`) |
+| Switch (device settings) | display always on |
+| Switch (device settings) | delayed lid warning (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1` and `chunmi.pre_cooker.eh1`) |
 | Button | start, stop |
 | Button (`chunmi.ihcooker.v1` only) | pause, resume |
 | Button (device settings) | synchronize clock (`chunmi.cooker.normal2` and `chunmi.cooker.normal3` only) |
@@ -116,7 +117,7 @@ The stop button, the switch and the service `stop` select the command which is s
 
 The device settings are stored at the cooker and independent of the selected program:
 
-* **Display always on**: The display isn't switched off.
+* **Display always on**: The display isn't switched off. The `chunmi.cooker.eh1`, `chunmi.cooker.eh402` and `chunmi.pre_cooker.eh1` must be idle to change it.
 * **Display timeout**: Minutes until the display is switched off.
 * **Lid open timeout**: Minutes until the cooker stops because of an open lid. The `chunmi.cooker.normal2` applies it while keeping warm only.
 * **Lid warning time**: Seconds the cooker warns before it stops because of the open lid.

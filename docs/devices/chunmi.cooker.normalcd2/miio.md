@@ -23,7 +23,7 @@ Support:
 | `set_cancel` | Stop cooking | ✔ |
 | `miIO.info` | Model and firmware version | ✔ |
 | `set_menu` | Store a profile as favorite | ✘ |
-| `set_interaction` | Turn the display on or off | ✘ |
+| `set_interaction` | Keep the display switched on | ✔ |
 | `get_temp_history` | Temperatures of the current cooking process | ⊘ `get_prop` provides the current one |
 | `cancel_cooking` | Stop cooking | ⊘ `set_cancel` is used |
 | `set_taste` | Change the taste | ⊘ part of the profile |
@@ -45,7 +45,8 @@ What a user can do:
 | Show the favorite | ✔ | |
 | Show the reason of a failure | ✔ | Sensor error |
 | Change the favorite | ✘ | |
-| Device settings, clock | ✘ | No command to set the clock is known |
+| Keep the display switched on | ✔ | Switch display always on |
+| Clock | ✘ | No command to set the clock is known |
 
 ## Reading
 
@@ -77,7 +78,7 @@ multiple names, which isn't expected to work.
 | 11 | `akw` | `1` | Auto keep warm | ✘ |
 | 12 | `coverStatus` | `2` | State of the lid, the meaning of the numbers is unknown | ✘ |
 | 13 | `cook_mode` | `1` | Unknown | ✘ |
-| 14 | `c_led` | `0` | Probably the setting of the display | ✘ |
+| 14 | `c_led` | `0` | `1`: the display is always on, `0`: it's switched off after some minutes | ✔ switch display always on |
 | 15 | `get_setting` | `0` | Push notifications of the vendor | ⊘ |
 | 16 | `get_sync` | `1` | Unknown | ⊘ |
 | 17 | `d_delay_cancel` | `7` | Unknown | ⊘ |
@@ -198,7 +199,7 @@ which don't exist at this model.
 
 | Command | Parameters | Meaning | Support |
 |---|---|---|---|
-| `set_interaction` | `["00"]` or `["01"]` | Turns the display on or off. It must be verified which value is which | ✘ |
+| `set_interaction` | `["00"]` or `["01"]` | `01`: the display is always on, `00`: it's switched off after some minutes. Reported as `c_led`. It must be verified at a real cooker | ✔ switch display always on |
 | `set_setting` | `["00"]` or `["01"]` | Push notifications of the vendor | ⊘ Home Assistant provides notifications on its own |
 | `set_taste` | `[value1, value2]` | Taste | ⊘ part of the profile |
 | `set_delete` | `[number]` | Deletes a recipe of the menu | ⊘ not useful for Home Assistant |
@@ -228,4 +229,4 @@ recognizable by the mode.
 1. **Test at a real device** ([#37](https://github.com/syssi/xiaomi_cooker/issues/37)): state, start, stop and start delay.
 2. Find out the names of the stages (`phase`).
 3. Support `set_menu` to change the favorite.
-4. Optional: switch for the display, sensors for the lid and the start time.
+4. Optional: sensors for the lid and the start time.

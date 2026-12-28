@@ -5,6 +5,7 @@ from typing import Any
 
 from miio.device import DeviceStatus
 
+from .device_settings import DisplaySettings
 from .errors import ERRORS, get_error
 from .interface import Cooker, Feature, Mode
 from .profile import MINUTES_PER_DAY, CookerException, CookingProfile
@@ -159,9 +160,9 @@ class NormalCd2Status(DeviceStatus):
         return get_error(self.data["e_code"], ERRORS)
 
     @property
-    def device_settings(self) -> None:
-        """Return None because the settings aren't supported."""
-        return None
+    def device_settings(self) -> DisplaySettings:
+        """Return the settings stored at the cooker."""
+        return DisplaySettings(display_always_on=self.data["c_led"] == 1)
 
 
 class NormalCd2Profile(CookingProfile):
@@ -234,7 +235,7 @@ class NormalCd2(Cooker):
 
     _supported_models = ["chunmi.cooker.normalcd2"]
     profile_class = NormalCd2Profile
-    features = frozenset({Feature.TASTE, Feature.ERROR})
+    features = frozenset({Feature.TASTE, Feature.ERROR, Feature.DISPLAY_ALWAYS_ON})
     programs = {
         "fine_rice": "01100100000001e101000000000011800000010100aa000000000000000000500069030103690000085a020000af006b0401036c0000095a04000119006e0701046f00000a5a0401ffff00700801047100000c5a0401052d0a0f3c0a1e91ff820e01ff05ff78826eff10ff786e02690f0dff826eff691000ff826eff69100069ff55fff455",
         "quick_rice": "01100200000002e100280000000011800000010000aa0000000000000000008c0069030103690000075a020000f5006b0401036c0000075a02000164006e0700046f0000075a0401ffff0070080004710000075a040100280a063c0d1e91ff820e01ff05ff78826eff10ff786e02690f0cff826eff69100082826eff69100069ff55ff3d60",
@@ -256,3 +257,7 @@ class NormalCd2(Cooker):
     def _send_stop_command(self) -> None:
         """Stop cooking."""
         self.send("set_cancel", [])
+
+    def set_device_setting(self, key: str, value: bool | int) -> None:
+        """Change the display setting which is the only one."""
+        self.send("set_interaction", ["01" if value else "00"])
