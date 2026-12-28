@@ -218,3 +218,5 @@ logger:
     custom_components.xiaomi_miio_cooker: debug
     miio: debug
 ```
+
+The values reported by the cooker can be downloaded at the menu of the integration by *Download diagnostics*. Please attach the file if you create an issue. The token, the IP address and the MAC address are removed.
