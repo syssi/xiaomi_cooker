@@ -1,0 +1,482 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "This cooker is already configured.",
+      "cannot_connect": "Unable to connect to the cooker. Check the host and the token.",
+      "different_device": "The host and token belong to a different cooker.",
+      "invalid_auth": "The cooker rejected the token. It changes if the cooker is reset or set up again by the app.",
+      "invalid_token": "The token must consist of 32 hexadecimal characters.",
+      "reauth_successful": "The token was updated.",
+      "reconfigure_successful": "The cooker was reconfigured.",
+      "unknown": "Unexpected error. Check the Home Assistant logs.",
+      "unsupported_model": "The model of the cooker isn't supported."
+    },
+    "error": {
+      "cannot_connect": "Unable to connect to the cooker. Check the host and the token.",
+      "invalid_auth": "The cooker rejected the token. It changes if the cooker is reset or set up again by the app.",
+      "invalid_token": "The token must consist of 32 hexadecimal characters.",
+      "unknown": "Unexpected error. Check the Home Assistant logs.",
+      "unsupported_model": "The model {model} isn't supported. Please create an issue at {issue_url} and provide the model."
+    },
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Set up the cooker",
+        "description": "Enter the IP address and the token of the cooker. The model is detected automatically.",
+        "data": {
+          "host": "Host",
+          "token": "Token"
+        },
+        "data_description": {
+          "host": "The IP address of the cooker.",
+          "token": "The access token of the cooker (32 characters)."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure the cooker",
+        "description": "Update the IP address or the token of the cooker.",
+        "data": {
+          "host": "Host",
+          "token": "Token"
+        },
+        "data_description": {
+          "host": "The IP address of the cooker.",
+          "token": "The access token of the cooker (32 characters)."
+        }
+      },
+      "reauth_confirm": {
+        "title": "New token required",
+        "description": "The cooker at {host} rejects the stored token. The token changes if the cooker is reset or set up again by the app.",
+        "data": {
+          "token": "Token"
+        },
+        "data_description": {
+          "token": "The access token of the cooker (32 characters)."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "recipe": {
+      "entry_type": "Recipe",
+      "initiate_flow": {
+        "user": "Add recipe",
+        "reconfigure": "Change recipe"
+      },
+      "abort": {
+        "reconfigure_successful": "The recipe was changed."
+      },
+      "error": {
+        "invalid_name": "The name must consist of 1 to 100 characters.",
+        "name_exists": "There is already a program of this name.",
+        "invalid_profile": "The profile isn't suitable for this cooker. Make sure it's complete and made for this model.",
+        "invalid_duration": "The duration of the profile is out of its own range.",
+        "invalid_checksum": "The checksum doesn't match. The profile is incomplete or altered. If you changed it on purpose, let the checksum be corrected."
+      },
+      "step": {
+        "user": {
+          "title": "Add a recipe",
+          "description": "Enter a name and a profile which is made for the model of this cooker. The effect of the profile on the food and the cooker isn't checked: Stay close to the cooker if you use it for the first time.",
+          "data": {
+            "name": "Name",
+            "profile": "Profile",
+            "correct_checksum": "Correct the checksum"
+          },
+          "data_description": {
+            "name": "Shown at the program selection.",
+            "profile": "Profile data (hexadecimal) which describes the temperature curve.",
+            "correct_checksum": "Enable it if you changed the profile on purpose."
+          }
+        },
+        "reconfigure": {
+          "title": "Change the recipe",
+          "description": "The effect of the profile on the food and the cooker isn't checked: Stay close to the cooker if you use it for the first time.",
+          "data": {
+            "name": "Name",
+            "profile": "Profile",
+            "correct_checksum": "Correct the checksum"
+          },
+          "data_description": {
+            "name": "Shown at the program selection.",
+            "profile": "Profile data (hexadecimal) which describes the temperature curve.",
+            "correct_checksum": "Enable it if you changed the profile on purpose."
+          }
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "lid": {
+        "name": "Lid"
+      },
+      "lid_lock": {
+        "name": "Lid lock"
+      }
+    },
+    "button": {
+      "start": {
+        "name": "Start"
+      },
+      "stop": {
+        "name": "Stop"
+      },
+      "synchronize_clock": {
+        "name": "Synchronize clock"
+      },
+      "pause": {
+        "name": "Pause"
+      },
+      "resume": {
+        "name": "Resume"
+      }
+    },
+    "number": {
+      "duration": {
+        "name": "Cooking duration"
+      },
+      "start_delay": {
+        "name": "Start delay"
+      },
+      "display_timeout": {
+        "name": "Display timeout"
+      },
+      "lid_open_timeout": {
+        "name": "Lid open timeout"
+      },
+      "lid_warning_time": {
+        "name": "Lid warning time"
+      },
+      "power_level": {
+        "name": "Power level"
+      },
+      "target_temperature": {
+        "name": "Target temperature"
+      }
+    },
+    "select": {
+      "favorite": {
+        "name": "Favorite",
+        "state": {
+          "cake": "Cake",
+          "extra_quick_rice": "Extra quick rice",
+          "steaming": "Steaming",
+          "stewed_soup": "Stewed soup",
+          "tasty_rice": "Tasty rice",
+          "warm_up_rice": "Warm up rice",
+          "yogurt": "Yogurt"
+        }
+      },
+      "program": {
+        "name": "Program",
+        "state": {
+          "baby_congee": "Baby congee",
+          "beans_and_tendons": "Beans and tendons",
+          "beef_and_lamb": "Beef and lamb",
+          "brown_rice": "Brown rice",
+          "cake": "Cake",
+          "congee": "Congee",
+          "extra_quick_rice": "Extra quick rice",
+          "fine_rice": "Fine rice",
+          "high_heat": "High heat",
+          "instant_noodles": "Instant noodles",
+          "keep_warm": "Keep warm",
+          "low_heat": "Low heat",
+          "medium_heat": "Medium heat",
+          "pork": "Pork",
+          "poultry": "Poultry",
+          "quick_rice": "Quick rice",
+          "reheat": "Reheat",
+          "simmer": "Simmer",
+          "steaming": "Steaming",
+          "stew": "Stew",
+          "stewed_soup": "Stewed soup",
+          "tasty_rice": "Tasty rice",
+          "warm_up_rice": "Warm up rice",
+          "yogurt": "Yogurt"
+        }
+      },
+      "taste": {
+        "name": "Taste",
+        "state": {
+          "moderate": "Moderate",
+          "rigid": "Rigid",
+          "soft": "Soft"
+        }
+      }
+    },
+    "sensor": {
+      "mode": {
+        "name": "Mode"
+      },
+      "program": {
+        "name": "Program",
+        "state": {
+          "baby_congee": "Baby congee",
+          "beans_and_tendons": "Beans and tendons",
+          "beef_and_lamb": "Beef and lamb",
+          "brown_rice": "Brown rice",
+          "cake": "Cake",
+          "congee": "Congee",
+          "extra_quick_rice": "Extra quick rice",
+          "fine_rice": "Fine rice",
+          "high_heat": "High heat",
+          "instant_noodles": "Instant noodles",
+          "keep_warm": "Keep warm",
+          "low_heat": "Low heat",
+          "medium_heat": "Medium heat",
+          "pork": "Pork",
+          "poultry": "Poultry",
+          "quick_rice": "Quick rice",
+          "reheat": "Reheat",
+          "simmer": "Simmer",
+          "steaming": "Steaming",
+          "stew": "Stew",
+          "stewed_soup": "Stewed soup",
+          "tasty_rice": "Tasty rice",
+          "warm_up_rice": "Warm up rice",
+          "yogurt": "Yogurt"
+        }
+      },
+      "temperature": {
+        "name": "Temperature"
+      },
+      "remaining": {
+        "name": "Remaining"
+      },
+      "duration": {
+        "name": "Duration"
+      },
+      "favorite": {
+        "name": "Favorite",
+        "state": {
+          "cake": "Cake",
+          "extra_quick_rice": "Extra quick rice",
+          "steaming": "Steaming",
+          "stewed_soup": "Stewed soup",
+          "tasty_rice": "Tasty rice",
+          "warm_up_rice": "Warm up rice",
+          "yogurt": "Yogurt"
+        }
+      },
+      "program_phase_id": {
+        "name": "Program phase ID"
+      },
+      "rice_id": {
+        "name": "Rice Id"
+      },
+      "taste": {
+        "name": "Taste"
+      },
+      "taste_phase": {
+        "name": "Taste Phase"
+      },
+      "program_phase": {
+        "name": "Program phase"
+      },
+      "program_phase_description": {
+        "name": "Program phase description"
+      },
+      "recipe_name": {
+        "name": "Recipe name"
+      },
+      "power_level": {
+        "name": "Power level"
+      },
+      "target_temperature": {
+        "name": "Target temperature"
+      },
+      "error": {
+        "name": "Error",
+        "state": {
+          "none": "None",
+          "no_pot": "No pot",
+          "high_voltage": "Voltage too high",
+          "low_voltage": "Voltage too low",
+          "device_too_hot": "Device too hot",
+          "pot_too_hot": "Pot too hot",
+          "electronics_too_hot": "Electronics too hot",
+          "electronics_sensor_failure": "Temperature sensor of the electronics defective",
+          "bottom_sensor_failure": "Temperature sensor of the pot defective",
+          "communication_failure": "Internal communication failed",
+          "electronics_failure": "Electronics defective",
+          "lid_open": "Lid open",
+          "lid_too_hot": "Lid too hot",
+          "top_sensor_failure": "Temperature sensor of the lid defective"
+        }
+      },
+      "voltage": {
+        "name": "Voltage"
+      },
+      "electronics_temperature": {
+        "name": "Electronics temperature"
+      },
+      "pressure": {
+        "name": "Pressure"
+      },
+      "remaining_rice": {
+        "name": "Remaining rice"
+      },
+      "reminder": {
+        "name": "Reminder",
+        "state": {
+          "none": "None",
+          "resetting": "Cooker is resetting",
+          "no_pot": "Insert the pot",
+          "lid_open": "Close the lid",
+          "empty_pot": "Empty the pot",
+          "add_claypot_ingredients": "Add the ingredients of the claypot rice",
+          "water_boils": "Water boils, add the ingredients",
+          "refill_rice": "Refill the rice",
+          "power_failure": "Power failure",
+          "check_water_supply": "Check the water supply",
+          "check_drain": "Check the drain",
+          "rice_in_pot": "Canceled, there is rice in the pot already",
+          "add_baby_porridge_ingredients": "Add the ingredients of the baby porridge",
+          "add_porridge_ingredients": "Add the ingredients of the porridge",
+          "rice_box_emptied": "Rice box is empty",
+          "best_within_two_hours": "Tastes best within two hours"
+        }
+      }
+    },
+    "switch": {
+      "cooking": {
+        "name": "Cooking"
+      },
+      "auto_keep_warm": {
+        "name": "Auto keep warm"
+      },
+      "display_always_on": {
+        "name": "Display always on"
+      },
+      "delayed_lid_warning": {
+        "name": "Delayed lid warning"
+      },
+      "wifi_light": {
+        "name": "Wi-Fi light"
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "The command failed for: {errors}"
+    },
+    "cooker_unreachable": {
+      "message": "The cooker isn't reachable: {error}"
+    },
+    "device_required": {
+      "message": "Multiple cookers are set up. Select the cooker which should be used."
+    },
+    "invalid_device": {
+      "message": "The device {device_id} is not an available cooker."
+    },
+    "invalid_response": {
+      "message": "The response of the cooker is invalid: {error}"
+    },
+    "no_cooker_found": {
+      "message": "No available cooker found. Make sure the cooker is set up and reachable."
+    },
+    "favorite_not_changeable": {
+      "message": "The favorite of {cooker} can't be changed. The cooker must be idle and support favorites."
+    },
+    "invalid_option": {
+      "message": "An option can't be used with the profile at {cooker}: {error}"
+    },
+    "invalid_profile": {
+      "message": "The profile can't be used at {cooker}: {error}"
+    },
+    "invalid_favorite": {
+      "message": "The recipe {recipe_id} can't be used as favorite because it belongs to another program of the cooker."
+    },
+    "token_rejected": {
+      "message": "The cooker rejected the token."
+    }
+  },
+  "issues": {
+    "deprecated_yaml_import_failed_cannot_connect": {
+      "title": "The configuration of the Xiaomi Miio Cooker couldn't be imported",
+      "description": "The cooker at {host} isn't reachable. It isn't available in Home Assistant until the import succeeded.\n\nMake sure the cooker is plugged in and check the host and the token of your configuration.yaml. The import is retried automatically every minute."
+    },
+    "deprecated_yaml_import_failed_invalid_token": {
+      "title": "The configuration of the Xiaomi Miio Cooker couldn't be imported",
+      "description": "The token of the cooker at {host} is invalid.\n\nMake sure the token of your configuration.yaml consists of 32 hexadecimal characters and restart Home Assistant."
+    },
+    "deprecated_yaml_import_failed_unknown": {
+      "title": "The configuration of the Xiaomi Miio Cooker couldn't be imported",
+      "description": "An unexpected error occurred while connecting to the cooker at {host}.\n\nCheck the Home Assistant logs and restart Home Assistant to retry the import."
+    },
+    "deprecated_yaml_import_failed_unsupported_model": {
+      "title": "The configuration of the Xiaomi Miio Cooker couldn't be imported",
+      "description": "The model of the cooker at {host} isn't supported.\n\nRemove the `xiaomi_miio_cooker` configuration from your configuration.yaml and restart Home Assistant."
+    },
+    "deprecated_yaml_import_failed_invalid_auth": {
+      "title": "The configuration of the Xiaomi Miio Cooker couldn't be imported",
+      "description": "The cooker at {host} rejected the token. The token changes if the cooker is reset or set up again by the app.\n\nCorrect the token of your configuration.yaml and restart Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options of the cooker",
+        "data": {
+          "scan_interval": "Update interval"
+        },
+        "data_description": {
+          "scan_interval": "The state of the cooker is fetched at this interval."
+        }
+      }
+    }
+  },
+  "services": {
+    "start": {
+      "name": "Start cooking",
+      "description": "Start cooking a profile.",
+      "fields": {
+        "device_id": {
+          "name": "Cooker",
+          "description": "The cooker which should be started. Required if there is more than one cooker."
+        },
+        "profile": {
+          "name": "Profile",
+          "description": "Profile data which describes the temperature curve."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "Cooking duration in minutes. Must be supported by the profile."
+        },
+        "schedule": {
+          "name": "Schedule",
+          "description": "Delay in minutes until cooking starts. Use 0 to start immediately. Must be supported by the profile."
+        },
+        "auto_keep_warm": {
+          "name": "Auto keep warm",
+          "description": "Keep the food warm after cooking. Must be supported by the profile."
+        }
+      }
+    },
+    "stop": {
+      "name": "Stop cooking",
+      "description": "Stop the cooking process.",
+      "fields": {
+        "device_id": {
+          "name": "Cooker",
+          "description": "The cooker which should be stopped. All cookers are stopped if empty."
+        }
+      }
+    },
+    "set_favorite": {
+      "name": "Set favorite",
+      "description": "Store a profile as favorite of the cooker. Cooking isn't started. The cooker must be idle.",
+      "fields": {
+        "device_id": {
+          "name": "Cooker",
+          "description": "The cooker which should store the profile. Required if there is more than one cooker."
+        },
+        "profile": {
+          "name": "Profile",
+          "description": "Profile data which describes the temperature curve. The id of the recipe must be 256 or higher."
+        }
+      }
+    }
+  }
+}

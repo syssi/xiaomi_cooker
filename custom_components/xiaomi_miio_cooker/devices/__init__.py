@@ -1,0 +1,46 @@
+"""Supported devices.
+
+The code of this package doesn't depend on Home Assistant.
+"""
+
+from .chunmi.cooker.eh1 import Eh1
+from .chunmi.cooker.eh402 import Eh402
+from .chunmi.cooker.interface import Cooker
+from .chunmi.cooker.k1pro1 import K1Pro1
+from .chunmi.cooker.najpn1 import Najpn1
+from .chunmi.cooker.normal1 import Normal1
+from .chunmi.cooker.normal2 import Normal2
+from .chunmi.cooker.normal3 import Normal3
+from .chunmi.cooker.normal4 import Normal4
+from .chunmi.cooker.normal5 import Normal5
+from .chunmi.cooker.normalcd1 import Normalcd1
+from .chunmi.cooker.normalcd2 import NormalCd2
+from .chunmi.cooker.press1 import Press1
+from .chunmi.cooker.press2 import Press2
+from .chunmi.ihcooker.exp1 import Exp1
+from .chunmi.ihcooker.v1 import IhCookerV1
+from .chunmi.pre_cooker.eh1 import PreEh1
+from .imibar.cooker.mbihr3 import Mbihr3
+
+_COOKERS: tuple[type[Cooker], ...] = (
+    Press1,
+    Press2,
+    Normal1,
+    Normal2,
+    Normal3,
+    Normal4,
+    Normal5,
+    Najpn1,
+    Normalcd1,
+    NormalCd2,
+    K1Pro1,
+    Exp1,
+    IhCookerV1,
+    Mbihr3,
+    Eh402,
+    PreEh1,
+    Eh1,
+)
+COOKERS: dict[str, type[Cooker]] = {
+    model: cooker for cooker in _COOKERS for model in cooker._supported_models
+}

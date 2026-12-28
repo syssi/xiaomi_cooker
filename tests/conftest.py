@@ -1,0 +1,253 @@
+"""Fixtures of the Xiaomi Miio Cooker tests."""
+
+from collections.abc import Generator
+import time
+from typing import Any
+from unittest.mock import MagicMock, patch
+
+from construct import ChecksumError
+from homeassistant.const import CONF_HOST, CONF_TOKEN
+from homeassistant.core import HomeAssistant
+from miio import Device, DeviceException
+import pytest
+from pytest_homeassistant.common import MockConfigEntry
+from syrupy.assertion import SnapshotAssertion
+from syrupy.extensions.amber import AmberSnapshotExtension
+
+from custom_components.xiaomi_miio_cooker.const import (
+    CONF_MODEL,
+    DEFAULT_NAME,
+    DOMAIN,
+)
+
+MODEL_NORMAL2 = "chunmi.cooker.normal2"
+MODEL_MULTI = "chunmi.cooker.eh1"
+MODEL_INDUCTION = "chunmi.ihcooker.exp1"
+MODEL_IHCOOKER_V1 = "chunmi.ihcooker.v1"
+MODEL_ROBOT = "imibar.cooker.mbihr3"
+MODEL_EH402 = "chunmi.cooker.eh402"
+# Models which report each property separately
+MULTI_MODELS = (MODEL_MULTI, MODEL_EH402)
+MODEL_NORMALCD1 = "chunmi.cooker.normalcd1"
+MODEL_NORMALCD2 = "chunmi.cooker.normalcd2"
+MODEL_K1PRO1 = "chunmi.cooker.k1pro1"
+MODEL_PRE = "chunmi.pre_cooker.eh1"
+
+HOST = "192.168.1.15"
+TOKEN = "0123456789abcdef0123456789abcdef"
+MAC = "AA:BB:CC:DD:EE:FF"
+UNIQUE_ID = "aa:bb:cc:dd:ee:ff"
+
+CUSTOM = "ffffffffffff011effff01000000"
+# Responses of a chunmi.cooker.normal2 with firmware version 1.2.8
+IDLE = [
+    "waiting", "0001", "null", "29", "60", "-1", "60",
+    "0204", "050415", "0003001a", "0100", CUSTOM + "1d1e",
+]  # fmt: skip
+RUNNING = [
+    "running", "0001", "01000042ff", "0c1a0c20", "58", "-1", "60",
+    "0204", "050415", "0003001a", "0100", CUSTOM + "2f23",
+]  # fmt: skip
+KEEP_WARM = [
+    "autokeepwarm", "0103", "1001000000", "0b1a10270b1a", "0", "1009", "10",
+    "020c", "050415", "0003001a", "0100", CUSTOM + "6163",
+]  # fmt: skip
+FINISHED = [
+    "waiting", "0100", "1101000000", "0b1a10270b1a", "60", "0", "60",
+    "0204", "050415", "0003001a", "0100", CUSTOM + "5761",
+]  # fmt: skip
+# Response of a chunmi.ihcooker.exp1 with firmware version 1.3.6
+INDUCTION_SHUTDOWN = [
+    "shutdown", "01" + 32 * "00", "0013000000", "0100000000000000", "000d1404",
+    "000000010000000200000003000000040000000500004e6d0000000000000000", "01",
+    "0000f00a0019131300",
+]  # fmt: skip
+
+# Properties of an idle imibar.cooker.mbihr3 which weren't recorded at a device
+ROBOT_IDLE = [
+    "1", "0", "0", "0", "0", "?", "0", "0", "0", "0", "0",
+    "0", "0", "6", "1", "3", "0", "0", "1", "1", "0",
+]  # fmt: skip
+# Response of a chunmi.ihcooker.v1
+IHCOOKER_V1_IDLE = [
+    "waiting", "02537465616d2f626f696c000000000002", "0013000000", "0100010000000000",
+    "001b0a04", "00000001000000020000000300000004000000050000a4e000000dcc00000000",
+    "00", "0000e60a0017130f00",
+]  # fmt: skip
+
+# Responses of a chunmi.cooker.normalcd1 with firmware version 2.0.7_0007
+NORMALCD1_IDLE = [
+    1, "0000000001", 0, 60, "00000e1060bee2f2", "0000000060bee2f2", "0b1e",
+    1, 1, 30, 1, 2, 1, 0, 0, 1, 7, 0, 0, 0, 0, "0007570a", "00000007", 0,
+]  # fmt: skip
+NORMALCD1_RUNNING = [
+    2, "0000000001", 7, 60, "000005ce60becbce", "0000000060becbce", "1100",
+    1, 1, 102, 1, 2, 1, 0, 1, 1, 7, 1623114633, 0, 1623042485, 0, "0007570a",
+    "00000009", 0,
+]  # fmt: skip
+NORMALCD1_STOPPED = [
+    1, "0000000001", 11, 60, "00000de060bec0f1", "0000000060bec0f1", "1100",
+    1, 1, 31, 1, 2, 1, 0, 1, 1, 7, 1623039285, 1, 1623042485, 0, "0007570a",
+    "00000009", 0,
+]  # fmt: skip
+
+
+class FakeCooker:
+    """Answer the commands sent to the cooker."""
+
+    def __init__(self) -> None:
+        """Initialize an idle cooker."""
+        self.model: str = MODEL_NORMAL2
+        self.mac: str | None = MAC
+        self.firmware_version: str | None = "1.2.8"
+        self.mcu_firmware_version: str | None = "0026"
+        self.properties: list[str] = IDLE
+        self.multi_properties: dict[str, Any] = {
+            "status": 1, "phase": 0, "menu": "0" * 39 + "1", "t_cook": 60,
+            "t_left": 5640, "t_pre": 0, "taste": 3, "temp": 29, "rice": 7,
+            "favs": "0", "akw": 1,
+        }  # fmt: skip
+        self.induction_properties: list[str] = INDUCTION_SHUTDOWN
+        self.robot_properties: list[Any] = [*ROBOT_IDLE]
+        self.stop_response: list[Any] = ["0", "0"]
+        self.ihcooker_properties: list[str] = IHCOOKER_V1_IDLE
+        self.normalcd1_properties: list[Any] = NORMALCD1_IDLE
+        # The same protocol is used
+        self.normalcd2_properties: list[Any] = NORMALCD1_STOPPED
+        self.k1pro1_properties: dict[str, Any] = {
+            "status": 1, "phase": 11, "menu": "0000000001" + "beabd6f3b7b9" + "0" * 16,
+            "t_cook": 60, "t_left": 60, "taste": 1, "temp": 29, "rice": "0000",
+            "errorcode": 0, "c_enable": 0,
+        }  # fmt: skip
+        self.pre_properties: dict[str, Any] = {
+            "status": 1, "menu": "0109" + "0" * 35 + "5" + "050505" + "0" * 10,
+            "s_cook1": 0, "t_left": 0, "t_cook": 15, "taste": 5, "temp": 24,
+            "kpa": 0, "favs": "0000000100000002", "c_lock": 1, "c_status": 2,
+            "e_code": 0, "setting": 0,
+        }  # fmt: skip
+        # Display always on, tones, push notification and lid open timeout
+        self.k1pro1_settings: dict[str, Any] = {
+            "en_backlit": 0, "en_coverbell": 1, "en_endbell": 0, "en_push": 1,
+            "t_covercancel": 6,
+        }  # fmt: skip
+        # Response of the pre_cooker to a command: 1 if it's accepted
+        self.pre_result = 1
+        self.history = "0"
+        self.setting = "0000"
+        self.error: Exception | None = None
+        # Commands which change something
+        self.sent: list[tuple[str, Any]] = []
+        # All commands including the queries
+        self.requests: list[tuple[str, Any]] = []
+
+    def send(self, command: str, parameters: Any = None) -> Any:
+        """Return the response of a command."""
+        if self.error:
+            raise self.error
+
+        self.requests.append((command, parameters))
+        if command == "miIO.info":
+            return {
+                "model": self.model,
+                "mac": self.mac,
+                "fw_ver": self.firmware_version,
+                "mcu_fw_ver": self.mcu_firmware_version,
+                "hw_ver": "ESP8266",
+            }
+        if command == "get_temp_history":
+            if self.model == MODEL_INDUCTION:
+                raise DeviceException("No response from the device")
+            return [self.history]
+        if command == "get_setting":
+            return [self.setting]
+        if command in ("get_prop", "get_interaction"):
+            return self.get_properties(parameters)
+
+        self.sent.append((command, parameters))
+        if self.model == MODEL_PRE:
+            return [self.pre_result]
+        return self.stop_response if command == "Set_Off" else ["ok"]
+
+    def get_properties(self, names: list[str]) -> list[Any]:
+        """Return the state."""
+        if self.model in MULTI_MODELS:
+            return [self.multi_properties.get(name, 0) for name in names]
+        if self.model == MODEL_K1PRO1:
+            # Further names are ignored
+            return [{**self.k1pro1_properties, **self.k1pro1_settings}[names[0]]]
+        if self.model == MODEL_PRE:
+            return [self.pre_properties[names[0]]]
+        return {
+            MODEL_INDUCTION: self.induction_properties,
+            MODEL_IHCOOKER_V1: self.ihcooker_properties,
+            MODEL_NORMALCD1: self.normalcd1_properties,
+            MODEL_NORMALCD2: self.normalcd2_properties,
+            MODEL_ROBOT: self.robot_properties,
+        }.get(self.model, self.properties)
+
+    def reject_token(self) -> None:
+        """Simulate a cooker which was reset."""
+        self.error = DeviceException("Got checksum error")
+        self.error.__cause__ = ChecksumError()
+
+    def disconnect(self) -> None:
+        """Simulate an unplugged cooker."""
+        self.error = DeviceException("No response from the device")
+
+
+@pytest.fixture
+def snapshot(snapshot: SnapshotAssertion) -> SnapshotAssertion:
+    """Use the same format and folder regardless of the order of the plugins."""
+    return snapshot.use_extension(AmberSnapshotExtension)
+
+
+@pytest.fixture(autouse=True)
+def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
+    """Enable the custom integration."""
+
+
+@pytest.fixture(autouse=True)
+def enable_all_entities() -> Generator[None]:
+    """Enable the entities which are disabled by default."""
+    with patch(
+        "homeassistant.helpers.entity.Entity.entity_registry_enabled_default", True
+    ):
+        yield
+
+
+@pytest.fixture(autouse=True)
+def sleep() -> Generator[MagicMock]:
+    """Don't wait before a cooker is stopped."""
+    with patch(
+        "custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.interface.time",
+        wraps=time,
+    ) as mock:
+        mock.sleep = MagicMock()
+        yield mock.sleep
+
+
+@pytest.fixture
+def cooker() -> Generator[FakeCooker]:
+    """Replace the communication with the device."""
+    fake = FakeCooker()
+
+    def send(
+        self: Device, command: str, parameters: Any = None, *args: Any, **kwargs: Any
+    ) -> Any:
+        return fake.send(command, parameters)
+
+    with patch.object(Device, "send", send):
+        yield fake
+
+
+@pytest.fixture
+def config_entry(hass: HomeAssistant) -> MockConfigEntry:
+    """Return a config entry which isn't set up."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title=DEFAULT_NAME,
+        unique_id=UNIQUE_ID,
+        data={CONF_HOST: HOST, CONF_TOKEN: TOKEN, CONF_MODEL: MODEL_NORMAL2},
+    )
+    entry.add_to_hass(hass)
+    return entry

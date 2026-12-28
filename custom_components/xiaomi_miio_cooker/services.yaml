@@ -2,13 +2,14 @@ start:
   name: Start cooking
   description: Start cooking a profile.
   fields:
-    entity_id:
-      name: Entity ID
-      description: Name of the xiaomi miio entity.
+    device_id:
+      name: Cooker
+      description: The cooker which should be started. Required if there is more than one cooker.
       selector:
-        entity:
-          integration: xiaomi_miio_cooker
-          domain: xiaomi_miio_cooker
+        device:
+          multiple: true
+          filter:
+            - integration: xiaomi_miio_cooker
     profile:
       name: Profile
       description: Profile data which describes the temperature curve.
@@ -44,10 +45,28 @@ stop:
   name: Stop cooking
   description: Stop the cooking process.
   fields:
-    entity_id:
-      name: Entity ID
-      description: Name of the xiaomi miio entity.
+    device_id:
+      name: Cooker
+      description: The cooker which should be stopped. All cookers are stopped if empty.
       selector:
-        entity:
-          integration: xiaomi_miio_cooker
-          domain: xiaomi_miio_cooker
+        device:
+          multiple: true
+          filter:
+            - integration: xiaomi_miio_cooker
+
+set_favorite:
+  name: Set favorite
+  description: Store a profile as favorite of the cooker. Cooking isn't started. The cooker must be idle.
+  fields:
+    device_id:
+      name: Cooker
+      description: The cooker which should store the profile. Required if there is more than one cooker.
+      selector:
+        device:
+          multiple: true
+          filter:
+            - integration: xiaomi_miio_cooker
+    profile:
+      name: Profile
+      description: Profile data which describes the temperature curve. The id of the recipe must be 256 or higher.
+      example: 010088010001000028000012000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000280a003c00089178320600001e8278666e041000826e00690fff96666e0469100082826e0069100069005a00000000000000b267

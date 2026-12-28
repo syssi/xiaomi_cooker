@@ -1,215 +1,229 @@
-"""Xiaomi MiIO Cooker sensor platform."""
+"""Sensors of the Xiaomi rice cookers."""
 
-from enum import Enum
-import logging
+from dataclasses import dataclass
+from typing import Any
 
 from homeassistant.components.sensor import (
     ENTITY_ID_FORMAT,
     SensorDeviceClass,
     SensorEntity,
+    SensorEntityDescription,
     SensorStateClass,
 )
-from homeassistant.const import UnitOfTemperature
-from homeassistant.core import callback
-from homeassistant.helpers.dispatcher import async_dispatcher_connect
-from homeassistant.util import slugify
-from miio.cooker import CookerCustomizations
+from homeassistant.config_entries import SOURCE_IMPORT
+from homeassistant.const import (
+    PERCENTAGE,
+    EntityCategory,
+    UnitOfElectricPotential,
+    UnitOfPressure,
+    UnitOfTemperature,
+    UnitOfTime,
+)
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from . import COOKING_MODES
+from .const import DOMAIN
+from .coordinator import XiaomiCookerConfigEntry, XiaomiCookerCoordinator
+from .devices.chunmi.cooker.interface import Feature
+from .entity import XiaomiCookerEntity
 
-_LOGGER = logging.getLogger(__name__)
-
-COOKER_DOMAIN = "xiaomi_miio_cooker"
-DATA_KEY = "xiaomi_miio_cooker_data"
-DATA_TEMPERATURE_HISTORY = "temperature_history"
-DATA_STATE = "state"
-
-# Marks the beginning of the next cooking stage. It isn't a temperature.
-TEMPERATURE_HISTORY_MARKER = 0xAA
-
-# Position of the current temperature within the custom property
-CUSTOM_TEMPERATURE = 14
-
-SENSOR_TYPES = {
-    "mode": ["Mode", None, "mode", None, "mdi:bowl"],
-    "menu": ["Menu", None, "menu", None, "mdi:menu"],
-    "temperature": [
-        "Temperature",
-        None,
-        "temperature",
-        UnitOfTemperature.CELSIUS,
-        None,
-    ],
-    "remaining": ["Remaining", None, "remaining", "min", "mdi:timer"],
-    "duration": ["Duration", None, "duration", "min", "mdi:timelapse"],
-    "favorite": ["Favorite", None, "favorite", None, "mdi:information-outline"],
-    "state": ["State", "stage", "state", None, "mdi:playlist-check"],
-    "rice_id": ["Rice Id", "stage", "rice_id", None, "mdi:rice"],
-    "taste": ["Taste", "stage", "taste", None, "mdi:flash-outline"],
-    "taste_phase": ["Taste Phase", "stage", "taste_phase", None, "mdi:flash-outline"],
-    "stage_name": ["Stage Name", "stage", "name", None, "mdi:stairs"],
-    "stage_description": [
-        "Stage Description",
-        "stage",
-        "description",
-        None,
-        "mdi:stairs",
-    ],
-}
+PARALLEL_UPDATES = 0
 
 
-def setup_platform(hass, config, add_devices, discovery_info=None):
-    """Set up the Xiaomi Cooker sensors."""
-    if discovery_info is None:
-        return
+@dataclass(frozen=True, kw_only=True)
+class XiaomiCookerSensorDescription(SensorEntityDescription):
+    """Describe a sensor of the cooker."""
 
-    sensors = []
+    attribute: str
+    # The attribute belongs to the current cooking stage
+    is_stage: bool = False
+    # Provided by all cookers if there is none
+    feature: Feature | None = None
+    # Used by the entity id of the YAML setup if it differs from the key
+    yaml_key: str | None = None
 
-    for host, cooker in hass.data[COOKER_DOMAIN].items():
-        for type in SENSOR_TYPES.values():
-            sensors.append(XiaomiCookerSensor(cooker, host, type))
 
-    add_devices(sensors)
+SENSORS = (
+    XiaomiCookerSensorDescription(key="mode", attribute="mode"),
+    XiaomiCookerSensorDescription(
+        key="program", attribute="program_id", device_class=SensorDeviceClass.ENUM
+    ),
+    XiaomiCookerSensorDescription(
+        key="temperature",
+        attribute="temperature",
+        device_class=SensorDeviceClass.TEMPERATURE,
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+    ),
+    XiaomiCookerSensorDescription(
+        key="remaining",
+        attribute="remaining",
+        native_unit_of_measurement=UnitOfTime.MINUTES,
+    ),
+    XiaomiCookerSensorDescription(
+        key="duration",
+        attribute="duration",
+        device_class=SensorDeviceClass.DURATION,
+        native_unit_of_measurement=UnitOfTime.MINUTES,
+    ),
+    XiaomiCookerSensorDescription(
+        key="favorite",
+        attribute="favorite",
+        feature=Feature.SHOW_FAVORITE,
+        device_class=SensorDeviceClass.ENUM,
+    ),
+    XiaomiCookerSensorDescription(
+        key="program_phase_id",
+        attribute="state",
+        is_stage=True,
+        yaml_key="state",
+        entity_registry_enabled_default=False,
+    ),
+    XiaomiCookerSensorDescription(
+        key="rice_id",
+        attribute="rice_id",
+        is_stage=True,
+        entity_registry_enabled_default=False,
+    ),
+    XiaomiCookerSensorDescription(key="taste", attribute="taste", is_stage=True),
+    XiaomiCookerSensorDescription(
+        key="taste_phase",
+        attribute="taste_phase",
+        is_stage=True,
+        entity_registry_enabled_default=False,
+    ),
+    XiaomiCookerSensorDescription(
+        key="program_phase",
+        attribute="name",
+        is_stage=True,
+        yaml_key="stage_name",
+    ),
+    XiaomiCookerSensorDescription(
+        key="program_phase_description",
+        attribute="description",
+        is_stage=True,
+        yaml_key="stage_description",
+    ),
+    XiaomiCookerSensorDescription(
+        key="recipe_name",
+        attribute="recipe_name",
+        feature=Feature.HEATING_DETAILS,
+    ),
+    XiaomiCookerSensorDescription(
+        key="power_level",
+        attribute="power_level",
+        feature=Feature.HEATING_DETAILS,
+        state_class=SensorStateClass.MEASUREMENT,
+    ),
+    XiaomiCookerSensorDescription(
+        key="target_temperature",
+        attribute="target_temperature",
+        feature=Feature.HEATING_DETAILS,
+        device_class=SensorDeviceClass.TEMPERATURE,
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+    ),
+    XiaomiCookerSensorDescription(
+        key="error",
+        attribute="error",
+        feature=Feature.ERROR,
+    ),
+    XiaomiCookerSensorDescription(
+        key="voltage",
+        attribute="voltage",
+        feature=Feature.INDUCTION_COOKER,
+        entity_category=EntityCategory.DIAGNOSTIC,
+        device_class=SensorDeviceClass.VOLTAGE,
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+        entity_registry_enabled_default=False,
+    ),
+    XiaomiCookerSensorDescription(
+        key="electronics_temperature",
+        attribute="electronics_temperature",
+        feature=Feature.INDUCTION_COOKER,
+        entity_category=EntityCategory.DIAGNOSTIC,
+        device_class=SensorDeviceClass.TEMPERATURE,
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+        entity_registry_enabled_default=False,
+    ),
+    XiaomiCookerSensorDescription(
+        key="pressure",
+        attribute="pressure",
+        feature=Feature.PRESSURE,
+        device_class=SensorDeviceClass.PRESSURE,
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=UnitOfPressure.KPA,
+    ),
+    XiaomiCookerSensorDescription(
+        key="remaining_rice",
+        attribute="remaining_rice",
+        feature=Feature.RICE_BOX,
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=PERCENTAGE,
+    ),
+    XiaomiCookerSensorDescription(
+        key="reminder",
+        attribute="reminder",
+        feature=Feature.RICE_BOX,
+    ),
+)
 
 
-class XiaomiCookerSensor(SensorEntity):
-    """Representation of a Xiaomi Cooker sensor."""
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: XiaomiCookerConfigEntry,
+    async_add_entities: AddConfigEntryEntitiesCallback,
+) -> None:
+    """Set up the sensors of a config entry."""
+    async_add_entities(
+        XiaomiCookerSensor(entry.runtime_data, description)
+        for description in SENSORS
+        if description.feature is None
+        or description.feature in entry.runtime_data.cooker.features
+    )
 
-    def __init__(self, device, host, config):
-        """Initialize sensor."""
-        self._device = device
-        self._host = host
-        self._name = config[0]
-        self._child = config[1]
-        self._attr = config[2]
-        self._unit_of_measurement = config[3]
-        self._icon = config[4]
-        self._state = None
-        self._available = False
 
-        self.entity_id = ENTITY_ID_FORMAT.format(
-            f"{COOKER_DOMAIN}_{slugify(self._name)}"
-        )
+class XiaomiCookerSensor(XiaomiCookerEntity, SensorEntity):
+    """Representation of a sensor of the cooker."""
 
-        if self._attr == "temperature":
-            self._attr_device_class = SensorDeviceClass.TEMPERATURE
-            self._attr_state_class = SensorStateClass.MEASUREMENT
+    entity_description: XiaomiCookerSensorDescription
 
-    async def async_added_to_hass(self):
-        """Register callbacks."""
-        self.async_on_remove(
-            async_dispatcher_connect(
-                self.hass, f"{COOKER_DOMAIN}_updated", self.async_update_callback
-            )
-        )
-        self.async_on_remove(
-            async_dispatcher_connect(
-                self.hass,
-                f"{COOKER_DOMAIN}_unavailable",
-                self.async_unavailable_callback,
-            )
-        )
-
-        # The first update happens before the sensors are added
-        if DATA_STATE in self.hass.data[DATA_KEY][self._host]:
-            self._update_state()
+    def __init__(
+        self,
+        coordinator: XiaomiCookerCoordinator,
+        description: XiaomiCookerSensorDescription,
+    ) -> None:
+        """Initialize the sensor."""
+        super().__init__(coordinator, description)
+        if coordinator.config_entry.source == SOURCE_IMPORT:
+            # Keep the ids of the YAML setup, which was limited to sensors
+            key = description.yaml_key or description.key
+            self.entity_id = ENTITY_ID_FORMAT.format(f"{DOMAIN}_{key}")
 
     @property
-    def name(self):
-        """Return the name."""
-        return self._name
-
-    @property
-    def available(self) -> bool:
-        """Return True if the cooker is reachable."""
-        return self._available
-
-    @callback
-    def async_update_callback(self, host):
-        """Update state."""
-        if self._host != host:
-            return
-
-        self._update_state()
-        self.async_write_ha_state()
-
-    @callback
-    def async_unavailable_callback(self, host):
-        """Mark the sensor as unavailable."""
-        if self._host != host:
-            return
-
-        self._available = False
-        self.async_write_ha_state()
-
-    def _update_state(self):
-        """Read the value of the sensor from the latest device status."""
-        self._available = True
-
-        state = self.hass.data[DATA_KEY][self._host].get(DATA_STATE)
-        temperature_history = self.hass.data[DATA_KEY][self._host].get(
-            DATA_TEMPERATURE_HISTORY
-        )
-
-        if self._child is not None:
-            state = getattr(state, self._child, None)
-            # Unset state if child attribute isn't available anymore
-            if state is None:
-                self._state = None
-
-        if state is not None:
-            value = getattr(state, self._attr, None)
-            if isinstance(value, Enum):
-                self._state = value.name
-            elif (
-                self._attr == "temperature"
-                and state.mode in COOKING_MODES
-                and temperature_history
-            ):
-                # Fall back to the current value if there is no measurement yet
-                self._state = next(
-                    (
-                        temperature
-                        for temperature in reversed(temperature_history.temperatures)
-                        if temperature != TEMPERATURE_HISTORY_MARKER
-                    ),
-                    value,
-                )
-            else:
-                self._state = value
-
-            if self._attr == "temperature" and self._state is None:
-                self._state = self._get_current_temperature(state)
-
-    @staticmethod
-    def _get_current_temperature(state):
-        """Return the measurement of the custom property.
-
-        The temperature property contains the start and end time while cooking and
-        afterwards. The temperature history isn't provided by all cooking profiles.
-        """
-        custom = getattr(state, "custom", None)
-        if not isinstance(custom, CookerCustomizations):
-            return None
-
-        return custom.custom[CUSTOM_TEMPERATURE]
-
-    @property
-    def native_value(self):
+    def native_value(self) -> Any:
         """Return the value of the sensor."""
-        return self._state
+        data = self.coordinator.data
+        if self.entity_description.key == "temperature" and data.temperature_history:
+            return data.temperature_history[-1]
+
+        source = data.status.stage if self.entity_description.is_stage else data.status
+        value = getattr(source, self.entity_description.attribute, None)
+        if self.device_class is SensorDeviceClass.ENUM and value is not None:
+            return self.coordinator.cooker.get_program_name(value)
+        return value
 
     @property
-    def native_unit_of_measurement(self):
-        """Return the unit of measurement the state is expressed in."""
-        return self._unit_of_measurement
+    def options(self) -> list[str] | None:
+        """Return the programs including recipes of the user and unknown ones."""
+        if self.device_class is not SensorDeviceClass.ENUM:
+            return None
+        names = [*self.coordinator.cooker.program_names.values(), self.native_value]
+        return [name for name in dict.fromkeys(names) if name is not None]
 
     @property
-    def icon(self) -> str | None:
-        """Return the icon to use in the frontend, if any."""
-        return self._icon
-
-    @property
-    def should_poll(self):
-        """Return the polling state."""
-        return False
+    def entity_registry_enabled_default(self) -> bool:
+        """Return True for the sensors of the YAML setup because they were enabled."""
+        is_imported = self.coordinator.config_entry.source == SOURCE_IMPORT
+        return is_imported or super().entity_registry_enabled_default

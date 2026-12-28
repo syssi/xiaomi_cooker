@@ -1,0 +1,6 @@
+construct>=2.10.68
+habluetooth==7.2.1
+pytest-cov==7.1.0
+pytest-homeassistant==2026.12.3
+python-miio==0.5.12
+syrupy==7.0.2

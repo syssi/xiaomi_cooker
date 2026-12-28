@@ -7,9 +7,7 @@
 ![GitHub watchers](https://img.shields.io/github/watchers/syssi/xiaomi_cooker)
 [!["Buy Me A Coffee"](https://img.shields.io/badge/buy%20me%20a%20coffee-donate-yellow.svg)](https://www.buymeacoffee.com/syssi)
 
-This is a custom component for home assistant to integrate the Xiaomi Mi Electric Rice Cooker V2.
-
-Please follow the instructions on [Retrieving the Access Token](https://www.home-assistant.io/integrations/xiaomi_miio/#xiaomi-cloud-tokens-extractor) to get the API token to use in the configuration.yaml file.
+This is a custom component for Home Assistant to integrate the Xiaomi Mi rice cookers.
 
 Credits: Thanks to [Rytilahti](https://github.com/rytilahti/python-miio) for all the work.
 
@@ -22,306 +20,289 @@ Credits: Thanks to [Rytilahti](https://github.com/rytilahti/python-miio) for all
 |                           | chunmi.cooker.normal3  | |
 |                           | chunmi.cooker.normal4  | |
 |                           | chunmi.cooker.normal5  | |
+|                           | chunmi.cooker.najpn1   | Experimental, not tested yet. [Supported commands](docs/devices/chunmi.cooker.najpn1/miio.md) |
+|                           | chunmi.cooker.normalcd1 | Experimental, not tested yet |
 | Mi Smart Pressure Cooker  | chunmi.cooker.press1   | YLIH01CM  |
 |                           | chunmi.cooker.press2   | |
+| Mi IH Rice Cooker 4L      | chunmi.cooker.normalcd2 | Experimental, not tested yet |
+| Mi IH Rice Cooker 1S      | chunmi.cooker.k1pro1   | YLIH02CM. Experimental, not tested yet |
 | Mi Smart Multi Cooker     | chunmi.cooker.eh1      | |
+|                           | chunmi.cooker.eh402    | Experimental, not tested yet |
+| Mijia Smart Electric Pressure Cooker 5L | chunmi.pre_cooker.eh1 | YLG01CM. Experimental, not tested yet |
+| Mi Induction Cooker       | chunmi.ihcooker.exp1   | DCL01CM. Experimental, not tested yet. State and stop only |
+|                           | chunmi.ihcooker.v1     | Experimental, not tested yet |
+| Cooking robot             | imibar.cooker.mbihr3   | Experimental, not tested yet |
 
-## Features
+The `chunmi.ihcooker.exp1` is an induction cooker. For safety reasons, it can be monitored and stopped but not started by this integration. The entities to start and adjust a program are not available.
 
-### Rice Cooker V2
+The `chunmi.ihcooker.v1` is an induction cooker which can be started. **Heating starts immediately without a confirmation at the device. Never leave it unattended and don't start it by an automation while nobody is at home.** Please make sure there is a suitable pot with content on the cooker. The programs simmer (90 °C) and keep warm (60 °C) hold a temperature for up to 4 hours. Low, medium and high heat use a fixed power level (20, 50 and 80 of 99) for up to 60 minutes. The numbers **power level** (1-99) and **target temperature** (40-190 °C) change the value of the selected program. They are applied at the next start and don't affect a running program. The buttons **pause** and **resume** are available only while the cooker is heating or paused. Resuming continues heating immediately. A start delay isn't supported.
 
-* Start cooking a profile
-* Stop cooking
-* Sensors
-  - mode
-  - menu
-  - temperature
-  - remaining
-  - duration
-  - favorite
-  - state (available while cooking)
-  - rice_id (available while cooking)
-  - taste (available while cooking)
-  - taste_phase (available while cooking)
-  - stage_name (available while cooking)
-  - stage_description (available while cooking)
-* Switches
-  - TODO: Start/Stop is possible if a default profile is available (Recipe input_select?)
-  - TODO: Buzzer on/off
-  - TODO: Turn off the backlight on idle
-* Chart
-  - TODO: Temperature History (Like the temperature chart of the weather forecast)
-* Services
-  - TODO: stop_outdated_firmware
-  - TODO: set_no_warnings / set_acknowledge
-  - TODO: set_interaction
-  - TODO: set_menu
-  - TODO: get_temperature_history
+The `imibar.cooker.mbihr3` can't be started by Home Assistant. The state and the stop button are provided only.
 
+This integration supports devices which use the legacy miIO protocol only. Support for devices which use the newer MIoT protocol is not planned. Please try [Xiaomi Miot Auto](https://github.com/al-one/hass-xiaomi-miot) for these models.
 
+The miIO commands of each model and their support by this integration are documented at [docs/devices](docs/devices).
+
+<!-- ha-marketplace:exclude-start -->
 ## Install
 
-You can install this custom component by adding this repository ([https://github.com/syssi/xiaomi_cooker](https://github.com/syssi/xiaomi_cooker/)) to [HACS](https://hacs.xyz/) in the settings menu of HACS first. You will find the custom component in the integration menu afterwards, look for 'Xiaomi Mi Electric Rice Cooker Integration'. Alternatively, you can install it manually by copying the custom_component folder to your Home Assistant configuration folder.
+[![Open your Home Assistant instance and open the repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=syssi&repository=xiaomi_cooker&category=integration)
 
+1. Use the button or search for `Xiaomi Mi Electric Rice Cooker` in the Marketplace of Home Assistant.
+2. Download the integration and restart Home Assistant.
+
+The Marketplace replaces HACS since Home Assistant 2026.11. Alternatively, copy the folder `custom_components/xiaomi_miio_cooker` to the folder `custom_components` of your Home Assistant configuration and restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## Setup
 
-```yaml
-# configuration.yaml
+1. Retrieve the access token of your cooker by following the instructions on [Retrieving the Access Token](https://www.home-assistant.io/integrations/xiaomi_miio/#retrieving-the-access-token).
+2. Go to *Settings* > *Devices & services* > *Add integration* and search for `Xiaomi Mi Electric Rice Cooker`.
+3. Enter the IP address and the access token. The model is detected automatically. The cooker must be reachable during the setup.
 
-xiaomi_miio_cooker:
-  name: Xiaomi Rice Cooker
-  host: 192.168.130.88
-  token: b7c4a758c251955d2c24b1d9e41ce47d
-  model: chunmi.cooker.normal2
+New cookers may be suggested at *Settings* > *Devices & services* as soon as they connect to your network. The access token is still required.
 
-# template switch example to start a specific cooking profile
-template:
-  - switch:
-      - name: Xiaomi Miio Cooker
-        unique_id: xiaomi_miio_cooker_switch
-        state: "{{ is_state('sensor.xiaomi_miio_cooker_mode', 'Running') }}"
-        availability: "{{ has_value('sensor.xiaomi_miio_cooker_mode') }}"
-        turn_on:
-          - action: xiaomi_miio_cooker.start
-            data:
-              profile: "0001e101000000420000000200a00069030103730000085a020000eb006b040103740000095a0400012d006e0501037400000a5a0401ffff00700601047600000c5a0401052d0a0f3c0a1e91ff820e01ff05ff78826eff10ff786e02690f0dff826eff691000ff826eff69100069ff5aff000000000000ae94"
-        turn_off:
-          - action: xiaomi_miio_cooker.stop
-```
+Repeat the steps to add another cooker. The update interval (30 seconds by default) can be changed at the options of the integration.
 
-The profile of the example is made for `chunmi.cooker.normal2`. Profiles are model specific: a cooker may refuse to start if the profile was made for another model. Profiles of other models can be found in the [cooker_profiles.json](https://github.com/rytilahti/python-miio/blob/master/miio/data/cooker_profiles.json) of python-miio.
+### Migration from YAML
 
-The service `xiaomi_miio_cooker.start` provides some options to adjust the profile. An option is rejected if it isn't supported by the profile:
+An existing `xiaomi_miio_cooker` configuration is imported automatically. The ids of the sensors don't change. Remove the configuration from your `configuration.yaml` afterwards and restart Home Assistant. All options including `scan_interval` are retained.
 
-- **duration** (*Optional*): The cooking duration in minutes. The duration of the rice programs is fixed.
-- **schedule** (*Optional*): The delay in minutes until cooking starts. All models except the `chunmi.cooker.eh1` are programmed with a time of day. For this reason the clock of the cooker must match the time zone of Home Assistant and the meal must be ready within the next 24 hours.
-- **auto_keep_warm** (*Optional*): Keep the food warm after cooking.
+### Removal
 
-Configuration variables:
-- **host** (*Required*): The IP of your cooker.
-- **token** (*Required*): The API token of your cooker.
-- **name** (*Optional*): The name of your cooker.
-- **model** (*Optional*): The model of your device. Valid values are `chunmi.cooker.normal2` and `chunmi.cooker.normal5`. This setting can be used to bypass the device model detection and is recommended if your device isn't always available.
+1. Go to *Settings* > *Devices & services* > *Xiaomi Mi Electric Rice Cooker*, open the menu of the cooker and select *Delete*. Your own recipes are deleted, too: Copy the profiles first if you want to keep them.
+2. Remove the `xiaomi_miio_cooker` configuration from your `configuration.yaml` if there is still one. Otherwise the cooker is imported again.
+3. Remove the integration in the Marketplace or delete the folder `custom_components/xiaomi_miio_cooker`. Restart Home Assistant.
 
-## Lovelace
+The favorite and the device settings are stored at the cooker and aren't changed.
 
-```
-type: vertical-stack
-cards:
-  - type: entities
-    title: Ricecooker
-    state_color: false
-    entities:
-      - entity: switch.xiaomi_miio_cooker
-      - entity: sensor.xiaomi_miio_cooker_duration
-      - entity: sensor.xiaomi_miio_cooker_remaining
-      - entity: sensor.xiaomi_miio_cooker_mode
-        secondary_info: last-changed
-      - entity: sensor.xiaomi_miio_cooker_stage_name
-        secondary_info: last-changed
-      - entity: sensor.xiaomi_miio_cooker_stage_description
-      - entity: sensor.xiaomi_miio_cooker_rice_id
-      - entity: sensor.xiaomi_miio_cooker_state
-        secondary_info: last-changed
-      - entity: sensor.xiaomi_miio_cooker_taste
-      - entity: sensor.xiaomi_miio_cooker_taste_phase
-      - entity: sensor.xiaomi_miio_cooker_temperature
-      - entity: sensor.xiaomi_miio_cooker_favorite
-      - entity: sensor.xiaomi_miio_cooker_menu
-        secondary_info: last-changed
-  - type: sensor
-    entity: sensor.xiaomi_miio_cooker_remaining
-    detail: 2
-    hours_to_show: 1
-  - type: sensor
-    entity: sensor.xiaomi_miio_cooker_temperature
-    graph: line
-    detail: 2
-    hours_to_show: 2
-```
+## Cooking
 
-![Lovelace card example](lovelace-card-example.png "lovelace card")
+1. Select a **program**. The other settings are reset to the defaults of the program.
+2. Adjust the **cooking duration**, **start delay**, **auto keep warm** and **taste** if required. A setting is unavailable if it isn't supported by the program.
+3. Press **start**. The settings are sent to the cooker and it starts heating. Changing them afterwards doesn't affect the running cooking process.
 
-If you prefer a button instead of a switch entity you could add a lovelace button card to your dashboard. The profile of the example is made for `chunmi.cooker.normal2`, too:
+The switch **cooking** is an alternative to the buttons. Turning it on starts the selected program unless the cooker is busy already. It's on until the cooker is idle again, that is also during the start delay and while keeping warm. Turning it off stops the cooker.
 
-```
-type: button
-entity: switch.xiaomi_miio_cooker
-tap_action:
-  action: call-service
-  service: xiaomi_miio_cooker.start
-  service_data:
-    profile: "010088010001000028000012000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000280a003c00089178320600001e8278666e041000826e00690fff96666e0469100082826e0069100069005a00000000000000b267"
-hold_action:
-  action: more-info
-show_icon: true
-show_name: true
-icon: 'mdi:cake'
-name: Baking Cake
-icon_height: 40px
-show_state: true
-```
+The **taste** is the hardness of the rice: soft, moderate (default) or rigid. It's supported by the program fine rice only.
 
-The `entity` is required to show the state of the cooker and to change the color of the icon while cooking. All buttons which use the same switch show the same state, regardless of the started profile.
+The start delay is used once and reset afterwards. All models except the `chunmi.cooker.eh1` and `chunmi.cooker.eh402` are programmed with a time of day: the clock of the cooker must match the time zone of Home Assistant. The meal must be ready within the next 24 hours.
 
-![Lovelace button to start cooking](lovelace-button-start-cooking.png "lovelace button")
+The button **synchronize clock** sets the clock of the `chunmi.cooker.normal2` and `chunmi.cooker.normal3` to the time of Home Assistant. It's available only while the cooker is idle. Press it if the display shows the wrong time and after the change to or from daylight saving time.
 
-## Advanced Setup Example (only chunmi.cooker.eh1) [WIP]
-The following is an advanced example for a configuration of chunmi.cooker.eh1 supporting the following:
+The **favorite** is a program which is stored at the cooker and can be started without Home Assistant. At the `chunmi.cooker.normal2` it's the last entry of the menu (自选): Select it by the right button and press start. Selecting another favorite replaces the stored recipe but doesn't start cooking. Starting a program doesn't change the favorite. It can be changed only while the cooker is idle. Your own favorite recipe is shown as `Recipe 291` for example. It can't be restored by the integration.
 
-- Show current cooker status: mode, temp, cooking time
-- Start the cooker
-  - with cooking profile selection
-  - with optional schedule
-- Stop the cooker
+### Own recipes
 
-![Lovelace button to start cooking](lovelace_advanced_example_multi_cooker_0.png "Multi Cooker Example")
-![Lovelace button to start cooking](lovelace_advanced_example_multi_cooker_1.png "Multi Cooker Example")
+You can add your own recipes to the program selection. They are stored by Home Assistant, belong to a single cooker and are retained by updates of the integration.
+
+1. Open *Settings > Devices & services > Xiaomi Miio Cooker* and select *Add recipe* at the menu of the cooker.
+2. Enter a **name** and the **profile**. The profile consists of hexadecimal digits and must be made for the model of the cooker.
+
+The recipe is available immediately. It can be changed or deleted at the same page. The integration is reloaded for a moment, a running cooking process isn't affected.
+
+* The length, the duration and the checksum of the profile are checked. The checksum doesn't match anymore if you change the profile: Submit the form, enable *Correct the checksum* and submit it again.
+* **The effect of the profile on the food and the cooker isn't checked.** Stay close to the cooker if you use it for the first time.
+* The cooker reports the number of a recipe only. For this reason a recipe is shown by the name of the provided program unless it has got its own number. It can be used as **favorite** only if it has got its own number of 256 or higher. The number is stored at the first two bytes of the profile of the `chunmi.cooker.normal1` to `normal5`, `najpn1`, `press1` and `press2`: Replace `0100` (cake) by `0123` for example.
+* The `chunmi.cooker.eh1` doesn't show the names of own recipes while cooking.
+* Own recipes aren't available for the `chunmi.pre_cooker.eh1`, `chunmi.ihcooker.exp1` and `imibar.cooker.mbihr3`.
+
+### Pressure cooker `chunmi.pre_cooker.eh1`
+
+The support is experimental and wasn't tested yet. Please stay close to the cooker.
+
+* Cooking can be started only if the lid is closed and locked, the cooker is idle and the pressure is released completely.
+* The **cooking duration** is the time the pressure is held. Heating up and releasing the pressure takes additional time.
+* The start can't be delayed by the integration and the taste can't be changed. The service `start` accepts the provided programs only.
+* Stopping switches the heating off. The pot is still under pressure afterwards: the **mode** is `Pressurized` until the pressure is released. Don't open the lid before.
+* The modes `Finished` and `LidUnlocked` must be confirmed at the cooker or by the stop button before cooking can be started again.
+
+## Entities
+
+| Type   | Entities |
+|--------|----------|
+| Select | program, taste, favorite (taste is not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402` and `chunmi.pre_cooker.eh1`, favorite is not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1` and `chunmi.pre_cooker.eh1`) |
+| Number | cooking duration, start delay (not available for `chunmi.ihcooker.v1`) |
+| Number (`chunmi.ihcooker.v1` only) | power level, target temperature |
+| Switch | cooking, auto keep warm (not available for `chunmi.ihcooker.v1`) |
+| Switch (`chunmi.ihcooker.v1` only) | Wi-Fi light |
+| Number (device settings) | display timeout, lid open timeout, lid warning time (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1` and `chunmi.pre_cooker.eh1`) |
+| Switch (device settings) | display always on |
+| Switch (device settings) | delayed lid warning (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1` and `chunmi.pre_cooker.eh1`) |
+| Button | start, stop |
+| Button (`chunmi.ihcooker.v1` only) | pause, resume |
+| Button (device settings) | synchronize clock (`chunmi.cooker.normal2` and `chunmi.cooker.normal3` only) |
+| Sensor | mode, program, temperature, remaining, duration, favorite (not available for `chunmi.cooker.k1pro1` and `chunmi.pre_cooker.eh1`) |
+| Sensor (`chunmi.ihcooker.v1` and `chunmi.ihcooker.exp1` only) | recipe name, power level, target temperature |
+| Sensor (`chunmi.ihcooker.v1` only) | voltage, electronics temperature |
+| Sensor | error (not available for `chunmi.cooker.normal2`, `chunmi.cooker.normal3`, `chunmi.cooker.press1` and `chunmi.cooker.press2`) |
+| Sensor (`chunmi.pre_cooker.eh1` only) | pressure |
+| Sensor (`imibar.cooker.mbihr3` only) | remaining rice, reminder |
+| Binary sensor | lid (`chunmi.pre_cooker.eh1` and `chunmi.cooker.k1pro1` only), lid lock (`chunmi.pre_cooker.eh1` only) |
+| Sensor (available while cooking) | program phase, program phase id, program phase description, rice_id, taste, taste_phase |
+
+The sensors **program** and **favorite** provide the name of the selected program and of the favorite, `cake` for example. Your own recipes are shown by their name. Unknown programs are shown by their number, `Recipe 291` for example.
+
+The sensors program phase id, rice_id, taste_phase, voltage and electronics temperature are disabled by default. Enable them at the settings of the entity if you need them. They are still enabled if the cooker was imported from YAML.
+
+The sensor **remaining** provides the minutes until the meal is ready. It's `0` if the cooker is idle or keeps the food warm automatically. Some models don't report it while they wait for a delayed start: It's unknown until cooking starts.
+
+The sensor **error** provides the reason of a failure, `no_pot` for example. Unknown numbers are shown as `Error 12` for example. It's `none` if there is no failure.
+
+The stop button, the switch and the service `stop` select the command which is supported by the model and the firmware version of the cooker.
+
+The device settings are stored at the cooker and independent of the selected program:
+
+* **Display always on**: The display isn't switched off. The `chunmi.cooker.eh1`, `chunmi.cooker.eh402` and `chunmi.pre_cooker.eh1` must be idle to change it.
+* **Display timeout**: Minutes until the display is switched off.
+* **Lid open timeout**: Minutes until the cooker stops because of an open lid. The `chunmi.cooker.normal2` applies it while keeping warm only.
+* **Lid warning time**: Seconds the cooker warns before it stops because of the open lid.
+* **Delayed lid warning**: Delay the warning of an open lid.
+
+Dashboard example:
 
 ```yaml
-# lovelace
-type: vertical-stack
-title: Multi Cooker
-cards:
-  - type: entities
-    state_color: false
-    entities:
-      - entity: sensor.xiaomi_miio_cooker_mode
-      - entity: sensor.xiaomi_miio_cooker_temperature
-      - entity: sensor.cooker_time_remaining
-        name: Remaining Cooking Time
-  - type: conditional
-    conditions:
-      - entity: sensor.xiaomi_miio_cooker_mode
-        state_not: Waiting
-      - entity: sensor.xiaomi_miio_cooker_mode
-        state_not: Unknown
-      - entity: sensor.xiaomi_miio_cooker_mode
-        state_not: unavailable
-    card:
-      type: horizontal-stack
-      cards:
-        - type: entities
-          entities:
-            - entity: sensor.xiaomi_miio_cooker_menu
-          show_header_toggle: true
-        - type: button
-          tap_action:
-            action: call-service
-            service: script.rice_cooker_stop
-          show_icon: true
-          name: Stop Cooking
-          show_state: false
-          icon: 'mdi:gesture-tap'
-          icon_height: 40px
-  - type: conditional
-    conditions:
-      - entity: sensor.xiaomi_miio_cooker_mode
-        state: Waiting
-    card:
-      type: horizontal-stack
-      cards:
-        - type: entities
-          entities:
-            - entity: input_select.cooker_programm
-          show_header_toggle: true
-        - type: button
-          tap_action:
-            action: call-service
-            service: script.rice_cooker_start
-          show_icon: true
-          name: Start Cooking
-          show_state: false
-          show_name: true
-          icon: 'mdi:gesture-tap'
-          icon_height: 40px
-  - type: conditional
-    conditions:
-      - entity: sensor.xiaomi_miio_cooker_mode
-        state: Waiting
-    card:
-      type: entities
-      entities:
-        - entity: input_boolean.rice_cooker_schedule
-  - type: conditional
-    conditions:
-      - entity: input_boolean.rice_cooker_schedule
-        state: 'on'
-    card:
-      type: entities
-      entities:
-        - entity: input_datetime.rice_cooker_schedule_time
+type: entities
+title: Rice cooker
+entities:
+  - select.xiaomi_miio_cooker_program
+  - number.xiaomi_miio_cooker_cooking_duration
+  - number.xiaomi_miio_cooker_start_delay
+  - switch.xiaomi_miio_cooker_auto_keep_warm
+  - select.xiaomi_miio_cooker_taste
+  - button.xiaomi_miio_cooker_start
+  - button.xiaomi_miio_cooker_stop
+  - sensor.xiaomi_miio_cooker_mode
+  - sensor.xiaomi_miio_cooker_remaining
+  - sensor.xiaomi_miio_cooker_temperature
 ```
 
-```yaml
-# configuration.yaml
-template:
-  - sensor:
-      - name: Cooker time remaining
-        unique_id: cooker_time_remaining
-        icon: mdi:clock-outline
-        availability: "{{ has_value('sensor.xiaomi_miio_cooker_remaining') }}"
-        state: >
-          {% if is_state('sensor.xiaomi_miio_cooker_mode', 'Waiting') %}
-            0:00
-          {% else %}
-            {% set remaining = states('sensor.xiaomi_miio_cooker_remaining') | int(0) %}
-            {{ '%02d:%02d' % (remaining // 60, remaining % 60) }}
-          {% endif %}
-input_datetime:
-  rice_cooker_schedule_time:
-    name: Time
-    has_time: true
-    has_date: true
-input_boolean:
-  rice_cooker_schedule:
-    name: Schedule
-input_select:
-    cooker_programm:
-      name: Modus
-      options:
-        - Fine Rice
-        - Quick Rice
-        - Congee
-        - Keep warm
-        - Cake
-      initial: Fine Rice
-      icon: mdi:menu
-```
+## Use cases
+
+* Fill the cooker in the morning and let the rice be ready for dinner.
+* Get a notification when the rice is ready or if the cooker reports a failure.
+* Use your own recipes which aren't provided by the cooker.
+
+### Notify when the rice is ready
 
 ```yaml
-# scripts.yaml
-rice_cooker_start:
-  alias: StartRiceCooker
-  sequence:
-  - service: xiaomi_miio_cooker.start
+alias: Rice is ready
+triggers:
+  - trigger: state
+    entity_id: sensor.xiaomi_miio_cooker_mode
+    from: Running
+    to:
+      - AutoKeepWarm
+      - Waiting
+actions:
+  - action: notify.notify
     data:
-      schedule: |
-        {% if is_state('input_boolean.rice_cooker_schedule', 'on') %}
-          {{ ((state_attr('input_datetime.rice_cooker_schedule_time', 'timestamp') - now().timestamp()) / 60) | int }}
-        {% else %}
-          0
-        {% endif %}
-      profile: |
-        {{
-          {
-            "Fine Rice": "02010000000001e101000000000000800101050814000000002091827d7800050091822d781c0a0091823c781c1e0091ff827820ffff91828278000500ffff8278ffffff91828278000d00ff828778ff000091827d7800000091827d7800ffff91826078ff0100490366780701086c0078090301af540266780801086c00780a02023c5701667b0e010a71007a0d02ffff5701667b0f010a73007d0d032005000000000000000000000000000000cf53",
-            "Quick Rice": "02010100000002e100280000000000800101050614000000002091827d7800000091823c7820000091823c781c1e0091ff827820ffff91828278000500ffff8278ffffff91828278000d00ff828778ff000082827d7800000091827d7800ffff91826078ff0164490366780701086c007409030200540266780801086c00760a0202785701667b0e010a7100780a02ffff5701667b0f010a73007b0a032005000000000000000000000000000000ddba",
-            "Congee": "02010200000003e2011e0400002800800101050614000000002091827d7800000091827d7800000091827d78001e0091ff877820ffff91827d78001e0091ff8278ffffff91828278001e0091828278060f0091827d7804000091827d7800000091827d780001f54e0255261802062a0482030002eb4e0255261802062a04820300032d4e0252261802062c04820501ffff4e0152241802062c0482050120000000000000000000000000000000009ce2",
-            "Cake": "02010400000afe8801000100003700000100000000000000002091827d7800000091827d7800000091827d78001e0066787d7816000091827d7800000091826e7800000091827d7800000091826e7810ffff918266780a000091827d7800000091827d78000000000078821400108714780300000000007882140010871478030000000000788214001087147a050100000000788214001087147d05012000000000000000000000000000000000aa25",
-            "Keep warm": "020103000000040c00001800000100800100000000000000002091827d7800000091827d7800000091827d78000000915a7d7820000091827d7800000091826e78ff000091827d7800000091826e7810000091826e7810000091827d7800000091827d780000a082007882140010871478030000eb820078821400108714780300012d8200788214001087147a0501ffff8200788214001087147d0501200000000000000000000000000000000090e5"
-          }[states('input_select.cooker_programm')]
-        }}
-  - service: input_boolean.turn_off
-    data: {}
-    entity_id: input_boolean.rice_cooker_schedule
-  mode: single
-rice_cooker_stop:
-  alias: StopRiceCooker
-  sequence:
-  - service: xiaomi_miio_cooker.stop
+      message: The rice cooker has finished.
 ```
+
+The mode changes to `Waiting`, too, if cooking is stopped by hand. The pressure cooker `chunmi.pre_cooker.eh1` reports `Finished` instead.
+
+### Cook with a delay
+
+This script starts the program five hours later. Fill the pot and close the lid before you run it: The cooker doesn't know if there is food and water in the pot.
+
+```yaml
+alias: Rice in five hours
+sequence:
+  - action: select.select_option
+    target:
+      entity_id: select.xiaomi_miio_cooker_program
+    data:
+      option: fine_rice
+  - action: number.set_value
+    target:
+      entity_id: number.xiaomi_miio_cooker_start_delay
+    data:
+      value: 300
+  - action: button.press
+    target:
+      entity_id: button.xiaomi_miio_cooker_start
+```
+
+The order is important because the start delay is reset if another program is selected.
+
+## Data updates
+
+The integration polls the cooker locally every 30 seconds. The cloud isn't used. The interval can be changed at the options of the integration. The state is updated immediately after a command was sent by Home Assistant. Changes made at the cooker are visible after the next update.
+
+## Known limitations
+
+* Only the [supported devices](#supported-devices) can be used. Models which use the MIoT protocol aren't supported and there are no plans to support them. Try [Xiaomi Miot Auto](https://github.com/al-one/hass-xiaomi-miot) instead.
+* A running program can't be changed. Stop the cooker and start it again.
+* The cooker provides the id of the favorite only, not its profile. A favorite which was replaced can't be restored unless it's one of the programs or own recipes.
+* The start delay depends on the clock of the cooker at most of the models.
+
+## Troubleshooting
+
+### The cooker can't be added
+
+Make sure the cooker is connected to your Wi-Fi network and can be reached by Home Assistant. Home Assistant and the cooker should be part of the same subnet because some devices ignore requests of other networks. Check the token: It consists of 32 hexadecimal characters.
+
+### The entities are unavailable
+
+* The cooker is unplugged or isn't connected to your Wi-Fi network.
+* The IP address has changed: Home Assistant applies the new one automatically if it notices the DHCP request of the cooker. This isn't possible if they are part of different networks. Use *Reconfigure* at the menu of the integration in this case or assign a fixed IP address at your router.
+* The token has changed because the cooker was reset or set up again by the app: Home Assistant asks for the new token if the cooker rejects the old one. Some models may not respond at all. Use *Reconfigure* in this case.
+
+### Cooking starts at the wrong time
+
+Compare the clock of the cooker with the time of Home Assistant. Press the button **synchronize clock** if your model provides it.
+
+## Services
+
+The services are required to cook your own profiles only.
+
+### `xiaomi_miio_cooker.start`
+
+```yaml
+action: xiaomi_miio_cooker.start
+data:
+  profile: "010088010001000028000012000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000280a003c00089178320600001e8278666e041000826e00690fff96666e0469100082826e0069100069005a00000000000000b267"
+  duration: 50
+```
+
+| Attribute        | Optional | Description                                                                |
+|------------------|----------|----------------------------------------------------------------------------|
+| `profile`        |       no | Profile data which describes the temperature curve.                        |
+| `device_id`      |      yes | Cooker(s) to start. Required if there is more than one cooker.             |
+| `duration`       |      yes | Cooking duration in minutes. The duration of the rice programs is fixed.   |
+| `schedule`       |      yes | Delay in minutes until cooking starts.                                     |
+| `auto_keep_warm` |      yes | Keep the food warm after cooking.                                          |
+
+An option is rejected if it isn't supported by the profile. Profiles are model specific: a cooker may refuse to start if the profile was made for another model. Some examples can be found in the [cooker_profiles.json](https://github.com/rytilahti/python-miio/blob/master/miio/data/cooker_profiles.json) of python-miio:
+
+- `MODEL_PRESSURE`: `chunmi.cooker.press1`, `chunmi.cooker.press2`
+- `MODEL_NORMAL1`: `chunmi.cooker.normal1`
+- `MODEL_NORMAL_GROUP1`: `chunmi.cooker.normal2`, `chunmi.cooker.normal5`
+- `MODEL_NORMAL_GROUP2`: `chunmi.cooker.normal3`, `chunmi.cooker.normal4`
+
+### `xiaomi_miio_cooker.stop`
+
+| Attribute   | Optional | Description                                            |
+|-------------|----------|--------------------------------------------------------|
+| `device_id` |      yes | Cooker(s) to stop. All cookers are stopped if omitted. |
+
+### `xiaomi_miio_cooker.set_favorite`
+
+Stores your own profile as favorite of the cooker. Cooking isn't started. The previous favorite is replaced and can't be read from the cooker. The cooker selects the recipe, too.
+
+```yaml
+action: xiaomi_miio_cooker.set_favorite
+data:
+  profile: "010088010001000028000012000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000280a003c00089178320600001e8278666e041000826e00690fff96666e0469100082826e0069100069005a00000000000000b267"
+```
+
+| Attribute   | Optional | Description                                                                 |
+|-------------|----------|-----------------------------------------------------------------------------|
+| `profile`   |       no | Profile data. The first two bytes are the id of the recipe: `0100` or higher. |
+| `device_id` |      yes | Cooker(s) to change. Required if there is more than one cooker.             |
+
+The cooker must be idle. The service isn't available for the `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1` and `chunmi.pre_cooker.eh1`.
 
 ## Debugging
 
@@ -335,22 +316,4 @@ logger:
     miio: debug
 ```
 
-## Platform services
-
-#### Service `xiaomi_miio_cooker.start`
-
-Start cooking a profile.
-
-| Service data attribute    | Optional | Description                                                          |
-|---------------------------|----------|----------------------------------------------------------------------|
-| `profile`                 |       no | Profile data which describes the temperature curve.                  |
-
-Some cooking profile examples: https://raw.githubusercontent.com/rytilahti/python-miio/master/miio/data/cooker_profiles.json
-
-- `MODEL_PRESSURE`: `chunmi.cooker.press1`, `chunmi.cooker.press2`
-- `MODEL_NORMAL_GROUP1`: `chunmi.cooker.normal2`, `chunmi.cooker.normal5`
-- `MODEL_NORMAL_GROUP2`: `chunmi.cooker.normal3`, `chunmi.cooker.normal4`
-
-#### Service `xiaomi_miio_cooker.stop`
-
-Stop the cooking process.
+The values reported by the cooker can be downloaded at the menu of the integration by *Download diagnostics*. Please attach the file if you create an issue. The token, the IP address and the MAC address are removed.
