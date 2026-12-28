@@ -1,0 +1,139 @@
+{
+  "entity": {
+    "button": {
+      "pause": {
+        "default": "mdi:pause"
+      },
+      "resume": {
+        "default": "mdi:play-pause"
+      },
+      "start": {
+        "default": "mdi:play"
+      },
+      "stop": {
+        "default": "mdi:stop"
+      },
+      "synchronize_clock": {
+        "default": "mdi:clock-check"
+      }
+    },
+    "number": {
+      "display_timeout": {
+        "default": "mdi:monitor-off"
+      },
+      "duration": {
+        "default": "mdi:timelapse"
+      },
+      "lid_open_timeout": {
+        "default": "mdi:pot-steam-outline"
+      },
+      "lid_warning_time": {
+        "default": "mdi:bell-ring"
+      },
+      "power_level": {
+        "default": "mdi:fire"
+      },
+      "start_delay": {
+        "default": "mdi:timer-sand"
+      },
+      "target_temperature": {
+        "default": "mdi:thermometer-chevron-up"
+      }
+    },
+    "select": {
+      "favorite": {
+        "default": "mdi:star"
+      },
+      "program": {
+        "default": "mdi:chef-hat"
+      },
+      "taste": {
+        "default": "mdi:rice"
+      }
+    },
+    "sensor": {
+      "duration": {
+        "default": "mdi:timelapse"
+      },
+      "error": {
+        "default": "mdi:alert-circle-outline"
+      },
+      "favorite": {
+        "default": "mdi:star"
+      },
+      "favorite_id": {
+        "default": "mdi:identifier"
+      },
+      "mode": {
+        "default": "mdi:bowl"
+      },
+      "power_level": {
+        "default": "mdi:fire"
+      },
+      "program": {
+        "default": "mdi:chef-hat"
+      },
+      "program_id": {
+        "default": "mdi:identifier"
+      },
+      "recipe_name": {
+        "default": "mdi:chef-hat"
+      },
+      "remaining": {
+        "default": "mdi:timer"
+      },
+      "remaining_rice": {
+        "default": "mdi:rice"
+      },
+      "reminder": {
+        "default": "mdi:bell-outline"
+      },
+      "rice_id": {
+        "default": "mdi:rice"
+      },
+      "stage_description": {
+        "default": "mdi:stairs"
+      },
+      "stage_name": {
+        "default": "mdi:stairs"
+      },
+      "state": {
+        "default": "mdi:playlist-check"
+      },
+      "taste": {
+        "default": "mdi:flash-outline"
+      },
+      "taste_phase": {
+        "default": "mdi:flash-outline"
+      }
+    },
+    "switch": {
+      "auto_keep_warm": {
+        "default": "mdi:heat-wave"
+      },
+      "cooking": {
+        "default": "mdi:pot-steam"
+      },
+      "delayed_lid_warning": {
+        "default": "mdi:bell-sleep"
+      },
+      "display_always_on": {
+        "default": "mdi:monitor"
+      },
+      "wifi_light": {
+        "default": "mdi:wifi"
+      }
+    }
+  },
+  "services": {
+    "set_favorite": {
+      "service": "mdi:star"
+    },
+    "start": {
+      "service": "mdi:play"
+    },
+    "stop": {
+      "service": "mdi:stop"
+    }
+  }
+}

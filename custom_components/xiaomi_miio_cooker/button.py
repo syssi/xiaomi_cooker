@@ -20,14 +20,13 @@ from .entity import XiaomiCookerEntity
 
 PARALLEL_UPDATES = 1
 
-START = ButtonEntityDescription(key="start", icon="mdi:play")
-STOP = ButtonEntityDescription(key="stop", icon="mdi:stop")
-PAUSE = ButtonEntityDescription(key="pause", icon="mdi:pause")
-RESUME = ButtonEntityDescription(key="resume", icon="mdi:play-pause")
+START = ButtonEntityDescription(key="start")
+STOP = ButtonEntityDescription(key="stop")
+PAUSE = ButtonEntityDescription(key="pause")
+RESUME = ButtonEntityDescription(key="resume")
 SYNCHRONIZE_CLOCK = ButtonEntityDescription(
     key="synchronize_clock",
     entity_category=EntityCategory.CONFIG,
-    icon="mdi:clock-check",
 )
 
 

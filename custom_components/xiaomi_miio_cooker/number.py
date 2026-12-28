@@ -29,7 +29,6 @@ DURATION = NumberEntityDescription(
     native_unit_of_measurement=UnitOfTime.MINUTES,
     native_step=1,
     mode=NumberMode.BOX,
-    icon="mdi:timelapse",
 )
 START_DELAY = NumberEntityDescription(
     key="start_delay",
@@ -39,7 +38,6 @@ START_DELAY = NumberEntityDescription(
     native_max_value=MINUTES_PER_DAY,
     native_step=1,
     mode=NumberMode.BOX,
-    icon="mdi:timer-sand",
 )
 HEAT_SETTINGS = (
     NumberEntityDescription(
@@ -47,7 +45,6 @@ HEAT_SETTINGS = (
         native_min_value=POWER_LEVELS[0],
         native_max_value=POWER_LEVELS[-1],
         native_step=1,
-        icon="mdi:fire",
     ),
     NumberEntityDescription(
         key="target_temperature",
@@ -56,7 +53,6 @@ HEAT_SETTINGS = (
         native_min_value=TARGET_TEMPERATURES[0],
         native_max_value=TARGET_TEMPERATURES[-1],
         native_step=1,
-        icon="mdi:thermometer-chevron-up",
     ),
 )
 DEVICE_SETTINGS = (
@@ -69,7 +65,6 @@ DEVICE_SETTINGS = (
         native_max_value=10,
         native_step=1,
         mode=NumberMode.BOX,
-        icon="mdi:monitor-off",
     ),
     NumberEntityDescription(
         key="lid_open_timeout",
@@ -80,7 +75,6 @@ DEVICE_SETTINGS = (
         native_max_value=10,
         native_step=1,
         mode=NumberMode.BOX,
-        icon="mdi:pot-steam-outline",
     ),
     NumberEntityDescription(
         key="lid_warning_time",
@@ -91,7 +85,6 @@ DEVICE_SETTINGS = (
         native_max_value=120,
         native_step=1,
         mode=NumberMode.BOX,
-        icon="mdi:bell-ring",
     ),
 )
 
