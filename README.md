@@ -60,7 +60,9 @@ The Marketplace replaces HACS since Home Assistant 2026.11. Alternatively, copy 
 2. Go to *Settings* > *Devices & services* > *Add integration* and search for `Xiaomi Mi Electric Rice Cooker`.
 3. Enter the IP address and the access token. The model is detected automatically. The cooker must be reachable during the setup.
 
-Repeat the steps to add another cooker. Use *Reconfigure* at the menu of the integration if the IP address or the token changes. The update interval (30 seconds by default) can be changed at the options of the integration.
+New cookers may be suggested at *Settings* > *Devices & services* as soon as they connect to your network. The access token is still required.
+
+Repeat the steps to add another cooker. The update interval (30 seconds by default) can be changed at the options of the integration.
 
 ### Migration from YAML
 
@@ -241,7 +243,9 @@ Make sure the cooker is connected to your Wi-Fi network and can be reached by Ho
 
 ### The entities are unavailable
 
-The cooker is unplugged, has got another IP address or its token has changed. Assign a fixed IP address at your router. Use *Reconfigure* at the menu of the integration to change the IP address or the token.
+* The cooker is unplugged or isn't connected to your Wi-Fi network.
+* The IP address has changed: Home Assistant applies the new one automatically if it notices the DHCP request of the cooker. This isn't possible if they are part of different networks. Use *Reconfigure* at the menu of the integration in this case or assign a fixed IP address at your router.
+* The token has changed because the cooker was reset or set up again by the app: Home Assistant asks for the new token if the cooker rejects the old one. Some models may not respond at all. Use *Reconfigure* in this case.
 
 ### Cooking starts at the wrong time
 
