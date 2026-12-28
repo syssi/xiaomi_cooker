@@ -236,6 +236,11 @@ class ClassicProfile(CookingProfile):
         """Mark the recipe as favorite."""
         self._data[2] |= 0x80
 
+    def unmark_as_favorite(self) -> None:
+        """Remove the mark unless the recipe belongs to another program."""
+        if self.recipe_id >= FIRST_FAVORITE_ID:
+            self._data[2] &= 0x7F
+
     def set_schedule(self, minutes: int, now: datetime) -> None:
         """Start cooking after a delay in minutes. Zero disables the schedule."""
         if minutes == 0:
