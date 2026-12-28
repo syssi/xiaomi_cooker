@@ -5,9 +5,10 @@ from enum import Enum, StrEnum, auto
 import time
 from typing import Any, Protocol
 
-from miio import Device, DeviceError
+from miio import DeviceError
 from propcache.api import cached_property
 
+from ...connection import ConnectedDevice
 from .profile import CookerException, CookingProfile
 
 # A cooker which was started less than two seconds ago confirms the stop command but
@@ -137,7 +138,7 @@ class CookerStatus(Protocol):
         """Return the settings stored at the cooker."""
 
 
-class Cooker(Device):
+class Cooker(ConnectedDevice):
     """Common part of all cookers."""
 
     # Profiles of the provided programs by name. Cooking can't be started by Home
