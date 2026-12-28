@@ -14,9 +14,6 @@ import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.xiaomi_miio_cooker.const import CONF_MODEL, DOMAIN
-from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.profile import (
-    CookerException,
-)
 
 from .conftest import HOST, MODEL_MULTI, TOKEN, UNIQUE_ID, FakeCooker
 
@@ -112,25 +109,38 @@ async def test_options(
 
 
 @pytest.mark.parametrize(
-    ("profile", "options"),
+    ("profile", "options", "key"),
     [
-        pytest.param(RICE, {"duration": 50}, id="fixed-duration"),
-        pytest.param(COOKING, {"duration": 61}, id="too-long"),
-        pytest.param(COOKING, {"duration": 9}, id="too-short"),
-        pytest.param(CAKE, {"schedule": 60}, id="no-schedule-support"),
-        pytest.param(CAKE, {"auto_keep_warm": True}, id="no-keep-warm-support"),
-        pytest.param(RICE, {"schedule": 1380}, id="more-than-24-hours"),
-        pytest.param("xyz", {"duration": 50}, id="no-hex-string"),
-        pytest.param("0001", {}, id="wrong-length"),
-        pytest.param("0001", {"duration": 50}, id="wrong-length-with-option"),
+        pytest.param(RICE, {"duration": 50}, "invalid_option", id="fixed-duration"),
+        pytest.param(COOKING, {"duration": 61}, "invalid_option", id="too-long"),
+        pytest.param(COOKING, {"duration": 9}, "invalid_option", id="too-short"),
+        pytest.param(
+            CAKE, {"schedule": 60}, "invalid_option", id="no-schedule-support"
+        ),
+        pytest.param(
+            CAKE, {"auto_keep_warm": True}, "invalid_option", id="no-keep-warm-support"
+        ),
+        pytest.param(
+            RICE, {"schedule": 1380}, "invalid_option", id="more-than-24-hours"
+        ),
+        pytest.param("xyz", {"duration": 50}, "invalid_profile", id="no-hex-string"),
+        pytest.param("0001", {}, "invalid_profile", id="wrong-length"),
+        pytest.param(
+            "0001", {"duration": 50}, "invalid_profile", id="wrong-length-with-option"
+        ),
     ],
 )
 async def test_rejected(
-    hass: HomeAssistant, setup_cooker: FakeCooker, profile: str, options: dict
+    hass: HomeAssistant,
+    setup_cooker: FakeCooker,
+    profile: str,
+    options: dict,
+    key: str,
 ) -> None:
     """Test nothing is sent if the profile doesn't support an option."""
-    with pytest.raises(CookerException):
+    with pytest.raises(ServiceValidationError) as error:
         await start(hass, profile=profile, **options)
+    assert error.value.translation_key == key
     assert not setup_cooker.sent
 
 
@@ -169,10 +179,10 @@ async def test_multi_cooker(hass: HomeAssistant, cooker: FakeCooker) -> None:
     assert sent_profile(cooker)[14:16] == bytes.fromhex("0080")
 
     cooker.sent.clear()
-    with pytest.raises(CookerException):
+    with pytest.raises(ServiceValidationError):
         await start(hass, profile=MULTI, duration=100, schedule=1340)
 
-    with pytest.raises(CookerException):
+    with pytest.raises(ServiceValidationError):
         await start(hass, profile=MULTI[:-4] + "0000")
 
     await hass.services.async_call(DOMAIN, "stop", {}, blocking=True)

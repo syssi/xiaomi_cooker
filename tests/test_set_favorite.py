@@ -8,9 +8,6 @@ from miio import DeviceException
 import pytest
 
 from custom_components.xiaomi_miio_cooker.const import DOMAIN
-from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.profile import (
-    CookerException,
-)
 
 from .conftest import IDLE, KEEP_WARM, MODEL_MULTI, RUNNING, FakeCooker
 from .test_controls import FAVORITE, setup, value
@@ -51,7 +48,7 @@ async def test_invalid_profile(
 ) -> None:
     """Test malformed profiles aren't sent."""
     await setup(hass, cooker)
-    with pytest.raises(CookerException):
+    with pytest.raises(ServiceValidationError):
         await set_favorite(hass, profile=profile)
     assert not cooker.sent
 

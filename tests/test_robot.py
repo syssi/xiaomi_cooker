@@ -4,12 +4,10 @@ from typing import Any
 
 from homeassistant.const import STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 import pytest
 
-from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.profile import (
-    CookerException,
-)
+from custom_components.xiaomi_miio_cooker.const import DOMAIN
 from custom_components.xiaomi_miio_cooker.devices.imibar.cooker.mbihr3 import decode
 
 from .conftest import MODEL_ROBOT, ROBOT_IDLE, FakeCooker
@@ -156,7 +154,7 @@ async def test_stop(
     ]
     assert controls == [STOP]
 
-    with pytest.raises(CookerException, match="aren't supported"):
+    with pytest.raises(ServiceValidationError, match="aren't supported"):
         await start(hass, profile=RICE)
     assert not cooker.sent
     await press(hass, STOP)
@@ -172,3 +170,5 @@ async def test_rejected_stop(
     await setup(hass, cooker, MODEL_ROBOT)
     with pytest.raises(HomeAssistantError, match="refused to stop"):
         await press(hass, STOP)
+    with pytest.raises(HomeAssistantError, match="refused to stop"):
+        await hass.services.async_call(DOMAIN, "stop", blocking=True)

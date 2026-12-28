@@ -4,15 +4,13 @@ import ast
 from pathlib import Path
 
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ServiceValidationError
 import pytest
 
 from custom_components.xiaomi_miio_cooker import devices
 from custom_components.xiaomi_miio_cooker.devices import COOKERS
 from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.classic import (
     ClassicCooker,
-)
-from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.profile import (
-    CookerException,
 )
 
 from .conftest import RUNNING, FakeCooker
@@ -100,7 +98,7 @@ async def test_without_programs(
     assert value(hass, "sensor.xiaomi_miio_cooker_mode") == "Running"
     assert value(hass, "sensor.xiaomi_miio_cooker_program") == "Recipe 1"
 
-    with pytest.raises(CookerException, match="aren't supported"):
+    with pytest.raises(ServiceValidationError, match="aren't supported"):
         await start(hass, profile=RICE)
     assert not cooker.sent
     await press(hass, STOP)

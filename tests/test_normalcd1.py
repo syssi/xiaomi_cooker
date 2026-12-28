@@ -3,14 +3,12 @@
 from typing import Any
 
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ServiceValidationError
 from miio import DeviceException
 import pytest
 
 from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.normalcd1 import (
     Normalcd1,
-)
-from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.profile import (
-    CookerException,
 )
 
 from .conftest import (
@@ -131,7 +129,7 @@ async def test_rejected(
 ) -> None:
     """Test nothing is sent if the profile or an option is invalid."""
     await setup(hass, cooker, MODEL_NORMALCD1)
-    with pytest.raises(CookerException):
+    with pytest.raises(ServiceValidationError):
         await start(hass, profile=profile, **options)
     assert not cooker.sent
 

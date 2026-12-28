@@ -2,11 +2,9 @@
 
 from homeassistant.const import STATE_UNKNOWN
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ServiceValidationError
 import pytest
 
-from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.profile import (
-    CookerException,
-)
 from custom_components.xiaomi_miio_cooker.devices.chunmi.ihcooker.exp1 import Exp1
 
 from .conftest import INDUCTION_SHUTDOWN, MODEL_INDUCTION, FakeCooker
@@ -112,7 +110,7 @@ async def test_stop_only(hass: HomeAssistant, cooker: FakeCooker) -> None:
     ] == [STOP]
 
     assert not Exp1.programs
-    with pytest.raises(CookerException, match="aren't supported"):
+    with pytest.raises(ServiceValidationError, match="aren't supported"):
         await start(hass, profile=RICE)
     assert not cooker.sent
 

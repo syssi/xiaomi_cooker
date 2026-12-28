@@ -355,6 +355,12 @@
     "favorite_not_changeable": {
       "message": "The favorite of {cooker} can't be changed. The cooker must be idle and support favorites."
     },
+    "invalid_option": {
+      "message": "An option can't be used with the profile at {cooker}: {error}"
+    },
+    "invalid_profile": {
+      "message": "The profile can't be used at {cooker}: {error}"
+    },
     "invalid_favorite": {
       "message": "The recipe {recipe_id} can't be used as favorite because it belongs to another program of the cooker."
     }

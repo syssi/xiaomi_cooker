@@ -5,6 +5,7 @@ from typing import Any
 
 from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ServiceValidationError
 import pytest
 
 from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.k1pro1 import (
@@ -139,7 +140,7 @@ async def test_invalid_profile(
 ) -> None:
     """Test nothing is sent if the profile is malformed."""
     await setup(hass, cooker, MODEL_K1PRO1)
-    with pytest.raises(CookerException):
+    with pytest.raises(ServiceValidationError):
         await start(hass, profile=profile)
     assert not cooker.sent
 
