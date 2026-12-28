@@ -139,11 +139,13 @@ def _build_profile(coordinator: XiaomiCookerCoordinator, call: ServiceCall) -> s
 async def _async_send(
     coordinator: XiaomiCookerCoordinator, command: Callable[..., None], *args: Any
 ) -> str | None:
-    """Send a command and return the error if it fails."""
+    """Send a command, refresh the state and return the error if it fails."""
     try:
         await coordinator.hass.async_add_executor_job(command, *args)
     except DeviceException as err:
         return f"{coordinator.config_entry.title} ({coordinator.cooker.ip}): {err}"
+    # Not debounced to show the result immediately
+    await coordinator.async_refresh()
     return None
 
 
@@ -207,13 +209,12 @@ async def _async_set_favorite(call: ServiceCall) -> None:
             translation_placeholders={"recipe_id": str(profile.recipe_id)},
         )
 
-    results = []
-    for coordinator in coordinators:
-        results.append(
+    _raise_on_errors(
+        [
             await _async_send(coordinator, coordinator.cooker.set_favorite, profile)
-        )
-        await coordinator.async_refresh()
-    _raise_on_errors(results)
+            for coordinator in coordinators
+        ]
+    )
 
 
 @callback
