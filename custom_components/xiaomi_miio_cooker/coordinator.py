@@ -8,8 +8,12 @@ import logging
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_SCAN_INTERVAL, CONF_TOKEN
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
-from miio import DeviceException
+from homeassistant.helpers.update_coordinator import (
+    DataUpdateCoordinator,
+    UpdateFailed,
+    UpdateFailedUnreachable,
+)
+from miio import DeviceError, DeviceException
 from miio.device import DeviceInfo
 
 from .const import (
@@ -23,11 +27,27 @@ from .const import (
 )
 from .devices import COOKERS
 from .devices.chunmi.cooker.interface import CookerStatus
+from .devices.chunmi.cooker.profile import CookerException
 from .settings import CookingSettings
 
 _LOGGER = logging.getLogger(__name__)
 
 type XiaomiCookerConfigEntry = ConfigEntry[XiaomiCookerCoordinator]
+
+
+def _update_failed(err: DeviceException) -> UpdateFailed:
+    """Return the error. An unplugged cooker isn't logged as an error."""
+    if isinstance(err, (CookerException, DeviceError)):
+        return UpdateFailed(
+            translation_domain=DOMAIN,
+            translation_key="invalid_response",
+            translation_placeholders={"error": str(err)},
+        )
+    return UpdateFailedUnreachable(
+        translation_domain=DOMAIN,
+        translation_key="cooker_unreachable",
+        translation_placeholders={"error": str(err)},
+    )
 
 
 @dataclass(frozen=True)
@@ -73,7 +93,7 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
         try:
             self.device_info = await self.hass.async_add_executor_job(self.cooker.info)
         except DeviceException as err:
-            raise UpdateFailed(f"Unable to connect to the cooker: {err}") from err
+            raise _update_failed(err) from err
 
         self._persist_firmware_versions()
         self.cooker.mcu_firmware_version = self.mcu_firmware_version
@@ -111,7 +131,7 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
         try:
             return await self.hass.async_add_executor_job(self._fetch)
         except DeviceException as err:
-            raise UpdateFailed(f"Unable to fetch the state: {err}") from err
+            raise _update_failed(err) from err
 
     def _fetch(self) -> CookerData:
         """Fetch the status and the temperature history if there is any."""

@@ -343,11 +343,17 @@
     "command_failed": {
       "message": "The command failed for: {errors}"
     },
+    "cooker_unreachable": {
+      "message": "The cooker isn't reachable: {error}"
+    },
     "device_required": {
       "message": "Multiple cookers are set up. Select the cooker which should be used."
     },
     "invalid_device": {
       "message": "The device {device_id} is not an available cooker."
+    },
+    "invalid_response": {
+      "message": "The response of the cooker is invalid: {error}"
     },
     "no_cooker_found": {
       "message": "No available cooker found. Make sure the cooker is set up and reachable."

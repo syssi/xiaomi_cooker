@@ -15,7 +15,7 @@ TARGET_TEMPERATURES = range(40, 191)
 
 
 class CookerException(DeviceException):
-    """The cooking profile is invalid or doesn't support an option."""
+    """The cooking profile, an option or the response of the cooker is invalid."""
 
 
 def correct_checksum(profile: str) -> str:

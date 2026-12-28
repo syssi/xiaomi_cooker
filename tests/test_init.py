@@ -1,6 +1,7 @@
 """Test the setup of the integration."""
 
 from datetime import timedelta
+import logging
 
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.config_entries import ConfigEntryState
@@ -16,6 +17,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.setup import async_setup_component
+from miio import DeviceError, DeviceException
 import pytest
 from pytest_homeassistant.common import (
     MockConfigEntry,
@@ -30,10 +32,12 @@ from custom_components.xiaomi_miio_cooker.const import (
     CONF_FIRMWARE_VERSION,
     CONF_MCU_FIRMWARE_VERSION,
     CONF_MODEL,
+    DEFAULT_SCAN_INTERVAL,
     DOMAIN,
 )
 
-from .conftest import HOST, TOKEN, UNIQUE_ID, FakeCooker
+from .conftest import HOST, MODEL_NORMALCD1, TOKEN, UNIQUE_ID, FakeCooker
+from .test_controls import setup
 
 YAML = {DOMAIN: {CONF_HOST: HOST, CONF_TOKEN: TOKEN, CONF_NAME: "Rice"}}
 DEPRECATED = (HOMEASSISTANT_DOMAIN, f"deprecated_yaml_{DOMAIN}")
@@ -145,6 +149,77 @@ async def test_setup_retry(
     cooker.disconnect()
     assert not await hass.config_entries.async_setup(config_entry.entry_id)
     assert config_entry.state is ConfigEntryState.SETUP_RETRY
+
+
+@pytest.mark.parametrize(
+    ("model", "error", "level", "message"),
+    [
+        pytest.param(
+            "chunmi.cooker.normal2",
+            DeviceException("No response from the device"),
+            logging.INFO,
+            "isn't reachable: No response",
+            id="unplugged",
+        ),
+        pytest.param(
+            "chunmi.cooker.normal2",
+            DeviceError({"code": -1, "message": "bug"}),
+            logging.ERROR,
+            "response of the cooker is invalid",
+            id="error-response",
+        ),
+        pytest.param(
+            MODEL_NORMALCD1,
+            None,
+            logging.ERROR,
+            "Unexpected number of properties",
+            id="incomplete-response",
+        ),
+    ],
+)
+async def test_failed_update_is_logged_once(
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    freezer: FrozenDateTimeFactory,
+    caplog: pytest.LogCaptureFixture,
+    model: str,
+    error: Exception | None,
+    level: int,
+    message: str,
+) -> None:
+    """Test an unplugged cooker isn't an error and the recovery is logged."""
+
+    async def update() -> None:
+        freezer.tick(DEFAULT_SCAN_INTERVAL)
+        async_fire_time_changed(hass)
+        await hass.async_block_till_done(wait_background_tasks=True)
+
+    def records() -> list[tuple[int, str]]:
+        return [
+            (record.levelno, record.getMessage())
+            for record in caplog.records
+            if record.name == "custom_components.xiaomi_miio_cooker.coordinator"
+            and record.levelno >= logging.INFO
+        ]
+
+    await setup(hass, cooker, model)
+    caplog.clear()
+    properties = cooker.normalcd1_properties
+    cooker.error = error
+    cooker.normalcd1_properties = []
+    await update()
+    await update()
+    ((logged_level, logged_message),) = records()
+    assert logged_level == level
+    assert message in logged_message
+
+    caplog.clear()
+    cooker.error = None
+    cooker.normalcd1_properties = properties
+    await update()
+    ((logged_level, logged_message),) = records()
+    assert logged_level == logging.INFO
+    assert "recovered" in logged_message
 
 
 async def test_yaml_import(

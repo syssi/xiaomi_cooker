@@ -3,7 +3,6 @@
 from datetime import datetime
 from typing import Any
 
-from miio import DeviceException
 from miio.device import DeviceStatus
 
 from .device_settings import DisplaySettings
@@ -252,7 +251,7 @@ class Normalcd1(Cooker):
         # additional space
         values = self.send("get_prop", ["all"])
         if len(values) != len(PROPERTIES):
-            raise DeviceException(f"Unexpected number of properties: {len(values)}")
+            raise CookerException(f"Unexpected number of properties: {len(values)}")
         return Normalcd1Status(dict(zip(PROPERTIES, values, strict=True)))
 
     def _send_stop_command(self) -> None:
