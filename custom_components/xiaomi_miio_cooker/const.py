@@ -24,5 +24,9 @@ MAX_SCAN_INTERVAL = 24 * 60 * 60
 CONF_MODEL = "model"
 CONF_FIRMWARE_VERSION = "firmware_version"
 CONF_MCU_FIRMWARE_VERSION = "mcu_firmware_version"
+CONF_PROFILE = "profile"
+
+# Recipe which was added by the user
+SUBENTRY_TYPE_RECIPE = "recipe"
 
 SUPPORTED_MODELS = list(COOKERS)

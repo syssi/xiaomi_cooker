@@ -16,8 +16,10 @@ from .const import (
     CONF_FIRMWARE_VERSION,
     CONF_MCU_FIRMWARE_VERSION,
     CONF_MODEL,
+    CONF_PROFILE,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
+    SUBENTRY_TYPE_RECIPE,
 )
 from .devices import COOKERS
 from .devices.chunmi.cooker.interface import CookerStatus
@@ -56,6 +58,13 @@ class XiaomiCookerCoordinator(DataUpdateCoordinator[CookerData]):
         )
         self.model: str = entry.data[CONF_MODEL]
         self.cooker = COOKERS[self.model](entry.data[CONF_HOST], entry.data[CONF_TOKEN])
+        self.cooker.add_programs(
+            {
+                subentry.title: subentry.data[CONF_PROFILE]
+                for subentry in entry.subentries.values()
+                if subentry.subentry_type == SUBENTRY_TYPE_RECIPE
+            }
+        )
         self.settings = CookingSettings(self.cooker)
         self.device_settings_lock = asyncio.Lock()
 

@@ -18,6 +18,8 @@ MIN_SECONDS_BETWEEN_START_AND_STOP = 3
 class Feature(Enum):
     """Optional features of a cooker."""
 
+    # Start recipes of the user
+    OWN_RECIPES = auto()
     # Store a program as favorite
     FAVORITE = auto()
     # Select the hardness of the rice
@@ -150,9 +152,21 @@ class Cooker(Device):
     @cached_property
     def program_names(self) -> dict[int, str]:
         """Return the names of the programs by recipe id."""
-        return {
-            self.parse_profile(profile).recipe_id: program
-            for program, profile in self.programs.items()
+        names: dict[int, str] = {}
+        for program, profile in self.programs.items():
+            # The provided programs come first and keep their ids
+            names.setdefault(self.parse_profile(profile).recipe_id, program)
+        return names
+
+    def add_programs(self, programs: dict[str, str]) -> None:
+        """Add recipes of the user. The provided programs can't be replaced."""
+        self.programs = {
+            **self.programs,
+            **{
+                name: profile
+                for name, profile in programs.items()
+                if name not in self.programs
+            },
         }
 
     def get_program_name(self, recipe_id: int) -> str:

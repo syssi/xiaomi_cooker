@@ -186,6 +186,7 @@ class ClassicCooker(Cooker):
     profile_class = ClassicProfile
     features = frozenset(
         {
+            Feature.OWN_RECIPES,
             Feature.FAVORITE,
             Feature.TASTE,
             Feature.DEVICE_SETTINGS,

@@ -42,6 +42,55 @@
       }
     }
   },
+  "config_subentries": {
+    "recipe": {
+      "entry_type": "Recipe",
+      "initiate_flow": {
+        "user": "Add recipe",
+        "reconfigure": "Change recipe"
+      },
+      "abort": {
+        "reconfigure_successful": "The recipe was changed."
+      },
+      "error": {
+        "invalid_name": "The name must consist of 1 to 100 characters.",
+        "name_exists": "There is already a program of this name.",
+        "invalid_profile": "The profile isn't suitable for this cooker. Make sure it's complete and made for this model.",
+        "invalid_duration": "The duration of the profile is out of its own range.",
+        "invalid_checksum": "The checksum doesn't match. The profile is incomplete or altered. If you changed it on purpose, let the checksum be corrected."
+      },
+      "step": {
+        "user": {
+          "title": "Add a recipe",
+          "description": "Enter a name and a profile which is made for the model of this cooker. The effect of the profile on the food and the cooker isn't checked: Stay close to the cooker if you use it for the first time.",
+          "data": {
+            "name": "Name",
+            "profile": "Profile",
+            "correct_checksum": "Correct the checksum"
+          },
+          "data_description": {
+            "name": "Shown at the program selection.",
+            "profile": "Profile data (hexadecimal) which describes the temperature curve.",
+            "correct_checksum": "Enable it if you changed the profile on purpose."
+          }
+        },
+        "reconfigure": {
+          "title": "Change the recipe",
+          "description": "The effect of the profile on the food and the cooker isn't checked: Stay close to the cooker if you use it for the first time.",
+          "data": {
+            "name": "Name",
+            "profile": "Profile",
+            "correct_checksum": "Correct the checksum"
+          },
+          "data_description": {
+            "name": "Shown at the program selection.",
+            "profile": "Profile data (hexadecimal) which describes the temperature curve.",
+            "correct_checksum": "Enable it if you changed the profile on purpose."
+          }
+        }
+      }
+    }
+  },
   "entity": {
     "binary_sensor": {
       "lid": {
