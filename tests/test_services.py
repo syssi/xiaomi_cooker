@@ -15,7 +15,18 @@ from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.xiaomi_miio_cooker.const import CONF_MODEL, DOMAIN
 
-from .conftest import HOST, MODEL_MULTI, TOKEN, UNIQUE_ID, FakeCooker
+from .conftest import (
+    HOST,
+    IDLE,
+    MODEL_MULTI,
+    RUNNING,
+    TOKEN,
+    UNIQUE_ID,
+    FakeCooker,
+)
+from .test_controls import value
+
+MODE = "sensor.xiaomi_miio_cooker_mode"
 
 
 def build_profile(header: str, length: int) -> str:
@@ -62,6 +73,19 @@ async def test_start_and_stop(hass: HomeAssistant, setup_cooker: FakeCooker) -> 
     await start(hass, profile=RICE)
     await hass.services.async_call(DOMAIN, "stop", {}, blocking=True)
     assert setup_cooker.sent == [("set_start", [RICE]), ("set_func", ["end02"])]
+
+
+async def test_state_is_refreshed(
+    hass: HomeAssistant, setup_cooker: FakeCooker
+) -> None:
+    """Test the new state is shown immediately."""
+    setup_cooker.properties = RUNNING
+    await start(hass, profile=RICE)
+    assert value(hass, MODE) == "Running"
+
+    setup_cooker.properties = IDLE
+    await hass.services.async_call(DOMAIN, "stop", {}, blocking=True)
+    assert value(hass, MODE) == "Waiting"
 
 
 async def test_checksum_is_corrected(
@@ -221,6 +245,8 @@ async def two_cookers(
     sent = []
 
     def send(self: Device, command: str, parameters: object = None) -> list[str]:
+        if command == "get_prop":
+            return setup_cooker.send(command, parameters)
         sent.append((self.ip, command))
         return ["ok"]
 
@@ -321,6 +347,7 @@ async def test_unloaded_device(
 @pytest.mark.parametrize("offline", [{HOST}, {SECOND_HOST}, {HOST, SECOND_HOST}])
 async def test_unreachable_cooker(
     hass: HomeAssistant,
+    cooker: FakeCooker,
     two_cookers: list[tuple[str, str]],
     service: str,
     offline: set[str],
@@ -331,6 +358,8 @@ async def test_unreachable_cooker(
     def send(self: Device, command: str, parameters: object = None) -> list[str]:
         if self.ip in offline:
             raise DeviceException("No response from the device")
+        if command == "get_prop":
+            return cooker.send(command, parameters)
         reached.append(self.ip)
         return ["ok"]
 
