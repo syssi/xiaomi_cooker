@@ -48,7 +48,7 @@ def test_decode(character: Any, number: int | None) -> None:
 @pytest.mark.parametrize(
     ("state", "mode", "remaining", "stage"),
     [
-        ("0", "Waiting", "0", STATE_UNKNOWN),
+        ("0", "Waiting", STATE_UNKNOWN, STATE_UNKNOWN),
         ("1", "PreCook", "104", "Waiting for the delayed start"),
         ("2", "Running", "104", "Adding rice"),
         ("3", "Running", "104", "Washing rice"),
@@ -58,7 +58,7 @@ def test_decode(character: Any, number: int | None) -> None:
         ("6", "Running", "104", "Heating over a slow fire"),
         ("7", "Running", "104", "Boiling at full load"),
         ("8", "Running", "104", "Braising rice"),
-        ("9", "AutoKeepWarm", "0", "Keeping warm"),
+        ("9", "AutoKeepWarm", STATE_UNKNOWN, "Keeping warm"),
         (":", "Cleaning", STATE_UNKNOWN, "Cleaning"),
         (";", "Disinfecting", STATE_UNKNOWN, "Disinfecting"),
         ("<", "EmptyingRiceBox", STATE_UNKNOWN, "Emptying the rice box"),

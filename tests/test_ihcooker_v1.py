@@ -57,15 +57,15 @@ def build_response(func: str, action: str = ACTION, time: str = TIME) -> list[st
 @pytest.mark.parametrize(
     ("func", "mode", "is_idle", "remaining"),
     [
-        ("waiting", "Waiting", True, 0),
+        ("waiting", "Waiting", True, STATE_UNKNOWN),
         ("running", "Running", False, 70),
         ("timing", "Timing", False, 25),
         ("pause", "Pause", False, 70),
         ("pause_time", "PauseTime", False, 25),
         ("set02", "set02", False, 70),
         ("set03", "set03", False, 70),
-        ("finish", "Finish", True, 0),
-        ("shutdown", "Shutdown", True, 0),
+        ("finish", "Finish", True, STATE_UNKNOWN),
+        ("shutdown", "Shutdown", True, STATE_UNKNOWN),
         ("unknown", "unknown", False, 70),
     ],
 )
@@ -75,7 +75,7 @@ async def test_modes(
     func: str,
     mode: str,
     is_idle: bool,
-    remaining: int,
+    remaining: int | str,
 ) -> None:
     """Test the state in each mode."""
     cooker.ihcooker_properties = build_response(func)

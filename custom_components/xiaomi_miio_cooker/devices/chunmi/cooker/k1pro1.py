@@ -141,11 +141,9 @@ class K1Pro1Status(DeviceStatus):
     @property
     def remaining(self) -> int | None:
         """Return the remaining minutes of the cooking process."""
-        if self.mode == Mode.PRE_COOK:
-            # The cooker reports the time of day at which the meal is ready only
-            return None
+        # The time of day at which the meal is ready is reported before a delayed start
         if self.mode != Mode.RUNNING:
-            return 0
+            return None
         if self.program_id == KEEP_WARM_ID:
             # The elapsed time is reported
             return max(self.duration - int(self.data["t_left"]), 0)

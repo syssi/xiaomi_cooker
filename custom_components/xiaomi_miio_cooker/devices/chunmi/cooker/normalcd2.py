@@ -131,11 +131,12 @@ class NormalCd2Status(DeviceStatus):
         return cast(int, self.data["temp"])
 
     @property
-    def remaining(self) -> int:
+    def remaining(self) -> int | None:
         """Return the remaining minutes of the cooking process."""
-        if self.mode == Mode.AUTO_KEEP_WARM:
-            # The cooker reports the elapsed time
-            return 0
+        # The elapsed time is reported while keeping warm. The delay isn't included
+        # before a delayed start.
+        if self.mode != Mode.RUNNING:
+            return None
 
         # Seconds followed by the current time
         minutes = int(self.data["t_left"][:8], 16) // 60

@@ -91,14 +91,14 @@ async def test_running(hass: HomeAssistant, cooker: FakeCooker) -> None:
 
 
 @pytest.mark.parametrize(
-    ("status", "mode", "cooking", "remaining"),
+    ("status", "mode", "cooking"),
     [
-        (1, "Waiting", STATE_OFF, "59"),
-        (3, "AutoKeepWarm", STATE_ON, "0"),
-        (4, "PreCook", STATE_ON, "59"),
-        (6, "Unknown", STATE_OFF, "59"),
-        (8, "Error", STATE_ON, "59"),
-        (99, "Unknown", STATE_ON, "59"),
+        (1, "Waiting", STATE_OFF),
+        (3, "AutoKeepWarm", STATE_ON),
+        (4, "PreCook", STATE_ON),
+        (6, "Unknown", STATE_OFF),
+        (8, "Error", STATE_ON),
+        (99, "Unknown", STATE_ON),
     ],
 )
 async def test_modes(
@@ -107,14 +107,13 @@ async def test_modes(
     status: int,
     mode: str,
     cooking: str,
-    remaining: str,
 ) -> None:
     """Test the other modes. The stage of the last cooking process is hidden."""
     cooker.normalcd2_properties = with_values(NORMALCD1_STOPPED, status=status)
     await setup(hass, cooker, MODEL_NORMALCD2)
     assert value(hass, MODE) == mode
     assert value(hass, COOKING) == cooking
-    assert value(hass, f"{PREFIX}remaining") == remaining
+    assert value(hass, f"{PREFIX}remaining") == "unknown"
     assert value(hass, f"{PREFIX}temperature") == "31"
     assert value(hass, f"{PREFIX}state") == "unknown"
 

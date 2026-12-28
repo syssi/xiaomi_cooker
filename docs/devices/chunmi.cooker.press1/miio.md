@@ -60,8 +60,8 @@ There are always 12 values in this order. Names of single properties aren't supp
 | 2 | `menu` | `0001` | Recipe id of the selected program, hex | ✔ sensors program and program id |
 | 3 | `stage` | `01000064ff` | Cooking stage, see below | ◐ |
 | 4 | `temp` | `29` | Temperature or start time, see below | ◐ |
-| 5 | `t_func` | `58` | Remaining minutes. Elapsed minutes while keeping warm | ✔ sensor remaining |
-| 6 | `t_precook` | `1009` | Probably the time at which the meal is ready in minutes since midnight (`1009`: 16:49), `-1` or `0` if there is none | ✘ |
+| 5 | `t_func` | `58` | Remaining minutes while cooking, elapsed minutes while keeping warm, the current time in minutes since midnight while waiting for a delayed start and the duration of the selected program otherwise | ✔ sensor remaining |
+| 6 | `t_precook` | `1009` | Time at which the meal is ready in minutes since midnight (`1009`: 16:49), `-1` or `0` if there is none | ✔ sensor remaining |
 | 7 | `t_cook` | `60` | Cooking duration in minutes | ✔ sensor duration |
 | 8 | `setting` | `060d` | Flags of the device settings, see below | ◐ |
 | 9 | `delay` | `050415` | Times of the device settings, see below | ✔ |

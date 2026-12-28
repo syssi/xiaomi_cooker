@@ -187,10 +187,8 @@ class PreEh1Status(DeviceStatus):
     @property
     def remaining(self) -> int | None:
         """Return the remaining minutes."""
-        if self.mode == Mode.PRE_COOK:
-            # The cooker reports the time of day at which the meal is ready only
-            return None
-        return self.data["t_left"] // 60 if self.mode == Mode.RUNNING else 0
+        # The time of day at which the meal is ready is reported before a delayed start
+        return self.data["t_left"] // 60 if self.mode == Mode.RUNNING else None
 
     @property
     def duration(self) -> int:

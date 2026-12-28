@@ -111,10 +111,10 @@ class Exp1Status(DeviceStatus):
         return self._get_action(4)
 
     @property
-    def remaining(self) -> int:
+    def remaining(self) -> int | None:
         """Return the remaining minutes of the recipe or of the timer."""
         if self.is_idle:
-            return 0
+            return None
         return self._get_minutes(4 if self.mode in (TIMING, PAUSE_TIME) else 2)
 
     @property
