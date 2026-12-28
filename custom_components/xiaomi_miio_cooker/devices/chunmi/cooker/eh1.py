@@ -128,9 +128,12 @@ class Eh1Status(DeviceStatus):
         return DisplaySettings.from_flags(self.data["setting"], DISPLAY_ALWAYS_ON)
 
     @property
-    def favorite(self) -> Any:
-        """Return the favored recipe id."""
-        return self.data["favs"]
+    def favorite(self) -> int | None:
+        """Return the recipe id of the favorite or None if it's missing or invalid."""
+        try:
+            return int(self.data["favs"], 16) or None
+        except (TypeError, ValueError):
+            return None
 
 
 class Eh1Profile(CookingProfile):
@@ -161,7 +164,12 @@ class Eh1(Cooker):
     _supported_models = ["chunmi.cooker.eh1"]
     profile_class = Eh1Profile
     features = frozenset(
-        {Feature.OWN_RECIPES, Feature.ERROR, Feature.DISPLAY_ALWAYS_ON}
+        {
+            Feature.OWN_RECIPES,
+            Feature.SHOW_FAVORITE,
+            Feature.ERROR,
+            Feature.DISPLAY_ALWAYS_ON,
+        }
     )
     programs = {
         "fine_rice": "02010000000001e101000000000000800101050814000000002091827d7800050091822d781c0a0091823c781c1e0091ff827820ffff91828278000500ffff8278ffffff91828278000d00ff828778ff000091827d7800000091827d7800ffff91826078ff0100490366780701086c0078090301af540266780801086c00780a02023c5701667b0e010a71007a0d02ffff5701667b0f010a73007d0d032005000000000000000000000000000000cf53",

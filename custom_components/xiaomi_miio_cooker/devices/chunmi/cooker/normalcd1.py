@@ -121,9 +121,9 @@ class Normalcd1Status(DeviceStatus):
         return int(self.data["menu"][2:], 16)
 
     @property
-    def favorite(self) -> int:
+    def favorite(self) -> int | None:
         """Return the recipe id of the favorite."""
-        return int(self.data["mylove"], 16)
+        return int(self.data["mylove"], 16) or None
 
     @property
     def temperature(self) -> int:
@@ -230,6 +230,7 @@ class Normalcd1(Cooker):
     features = frozenset(
         {
             Feature.OWN_RECIPES,
+            Feature.SHOW_FAVORITE,
             Feature.TASTE,
             Feature.ERROR,
             Feature.DISPLAY_ALWAYS_ON,

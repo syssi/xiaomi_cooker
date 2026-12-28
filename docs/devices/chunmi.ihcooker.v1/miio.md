@@ -66,7 +66,7 @@ There are 8 values in this order. `["all"]` is the only supported parameter.
 | # | Name | Example | Meaning | Support |
 |---|---|---|---|---|
 | 1 | `func` | `waiting` | Operation mode, see below | ✔ sensor mode |
-| 2 | `menu` | `0253…0002` | Position at the menu (1 byte), name (GBK) and recipe id (last 4 bytes) | ✔ sensors program, program id and recipe name |
+| 2 | `menu` | `0253…0002` | Position at the menu (1 byte), name (GBK) and recipe id (last 4 bytes) | ✔ sensors program and recipe name |
 | 3 | `action` | `0013000000` | Current step, see below | ✔ |
 | 4 | `t_func` | `0100010000000000` | Times, see below | ✔ |
 | 5 | `version` | `001b0a04` | Versions | ⊘ provided by `miIO.info` |

@@ -201,6 +201,7 @@ class ClassicCooker(Cooker):
         {
             Feature.OWN_RECIPES,
             Feature.FAVORITE,
+            Feature.SHOW_FAVORITE,
             Feature.TASTE,
             Feature.DEVICE_SETTINGS,
             Feature.DISPLAY_ALWAYS_ON,

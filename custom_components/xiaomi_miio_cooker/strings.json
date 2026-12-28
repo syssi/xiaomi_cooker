@@ -238,9 +238,6 @@
           "yogurt": "Yogurt"
         }
       },
-      "program_id": {
-        "name": "Program Id"
-      },
       "temperature": {
         "name": "Temperature"
       },
@@ -261,9 +258,6 @@
           "warm_up_rice": "Warm up rice",
           "yogurt": "Yogurt"
         }
-      },
-      "favorite_id": {
-        "name": "Favorite Id"
       },
       "program_phase_id": {
         "name": "Program phase ID"

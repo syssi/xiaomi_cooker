@@ -66,7 +66,7 @@ multiple names, which isn't expected to work.
 | # | Name | Example | Meaning | Support |
 |---|---|---|---|---|
 | 1 | `status` | `2` | Operation mode, see below | ✔ sensor mode |
-| 2 | `menu` | `0000000001` | Position at the menu (1 byte) and recipe id (4 bytes) | ✔ sensors program and program id |
+| 2 | `menu` | `0000000001` | Position at the menu (1 byte) and recipe id (4 bytes) | ✔ sensor program |
 | 3 | `phase` | `7` | Cooking stage | ◐ sensor program phase id, number only |
 | 4 | `t_cook` | `60` | Cooking duration in minutes | ✔ sensor duration |
 | 5 | `t_left` | `000005ce60becbce` | Remaining seconds (`05ce`: 24 minutes) and a timestamp. The elapsed time while keeping warm | ✔ sensor remaining |
@@ -87,7 +87,7 @@ multiple names, which isn't expected to work.
 | 20 | `f_time` | `1623042485` | Timestamp of the last end | ✘ |
 | 21 | `sysFunction` | `0` | Unknown | ⊘ |
 | 22 | `version` | `0007570a` | Firmware version (`0007`) and another number | ⊘ provided by `miIO.info` |
-| 23 | `mylove` | `00000007` | Recipe id of the favorite | ✔ sensors favorite and favorite id |
+| 23 | `mylove` | `00000007` | Recipe id of the favorite | ✔ sensor favorite |
 | 24 | `e_code` | `0` | Error number, `0` if there is none. See below | ✔ sensor error |
 
 The meaning of the error numbers wasn't verified at a real cooker:

@@ -70,12 +70,12 @@ All 21 values are reported in this order. The names aren't sent.
 | 8, 9 | `Time_Th`, `Time_Tm` | Probably the total time in hours and minutes | ✘ |
 | 10, 11 | `Time_Rh`, `Time_Rm` | Remaining hours and minutes | ✔ sensor remaining |
 | 12, 13 | `Time_Wh`, `Time_Wm` | Probably the time of keeping warm in hours and minutes | ✘ |
-| 14 | `Palate` | Rice program | ✔ sensors program and program id |
+| 14 | `Palate` | Rice program | ✔ sensor program |
 | 15 | `Seed` | Variety of the rice | ✔ sensor rice id |
 | 16 | `Size` | Number of bowls | ✘ |
 | 17 | `Grain` | Additional grain, `0` if there is none | ✘ |
 | 18 | `Cup` | Cups of the additional grain | ✘ |
-| 19 | `Cook` | Other program | ✔ sensors program and program id |
+| 19 | `Cook` | Other program | ✔ sensor program |
 | 20 | `Time_S` | Duration of the other program in minutes, hours if it's soup | ✔ sensor duration |
 | 21 | `Error` | Error number, `0` if there is none. The meaning is unknown | ✔ sensor error |
 

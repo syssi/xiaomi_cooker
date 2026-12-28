@@ -208,9 +208,9 @@ class PreEh1Status(DeviceStatus):
         return DisplaySettings.from_flags(self.data["setting"], DISPLAY_ALWAYS_ON)
 
     @property
-    def favorite(self) -> Any:
-        """Return the recipe ids of the favorites."""
-        return self.data["favs"]
+    def favorite(self) -> None:
+        """Return None because the cooker has got several favorites."""
+        return None
 
 
 class PreEh1Profile(CookingProfile):

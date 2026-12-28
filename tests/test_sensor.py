@@ -1,6 +1,7 @@
 """Test the sensors."""
 
 from freezegun.api import FrozenDateTimeFactory
+from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.config_entries import SOURCE_IMPORT, SOURCE_USER
 from homeassistant.const import CONF_HOST, CONF_TOKEN, STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import HomeAssistant
@@ -17,6 +18,7 @@ from custom_components.xiaomi_miio_cooker.const import (
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
 )
+from custom_components.xiaomi_miio_cooker.devices import COOKERS
 from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.classic import (
     PROPERTIES,
 )
@@ -39,7 +41,7 @@ SENSORS = {
     "mode", "temperature", "remaining", "duration", "favorite",
     "rice_id", "taste", "taste_phase", "program_phase", "program_phase_id",
     "program_phase_description",
-    "program", "program_id", "favorite_id",
+    "program",
 }  # fmt: skip
 # The entity ids of the YAML setup must never change
 YAML_KEYS = {
@@ -54,6 +56,16 @@ def get_state(hass: HomeAssistant, name: str) -> str:
     state = hass.states.get(PREFIX + name)
     assert state is not None
     return state.state
+
+
+def assert_options(hass: HomeAssistant, name: str, model: str, current: str) -> None:
+    """Check the possible values consist of the programs and the current value."""
+    state = hass.states.get(PREFIX + name)
+    assert state is not None
+    assert state.attributes["device_class"] == SensorDeviceClass.ENUM
+    options = state.attributes["options"]
+    assert set(options) == {*COOKERS[model].programs, current}
+    assert len(options) == len(set(options))
 
 
 async def update(hass: HomeAssistant, freezer: FrozenDateTimeFactory) -> None:
@@ -121,7 +133,6 @@ async def test_update_and_availability(
     await hass.async_block_till_done()
     assert get_state(hass, "mode") == "Waiting"
     assert get_state(hass, "favorite") == "cake"
-    assert get_state(hass, "favorite_id") == "256"
     assert get_state(hass, "program_phase") == STATE_UNKNOWN
 
     cooker.properties = RUNNING
@@ -265,22 +276,22 @@ async def test_multi_cooker(
 
 
 @pytest.mark.parametrize(
-    ("model", "menu", "program_id", "program"),
+    ("model", "menu", "program"),
     [
-        ("chunmi.cooker.normal2", "0001", "1", "fine_rice"),
-        ("chunmi.cooker.normal2", "0004", "4", "keep_warm"),
-        ("chunmi.cooker.normal2", "0100", "256", "cake"),
-        ("chunmi.cooker.normal2", "0103", "259", "steaming"),
-        ("chunmi.cooker.normal2", "064f", "1615", "stewed_soup"),
-        ("chunmi.cooker.normal2", "0123", "291", "Recipe 291"),
-        ("chunmi.cooker.press1", "0003", "3", "congee"),
-        ("chunmi.cooker.press1", "0105", "261", "extra_quick_rice"),
+        ("chunmi.cooker.normal2", "0001", "fine_rice"),
+        ("chunmi.cooker.normal2", "0004", "keep_warm"),
+        ("chunmi.cooker.normal2", "0100", "cake"),
+        ("chunmi.cooker.normal2", "0103", "steaming"),
+        ("chunmi.cooker.normal2", "064f", "stewed_soup"),
+        ("chunmi.cooker.normal2", "0123", "Recipe 291"),
+        ("chunmi.cooker.press1", "0003", "congee"),
+        ("chunmi.cooker.press1", "0105", "extra_quick_rice"),
         # Not provided for this model
-        ("chunmi.cooker.normal2", "0105", "261", "Recipe 261"),
-        (MODEL_MULTI, "0101" + "0" * 35 + "2", "2", "quick_rice"),
-        (MODEL_MULTI, "0505" + "0" * 35 + "9", "9", "cake"),
-        (MODEL_MULTI, "0505" + "0" * 32 + "0afe", "2814", "cake"),
-        (MODEL_MULTI, "0606" + "0" * 35 + "a", "10", "Recipe 10"),
+        ("chunmi.cooker.normal2", "0105", "Recipe 261"),
+        (MODEL_MULTI, "0101" + "0" * 35 + "2", "quick_rice"),
+        (MODEL_MULTI, "0505" + "0" * 35 + "9", "cake"),
+        (MODEL_MULTI, "0505" + "0" * 32 + "0afe", "cake"),
+        (MODEL_MULTI, "0606" + "0" * 35 + "a", "Recipe 10"),
     ],
 )
 async def test_program(
@@ -288,25 +299,24 @@ async def test_program(
     cooker: FakeCooker,
     model: str,
     menu: str,
-    program_id: str,
     program: str,
 ) -> None:
-    """Test the number and the name of the program."""
+    """Test the name of the program."""
     cooker.properties = [IDLE[0], menu, *IDLE[2:]]
     cooker.multi_properties["menu"] = menu
     await setup(hass, cooker, model)
-    assert get_state(hass, "program_id") == program_id
     assert get_state(hass, "program") == program
+    assert_options(hass, "program", model, program)
 
 
 @pytest.mark.parametrize(
-    ("model", "reported", "favorite_id", "favorite"),
+    ("model", "reported", "favorite"),
     [
-        ("chunmi.cooker.normal2", "0101", "257", "yogurt"),
-        ("chunmi.cooker.normal2", "0123", "291", "Recipe 291"),
-        ("chunmi.cooker.press1", "0105", "261", "extra_quick_rice"),
+        ("chunmi.cooker.normal2", "0101", "yogurt"),
+        ("chunmi.cooker.normal2", "0123", "Recipe 291"),
+        ("chunmi.cooker.press1", "0105", "extra_quick_rice"),
         # Not provided for this model
-        ("chunmi.cooker.normal2", "0105", "261", "Recipe 261"),
+        ("chunmi.cooker.normal2", "0105", "Recipe 261"),
     ],
 )
 async def test_favorite(
@@ -314,23 +324,35 @@ async def test_favorite(
     cooker: FakeCooker,
     model: str,
     reported: str,
-    favorite_id: str,
     favorite: str,
 ) -> None:
-    """Test the number and the name of the favorite."""
+    """Test the name of the favorite."""
     cooker.properties = [*IDLE[:10], reported, *IDLE[11:]]
     await setup(hass, cooker, model)
-    assert get_state(hass, "favorite_id") == favorite_id
     assert get_state(hass, "favorite") == favorite
+    assert_options(hass, "favorite", model, favorite)
 
 
+@pytest.mark.parametrize(
+    ("reported", "favorite"),
+    [
+        ("0", STATE_UNKNOWN),
+        ("00000009", "cake"),
+        ("00000afe", "cake"),
+        ("00000123", "Recipe 291"),
+        # Not a hexadecimal number
+        ("null", STATE_UNKNOWN),
+        ("", STATE_UNKNOWN),
+        (None, STATE_UNKNOWN),
+    ],
+)
 async def test_favorite_of_multi_cooker(
-    hass: HomeAssistant, cooker: FakeCooker
+    hass: HomeAssistant, cooker: FakeCooker, reported: str | None, favorite: str
 ) -> None:
-    """Test the eh1 provides the reported value only."""
+    """Test the favorite of the eh1. There is none by default."""
+    cooker.multi_properties["favs"] = reported
     await setup(hass, cooker, MODEL_MULTI)
-    assert get_state(hass, "favorite_id") == "0"
-    assert hass.states.get(f"{PREFIX}favorite") is None
+    assert get_state(hass, "favorite") == favorite
 
 
 @pytest.mark.parametrize(

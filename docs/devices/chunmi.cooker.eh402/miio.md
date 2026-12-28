@@ -60,14 +60,14 @@ integration requests the used properties only.
 |---|---|---|
 | `status` | Operation mode, see below | ✔ sensor mode |
 | `phase` | Cooking stage | ◐ sensor program phase id, number only |
-| `menu` | The last four bytes (8 characters) are the recipe id | ✔ sensors program and program id |
+| `menu` | The last four bytes (8 characters) are the recipe id | ✔ sensor program |
 | `t_cook` | Cooking duration in minutes | ✔ sensor duration |
 | `t_left` | Remaining seconds while cooking | ✔ sensor remaining |
 | `t_pre` | Minutes until the meal is ready if the start is delayed | ✔ sensor remaining |
 | `taste` | Taste | ✔ sensor taste |
 | `temp` | Current temperature in °C | ✔ sensor temperature |
 | `rice` | Rice id | ✔ sensor rice id |
-| `favs` | Recipe id of the favorite, hex | ✔ sensors favorite and favorite id |
+| `favs` | Recipe id of the favorite, hex | ✔ sensor favorite |
 | `t_kw` | Time of keeping warm | ✘ |
 | `akw` | Auto keep warm | ✘ |
 | `setting` | Value of `set_info` | ✔ switch display always on |

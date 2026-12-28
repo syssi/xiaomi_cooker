@@ -61,7 +61,7 @@ There are always 12 values in this order. Names of single properties aren't supp
 | # | Name | Example | Meaning | Support |
 |---|---|---|---|---|
 | 1 | `func` | `waiting` | Operation mode, see below | ✔ sensor mode |
-| 2 | `menu` | `0001` | Recipe id of the selected program, hex | ✔ sensors program and program id |
+| 2 | `menu` | `0001` | Recipe id of the selected program, hex | ✔ sensor program |
 | 3 | `stage` | `01000064ff` | Cooking stage, see below | ◐ |
 | 4 | `temp` | `29` | Temperature or start time, see below | ◐ |
 | 5 | `t_func` | `58` | Remaining minutes while cooking, elapsed minutes while keeping warm, the current time in minutes since midnight while waiting for a delayed start and the duration of the selected program otherwise | ✔ sensor remaining |

@@ -76,11 +76,10 @@ async def test_running(hass: HomeAssistant, cooker: FakeCooker) -> None:
     for key, expected in {
         "mode": "Running",
         "program": "fine_rice",
-        "program_id": "1",
         "temperature": "102",
         "remaining": "24",
         "duration": "60",
-        "favorite_id": "9",
+        "favorite": "brown_rice",
         "program_phase_id": "7",
         "program_phase": "Unknown stage",
         "rice_id": "1",

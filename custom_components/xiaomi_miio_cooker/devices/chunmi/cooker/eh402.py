@@ -110,9 +110,9 @@ class Eh402Status(DeviceStatus):
         return int(self.data["menu"][-8:], 16)
 
     @property
-    def favorite(self) -> int:
+    def favorite(self) -> int | None:
         """Return the recipe id of the favorite."""
-        return int(self.data["favs"], 16)
+        return int(self.data["favs"], 16) or None
 
     @property
     def temperature(self) -> int:
@@ -203,7 +203,12 @@ class Eh402(Cooker):
     _supported_models = ["chunmi.cooker.eh402"]
     profile_class = Eh402Profile
     features = frozenset(
-        {Feature.OWN_RECIPES, Feature.ERROR, Feature.DISPLAY_ALWAYS_ON}
+        {
+            Feature.OWN_RECIPES,
+            Feature.SHOW_FAVORITE,
+            Feature.ERROR,
+            Feature.DISPLAY_ALWAYS_ON,
+        }
     )
     programs = {
         "fine_rice": "01020000000001e1010000000000008001000000000000000020a0827d69000500a0822d691c0a00a0823c691c2800a0ff85691effffa0828569000500ffff8569ffffffa0828569000d00ff828769ff000091827d6900000091827d6900ffff91826269ff01114e0266820c01066d0078090301d9530166821001067100780a03023c5601668213010774007a0c03ffff5801668216010875007d0c0320200500000f000000000000121212121890e9",

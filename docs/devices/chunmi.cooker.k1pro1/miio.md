@@ -64,7 +64,7 @@ integration requests the used properties only.
 | Name | Meaning | Support |
 |---|---|---|
 | `status` | Operation mode, see below | ✔ sensor mode |
-| `menu` | Position at the menu (1 byte), recipe id (4 bytes) and name (GBK), hex | ✔ sensors program and program id, the name isn't used |
+| `menu` | Position at the menu (1 byte), recipe id (4 bytes) and name (GBK), hex | ✔ sensor program, the name isn't used |
 | `phase` | Cooking stage | ◐ sensors program phase and program phase id |
 | `temp` | Current temperature in °C | ✔ sensor temperature |
 | `t_left` | Remaining minutes. The elapsed ones if the program is keep warm | ✔ sensor remaining |

@@ -45,9 +45,8 @@ class XiaomiCookerSensorDescription(SensorEntityDescription):
 
 SENSORS = (
     XiaomiCookerSensorDescription(key="mode", attribute="mode"),
-    XiaomiCookerSensorDescription(key="program", attribute="program"),
     XiaomiCookerSensorDescription(
-        key="program_id", attribute="program_id", entity_registry_enabled_default=False
+        key="program", attribute="program_id", device_class=SensorDeviceClass.ENUM
     ),
     XiaomiCookerSensorDescription(
         key="temperature",
@@ -68,13 +67,10 @@ SENSORS = (
         native_unit_of_measurement=UnitOfTime.MINUTES,
     ),
     XiaomiCookerSensorDescription(
-        # The recipe can't be identified otherwise
         key="favorite",
         attribute="favorite",
-        feature=Feature.FAVORITE,
-    ),
-    XiaomiCookerSensorDescription(
-        key="favorite_id", attribute="favorite", entity_registry_enabled_default=False
+        feature=Feature.SHOW_FAVORITE,
+        device_class=SensorDeviceClass.ENUM,
     ),
     XiaomiCookerSensorDescription(
         key="program_phase_id",
@@ -209,16 +205,22 @@ class XiaomiCookerSensor(XiaomiCookerEntity, SensorEntity):
     def native_value(self) -> Any:
         """Return the value of the sensor."""
         data = self.coordinator.data
-        cooker = self.coordinator.cooker
         if self.entity_description.key == "temperature" and data.temperature_history:
             return data.temperature_history[-1]
-        if self.entity_description.key == "program":
-            return cooker.get_program_name(data.status.program_id)
-        if self.entity_description.key == "favorite":
-            return cooker.get_program_name(data.status.favorite)
 
         source = data.status.stage if self.entity_description.is_stage else data.status
-        return getattr(source, self.entity_description.attribute, None)
+        value = getattr(source, self.entity_description.attribute, None)
+        if self.device_class is SensorDeviceClass.ENUM and value is not None:
+            return self.coordinator.cooker.get_program_name(value)
+        return value
+
+    @property
+    def options(self) -> list[str] | None:
+        """Return the programs including recipes of the user and unknown ones."""
+        if self.device_class is not SensorDeviceClass.ENUM:
+            return None
+        names = [*self.coordinator.cooker.program_names.values(), self.native_value]
+        return [name for name in dict.fromkeys(names) if name is not None]
 
     @property
     def entity_registry_enabled_default(self) -> bool:

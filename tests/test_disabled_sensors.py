@@ -10,7 +10,7 @@ from custom_components.xiaomi_miio_cooker.const import DEFAULT_NAME, DOMAIN
 
 from .conftest import HOST, TOKEN, UNIQUE_ID, FakeCooker
 
-DISABLED = {"program_id", "favorite_id", "program_phase_id", "rice_id", "taste_phase"}
+DISABLED = {"program_phase_id", "rice_id", "taste_phase"}
 
 
 @pytest.fixture(autouse=True)
