@@ -17,7 +17,7 @@ from homeassistant.core import HomeAssistant, State
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 import pytest
-from pytest_homeassistant_custom_component.common import (
+from pytest_homeassistant.common import (
     MockConfigEntry,
     async_mock_restore_state_shutdown_restart,
     mock_restore_cache_with_extra_data,
@@ -691,7 +691,9 @@ async def test_saved_settings(hass: HomeAssistant, cooker: FakeCooker) -> None:
     await set_number(hass, START_DELAY, 60)
     await switch(hass, "off")
     data = await async_mock_restore_state_shutdown_restart(hass)
-    extra_data = data.last_states[PROGRAM].extra_data
+    stored_state = data.async_get_stored_state(PROGRAM)
+    assert stored_state is not None
+    extra_data = stored_state.extra_data
     assert extra_data is not None
     assert extra_data.as_dict() == {
         "program": "congee",
