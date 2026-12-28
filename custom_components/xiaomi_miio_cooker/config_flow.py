@@ -50,7 +50,7 @@ from .coordinator import is_token_rejected
 from .devices import COOKERS
 from .devices.chunmi.cooker.interface import Cooker, Feature
 from .devices.chunmi.cooker.profile import CookerException, correct_checksum
-from .devices.connection import ConnectedDevice
+from .devices.connection import Device
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -93,9 +93,7 @@ async def _async_get_device_info(
         return None, {CONF_TOKEN: "invalid_token"}
 
     try:
-        device_info = await hass.async_add_executor_job(
-            ConnectedDevice(host, token).info
-        )
+        device_info = await hass.async_add_executor_job(Device(host, token).info)
     except DeviceException as err:
         if is_token_rejected(err):
             return None, {CONF_TOKEN: "invalid_auth"}

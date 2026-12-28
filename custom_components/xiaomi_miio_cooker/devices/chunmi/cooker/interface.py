@@ -8,7 +8,7 @@ from typing import Any, Protocol
 from miio import DeviceError
 from propcache.api import cached_property
 
-from ...connection import ConnectedDevice
+from ...connection import Device
 from .profile import CookerException, CookingProfile
 
 # A cooker which was started less than two seconds ago confirms the stop command but
@@ -138,7 +138,7 @@ class CookerStatus(Protocol):
         """Return the settings stored at the cooker."""
 
 
-class Cooker(ConnectedDevice):
+class Cooker(Device):
     """Common part of all cookers."""
 
     # Profiles of the provided programs by name. Cooking can't be started by Home

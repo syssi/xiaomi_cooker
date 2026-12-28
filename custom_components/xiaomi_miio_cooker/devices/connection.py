@@ -1,16 +1,18 @@
 """Connection to the devices."""
 
-from miio import Device
+import miio
 
 
-class ConnectedDevice(Device):
+class Device(miio.Device):
     """Device which continues the sequence number of the previous connection.
 
     A cooker ignores a request if its number was used some seconds ago. The library
     starts at 1 again whenever a connection is created.
+
+    The library warns about unsupported models unless the class is named Device.
     """
 
-    _connections: dict[str, Device] = {}
+    _connections: dict[str, miio.Device] = {}
 
     def __init__(self, ip: str, token: str) -> None:
         """Initialize the device."""
