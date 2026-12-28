@@ -31,7 +31,7 @@ from homeassistant.helpers.selector import (
 )
 from miio import Device, DeviceException
 from miio.device import DeviceInfo
-import voluptuous as vol
+import probatio as vol
 
 from .const import (
     CONF_MODEL,
