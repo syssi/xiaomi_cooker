@@ -24,6 +24,7 @@ from .conftest import (
     MODEL_MULTI,
     MODEL_NORMAL2,
     MODEL_NORMALCD1,
+    MULTI_MODELS,
     NORMALCD1_IDLE,
     NORMALCD1_RUNNING,
     NORMALCD1_STOPPED,
@@ -191,7 +192,7 @@ async def test_programs(
             duration = hass.states.get(DURATION)
             assert duration is not None
             maximum = duration.attributes["max"]
-            if (model, program) == (MODEL_EH402, "keep_warm"):
+            if model in MULTI_MODELS and program == "keep_warm":
                 # There must be time left for the start delay
                 maximum = 600
             await set_number(hass, DURATION, maximum)

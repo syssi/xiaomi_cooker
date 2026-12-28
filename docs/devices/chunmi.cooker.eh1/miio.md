@@ -37,7 +37,7 @@ What a user can do:
 | Show the mode, program, remaining time, duration, temperature and stage | ✔ | |
 | Start and stop a program | ✔ | |
 | Duration, auto keep warm | ✔ | If supported by the program |
-| Start delay | ◐ | Must be verified, see [set_start](#set_start-) |
+| Start delay | ◐ | Not tested at a real cooker, see [set_start](#set_start-) |
 | Show the favorite | ◐ | Id only, the name isn't available |
 | Change the favorite, taste, device settings | ✘ | |
 
@@ -59,7 +59,7 @@ The cooker must be asked for each property separately because python-miio adds a
 | `menu` | `0101000000000000000000000000000000000002` | The last bytes are the recipe id | ✔ sensors program and program id |
 | `t_cook` | `60` | Cooking duration in minutes | ✔ sensor duration |
 | `t_left` | `3600` | Remaining seconds while cooking | ✔ sensor remaining |
-| `t_pre` | `0` | Minutes of the delayed start | ✔ sensor remaining |
+| `t_pre` | `0` | Minutes until the meal is ready if the start is delayed | ✔ sensor remaining |
 | `taste` | `8` | Taste | ✔ sensor taste |
 | `temp` | `27` | Current temperature in °C | ✔ sensor temperature |
 | `rice` | `60` | Rice id | ✔ sensor rice id |
@@ -122,14 +122,14 @@ The parts of the profile which are used by the integration:
 | 8-9 | Duration (hours, minutes) | ✔ |
 | 10-11 | Longest duration | ✔ |
 | 12-13 | Shortest duration | ✔ |
-| 14 | Bit `80`: delayed start. The other bits are hours | ◐ |
-| 15 | Bit `80`: auto keep warm. The other bits are minutes | ◐ |
+| 14 | Bit `80`: delayed start. The other bits are the hours until the meal is ready | ◐ |
+| 15 | Bit `80`: auto keep warm. The other bits are the minutes until the meal is ready | ◐ |
 | 174-175 | Checksum, CRC-16/XMODEM of the bytes 0-173 | ✔ |
 | Others | Name, flags and heating curve | ⊘ never modified |
 
-**The start delay must be verified.** The integration sends the time until the cooker should start. It's possible that
-the cooker expects the time until the meal is ready, as the `chunmi.cooker.eh402` does. Cooking would start too early in
-this case.
+The delayed start is a period, not a time of day: the clock of the cooker doesn't matter. The integration adds the
+duration of the program to the start delay, as it does for the `chunmi.cooker.eh402`. **This wasn't tested at a real
+cooker yet.**
 
 Supported programs (the default duration in brackets):
 
@@ -203,7 +203,7 @@ sensors, meal is ready. The end of cooking is recognizable by the mode.
 
 ## To do
 
-1. **Verify the start delay** at a real cooker: does cooking begin after the delay or is the meal ready then?
+1. **Test the start delay** at a real cooker: cooking should begin after the delay.
 2. Evaluate the responses of `set_start` and `cancel_cooking`.
 3. Show the names of the favorites and support `set_menu`.
 4. Optional: find out the meaning of `status` `6`, `code` and `setting`.

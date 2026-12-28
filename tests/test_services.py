@@ -159,14 +159,24 @@ async def test_multi_cooker(hass: HomeAssistant, cooker: FakeCooker) -> None:
     await hass.async_block_till_done()
 
     await start(hass, profile=MULTI, duration=100, schedule=90, auto_keep_warm=False)
-    # The schedule is a delay
-    assert sent_profile(cooker)[8:16] == bytes.fromhex("0128 0400 0028 811e")
+    # The meal is ready after 190 minutes
+    assert sent_profile(cooker)[8:16] == bytes.fromhex("0128 0400 0028 830a")
+
+    await start(hass, profile=MULTI, duration=100, schedule=1339)
+    assert sent_profile(cooker)[14:16] == bytes.fromhex("97bb")
+
+    await start(hass, profile=MULTI, duration=100, schedule=0)
+    assert sent_profile(cooker)[14:16] == bytes.fromhex("0080")
+
+    cooker.sent.clear()
+    with pytest.raises(CookerException):
+        await start(hass, profile=MULTI, duration=100, schedule=1340)
 
     with pytest.raises(CookerException):
         await start(hass, profile=MULTI[:-4] + "0000")
 
     await hass.services.async_call(DOMAIN, "stop", {}, blocking=True)
-    assert len(cooker.sent) == 2
+    assert cooker.sent == [("cancel_cooking", [])]
 
 
 async def test_not_loaded(hass: HomeAssistant) -> None:
