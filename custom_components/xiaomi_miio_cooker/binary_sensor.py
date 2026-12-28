@@ -1,6 +1,7 @@
 """Binary sensors of the Xiaomi rice cookers."""
 
 from dataclasses import dataclass
+from typing import cast
 
 from homeassistant.components.binary_sensor import (
     BinarySensorDeviceClass,
@@ -8,7 +9,7 @@ from homeassistant.components.binary_sensor import (
     BinarySensorEntityDescription,
 )
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .coordinator import XiaomiCookerConfigEntry
 from .devices.chunmi.cooker.interface import Feature
@@ -44,7 +45,7 @@ BINARY_SENSORS = (
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: XiaomiCookerConfigEntry,
-    async_add_entities: AddEntitiesCallback,
+    async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up the binary sensors of a config entry."""
     async_add_entities(
@@ -63,4 +64,4 @@ class XiaomiCookerBinarySensor(XiaomiCookerEntity, BinarySensorEntity):
     def is_on(self) -> bool | None:
         """Return the state or None if it's unknown."""
         status = self.coordinator.data.status
-        return getattr(status, self.entity_description.attribute)
+        return cast(bool | None, getattr(status, self.entity_description.attribute))

@@ -1,5 +1,7 @@
 """Numbers of the Xiaomi rice cookers."""
 
+from typing import cast
+
 from homeassistant.components.number import (
     NumberDeviceClass,
     NumberEntity,
@@ -8,7 +10,7 @@ from homeassistant.components.number import (
 )
 from homeassistant.const import EntityCategory, UnitOfTemperature, UnitOfTime
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .coordinator import XiaomiCookerConfigEntry
 from .devices.chunmi.cooker.interface import Feature
@@ -97,7 +99,7 @@ DEVICE_SETTINGS = (
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: XiaomiCookerConfigEntry,
-    async_add_entities: AddEntitiesCallback,
+    async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up the numbers of a config entry."""
     coordinator = entry.runtime_data
@@ -159,7 +161,7 @@ class XiaomiCookerHeatNumber(XiaomiCookerEntity, NumberEntity):
     @property
     def native_value(self) -> int | None:
         """Return the setting."""
-        return getattr(self.settings, self.entity_description.key)
+        return cast(int | None, getattr(self.settings, self.entity_description.key))
 
     async def async_set_native_value(self, value: float) -> None:
         """Change the setting."""
@@ -192,7 +194,7 @@ class XiaomiCookerDeviceSettingNumber(XiaomiCookerDeviceSettingEntity, NumberEnt
     @property
     def native_value(self) -> int | None:
         """Return the setting of the cooker."""
-        return self._device_setting
+        return cast(int | None, self._device_setting)
 
     async def async_set_native_value(self, value: float) -> None:
         """Change the setting of the cooker."""

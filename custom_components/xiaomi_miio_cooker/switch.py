@@ -1,6 +1,6 @@
 """Switches of the Xiaomi rice cookers."""
 
-from typing import Any
+from typing import Any, cast
 
 from homeassistant.components.switch import (
     SwitchEntity,
@@ -8,7 +8,7 @@ from homeassistant.components.switch import (
 )
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .coordinator import XiaomiCookerConfigEntry
 from .devices.chunmi.cooker.interface import Feature
@@ -36,7 +36,7 @@ DELAYED_LID_WARNING = SwitchEntityDescription(
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: XiaomiCookerConfigEntry,
-    async_add_entities: AddEntitiesCallback,
+    async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up the switches of a config entry."""
     coordinator = entry.runtime_data
@@ -107,7 +107,7 @@ class XiaomiCookerDeviceSettingSwitch(XiaomiCookerDeviceSettingEntity, SwitchEnt
     @property
     def is_on(self) -> bool | None:
         """Return the setting of the cooker."""
-        return self._device_setting
+        return cast(bool | None, self._device_setting)
 
     async def async_turn_on(self, **kwargs: Any) -> None:
         """Enable the setting of the cooker."""

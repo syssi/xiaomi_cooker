@@ -1,7 +1,7 @@
 """Support for the chunmi.cooker.eh402."""
 
 from datetime import datetime
-from typing import Any
+from typing import Any, cast
 
 from miio.device import DeviceStatus
 
@@ -54,7 +54,7 @@ class Eh402Stage(DeviceStatus):
     @property
     def state(self) -> int:
         """Return the number of the stage."""
-        return self.data["phase"]
+        return cast(int, self.data["phase"])
 
     @property
     def name(self) -> str:
@@ -69,12 +69,12 @@ class Eh402Stage(DeviceStatus):
     @property
     def rice_id(self) -> int:
         """Return the id of the rice."""
-        return self.data["rice"]
+        return cast(int, self.data["rice"])
 
     @property
     def taste(self) -> int:
         """Return the id of the taste."""
-        return self.data["taste"]
+        return cast(int, self.data["taste"])
 
     @property
     def taste_phase(self) -> None:
@@ -117,21 +117,21 @@ class Eh402Status(DeviceStatus):
     @property
     def temperature(self) -> int:
         """Return the current temperature."""
-        return self.data["temp"]
+        return cast(int, self.data["temp"])
 
     @property
     def remaining(self) -> int:
         """Return the remaining minutes until the meal is ready."""
         if self.mode == Mode.PRE_COOK:
-            return self.data["t_pre"]
+            return cast(int, self.data["t_pre"])
         if self.mode == Mode.RUNNING:
-            return self.data["t_left"] // 60
+            return cast(int, self.data["t_left"] // 60)
         return 0
 
     @property
     def duration(self) -> int:
         """Return the cooking duration in minutes."""
-        return self.data["t_cook"]
+        return cast(int, self.data["t_cook"])
 
     @property
     def stage(self) -> Eh402Stage:

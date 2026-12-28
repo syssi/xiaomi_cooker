@@ -6,7 +6,7 @@ of the library which supports the device.
 
 from collections import defaultdict
 from datetime import datetime
-from typing import Any
+from typing import Any, cast
 
 from miio.device import DeviceStatus
 
@@ -37,7 +37,7 @@ class Eh1Stage(DeviceStatus):
     @property
     def state(self) -> int:
         """Return the number of the current stage."""
-        return self.data["phase"]
+        return cast(int, self.data["phase"])
 
     @property
     def name(self) -> str:
@@ -100,7 +100,7 @@ class Eh1Status(DeviceStatus):
     @property
     def temperature(self) -> int:
         """Return the current temperature, if idle."""
-        return self.data["temp"]
+        return cast(int, self.data["temp"])
 
     @property
     def remaining(self) -> int:

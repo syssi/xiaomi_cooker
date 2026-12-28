@@ -6,7 +6,7 @@ from homeassistant.components.button import (
 )
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
 
 from .coordinator import XiaomiCookerConfigEntry
@@ -34,7 +34,7 @@ SYNCHRONIZE_CLOCK = ButtonEntityDescription(
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: XiaomiCookerConfigEntry,
-    async_add_entities: AddEntitiesCallback,
+    async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up the buttons of a config entry."""
     coordinator = entry.runtime_data
