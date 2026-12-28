@@ -39,6 +39,8 @@ class XiaomiCookerSensorDescription(SensorEntityDescription):
     is_stage: bool = False
     # Provided by all cookers if there is none
     feature: Feature | None = None
+    # Used by the entity id of the YAML setup if it differs from the key
+    yaml_key: str | None = None
 
 
 SENSORS = (
@@ -75,9 +77,10 @@ SENSORS = (
         key="favorite_id", attribute="favorite", entity_registry_enabled_default=False
     ),
     XiaomiCookerSensorDescription(
-        key="state",
+        key="program_phase_id",
         attribute="state",
         is_stage=True,
+        yaml_key="state",
         entity_registry_enabled_default=False,
     ),
     XiaomiCookerSensorDescription(
@@ -93,11 +96,17 @@ SENSORS = (
         is_stage=True,
         entity_registry_enabled_default=False,
     ),
-    XiaomiCookerSensorDescription(key="stage_name", attribute="name", is_stage=True),
     XiaomiCookerSensorDescription(
-        key="stage_description",
+        key="program_phase",
+        attribute="name",
+        is_stage=True,
+        yaml_key="stage_name",
+    ),
+    XiaomiCookerSensorDescription(
+        key="program_phase_description",
         attribute="description",
         is_stage=True,
+        yaml_key="stage_description",
     ),
     XiaomiCookerSensorDescription(
         key="recipe_name",
@@ -193,7 +202,8 @@ class XiaomiCookerSensor(XiaomiCookerEntity, SensorEntity):
         super().__init__(coordinator, description)
         if coordinator.config_entry.source == SOURCE_IMPORT:
             # Keep the ids of the YAML setup, which was limited to sensors
-            self.entity_id = ENTITY_ID_FORMAT.format(f"{DOMAIN}_{description.key}")
+            key = description.yaml_key or description.key
+            self.entity_id = ENTITY_ID_FORMAT.format(f"{DOMAIN}_{key}")
 
     @property
     def native_value(self) -> Any:

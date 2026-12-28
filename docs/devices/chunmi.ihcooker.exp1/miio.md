@@ -86,7 +86,7 @@ The names of the values 5 to 8 and the meaning of `action` follow
 | `action` | Meaning | Support |
 |---|---|---|
 | Example | `033814083c`: step 3, 56 °C, power level 20, mode 8, target 60 °C | |
-| Byte 0 | Current step of the recipe | ✔ sensor state |
+| Byte 0 | Current step of the recipe | ✔ sensor program phase id |
 | Byte 1 | Current temperature in °C (`13`: 19 °C) | ✔ sensor temperature |
 | Byte 2 | Selected power level | ✔ sensor power level |
 | Byte 3 | Mode of the step. Bit `08`: the temperature is controlled | ✔ |

@@ -98,7 +98,7 @@ Idle:          ["waiting", "0001", "null", "29", "60", "-1", "60", "0204", "0504
 | Value | Meaning | Support |
 |---|---|---|
 | `null` | No cooking process since the cooker was switched on | ✔ |
-| 5 bytes, `01000064ff` for example | Stage (byte 0), rice id (bytes 1-2), taste in percent (byte 3) and an unknown byte | ✔ sensors state, stage name, rice id and taste |
+| 5 bytes, `01000064ff` for example | Stage (byte 0), rice id (bytes 1-2), taste in percent (byte 3) and an unknown byte | ✔ sensors program phase, program phase id, rice id and taste |
 | `precook`, `cooktime`, `clocktime` | Text while the cooker waits or is adjusted | ⊘ same information as `func` |
 | Decimal number | Error number if `func` is `error`. See below | ✔ sensor error |
 

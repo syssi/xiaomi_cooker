@@ -99,8 +99,8 @@ async def test_stage(
     )
     await setup(hass, cooker, MODEL_K1PRO1)
     assert value(hass, "sensor.xiaomi_miio_cooker_program") == program
-    assert value(hass, "sensor.xiaomi_miio_cooker_stage_name") == stage
-    assert value(hass, "sensor.xiaomi_miio_cooker_state") == str(phase)
+    assert value(hass, "sensor.xiaomi_miio_cooker_program_phase") == stage
+    assert value(hass, "sensor.xiaomi_miio_cooker_program_phase_id") == str(phase)
     assert value(hass, "sensor.xiaomi_miio_cooker_rice_id") == "258"
     assert value(hass, "sensor.xiaomi_miio_cooker_taste") == "2"
 
@@ -108,7 +108,7 @@ async def test_stage(
 async def test_no_stage(hass: HomeAssistant, cooker: FakeCooker) -> None:
     """Test there is no stage unless the cooker is cooking."""
     await setup(hass, cooker, MODEL_K1PRO1)
-    assert value(hass, "sensor.xiaomi_miio_cooker_stage_name") in (
+    assert value(hass, "sensor.xiaomi_miio_cooker_program_phase") in (
         STATE_UNAVAILABLE,
         STATE_UNKNOWN,
     )

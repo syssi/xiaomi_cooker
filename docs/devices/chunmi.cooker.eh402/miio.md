@@ -59,7 +59,7 @@ integration requests the used properties only.
 | Name | Meaning | Support |
 |---|---|---|
 | `status` | Operation mode, see below | ✔ sensor mode |
-| `phase` | Cooking stage | ◐ sensor state, number only |
+| `phase` | Cooking stage | ◐ sensor program phase id, number only |
 | `menu` | The last four bytes (8 characters) are the recipe id | ✔ sensors program and program id |
 | `t_cook` | Cooking duration in minutes | ✔ sensor duration |
 | `t_left` | Remaining seconds while cooking | ✔ sensor remaining |

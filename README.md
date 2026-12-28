@@ -139,11 +139,11 @@ The support is experimental and wasn't tested yet. Please stay close to the cook
 | Sensor (`chunmi.pre_cooker.eh1` only) | pressure |
 | Sensor (`imibar.cooker.mbihr3` only) | remaining rice, reminder |
 | Binary sensor | lid (`chunmi.pre_cooker.eh1` and `chunmi.cooker.k1pro1` only), lid lock (`chunmi.pre_cooker.eh1` only) |
-| Sensor (available while cooking) | state, rice_id, taste, taste_phase, stage_name, stage_description |
+| Sensor (available while cooking) | program phase, program phase id, program phase description, rice_id, taste, taste_phase |
 
 The sensors **program** and **favorite** provide the name of the selected program and of the favorite, `cake` for example. The sensors **program id** and **favorite id** provide the number. Unknown programs are shown as `Recipe 291` for example.
 
-The sensors program id, favorite id, state, rice_id, taste_phase, voltage and electronics temperature are disabled by default. Enable them at the settings of the entity if you need them. They are still enabled if the cooker was imported from YAML.
+The sensors program id, favorite id, program phase id, rice_id, taste_phase, voltage and electronics temperature are disabled by default. Enable them at the settings of the entity if you need them. They are still enabled if the cooker was imported from YAML.
 
 The sensor **remaining** provides the minutes until the meal is ready. It's `0` if the cooker is idle or keeps the food warm automatically. Some models don't report it while they wait for a delayed start: It's unknown until cooking starts.
 

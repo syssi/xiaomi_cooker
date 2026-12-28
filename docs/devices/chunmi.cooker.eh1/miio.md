@@ -57,7 +57,7 @@ The cooker must be asked for each property separately because python-miio adds a
 | Name | Example | Meaning | Support |
 |---|---|---|---|
 | `status` | `1` | Operation mode, see below | ✔ sensor mode |
-| `phase` | `0` | Cooking stage | ✔ sensors state and stage name |
+| `phase` | `0` | Cooking stage | ✔ sensors program phase and program phase id |
 | `menu` | `0101000000000000000000000000000000000002` | The last bytes are the recipe id | ✔ sensors program and program id |
 | `t_cook` | `60` | Cooking duration in minutes | ✔ sensor duration |
 | `t_left` | `3600` | Remaining seconds while cooking | ✔ sensor remaining |

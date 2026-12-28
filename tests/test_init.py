@@ -258,7 +258,7 @@ async def test_entity_ids_of_yaml_import(
 
     for platform, key, entity_id in (
         ("sensor", "mode", "sensor.xiaomi_miio_cooker_mode"),
-        ("sensor", "stage_name", "sensor.xiaomi_miio_cooker_stage_name"),
+        ("sensor", "program_phase", "sensor.xiaomi_miio_cooker_stage_name"),
         ("button", "start", "button.rice_start"),
     ):
         unique_id = f"{UNIQUE_ID}_{key}"

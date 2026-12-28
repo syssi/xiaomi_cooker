@@ -35,12 +35,18 @@ from .conftest import (
 from .test_controls import setup
 
 PREFIX = "sensor.xiaomi_miio_cooker_"
-# The entity ids of the YAML setup must never change
 SENSORS = {
-    "mode", "temperature", "remaining", "duration", "favorite", "state",
-    "rice_id", "taste", "taste_phase", "stage_name", "stage_description",
+    "mode", "temperature", "remaining", "duration", "favorite",
+    "rice_id", "taste", "taste_phase", "program_phase", "program_phase_id",
+    "program_phase_description",
     "program", "program_id", "favorite_id",
 }  # fmt: skip
+# The entity ids of the YAML setup must never change
+YAML_KEYS = {
+    "program_phase": "stage_name",
+    "program_phase_id": "state",
+    "program_phase_description": "stage_description",
+}
 
 
 def get_state(hass: HomeAssistant, name: str) -> str:
@@ -58,12 +64,12 @@ async def update(hass: HomeAssistant, freezer: FrozenDateTimeFactory) -> None:
 
 
 @pytest.mark.parametrize(
-    ("source", "title", "prefix"),
+    ("source", "title", "prefix", "keys"),
     [
-        (SOURCE_USER, "Xiaomi Miio Cooker", PREFIX),
-        (SOURCE_USER, "Kitchen", "sensor.kitchen_"),
+        (SOURCE_USER, "Xiaomi Miio Cooker", PREFIX, {}),
+        (SOURCE_USER, "Kitchen", "sensor.kitchen_", {}),
         # The ids of the YAML setup didn't depend on the name
-        (SOURCE_IMPORT, "Kitchen", PREFIX),
+        (SOURCE_IMPORT, "Kitchen", PREFIX, YAML_KEYS),
     ],
 )
 async def test_entity_ids(
@@ -73,6 +79,7 @@ async def test_entity_ids(
     source: str,
     title: str,
     prefix: str,
+    keys: dict[str, str],
 ) -> None:
     """Test the ids follow the name of the cooker unless it was imported."""
     entry = MockConfigEntry(
@@ -96,11 +103,11 @@ async def test_entity_ids(
         if entity.domain == "sensor"
     ]
     assert {entity.entity_id: entity.unique_id for entity in entities} == {
-        prefix + key: f"{UNIQUE_ID}_{key}" for key in SENSORS
+        prefix + keys.get(key, key): f"{UNIQUE_ID}_{key}" for key in SENSORS
     }
-    state = hass.states.get(prefix + "stage_name")
+    state = hass.states.get(prefix + keys.get("program_phase", "program_phase"))
     assert state is not None
-    assert state.name == f"{title} Stage Name"
+    assert state.name == f"{title} Program phase"
 
 
 async def test_update_and_availability(
@@ -115,7 +122,7 @@ async def test_update_and_availability(
     assert get_state(hass, "mode") == "Waiting"
     assert get_state(hass, "favorite") == "cake"
     assert get_state(hass, "favorite_id") == "256"
-    assert get_state(hass, "stage_name") == STATE_UNKNOWN
+    assert get_state(hass, "program_phase") == STATE_UNKNOWN
 
     cooker.properties = RUNNING
     cooker.history = "262d2e"
@@ -123,7 +130,7 @@ async def test_update_and_availability(
     assert get_state(hass, "mode") == "Running"
     assert get_state(hass, "remaining") == "58"
     assert get_state(hass, "temperature") == "46"
-    assert get_state(hass, "stage_name") != STATE_UNKNOWN
+    assert get_state(hass, "program_phase") != STATE_UNKNOWN
 
     cooker.disconnect()
     await update(hass, freezer)
@@ -134,7 +141,7 @@ async def test_update_and_availability(
     await update(hass, freezer)
     assert get_state(hass, "mode") == "Waiting"
     assert get_state(hass, "temperature") == "29"
-    assert get_state(hass, "stage_name") == STATE_UNKNOWN
+    assert get_state(hass, "program_phase") == STATE_UNKNOWN
 
 
 @pytest.mark.parametrize(
@@ -154,7 +161,7 @@ async def test_update_and_availability(
         (17, "Cooking finished"),
     ],
 )
-async def test_stage_name(
+async def test_program_phase(
     hass: HomeAssistant,
     cooker: FakeCooker,
     config_entry: MockConfigEntry,
@@ -165,8 +172,8 @@ async def test_stage_name(
     cooker.properties = [*RUNNING[:2], f"{stage:02x}000064ff", *RUNNING[3:]]
     assert await hass.config_entries.async_setup(config_entry.entry_id)
     await hass.async_block_till_done()
-    assert get_state(hass, "state") == str(stage)
-    assert get_state(hass, "stage_name") == name
+    assert get_state(hass, "program_phase_id") == str(stage)
+    assert get_state(hass, "program_phase") == name
 
 
 @pytest.mark.parametrize(
@@ -189,7 +196,7 @@ async def test_unknown_mode(
     await update(hass, freezer)
     assert get_state(hass, "mode") == mode
     assert get_state(hass, "temperature") == "29"
-    assert get_state(hass, "stage_name") == STATE_UNKNOWN
+    assert get_state(hass, "program_phase") == STATE_UNKNOWN
     # The favorite can be changed in idle mode only
     favorite = hass.states.get("select.xiaomi_miio_cooker_favorite")
     assert favorite is not None

@@ -62,7 +62,7 @@ All 21 values are reported in this order. The names aren't sent.
 | # | Name | Meaning | Support |
 |---|---|---|---|
 | 1 | `Rice_Cook` | `1`: rice program, otherwise another program | ✔ |
-| 2 | `State` | Current step, see below | ✔ sensors mode, state and stage name |
+| 2 | `State` | Current step, see below | ✔ sensors mode, program phase and program phase id |
 | 3 | `Allow` | `1`: the start is delayed | ✘ |
 | 4, 5 | `Time_Ph`, `Time_Pm` | Hour and minute of the delayed start | ✘ |
 | 6 | `Remain` | Remaining rice of the box in steps of 5 percent (`?`: 75 %) | ✔ sensor remaining rice |
