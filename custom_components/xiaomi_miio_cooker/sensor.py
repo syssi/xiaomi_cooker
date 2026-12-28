@@ -60,6 +60,7 @@ SENSORS = (
     XiaomiCookerSensorDescription(
         key="duration",
         attribute="duration",
+        device_class=SensorDeviceClass.DURATION,
         native_unit_of_measurement=UnitOfTime.MINUTES,
     ),
     XiaomiCookerSensorDescription(
