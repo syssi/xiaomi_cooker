@@ -101,6 +101,7 @@ Idle:          ["waiting", "0001", "null", "29", "60", "-1", "60", "0204", "0504
 | `precook`, `cooktime`, `clocktime` | Text while the cooker waits or is adjusted | ⊘ same information as `func` |
 
 The stages 0 to 7, 10 and 16 (keep warm) were observed one after another at a `normal2`, 17 after cooking was stopped.
+The program steaming consists of the stages 0, 3, 8 (steaming) and 17.
 
 #### temp
 
