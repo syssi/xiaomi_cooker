@@ -22,7 +22,7 @@ Support:
 | `get_temp_history` | Temperatures of the current cooking process | ✔ |
 | `set_start` | Start a cooking profile | ✔ |
 | `set_func` | Stop cooking | ✔ |
-| `set_menu` | Assign a profile to the favorite button | ✔ |
+| `set_menu` | Store a profile as favorite | ✔ |
 | `set_interaction` | Change the display and lid settings | ◐ |
 | `get_setting`, `set_setting` | Clock and notification of the vendor | ✔ clock, ⊘ notification |
 | `miIO.info` | Model and firmware versions | ✔ |
@@ -223,8 +223,12 @@ Stops cooking, keeping warm and a delayed start.
 ← ["ok"]
 ```
 
-Assigns a profile to the favorite button. Cooking isn't started. The integration sets the favorite flag of the profile
+Stores a profile as favorite. Cooking isn't started. The integration sets the favorite flag of the profile
 (byte 2, `80`) and sends the command only while the cooker is idle.
+
+The favorite is started at the cooker by the last entry of the menu (自选, "own choice"). There is no separate button:
+The right button (选择/取消) selects the entry, the middle button (开始) starts it. `get_prop` reports the recipe id of
+the favorite as `menu` as soon as the entry is selected.
 
 ### `set_cancel` ⊘
 

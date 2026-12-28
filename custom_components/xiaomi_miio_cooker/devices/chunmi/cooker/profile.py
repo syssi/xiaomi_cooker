@@ -6,7 +6,7 @@ from datetime import datetime
 from miio import DeviceException
 
 MINUTES_PER_DAY = 24 * 60
-# The recipes below are assigned to the other buttons of the cooker
+# The recipes below belong to the other programs of the cooker
 FIRST_FAVORITE_ID = 0x0100
 CHECKSUM_LENGTH = 2
 # Supported by induction cookers only

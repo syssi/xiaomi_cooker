@@ -97,7 +97,7 @@ class XiaomiCookerTasteSelect(XiaomiCookerEntity, SelectEntity):
 
 
 class XiaomiCookerFavoriteSelect(XiaomiCookerEntity, SelectEntity):
-    """Select the program of the favorite button of the cooker."""
+    """Select the favorite of the cooker."""
 
     _entity_id_format = ENTITY_ID_FORMAT
 
