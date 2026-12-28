@@ -233,6 +233,13 @@ class ClassicCooker(Cooker):
         is_former = self._is_former_stop_command_required
         self.send("set_func", ["end" if is_former else "end02"])
 
+    def start(self, profile: str) -> None:
+        """Start cooking a profile. The favorite of the cooker is retained."""
+        parsed = ClassicProfile(profile)
+        # The cooker replaces its favorite by a marked recipe as soon as it's started
+        parsed.unmark_as_favorite()
+        super().start(parsed.to_hex())
+
     def set_favorite(self, profile: CookingProfile) -> None:
         """Store a profile as favorite. Cooking isn't started."""
         profile.mark_as_favorite()

@@ -102,3 +102,25 @@ async def test_device_required(
     with pytest.raises(ServiceValidationError):
         await set_favorite(hass, profile=CUSTOM)
     assert not two_cookers
+
+
+@pytest.mark.parametrize(
+    ("profile", "flags"),
+    [
+        # Replaces the favorite of the cooker unless the mark is removed
+        (STORED, "66"),
+        (CUSTOM, "66"),
+        # Belongs to another program and never becomes the favorite
+        (build_profile("0003 e2 011e 0400 0028 0080", 121), "e2"),
+    ],
+)
+async def test_start_keeps_favorite(
+    hass: HomeAssistant, cooker: FakeCooker, profile: str, flags: str
+) -> None:
+    """Test a started recipe isn't stored as favorite by the cooker."""
+    await setup(hass, cooker)
+    await hass.services.async_call(DOMAIN, "start", {"profile": profile}, blocking=True)
+    [(command, [sent])] = cooker.sent
+    assert command == "set_start"
+    # The checksum differs, too
+    assert sent[:-4] == profile[:4] + flags + profile[6:-4]

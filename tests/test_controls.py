@@ -167,7 +167,7 @@ async def test_unique_ids(
 async def test_all_programs(
     hass: HomeAssistant, cooker: FakeCooker, model: str
 ) -> None:
-    """Test each program is sent unmodified by default except for the taste."""
+    """Test each program is sent unmodified except for the taste and the favorite."""
     await setup(hass, cooker, model)
     state = hass.states.get(PROGRAM)
     assert state is not None
@@ -182,6 +182,9 @@ async def test_all_programs(
         # The moderate taste is part of the profiles of the other models
         if program == "fine_rice" and model in CLASSIC_MODELS:
             expected[7] = 66
+        # The cooker must not replace its favorite
+        if model in CLASSIC_MODELS and expected[0]:
+            expected[2] &= 0x7F
         assert sent_profile(cooker)[:-2] == expected
 
 

@@ -166,6 +166,7 @@ remove it before you publish the response.**
 
 - The response is expected to be the same even if the checksum is wrong or the cooker is already cooking (not tested). The state must be requested to find out whether cooking was started.
 - The integration waits at least 3 seconds between start and stop: a `normal2` confirmed the stop command but continued to cook if it was sent earlier.
+- The cooker replaces its favorite if a profile with a recipe id from 256 and the favorite flag (byte 2, `80`) is started. The integration removes the flag to retain the favorite.
 
 The parts of the profile which are used by the integration:
 
