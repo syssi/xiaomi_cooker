@@ -26,8 +26,6 @@ from homeassistant.helpers.selector import (
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
-    SelectSelector,
-    SelectSelectorConfig,
     TextSelector,
     TextSelectorConfig,
 )
@@ -53,7 +51,6 @@ from .devices.chunmi.cooker.profile import CookerException, correct_checksum
 _LOGGER = logging.getLogger(__name__)
 
 ISSUE_URL = "https://github.com/syssi/xiaomi_cooker/issues"
-CONF_TEMPLATE = "template"
 CONF_CORRECT_CHECKSUM = "correct_checksum"
 MAX_RECIPE_NAME_LENGTH = 100
 TOKEN_PATTERN = re.compile(r"[0-9a-fA-F]{32}")
@@ -222,33 +219,12 @@ class XiaomiCookerConfigFlow(ConfigFlow, domain=DOMAIN):
 class RecipeSubentryFlow(ConfigSubentryFlow):
     """Add or change a recipe of the user."""
 
-    _template: str
-
     @property
     def _cooker(self) -> type[Cooker]:
         """Return the model of the cooker."""
         return COOKERS[self._get_entry().data[CONF_MODEL]]
 
     async def async_step_user(
-        self, user_input: dict[str, Any] | None = None
-    ) -> SubentryFlowResult:
-        """Select a provided program to start with."""
-        if user_input is not None:
-            self._template = self._cooker.programs[user_input[CONF_TEMPLATE]]
-            return await self.async_step_recipe()
-
-        programs = list(self._cooker.programs)
-        selector = SelectSelector(
-            SelectSelectorConfig(options=programs, translation_key="program")
-        )
-        return self.async_show_form(
-            step_id="user",
-            data_schema=vol.Schema(
-                {vol.Required(CONF_TEMPLATE, default=programs[0]): selector}
-            ),
-        )
-
-    async def async_step_recipe(
         self, user_input: dict[str, Any] | None = None
     ) -> SubentryFlowResult:
         """Add a recipe."""
@@ -258,9 +234,7 @@ class RecipeSubentryFlow(ConfigSubentryFlow):
             if not errors:
                 return self.async_create_entry(title=name, data={CONF_PROFILE: profile})
 
-        return self._async_show_recipe_form(
-            "recipe", user_input or {CONF_PROFILE: self._template}, errors
-        )
+        return self._async_show_recipe_form("user", user_input or {}, errors)
 
     async def async_step_reconfigure(
         self, user_input: dict[str, Any] | None = None

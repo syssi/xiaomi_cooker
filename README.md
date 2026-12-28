@@ -80,8 +80,7 @@ The **favorite** is a program which is stored at the cooker and can be started w
 You can add your own recipes to the program selection. They are stored by Home Assistant, belong to a single cooker and are retained by updates of the integration.
 
 1. Open *Settings > Devices & services > Xiaomi Miio Cooker* and select *Add recipe* at the menu of the cooker.
-2. Select the provided program which is used as **template**. The provided program isn't changed.
-3. Enter a **name** and adjust the **profile**. It can be replaced by another profile of the same model, too.
+2. Enter a **name** and the **profile**. The profile consists of hexadecimal digits and must be made for the model of the cooker.
 
 The recipe is available immediately. It can be changed or deleted at the same page. The integration is reloaded for a moment, a running cooking process isn't affected.
 

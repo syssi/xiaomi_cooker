@@ -1,8 +1,6 @@
 """Test the recipes which are added by the user."""
 
 from collections.abc import Generator
-import json
-from pathlib import Path
 from typing import Any
 from unittest.mock import patch
 
@@ -14,10 +12,7 @@ from miio import DeviceException
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.xiaomi_miio_cooker.config_flow import (
-    CONF_CORRECT_CHECKSUM,
-    CONF_TEMPLATE,
-)
+from custom_components.xiaomi_miio_cooker.config_flow import CONF_CORRECT_CHECKSUM
 from custom_components.xiaomi_miio_cooker.const import (
     CONF_MODEL,
     CONF_PROFILE,
@@ -85,18 +80,14 @@ async def setup(
     return entry
 
 
-async def start_flow(
-    hass: HomeAssistant, entry: MockConfigEntry, template: str = "cake"
-) -> dict[str, Any]:
-    """Select the template of a new recipe."""
+async def start_flow(hass: HomeAssistant, entry: MockConfigEntry) -> dict[str, Any]:
+    """Open the form of a new recipe."""
     result = await hass.config_entries.subentries.async_init(
         (entry.entry_id, SUBENTRY_TYPE_RECIPE), context={"source": SOURCE_USER}
     )
     assert result["type"] is FlowResultType.FORM
     assert result["step_id"] == "user"
-    result = await submit(hass, result, **{CONF_TEMPLATE: template})
-    assert result["type"] is FlowResultType.FORM
-    assert result["step_id"] == "recipe"
+    assert suggested(result) == {CONF_NAME: None, CONF_PROFILE: None}
     return result
 
 
@@ -128,12 +119,11 @@ def options(hass: HomeAssistant, entity_id: str) -> list[str]:
 
 @pytest.mark.parametrize("model", SUPPORTED)
 async def test_add_recipe(hass: HomeAssistant, cooker: FakeCooker, model: str) -> None:
-    """Test every provided program can be used as template and started afterwards."""
+    """Test the profiles of the model are accepted and can be started."""
     entry = await setup(hass, cooker, model=model)
     programs = COOKERS[model].programs
     for program, profile in programs.items():
-        result = await start_flow(hass, entry, program)
-        assert suggested(result) == {CONF_NAME: None, CONF_PROFILE: profile}
+        result = await start_flow(hass, entry)
         name = f"My {program}"
         result = await submit(hass, result, name=f" {name} ", profile=profile)
         assert result["type"] is FlowResultType.CREATE_ENTRY
@@ -328,12 +318,3 @@ async def test_single_reload(
     assert result["reason"] == "reconfigure_successful"
     assert reloads == [entry.entry_id]
     assert entry.runtime_data.cooker.ip == "192.168.1.16"
-
-
-def test_translations() -> None:
-    """Test the templates have got the same names as the programs."""
-    path = Path(__file__).parents[1] / "custom_components" / DOMAIN / "strings.json"
-    strings = json.loads(path.read_text())
-    names = strings["entity"]["select"]["program"]["state"]
-    assert strings["selector"]["program"]["options"] == names
-    assert {p for m in SUPPORTED for p in COOKERS[m].programs} <= set(names)
