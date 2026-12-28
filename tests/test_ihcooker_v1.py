@@ -42,7 +42,7 @@ POWER_LEVEL = "number.xiaomi_miio_cooker_power_level"
 TARGET_TEMPERATURE = "number.xiaomi_miio_cooker_target_temperature"
 PAUSE = "button.xiaomi_miio_cooker_pause"
 RESUME = "button.xiaomi_miio_cooker_resume"
-WIFI_LIGHT = "switch.xiaomi_miio_cooker_wifi_light"
+WIFI_LIGHT = "switch.xiaomi_miio_cooker_wi_fi_light"
 MENU = IHCOOKER_V1_IDLE[1]
 ACTION = "033c14083c"
 # Duration 1:30, recipe 1:10, timer 0:25, pause 2:30

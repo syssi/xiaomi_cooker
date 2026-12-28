@@ -18,7 +18,6 @@ class XiaomiCookerEntity(CoordinatorEntity[XiaomiCookerCoordinator]):
     """Representation of an entity of the cooker."""
 
     _attr_has_entity_name = True
-    _entity_id_format: str
 
     def __init__(
         self, coordinator: XiaomiCookerCoordinator, description: EntityDescription
@@ -36,8 +35,6 @@ class XiaomiCookerEntity(CoordinatorEntity[XiaomiCookerCoordinator]):
         self.entity_description = description
         self._attr_translation_key = description.key
         self._attr_unique_id = f"{mac}_{description.key}"
-        # Independent of the name of the device to keep the ids of the YAML setup
-        self.entity_id = self._entity_id_format.format(f"{DOMAIN}_{description.key}")
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, mac)},
             connections={(CONNECTION_NETWORK_MAC, mac)},

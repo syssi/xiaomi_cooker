@@ -1996,7 +1996,7 @@
     'button.xiaomi_miio_cooker_start': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Start',
+      'friendly_name': 'Xiaomi Miio Cooker Start',
       'icon': 'mdi:play',
       'max': None,
       'min': None,
@@ -2010,7 +2010,7 @@
     'button.xiaomi_miio_cooker_stop': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stop',
+      'friendly_name': 'Xiaomi Miio Cooker Stop',
       'icon': 'mdi:stop',
       'max': None,
       'min': None,
@@ -2021,10 +2021,10 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_stop',
       'unit_of_measurement': None,
     }),
-    'number.xiaomi_miio_cooker_duration': dict({
+    'number.xiaomi_miio_cooker_cooking_duration': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking duration',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking duration',
       'icon': 'mdi:timelapse',
       'max': 0,
       'min': 0,
@@ -2038,7 +2038,7 @@
     'number.xiaomi_miio_cooker_start_delay': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Start delay',
+      'friendly_name': 'Xiaomi Miio Cooker Start delay',
       'icon': 'mdi:timer-sand',
       'max': 1440,
       'min': 0,
@@ -2052,7 +2052,7 @@
     'select.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -2072,7 +2072,7 @@
     'sensor.xiaomi_miio_cooker_duration': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Duration',
+      'friendly_name': 'Xiaomi Miio Cooker Duration',
       'icon': 'mdi:timelapse',
       'max': None,
       'min': None,
@@ -2086,7 +2086,7 @@
     'sensor.xiaomi_miio_cooker_error': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Error',
+      'friendly_name': 'Xiaomi Miio Cooker Error',
       'icon': 'mdi:alert-circle-outline',
       'max': None,
       'min': None,
@@ -2100,7 +2100,7 @@
     'sensor.xiaomi_miio_cooker_favorite_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite Id',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -2114,7 +2114,7 @@
     'sensor.xiaomi_miio_cooker_mode': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Mode',
+      'friendly_name': 'Xiaomi Miio Cooker Mode',
       'icon': 'mdi:bowl',
       'max': None,
       'min': None,
@@ -2128,7 +2128,7 @@
     'sensor.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -2142,7 +2142,7 @@
     'sensor.xiaomi_miio_cooker_program_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program Id',
+      'friendly_name': 'Xiaomi Miio Cooker Program Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -2156,7 +2156,7 @@
     'sensor.xiaomi_miio_cooker_remaining': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Remaining',
+      'friendly_name': 'Xiaomi Miio Cooker Remaining',
       'icon': 'mdi:timer',
       'max': None,
       'min': None,
@@ -2170,7 +2170,7 @@
     'sensor.xiaomi_miio_cooker_rice_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Rice Id',
+      'friendly_name': 'Xiaomi Miio Cooker Rice Id',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -2184,7 +2184,7 @@
     'sensor.xiaomi_miio_cooker_stage_description': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Description',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Description',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -2198,7 +2198,7 @@
     'sensor.xiaomi_miio_cooker_stage_name': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Name',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Name',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -2212,7 +2212,7 @@
     'sensor.xiaomi_miio_cooker_state': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen State',
+      'friendly_name': 'Xiaomi Miio Cooker State',
       'icon': 'mdi:playlist-check',
       'max': None,
       'min': None,
@@ -2226,7 +2226,7 @@
     'sensor.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -2240,7 +2240,7 @@
     'sensor.xiaomi_miio_cooker_taste_phase': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste Phase',
+      'friendly_name': 'Xiaomi Miio Cooker Taste Phase',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -2254,7 +2254,7 @@
     'sensor.xiaomi_miio_cooker_temperature': dict({
       'device_class': 'temperature',
       'entity_category': None,
-      'friendly_name': 'Kitchen Temperature',
+      'friendly_name': 'Xiaomi Miio Cooker Temperature',
       'icon': None,
       'max': None,
       'min': None,
@@ -2268,7 +2268,7 @@
     'switch.xiaomi_miio_cooker_auto_keep_warm': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Auto keep warm',
+      'friendly_name': 'Xiaomi Miio Cooker Auto keep warm',
       'icon': 'mdi:heat-wave',
       'max': None,
       'min': None,
@@ -2282,7 +2282,7 @@
     'switch.xiaomi_miio_cooker_cooking': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking',
       'icon': 'mdi:pot-steam',
       'max': None,
       'min': None,
@@ -2296,7 +2296,7 @@
     'switch.xiaomi_miio_cooker_display_always_on': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Display always on',
+      'friendly_name': 'Xiaomi Miio Cooker Display always on',
       'icon': 'mdi:monitor',
       'max': None,
       'min': None,
@@ -2314,7 +2314,7 @@
     'button.xiaomi_miio_cooker_start': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Start',
+      'friendly_name': 'Xiaomi Miio Cooker Start',
       'icon': 'mdi:play',
       'max': None,
       'min': None,
@@ -2328,7 +2328,7 @@
     'button.xiaomi_miio_cooker_stop': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stop',
+      'friendly_name': 'Xiaomi Miio Cooker Stop',
       'icon': 'mdi:stop',
       'max': None,
       'min': None,
@@ -2339,10 +2339,10 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_stop',
       'unit_of_measurement': None,
     }),
-    'number.xiaomi_miio_cooker_duration': dict({
+    'number.xiaomi_miio_cooker_cooking_duration': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking duration',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking duration',
       'icon': 'mdi:timelapse',
       'max': 0,
       'min': 0,
@@ -2356,7 +2356,7 @@
     'number.xiaomi_miio_cooker_start_delay': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Start delay',
+      'friendly_name': 'Xiaomi Miio Cooker Start delay',
       'icon': 'mdi:timer-sand',
       'max': 1440,
       'min': 0,
@@ -2370,7 +2370,7 @@
     'select.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -2389,7 +2389,7 @@
     'sensor.xiaomi_miio_cooker_duration': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Duration',
+      'friendly_name': 'Xiaomi Miio Cooker Duration',
       'icon': 'mdi:timelapse',
       'max': None,
       'min': None,
@@ -2403,7 +2403,7 @@
     'sensor.xiaomi_miio_cooker_error': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Error',
+      'friendly_name': 'Xiaomi Miio Cooker Error',
       'icon': 'mdi:alert-circle-outline',
       'max': None,
       'min': None,
@@ -2417,7 +2417,7 @@
     'sensor.xiaomi_miio_cooker_favorite_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite Id',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -2431,7 +2431,7 @@
     'sensor.xiaomi_miio_cooker_mode': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Mode',
+      'friendly_name': 'Xiaomi Miio Cooker Mode',
       'icon': 'mdi:bowl',
       'max': None,
       'min': None,
@@ -2445,7 +2445,7 @@
     'sensor.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -2459,7 +2459,7 @@
     'sensor.xiaomi_miio_cooker_program_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program Id',
+      'friendly_name': 'Xiaomi Miio Cooker Program Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -2473,7 +2473,7 @@
     'sensor.xiaomi_miio_cooker_remaining': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Remaining',
+      'friendly_name': 'Xiaomi Miio Cooker Remaining',
       'icon': 'mdi:timer',
       'max': None,
       'min': None,
@@ -2487,7 +2487,7 @@
     'sensor.xiaomi_miio_cooker_rice_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Rice Id',
+      'friendly_name': 'Xiaomi Miio Cooker Rice Id',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -2501,7 +2501,7 @@
     'sensor.xiaomi_miio_cooker_stage_description': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Description',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Description',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -2515,7 +2515,7 @@
     'sensor.xiaomi_miio_cooker_stage_name': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Name',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Name',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -2529,7 +2529,7 @@
     'sensor.xiaomi_miio_cooker_state': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen State',
+      'friendly_name': 'Xiaomi Miio Cooker State',
       'icon': 'mdi:playlist-check',
       'max': None,
       'min': None,
@@ -2543,7 +2543,7 @@
     'sensor.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -2557,7 +2557,7 @@
     'sensor.xiaomi_miio_cooker_taste_phase': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste Phase',
+      'friendly_name': 'Xiaomi Miio Cooker Taste Phase',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -2571,7 +2571,7 @@
     'sensor.xiaomi_miio_cooker_temperature': dict({
       'device_class': 'temperature',
       'entity_category': None,
-      'friendly_name': 'Kitchen Temperature',
+      'friendly_name': 'Xiaomi Miio Cooker Temperature',
       'icon': None,
       'max': None,
       'min': None,
@@ -2585,7 +2585,7 @@
     'switch.xiaomi_miio_cooker_auto_keep_warm': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Auto keep warm',
+      'friendly_name': 'Xiaomi Miio Cooker Auto keep warm',
       'icon': 'mdi:heat-wave',
       'max': None,
       'min': None,
@@ -2599,7 +2599,7 @@
     'switch.xiaomi_miio_cooker_cooking': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking',
       'icon': 'mdi:pot-steam',
       'max': None,
       'min': None,
@@ -2613,7 +2613,7 @@
     'switch.xiaomi_miio_cooker_display_always_on': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Display always on',
+      'friendly_name': 'Xiaomi Miio Cooker Display always on',
       'icon': 'mdi:monitor',
       'max': None,
       'min': None,
@@ -2631,7 +2631,7 @@
     'binary_sensor.xiaomi_miio_cooker_lid': dict({
       'device_class': 'opening',
       'entity_category': None,
-      'friendly_name': 'Kitchen Lid',
+      'friendly_name': 'Xiaomi Miio Cooker Lid',
       'icon': None,
       'max': None,
       'min': None,
@@ -2645,7 +2645,7 @@
     'button.xiaomi_miio_cooker_start': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Start',
+      'friendly_name': 'Xiaomi Miio Cooker Start',
       'icon': 'mdi:play',
       'max': None,
       'min': None,
@@ -2659,7 +2659,7 @@
     'button.xiaomi_miio_cooker_stop': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stop',
+      'friendly_name': 'Xiaomi Miio Cooker Stop',
       'icon': 'mdi:stop',
       'max': None,
       'min': None,
@@ -2670,10 +2670,10 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_stop',
       'unit_of_measurement': None,
     }),
-    'number.xiaomi_miio_cooker_duration': dict({
+    'number.xiaomi_miio_cooker_cooking_duration': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking duration',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking duration',
       'icon': 'mdi:timelapse',
       'max': 0,
       'min': 0,
@@ -2687,7 +2687,7 @@
     'number.xiaomi_miio_cooker_start_delay': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Start delay',
+      'friendly_name': 'Xiaomi Miio Cooker Start delay',
       'icon': 'mdi:timer-sand',
       'max': 1440,
       'min': 0,
@@ -2701,7 +2701,7 @@
     'select.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -2724,7 +2724,7 @@
     'select.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -2742,7 +2742,7 @@
     'sensor.xiaomi_miio_cooker_duration': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Duration',
+      'friendly_name': 'Xiaomi Miio Cooker Duration',
       'icon': 'mdi:timelapse',
       'max': None,
       'min': None,
@@ -2756,7 +2756,7 @@
     'sensor.xiaomi_miio_cooker_error': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Error',
+      'friendly_name': 'Xiaomi Miio Cooker Error',
       'icon': 'mdi:alert-circle-outline',
       'max': None,
       'min': None,
@@ -2770,7 +2770,7 @@
     'sensor.xiaomi_miio_cooker_favorite_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite Id',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -2784,7 +2784,7 @@
     'sensor.xiaomi_miio_cooker_mode': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Mode',
+      'friendly_name': 'Xiaomi Miio Cooker Mode',
       'icon': 'mdi:bowl',
       'max': None,
       'min': None,
@@ -2798,7 +2798,7 @@
     'sensor.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -2812,7 +2812,7 @@
     'sensor.xiaomi_miio_cooker_program_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program Id',
+      'friendly_name': 'Xiaomi Miio Cooker Program Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -2826,7 +2826,7 @@
     'sensor.xiaomi_miio_cooker_remaining': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Remaining',
+      'friendly_name': 'Xiaomi Miio Cooker Remaining',
       'icon': 'mdi:timer',
       'max': None,
       'min': None,
@@ -2840,7 +2840,7 @@
     'sensor.xiaomi_miio_cooker_rice_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Rice Id',
+      'friendly_name': 'Xiaomi Miio Cooker Rice Id',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -2854,7 +2854,7 @@
     'sensor.xiaomi_miio_cooker_stage_description': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Description',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Description',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -2868,7 +2868,7 @@
     'sensor.xiaomi_miio_cooker_stage_name': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Name',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Name',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -2882,7 +2882,7 @@
     'sensor.xiaomi_miio_cooker_state': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen State',
+      'friendly_name': 'Xiaomi Miio Cooker State',
       'icon': 'mdi:playlist-check',
       'max': None,
       'min': None,
@@ -2896,7 +2896,7 @@
     'sensor.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -2910,7 +2910,7 @@
     'sensor.xiaomi_miio_cooker_taste_phase': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste Phase',
+      'friendly_name': 'Xiaomi Miio Cooker Taste Phase',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -2924,7 +2924,7 @@
     'sensor.xiaomi_miio_cooker_temperature': dict({
       'device_class': 'temperature',
       'entity_category': None,
-      'friendly_name': 'Kitchen Temperature',
+      'friendly_name': 'Xiaomi Miio Cooker Temperature',
       'icon': None,
       'max': None,
       'min': None,
@@ -2938,7 +2938,7 @@
     'switch.xiaomi_miio_cooker_auto_keep_warm': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Auto keep warm',
+      'friendly_name': 'Xiaomi Miio Cooker Auto keep warm',
       'icon': 'mdi:heat-wave',
       'max': None,
       'min': None,
@@ -2952,7 +2952,7 @@
     'switch.xiaomi_miio_cooker_cooking': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking',
       'icon': 'mdi:pot-steam',
       'max': None,
       'min': None,
@@ -2966,7 +2966,7 @@
     'switch.xiaomi_miio_cooker_display_always_on': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Display always on',
+      'friendly_name': 'Xiaomi Miio Cooker Display always on',
       'icon': 'mdi:monitor',
       'max': None,
       'min': None,
@@ -2984,7 +2984,7 @@
     'button.xiaomi_miio_cooker_start': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Start',
+      'friendly_name': 'Xiaomi Miio Cooker Start',
       'icon': 'mdi:play',
       'max': None,
       'min': None,
@@ -2998,7 +2998,7 @@
     'button.xiaomi_miio_cooker_stop': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stop',
+      'friendly_name': 'Xiaomi Miio Cooker Stop',
       'icon': 'mdi:stop',
       'max': None,
       'min': None,
@@ -3009,24 +3009,10 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_stop',
       'unit_of_measurement': None,
     }),
-    'number.xiaomi_miio_cooker_display_timeout': dict({
-      'device_class': 'duration',
-      'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Display timeout',
-      'icon': 'mdi:monitor-off',
-      'max': 10,
-      'min': 5,
-      'options': None,
-      'state': '5',
-      'state_class': None,
-      'step': 1,
-      'unique_id': 'aa:bb:cc:dd:ee:ff_display_timeout',
-      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
-    }),
-    'number.xiaomi_miio_cooker_duration': dict({
+    'number.xiaomi_miio_cooker_cooking_duration': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking duration',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking duration',
       'icon': 'mdi:timelapse',
       'max': 0,
       'min': 0,
@@ -3037,10 +3023,24 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_duration',
       'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
     }),
+    'number.xiaomi_miio_cooker_display_timeout': dict({
+      'device_class': 'duration',
+      'entity_category': <EntityCategory.CONFIG: 'config'>,
+      'friendly_name': 'Xiaomi Miio Cooker Display timeout',
+      'icon': 'mdi:monitor-off',
+      'max': 10,
+      'min': 5,
+      'options': None,
+      'state': '5',
+      'state_class': None,
+      'step': 1,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_display_timeout',
+      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
+    }),
     'number.xiaomi_miio_cooker_lid_open_timeout': dict({
       'device_class': 'duration',
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Lid open timeout',
+      'friendly_name': 'Xiaomi Miio Cooker Lid open timeout',
       'icon': 'mdi:pot-steam-outline',
       'max': 10,
       'min': 2,
@@ -3054,7 +3054,7 @@
     'number.xiaomi_miio_cooker_lid_warning_time': dict({
       'device_class': 'duration',
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Lid warning time',
+      'friendly_name': 'Xiaomi Miio Cooker Lid warning time',
       'icon': 'mdi:bell-ring',
       'max': 120,
       'min': 15,
@@ -3068,7 +3068,7 @@
     'number.xiaomi_miio_cooker_start_delay': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Start delay',
+      'friendly_name': 'Xiaomi Miio Cooker Start delay',
       'icon': 'mdi:timer-sand',
       'max': 1440,
       'min': 0,
@@ -3082,7 +3082,7 @@
     'select.xiaomi_miio_cooker_favorite': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Favorite',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite',
       'icon': 'mdi:star',
       'max': None,
       'min': None,
@@ -3101,7 +3101,7 @@
     'select.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -3124,7 +3124,7 @@
     'select.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -3142,7 +3142,7 @@
     'sensor.xiaomi_miio_cooker_duration': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Duration',
+      'friendly_name': 'Xiaomi Miio Cooker Duration',
       'icon': 'mdi:timelapse',
       'max': None,
       'min': None,
@@ -3156,7 +3156,7 @@
     'sensor.xiaomi_miio_cooker_error': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Error',
+      'friendly_name': 'Xiaomi Miio Cooker Error',
       'icon': 'mdi:alert-circle-outline',
       'max': None,
       'min': None,
@@ -3170,7 +3170,7 @@
     'sensor.xiaomi_miio_cooker_favorite': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite',
       'icon': 'mdi:star',
       'max': None,
       'min': None,
@@ -3184,7 +3184,7 @@
     'sensor.xiaomi_miio_cooker_favorite_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite Id',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -3198,7 +3198,7 @@
     'sensor.xiaomi_miio_cooker_mode': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Mode',
+      'friendly_name': 'Xiaomi Miio Cooker Mode',
       'icon': 'mdi:bowl',
       'max': None,
       'min': None,
@@ -3212,7 +3212,7 @@
     'sensor.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -3226,7 +3226,7 @@
     'sensor.xiaomi_miio_cooker_program_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program Id',
+      'friendly_name': 'Xiaomi Miio Cooker Program Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -3240,7 +3240,7 @@
     'sensor.xiaomi_miio_cooker_remaining': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Remaining',
+      'friendly_name': 'Xiaomi Miio Cooker Remaining',
       'icon': 'mdi:timer',
       'max': None,
       'min': None,
@@ -3254,7 +3254,7 @@
     'sensor.xiaomi_miio_cooker_rice_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Rice Id',
+      'friendly_name': 'Xiaomi Miio Cooker Rice Id',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -3268,7 +3268,7 @@
     'sensor.xiaomi_miio_cooker_stage_description': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Description',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Description',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -3282,7 +3282,7 @@
     'sensor.xiaomi_miio_cooker_stage_name': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Name',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Name',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -3296,7 +3296,7 @@
     'sensor.xiaomi_miio_cooker_state': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen State',
+      'friendly_name': 'Xiaomi Miio Cooker State',
       'icon': 'mdi:playlist-check',
       'max': None,
       'min': None,
@@ -3310,7 +3310,7 @@
     'sensor.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -3324,7 +3324,7 @@
     'sensor.xiaomi_miio_cooker_taste_phase': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste Phase',
+      'friendly_name': 'Xiaomi Miio Cooker Taste Phase',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -3338,7 +3338,7 @@
     'sensor.xiaomi_miio_cooker_temperature': dict({
       'device_class': 'temperature',
       'entity_category': None,
-      'friendly_name': 'Kitchen Temperature',
+      'friendly_name': 'Xiaomi Miio Cooker Temperature',
       'icon': None,
       'max': None,
       'min': None,
@@ -3352,7 +3352,7 @@
     'switch.xiaomi_miio_cooker_auto_keep_warm': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Auto keep warm',
+      'friendly_name': 'Xiaomi Miio Cooker Auto keep warm',
       'icon': 'mdi:heat-wave',
       'max': None,
       'min': None,
@@ -3366,7 +3366,7 @@
     'switch.xiaomi_miio_cooker_cooking': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking',
       'icon': 'mdi:pot-steam',
       'max': None,
       'min': None,
@@ -3380,7 +3380,7 @@
     'switch.xiaomi_miio_cooker_delayed_lid_warning': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Delayed lid warning',
+      'friendly_name': 'Xiaomi Miio Cooker Delayed lid warning',
       'icon': 'mdi:bell-sleep',
       'max': None,
       'min': None,
@@ -3394,7 +3394,7 @@
     'switch.xiaomi_miio_cooker_display_always_on': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Display always on',
+      'friendly_name': 'Xiaomi Miio Cooker Display always on',
       'icon': 'mdi:monitor',
       'max': None,
       'min': None,
@@ -3412,7 +3412,7 @@
     'button.xiaomi_miio_cooker_start': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Start',
+      'friendly_name': 'Xiaomi Miio Cooker Start',
       'icon': 'mdi:play',
       'max': None,
       'min': None,
@@ -3426,7 +3426,7 @@
     'button.xiaomi_miio_cooker_stop': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stop',
+      'friendly_name': 'Xiaomi Miio Cooker Stop',
       'icon': 'mdi:stop',
       'max': None,
       'min': None,
@@ -3437,24 +3437,10 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_stop',
       'unit_of_measurement': None,
     }),
-    'number.xiaomi_miio_cooker_display_timeout': dict({
-      'device_class': 'duration',
-      'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Display timeout',
-      'icon': 'mdi:monitor-off',
-      'max': 10,
-      'min': 5,
-      'options': None,
-      'state': '5',
-      'state_class': None,
-      'step': 1,
-      'unique_id': 'aa:bb:cc:dd:ee:ff_display_timeout',
-      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
-    }),
-    'number.xiaomi_miio_cooker_duration': dict({
+    'number.xiaomi_miio_cooker_cooking_duration': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking duration',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking duration',
       'icon': 'mdi:timelapse',
       'max': 0,
       'min': 0,
@@ -3465,10 +3451,24 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_duration',
       'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
     }),
+    'number.xiaomi_miio_cooker_display_timeout': dict({
+      'device_class': 'duration',
+      'entity_category': <EntityCategory.CONFIG: 'config'>,
+      'friendly_name': 'Xiaomi Miio Cooker Display timeout',
+      'icon': 'mdi:monitor-off',
+      'max': 10,
+      'min': 5,
+      'options': None,
+      'state': '5',
+      'state_class': None,
+      'step': 1,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_display_timeout',
+      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
+    }),
     'number.xiaomi_miio_cooker_lid_open_timeout': dict({
       'device_class': 'duration',
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Lid open timeout',
+      'friendly_name': 'Xiaomi Miio Cooker Lid open timeout',
       'icon': 'mdi:pot-steam-outline',
       'max': 10,
       'min': 2,
@@ -3482,7 +3482,7 @@
     'number.xiaomi_miio_cooker_lid_warning_time': dict({
       'device_class': 'duration',
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Lid warning time',
+      'friendly_name': 'Xiaomi Miio Cooker Lid warning time',
       'icon': 'mdi:bell-ring',
       'max': 120,
       'min': 15,
@@ -3496,7 +3496,7 @@
     'number.xiaomi_miio_cooker_start_delay': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Start delay',
+      'friendly_name': 'Xiaomi Miio Cooker Start delay',
       'icon': 'mdi:timer-sand',
       'max': 1440,
       'min': 0,
@@ -3510,7 +3510,7 @@
     'select.xiaomi_miio_cooker_favorite': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Favorite',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite',
       'icon': 'mdi:star',
       'max': None,
       'min': None,
@@ -3531,7 +3531,7 @@
     'select.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -3556,7 +3556,7 @@
     'select.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -3574,7 +3574,7 @@
     'sensor.xiaomi_miio_cooker_duration': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Duration',
+      'friendly_name': 'Xiaomi Miio Cooker Duration',
       'icon': 'mdi:timelapse',
       'max': None,
       'min': None,
@@ -3588,7 +3588,7 @@
     'sensor.xiaomi_miio_cooker_error': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Error',
+      'friendly_name': 'Xiaomi Miio Cooker Error',
       'icon': 'mdi:alert-circle-outline',
       'max': None,
       'min': None,
@@ -3602,7 +3602,7 @@
     'sensor.xiaomi_miio_cooker_favorite': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite',
       'icon': 'mdi:star',
       'max': None,
       'min': None,
@@ -3616,7 +3616,7 @@
     'sensor.xiaomi_miio_cooker_favorite_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite Id',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -3630,7 +3630,7 @@
     'sensor.xiaomi_miio_cooker_mode': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Mode',
+      'friendly_name': 'Xiaomi Miio Cooker Mode',
       'icon': 'mdi:bowl',
       'max': None,
       'min': None,
@@ -3644,7 +3644,7 @@
     'sensor.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -3658,7 +3658,7 @@
     'sensor.xiaomi_miio_cooker_program_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program Id',
+      'friendly_name': 'Xiaomi Miio Cooker Program Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -3672,7 +3672,7 @@
     'sensor.xiaomi_miio_cooker_remaining': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Remaining',
+      'friendly_name': 'Xiaomi Miio Cooker Remaining',
       'icon': 'mdi:timer',
       'max': None,
       'min': None,
@@ -3686,7 +3686,7 @@
     'sensor.xiaomi_miio_cooker_rice_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Rice Id',
+      'friendly_name': 'Xiaomi Miio Cooker Rice Id',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -3700,7 +3700,7 @@
     'sensor.xiaomi_miio_cooker_stage_description': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Description',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Description',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -3714,7 +3714,7 @@
     'sensor.xiaomi_miio_cooker_stage_name': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Name',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Name',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -3728,7 +3728,7 @@
     'sensor.xiaomi_miio_cooker_state': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen State',
+      'friendly_name': 'Xiaomi Miio Cooker State',
       'icon': 'mdi:playlist-check',
       'max': None,
       'min': None,
@@ -3742,7 +3742,7 @@
     'sensor.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -3756,7 +3756,7 @@
     'sensor.xiaomi_miio_cooker_taste_phase': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste Phase',
+      'friendly_name': 'Xiaomi Miio Cooker Taste Phase',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -3770,7 +3770,7 @@
     'sensor.xiaomi_miio_cooker_temperature': dict({
       'device_class': 'temperature',
       'entity_category': None,
-      'friendly_name': 'Kitchen Temperature',
+      'friendly_name': 'Xiaomi Miio Cooker Temperature',
       'icon': None,
       'max': None,
       'min': None,
@@ -3784,7 +3784,7 @@
     'switch.xiaomi_miio_cooker_auto_keep_warm': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Auto keep warm',
+      'friendly_name': 'Xiaomi Miio Cooker Auto keep warm',
       'icon': 'mdi:heat-wave',
       'max': None,
       'min': None,
@@ -3798,7 +3798,7 @@
     'switch.xiaomi_miio_cooker_cooking': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking',
       'icon': 'mdi:pot-steam',
       'max': None,
       'min': None,
@@ -3812,7 +3812,7 @@
     'switch.xiaomi_miio_cooker_delayed_lid_warning': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Delayed lid warning',
+      'friendly_name': 'Xiaomi Miio Cooker Delayed lid warning',
       'icon': 'mdi:bell-sleep',
       'max': None,
       'min': None,
@@ -3826,7 +3826,7 @@
     'switch.xiaomi_miio_cooker_display_always_on': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Display always on',
+      'friendly_name': 'Xiaomi Miio Cooker Display always on',
       'icon': 'mdi:monitor',
       'max': None,
       'min': None,
@@ -3844,7 +3844,7 @@
     'button.xiaomi_miio_cooker_start': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Start',
+      'friendly_name': 'Xiaomi Miio Cooker Start',
       'icon': 'mdi:play',
       'max': None,
       'min': None,
@@ -3858,7 +3858,7 @@
     'button.xiaomi_miio_cooker_stop': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stop',
+      'friendly_name': 'Xiaomi Miio Cooker Stop',
       'icon': 'mdi:stop',
       'max': None,
       'min': None,
@@ -3872,7 +3872,7 @@
     'button.xiaomi_miio_cooker_synchronize_clock': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Synchronize clock',
+      'friendly_name': 'Xiaomi Miio Cooker Synchronize clock',
       'icon': 'mdi:clock-check',
       'max': None,
       'min': None,
@@ -3883,24 +3883,10 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_synchronize_clock',
       'unit_of_measurement': None,
     }),
-    'number.xiaomi_miio_cooker_display_timeout': dict({
-      'device_class': 'duration',
-      'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Display timeout',
-      'icon': 'mdi:monitor-off',
-      'max': 10,
-      'min': 5,
-      'options': None,
-      'state': '5',
-      'state_class': None,
-      'step': 1,
-      'unique_id': 'aa:bb:cc:dd:ee:ff_display_timeout',
-      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
-    }),
-    'number.xiaomi_miio_cooker_duration': dict({
+    'number.xiaomi_miio_cooker_cooking_duration': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking duration',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking duration',
       'icon': 'mdi:timelapse',
       'max': 0,
       'min': 0,
@@ -3911,10 +3897,24 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_duration',
       'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
     }),
+    'number.xiaomi_miio_cooker_display_timeout': dict({
+      'device_class': 'duration',
+      'entity_category': <EntityCategory.CONFIG: 'config'>,
+      'friendly_name': 'Xiaomi Miio Cooker Display timeout',
+      'icon': 'mdi:monitor-off',
+      'max': 10,
+      'min': 5,
+      'options': None,
+      'state': '5',
+      'state_class': None,
+      'step': 1,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_display_timeout',
+      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
+    }),
     'number.xiaomi_miio_cooker_lid_open_timeout': dict({
       'device_class': 'duration',
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Lid open timeout',
+      'friendly_name': 'Xiaomi Miio Cooker Lid open timeout',
       'icon': 'mdi:pot-steam-outline',
       'max': 10,
       'min': 2,
@@ -3928,7 +3928,7 @@
     'number.xiaomi_miio_cooker_lid_warning_time': dict({
       'device_class': 'duration',
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Lid warning time',
+      'friendly_name': 'Xiaomi Miio Cooker Lid warning time',
       'icon': 'mdi:bell-ring',
       'max': 120,
       'min': 15,
@@ -3942,7 +3942,7 @@
     'number.xiaomi_miio_cooker_start_delay': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Start delay',
+      'friendly_name': 'Xiaomi Miio Cooker Start delay',
       'icon': 'mdi:timer-sand',
       'max': 1440,
       'min': 0,
@@ -3956,7 +3956,7 @@
     'select.xiaomi_miio_cooker_favorite': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Favorite',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite',
       'icon': 'mdi:star',
       'max': None,
       'min': None,
@@ -3977,7 +3977,7 @@
     'select.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -4002,7 +4002,7 @@
     'select.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -4020,7 +4020,7 @@
     'sensor.xiaomi_miio_cooker_duration': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Duration',
+      'friendly_name': 'Xiaomi Miio Cooker Duration',
       'icon': 'mdi:timelapse',
       'max': None,
       'min': None,
@@ -4034,7 +4034,7 @@
     'sensor.xiaomi_miio_cooker_favorite': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite',
       'icon': 'mdi:star',
       'max': None,
       'min': None,
@@ -4048,7 +4048,7 @@
     'sensor.xiaomi_miio_cooker_favorite_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite Id',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -4062,7 +4062,7 @@
     'sensor.xiaomi_miio_cooker_mode': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Mode',
+      'friendly_name': 'Xiaomi Miio Cooker Mode',
       'icon': 'mdi:bowl',
       'max': None,
       'min': None,
@@ -4076,7 +4076,7 @@
     'sensor.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -4090,7 +4090,7 @@
     'sensor.xiaomi_miio_cooker_program_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program Id',
+      'friendly_name': 'Xiaomi Miio Cooker Program Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -4104,7 +4104,7 @@
     'sensor.xiaomi_miio_cooker_remaining': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Remaining',
+      'friendly_name': 'Xiaomi Miio Cooker Remaining',
       'icon': 'mdi:timer',
       'max': None,
       'min': None,
@@ -4118,7 +4118,7 @@
     'sensor.xiaomi_miio_cooker_rice_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Rice Id',
+      'friendly_name': 'Xiaomi Miio Cooker Rice Id',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -4132,7 +4132,7 @@
     'sensor.xiaomi_miio_cooker_stage_description': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Description',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Description',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -4146,7 +4146,7 @@
     'sensor.xiaomi_miio_cooker_stage_name': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Name',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Name',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -4160,7 +4160,7 @@
     'sensor.xiaomi_miio_cooker_state': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen State',
+      'friendly_name': 'Xiaomi Miio Cooker State',
       'icon': 'mdi:playlist-check',
       'max': None,
       'min': None,
@@ -4174,7 +4174,7 @@
     'sensor.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -4188,7 +4188,7 @@
     'sensor.xiaomi_miio_cooker_taste_phase': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste Phase',
+      'friendly_name': 'Xiaomi Miio Cooker Taste Phase',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -4202,7 +4202,7 @@
     'sensor.xiaomi_miio_cooker_temperature': dict({
       'device_class': 'temperature',
       'entity_category': None,
-      'friendly_name': 'Kitchen Temperature',
+      'friendly_name': 'Xiaomi Miio Cooker Temperature',
       'icon': None,
       'max': None,
       'min': None,
@@ -4216,7 +4216,7 @@
     'switch.xiaomi_miio_cooker_auto_keep_warm': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Auto keep warm',
+      'friendly_name': 'Xiaomi Miio Cooker Auto keep warm',
       'icon': 'mdi:heat-wave',
       'max': None,
       'min': None,
@@ -4230,7 +4230,7 @@
     'switch.xiaomi_miio_cooker_cooking': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking',
       'icon': 'mdi:pot-steam',
       'max': None,
       'min': None,
@@ -4244,7 +4244,7 @@
     'switch.xiaomi_miio_cooker_delayed_lid_warning': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Delayed lid warning',
+      'friendly_name': 'Xiaomi Miio Cooker Delayed lid warning',
       'icon': 'mdi:bell-sleep',
       'max': None,
       'min': None,
@@ -4258,7 +4258,7 @@
     'switch.xiaomi_miio_cooker_display_always_on': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Display always on',
+      'friendly_name': 'Xiaomi Miio Cooker Display always on',
       'icon': 'mdi:monitor',
       'max': None,
       'min': None,
@@ -4276,7 +4276,7 @@
     'button.xiaomi_miio_cooker_start': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Start',
+      'friendly_name': 'Xiaomi Miio Cooker Start',
       'icon': 'mdi:play',
       'max': None,
       'min': None,
@@ -4290,7 +4290,7 @@
     'button.xiaomi_miio_cooker_stop': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stop',
+      'friendly_name': 'Xiaomi Miio Cooker Stop',
       'icon': 'mdi:stop',
       'max': None,
       'min': None,
@@ -4304,7 +4304,7 @@
     'button.xiaomi_miio_cooker_synchronize_clock': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Synchronize clock',
+      'friendly_name': 'Xiaomi Miio Cooker Synchronize clock',
       'icon': 'mdi:clock-check',
       'max': None,
       'min': None,
@@ -4315,24 +4315,10 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_synchronize_clock',
       'unit_of_measurement': None,
     }),
-    'number.xiaomi_miio_cooker_display_timeout': dict({
-      'device_class': 'duration',
-      'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Display timeout',
-      'icon': 'mdi:monitor-off',
-      'max': 10,
-      'min': 5,
-      'options': None,
-      'state': '5',
-      'state_class': None,
-      'step': 1,
-      'unique_id': 'aa:bb:cc:dd:ee:ff_display_timeout',
-      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
-    }),
-    'number.xiaomi_miio_cooker_duration': dict({
+    'number.xiaomi_miio_cooker_cooking_duration': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking duration',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking duration',
       'icon': 'mdi:timelapse',
       'max': 0,
       'min': 0,
@@ -4343,10 +4329,24 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_duration',
       'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
     }),
+    'number.xiaomi_miio_cooker_display_timeout': dict({
+      'device_class': 'duration',
+      'entity_category': <EntityCategory.CONFIG: 'config'>,
+      'friendly_name': 'Xiaomi Miio Cooker Display timeout',
+      'icon': 'mdi:monitor-off',
+      'max': 10,
+      'min': 5,
+      'options': None,
+      'state': '5',
+      'state_class': None,
+      'step': 1,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_display_timeout',
+      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
+    }),
     'number.xiaomi_miio_cooker_lid_open_timeout': dict({
       'device_class': 'duration',
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Lid open timeout',
+      'friendly_name': 'Xiaomi Miio Cooker Lid open timeout',
       'icon': 'mdi:pot-steam-outline',
       'max': 10,
       'min': 2,
@@ -4360,7 +4360,7 @@
     'number.xiaomi_miio_cooker_lid_warning_time': dict({
       'device_class': 'duration',
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Lid warning time',
+      'friendly_name': 'Xiaomi Miio Cooker Lid warning time',
       'icon': 'mdi:bell-ring',
       'max': 120,
       'min': 15,
@@ -4374,7 +4374,7 @@
     'number.xiaomi_miio_cooker_start_delay': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Start delay',
+      'friendly_name': 'Xiaomi Miio Cooker Start delay',
       'icon': 'mdi:timer-sand',
       'max': 1440,
       'min': 0,
@@ -4388,7 +4388,7 @@
     'select.xiaomi_miio_cooker_favorite': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Favorite',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite',
       'icon': 'mdi:star',
       'max': None,
       'min': None,
@@ -4409,7 +4409,7 @@
     'select.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -4434,7 +4434,7 @@
     'select.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -4452,7 +4452,7 @@
     'sensor.xiaomi_miio_cooker_duration': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Duration',
+      'friendly_name': 'Xiaomi Miio Cooker Duration',
       'icon': 'mdi:timelapse',
       'max': None,
       'min': None,
@@ -4466,7 +4466,7 @@
     'sensor.xiaomi_miio_cooker_favorite': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite',
       'icon': 'mdi:star',
       'max': None,
       'min': None,
@@ -4480,7 +4480,7 @@
     'sensor.xiaomi_miio_cooker_favorite_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite Id',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -4494,7 +4494,7 @@
     'sensor.xiaomi_miio_cooker_mode': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Mode',
+      'friendly_name': 'Xiaomi Miio Cooker Mode',
       'icon': 'mdi:bowl',
       'max': None,
       'min': None,
@@ -4508,7 +4508,7 @@
     'sensor.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -4522,7 +4522,7 @@
     'sensor.xiaomi_miio_cooker_program_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program Id',
+      'friendly_name': 'Xiaomi Miio Cooker Program Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -4536,7 +4536,7 @@
     'sensor.xiaomi_miio_cooker_remaining': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Remaining',
+      'friendly_name': 'Xiaomi Miio Cooker Remaining',
       'icon': 'mdi:timer',
       'max': None,
       'min': None,
@@ -4550,7 +4550,7 @@
     'sensor.xiaomi_miio_cooker_rice_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Rice Id',
+      'friendly_name': 'Xiaomi Miio Cooker Rice Id',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -4564,7 +4564,7 @@
     'sensor.xiaomi_miio_cooker_stage_description': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Description',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Description',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -4578,7 +4578,7 @@
     'sensor.xiaomi_miio_cooker_stage_name': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Name',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Name',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -4592,7 +4592,7 @@
     'sensor.xiaomi_miio_cooker_state': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen State',
+      'friendly_name': 'Xiaomi Miio Cooker State',
       'icon': 'mdi:playlist-check',
       'max': None,
       'min': None,
@@ -4606,7 +4606,7 @@
     'sensor.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -4620,7 +4620,7 @@
     'sensor.xiaomi_miio_cooker_taste_phase': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste Phase',
+      'friendly_name': 'Xiaomi Miio Cooker Taste Phase',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -4634,7 +4634,7 @@
     'sensor.xiaomi_miio_cooker_temperature': dict({
       'device_class': 'temperature',
       'entity_category': None,
-      'friendly_name': 'Kitchen Temperature',
+      'friendly_name': 'Xiaomi Miio Cooker Temperature',
       'icon': None,
       'max': None,
       'min': None,
@@ -4648,7 +4648,7 @@
     'switch.xiaomi_miio_cooker_auto_keep_warm': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Auto keep warm',
+      'friendly_name': 'Xiaomi Miio Cooker Auto keep warm',
       'icon': 'mdi:heat-wave',
       'max': None,
       'min': None,
@@ -4662,7 +4662,7 @@
     'switch.xiaomi_miio_cooker_cooking': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking',
       'icon': 'mdi:pot-steam',
       'max': None,
       'min': None,
@@ -4676,7 +4676,7 @@
     'switch.xiaomi_miio_cooker_delayed_lid_warning': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Delayed lid warning',
+      'friendly_name': 'Xiaomi Miio Cooker Delayed lid warning',
       'icon': 'mdi:bell-sleep',
       'max': None,
       'min': None,
@@ -4690,7 +4690,7 @@
     'switch.xiaomi_miio_cooker_display_always_on': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Display always on',
+      'friendly_name': 'Xiaomi Miio Cooker Display always on',
       'icon': 'mdi:monitor',
       'max': None,
       'min': None,
@@ -4708,7 +4708,7 @@
     'button.xiaomi_miio_cooker_start': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Start',
+      'friendly_name': 'Xiaomi Miio Cooker Start',
       'icon': 'mdi:play',
       'max': None,
       'min': None,
@@ -4722,7 +4722,7 @@
     'button.xiaomi_miio_cooker_stop': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stop',
+      'friendly_name': 'Xiaomi Miio Cooker Stop',
       'icon': 'mdi:stop',
       'max': None,
       'min': None,
@@ -4733,24 +4733,10 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_stop',
       'unit_of_measurement': None,
     }),
-    'number.xiaomi_miio_cooker_display_timeout': dict({
-      'device_class': 'duration',
-      'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Display timeout',
-      'icon': 'mdi:monitor-off',
-      'max': 10,
-      'min': 5,
-      'options': None,
-      'state': '5',
-      'state_class': None,
-      'step': 1,
-      'unique_id': 'aa:bb:cc:dd:ee:ff_display_timeout',
-      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
-    }),
-    'number.xiaomi_miio_cooker_duration': dict({
+    'number.xiaomi_miio_cooker_cooking_duration': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking duration',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking duration',
       'icon': 'mdi:timelapse',
       'max': 0,
       'min': 0,
@@ -4761,10 +4747,24 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_duration',
       'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
     }),
+    'number.xiaomi_miio_cooker_display_timeout': dict({
+      'device_class': 'duration',
+      'entity_category': <EntityCategory.CONFIG: 'config'>,
+      'friendly_name': 'Xiaomi Miio Cooker Display timeout',
+      'icon': 'mdi:monitor-off',
+      'max': 10,
+      'min': 5,
+      'options': None,
+      'state': '5',
+      'state_class': None,
+      'step': 1,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_display_timeout',
+      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
+    }),
     'number.xiaomi_miio_cooker_lid_open_timeout': dict({
       'device_class': 'duration',
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Lid open timeout',
+      'friendly_name': 'Xiaomi Miio Cooker Lid open timeout',
       'icon': 'mdi:pot-steam-outline',
       'max': 10,
       'min': 2,
@@ -4778,7 +4778,7 @@
     'number.xiaomi_miio_cooker_lid_warning_time': dict({
       'device_class': 'duration',
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Lid warning time',
+      'friendly_name': 'Xiaomi Miio Cooker Lid warning time',
       'icon': 'mdi:bell-ring',
       'max': 120,
       'min': 15,
@@ -4792,7 +4792,7 @@
     'number.xiaomi_miio_cooker_start_delay': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Start delay',
+      'friendly_name': 'Xiaomi Miio Cooker Start delay',
       'icon': 'mdi:timer-sand',
       'max': 1440,
       'min': 0,
@@ -4806,7 +4806,7 @@
     'select.xiaomi_miio_cooker_favorite': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Favorite',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite',
       'icon': 'mdi:star',
       'max': None,
       'min': None,
@@ -4827,7 +4827,7 @@
     'select.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -4852,7 +4852,7 @@
     'select.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -4870,7 +4870,7 @@
     'sensor.xiaomi_miio_cooker_duration': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Duration',
+      'friendly_name': 'Xiaomi Miio Cooker Duration',
       'icon': 'mdi:timelapse',
       'max': None,
       'min': None,
@@ -4884,7 +4884,7 @@
     'sensor.xiaomi_miio_cooker_error': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Error',
+      'friendly_name': 'Xiaomi Miio Cooker Error',
       'icon': 'mdi:alert-circle-outline',
       'max': None,
       'min': None,
@@ -4898,7 +4898,7 @@
     'sensor.xiaomi_miio_cooker_favorite': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite',
       'icon': 'mdi:star',
       'max': None,
       'min': None,
@@ -4912,7 +4912,7 @@
     'sensor.xiaomi_miio_cooker_favorite_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite Id',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -4926,7 +4926,7 @@
     'sensor.xiaomi_miio_cooker_mode': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Mode',
+      'friendly_name': 'Xiaomi Miio Cooker Mode',
       'icon': 'mdi:bowl',
       'max': None,
       'min': None,
@@ -4940,7 +4940,7 @@
     'sensor.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -4954,7 +4954,7 @@
     'sensor.xiaomi_miio_cooker_program_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program Id',
+      'friendly_name': 'Xiaomi Miio Cooker Program Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -4968,7 +4968,7 @@
     'sensor.xiaomi_miio_cooker_remaining': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Remaining',
+      'friendly_name': 'Xiaomi Miio Cooker Remaining',
       'icon': 'mdi:timer',
       'max': None,
       'min': None,
@@ -4982,7 +4982,7 @@
     'sensor.xiaomi_miio_cooker_rice_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Rice Id',
+      'friendly_name': 'Xiaomi Miio Cooker Rice Id',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -4996,7 +4996,7 @@
     'sensor.xiaomi_miio_cooker_stage_description': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Description',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Description',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -5010,7 +5010,7 @@
     'sensor.xiaomi_miio_cooker_stage_name': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Name',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Name',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -5024,7 +5024,7 @@
     'sensor.xiaomi_miio_cooker_state': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen State',
+      'friendly_name': 'Xiaomi Miio Cooker State',
       'icon': 'mdi:playlist-check',
       'max': None,
       'min': None,
@@ -5038,7 +5038,7 @@
     'sensor.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -5052,7 +5052,7 @@
     'sensor.xiaomi_miio_cooker_taste_phase': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste Phase',
+      'friendly_name': 'Xiaomi Miio Cooker Taste Phase',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -5066,7 +5066,7 @@
     'sensor.xiaomi_miio_cooker_temperature': dict({
       'device_class': 'temperature',
       'entity_category': None,
-      'friendly_name': 'Kitchen Temperature',
+      'friendly_name': 'Xiaomi Miio Cooker Temperature',
       'icon': None,
       'max': None,
       'min': None,
@@ -5080,7 +5080,7 @@
     'switch.xiaomi_miio_cooker_auto_keep_warm': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Auto keep warm',
+      'friendly_name': 'Xiaomi Miio Cooker Auto keep warm',
       'icon': 'mdi:heat-wave',
       'max': None,
       'min': None,
@@ -5094,7 +5094,7 @@
     'switch.xiaomi_miio_cooker_cooking': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking',
       'icon': 'mdi:pot-steam',
       'max': None,
       'min': None,
@@ -5108,7 +5108,7 @@
     'switch.xiaomi_miio_cooker_delayed_lid_warning': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Delayed lid warning',
+      'friendly_name': 'Xiaomi Miio Cooker Delayed lid warning',
       'icon': 'mdi:bell-sleep',
       'max': None,
       'min': None,
@@ -5122,7 +5122,7 @@
     'switch.xiaomi_miio_cooker_display_always_on': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Display always on',
+      'friendly_name': 'Xiaomi Miio Cooker Display always on',
       'icon': 'mdi:monitor',
       'max': None,
       'min': None,
@@ -5140,7 +5140,7 @@
     'button.xiaomi_miio_cooker_start': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Start',
+      'friendly_name': 'Xiaomi Miio Cooker Start',
       'icon': 'mdi:play',
       'max': None,
       'min': None,
@@ -5154,7 +5154,7 @@
     'button.xiaomi_miio_cooker_stop': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stop',
+      'friendly_name': 'Xiaomi Miio Cooker Stop',
       'icon': 'mdi:stop',
       'max': None,
       'min': None,
@@ -5165,24 +5165,10 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_stop',
       'unit_of_measurement': None,
     }),
-    'number.xiaomi_miio_cooker_display_timeout': dict({
-      'device_class': 'duration',
-      'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Display timeout',
-      'icon': 'mdi:monitor-off',
-      'max': 10,
-      'min': 5,
-      'options': None,
-      'state': '5',
-      'state_class': None,
-      'step': 1,
-      'unique_id': 'aa:bb:cc:dd:ee:ff_display_timeout',
-      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
-    }),
-    'number.xiaomi_miio_cooker_duration': dict({
+    'number.xiaomi_miio_cooker_cooking_duration': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking duration',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking duration',
       'icon': 'mdi:timelapse',
       'max': 0,
       'min': 0,
@@ -5193,10 +5179,24 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_duration',
       'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
     }),
+    'number.xiaomi_miio_cooker_display_timeout': dict({
+      'device_class': 'duration',
+      'entity_category': <EntityCategory.CONFIG: 'config'>,
+      'friendly_name': 'Xiaomi Miio Cooker Display timeout',
+      'icon': 'mdi:monitor-off',
+      'max': 10,
+      'min': 5,
+      'options': None,
+      'state': '5',
+      'state_class': None,
+      'step': 1,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_display_timeout',
+      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
+    }),
     'number.xiaomi_miio_cooker_lid_open_timeout': dict({
       'device_class': 'duration',
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Lid open timeout',
+      'friendly_name': 'Xiaomi Miio Cooker Lid open timeout',
       'icon': 'mdi:pot-steam-outline',
       'max': 10,
       'min': 2,
@@ -5210,7 +5210,7 @@
     'number.xiaomi_miio_cooker_lid_warning_time': dict({
       'device_class': 'duration',
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Lid warning time',
+      'friendly_name': 'Xiaomi Miio Cooker Lid warning time',
       'icon': 'mdi:bell-ring',
       'max': 120,
       'min': 15,
@@ -5224,7 +5224,7 @@
     'number.xiaomi_miio_cooker_start_delay': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Start delay',
+      'friendly_name': 'Xiaomi Miio Cooker Start delay',
       'icon': 'mdi:timer-sand',
       'max': 1440,
       'min': 0,
@@ -5238,7 +5238,7 @@
     'select.xiaomi_miio_cooker_favorite': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Favorite',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite',
       'icon': 'mdi:star',
       'max': None,
       'min': None,
@@ -5259,7 +5259,7 @@
     'select.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -5284,7 +5284,7 @@
     'select.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -5302,7 +5302,7 @@
     'sensor.xiaomi_miio_cooker_duration': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Duration',
+      'friendly_name': 'Xiaomi Miio Cooker Duration',
       'icon': 'mdi:timelapse',
       'max': None,
       'min': None,
@@ -5316,7 +5316,7 @@
     'sensor.xiaomi_miio_cooker_error': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Error',
+      'friendly_name': 'Xiaomi Miio Cooker Error',
       'icon': 'mdi:alert-circle-outline',
       'max': None,
       'min': None,
@@ -5330,7 +5330,7 @@
     'sensor.xiaomi_miio_cooker_favorite': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite',
       'icon': 'mdi:star',
       'max': None,
       'min': None,
@@ -5344,7 +5344,7 @@
     'sensor.xiaomi_miio_cooker_favorite_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite Id',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -5358,7 +5358,7 @@
     'sensor.xiaomi_miio_cooker_mode': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Mode',
+      'friendly_name': 'Xiaomi Miio Cooker Mode',
       'icon': 'mdi:bowl',
       'max': None,
       'min': None,
@@ -5372,7 +5372,7 @@
     'sensor.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -5386,7 +5386,7 @@
     'sensor.xiaomi_miio_cooker_program_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program Id',
+      'friendly_name': 'Xiaomi Miio Cooker Program Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -5400,7 +5400,7 @@
     'sensor.xiaomi_miio_cooker_remaining': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Remaining',
+      'friendly_name': 'Xiaomi Miio Cooker Remaining',
       'icon': 'mdi:timer',
       'max': None,
       'min': None,
@@ -5414,7 +5414,7 @@
     'sensor.xiaomi_miio_cooker_rice_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Rice Id',
+      'friendly_name': 'Xiaomi Miio Cooker Rice Id',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -5428,7 +5428,7 @@
     'sensor.xiaomi_miio_cooker_stage_description': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Description',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Description',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -5442,7 +5442,7 @@
     'sensor.xiaomi_miio_cooker_stage_name': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Name',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Name',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -5456,7 +5456,7 @@
     'sensor.xiaomi_miio_cooker_state': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen State',
+      'friendly_name': 'Xiaomi Miio Cooker State',
       'icon': 'mdi:playlist-check',
       'max': None,
       'min': None,
@@ -5470,7 +5470,7 @@
     'sensor.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -5484,7 +5484,7 @@
     'sensor.xiaomi_miio_cooker_taste_phase': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste Phase',
+      'friendly_name': 'Xiaomi Miio Cooker Taste Phase',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -5498,7 +5498,7 @@
     'sensor.xiaomi_miio_cooker_temperature': dict({
       'device_class': 'temperature',
       'entity_category': None,
-      'friendly_name': 'Kitchen Temperature',
+      'friendly_name': 'Xiaomi Miio Cooker Temperature',
       'icon': None,
       'max': None,
       'min': None,
@@ -5512,7 +5512,7 @@
     'switch.xiaomi_miio_cooker_auto_keep_warm': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Auto keep warm',
+      'friendly_name': 'Xiaomi Miio Cooker Auto keep warm',
       'icon': 'mdi:heat-wave',
       'max': None,
       'min': None,
@@ -5526,7 +5526,7 @@
     'switch.xiaomi_miio_cooker_cooking': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking',
       'icon': 'mdi:pot-steam',
       'max': None,
       'min': None,
@@ -5540,7 +5540,7 @@
     'switch.xiaomi_miio_cooker_delayed_lid_warning': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Delayed lid warning',
+      'friendly_name': 'Xiaomi Miio Cooker Delayed lid warning',
       'icon': 'mdi:bell-sleep',
       'max': None,
       'min': None,
@@ -5554,7 +5554,7 @@
     'switch.xiaomi_miio_cooker_display_always_on': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Display always on',
+      'friendly_name': 'Xiaomi Miio Cooker Display always on',
       'icon': 'mdi:monitor',
       'max': None,
       'min': None,
@@ -5572,7 +5572,7 @@
     'button.xiaomi_miio_cooker_start': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Start',
+      'friendly_name': 'Xiaomi Miio Cooker Start',
       'icon': 'mdi:play',
       'max': None,
       'min': None,
@@ -5586,7 +5586,7 @@
     'button.xiaomi_miio_cooker_stop': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stop',
+      'friendly_name': 'Xiaomi Miio Cooker Stop',
       'icon': 'mdi:stop',
       'max': None,
       'min': None,
@@ -5597,10 +5597,10 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_stop',
       'unit_of_measurement': None,
     }),
-    'number.xiaomi_miio_cooker_duration': dict({
+    'number.xiaomi_miio_cooker_cooking_duration': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking duration',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking duration',
       'icon': 'mdi:timelapse',
       'max': 0,
       'min': 0,
@@ -5614,7 +5614,7 @@
     'number.xiaomi_miio_cooker_start_delay': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Start delay',
+      'friendly_name': 'Xiaomi Miio Cooker Start delay',
       'icon': 'mdi:timer-sand',
       'max': 1440,
       'min': 0,
@@ -5628,7 +5628,7 @@
     'select.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -5651,7 +5651,7 @@
     'select.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -5669,7 +5669,7 @@
     'sensor.xiaomi_miio_cooker_duration': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Duration',
+      'friendly_name': 'Xiaomi Miio Cooker Duration',
       'icon': 'mdi:timelapse',
       'max': None,
       'min': None,
@@ -5683,7 +5683,7 @@
     'sensor.xiaomi_miio_cooker_error': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Error',
+      'friendly_name': 'Xiaomi Miio Cooker Error',
       'icon': 'mdi:alert-circle-outline',
       'max': None,
       'min': None,
@@ -5697,7 +5697,7 @@
     'sensor.xiaomi_miio_cooker_favorite_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite Id',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -5711,7 +5711,7 @@
     'sensor.xiaomi_miio_cooker_mode': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Mode',
+      'friendly_name': 'Xiaomi Miio Cooker Mode',
       'icon': 'mdi:bowl',
       'max': None,
       'min': None,
@@ -5725,7 +5725,7 @@
     'sensor.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -5739,7 +5739,7 @@
     'sensor.xiaomi_miio_cooker_program_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program Id',
+      'friendly_name': 'Xiaomi Miio Cooker Program Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -5753,7 +5753,7 @@
     'sensor.xiaomi_miio_cooker_remaining': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Remaining',
+      'friendly_name': 'Xiaomi Miio Cooker Remaining',
       'icon': 'mdi:timer',
       'max': None,
       'min': None,
@@ -5767,7 +5767,7 @@
     'sensor.xiaomi_miio_cooker_rice_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Rice Id',
+      'friendly_name': 'Xiaomi Miio Cooker Rice Id',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -5781,7 +5781,7 @@
     'sensor.xiaomi_miio_cooker_stage_description': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Description',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Description',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -5795,7 +5795,7 @@
     'sensor.xiaomi_miio_cooker_stage_name': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Name',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Name',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -5809,7 +5809,7 @@
     'sensor.xiaomi_miio_cooker_state': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen State',
+      'friendly_name': 'Xiaomi Miio Cooker State',
       'icon': 'mdi:playlist-check',
       'max': None,
       'min': None,
@@ -5823,7 +5823,7 @@
     'sensor.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -5837,7 +5837,7 @@
     'sensor.xiaomi_miio_cooker_taste_phase': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste Phase',
+      'friendly_name': 'Xiaomi Miio Cooker Taste Phase',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -5851,7 +5851,7 @@
     'sensor.xiaomi_miio_cooker_temperature': dict({
       'device_class': 'temperature',
       'entity_category': None,
-      'friendly_name': 'Kitchen Temperature',
+      'friendly_name': 'Xiaomi Miio Cooker Temperature',
       'icon': None,
       'max': None,
       'min': None,
@@ -5865,7 +5865,7 @@
     'switch.xiaomi_miio_cooker_auto_keep_warm': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Auto keep warm',
+      'friendly_name': 'Xiaomi Miio Cooker Auto keep warm',
       'icon': 'mdi:heat-wave',
       'max': None,
       'min': None,
@@ -5879,7 +5879,7 @@
     'switch.xiaomi_miio_cooker_cooking': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking',
       'icon': 'mdi:pot-steam',
       'max': None,
       'min': None,
@@ -5893,7 +5893,7 @@
     'switch.xiaomi_miio_cooker_display_always_on': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Display always on',
+      'friendly_name': 'Xiaomi Miio Cooker Display always on',
       'icon': 'mdi:monitor',
       'max': None,
       'min': None,
@@ -5911,7 +5911,7 @@
     'button.xiaomi_miio_cooker_start': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Start',
+      'friendly_name': 'Xiaomi Miio Cooker Start',
       'icon': 'mdi:play',
       'max': None,
       'min': None,
@@ -5925,7 +5925,7 @@
     'button.xiaomi_miio_cooker_stop': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stop',
+      'friendly_name': 'Xiaomi Miio Cooker Stop',
       'icon': 'mdi:stop',
       'max': None,
       'min': None,
@@ -5936,10 +5936,10 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_stop',
       'unit_of_measurement': None,
     }),
-    'number.xiaomi_miio_cooker_duration': dict({
+    'number.xiaomi_miio_cooker_cooking_duration': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking duration',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking duration',
       'icon': 'mdi:timelapse',
       'max': 0,
       'min': 0,
@@ -5953,7 +5953,7 @@
     'number.xiaomi_miio_cooker_start_delay': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Start delay',
+      'friendly_name': 'Xiaomi Miio Cooker Start delay',
       'icon': 'mdi:timer-sand',
       'max': 1440,
       'min': 0,
@@ -5967,7 +5967,7 @@
     'select.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -5990,7 +5990,7 @@
     'select.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -6008,7 +6008,7 @@
     'sensor.xiaomi_miio_cooker_duration': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Duration',
+      'friendly_name': 'Xiaomi Miio Cooker Duration',
       'icon': 'mdi:timelapse',
       'max': None,
       'min': None,
@@ -6022,7 +6022,7 @@
     'sensor.xiaomi_miio_cooker_error': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Error',
+      'friendly_name': 'Xiaomi Miio Cooker Error',
       'icon': 'mdi:alert-circle-outline',
       'max': None,
       'min': None,
@@ -6036,7 +6036,7 @@
     'sensor.xiaomi_miio_cooker_favorite_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite Id',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -6050,7 +6050,7 @@
     'sensor.xiaomi_miio_cooker_mode': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Mode',
+      'friendly_name': 'Xiaomi Miio Cooker Mode',
       'icon': 'mdi:bowl',
       'max': None,
       'min': None,
@@ -6064,7 +6064,7 @@
     'sensor.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -6078,7 +6078,7 @@
     'sensor.xiaomi_miio_cooker_program_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program Id',
+      'friendly_name': 'Xiaomi Miio Cooker Program Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -6092,7 +6092,7 @@
     'sensor.xiaomi_miio_cooker_remaining': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Remaining',
+      'friendly_name': 'Xiaomi Miio Cooker Remaining',
       'icon': 'mdi:timer',
       'max': None,
       'min': None,
@@ -6106,7 +6106,7 @@
     'sensor.xiaomi_miio_cooker_rice_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Rice Id',
+      'friendly_name': 'Xiaomi Miio Cooker Rice Id',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -6120,7 +6120,7 @@
     'sensor.xiaomi_miio_cooker_stage_description': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Description',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Description',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -6134,7 +6134,7 @@
     'sensor.xiaomi_miio_cooker_stage_name': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Name',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Name',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -6148,7 +6148,7 @@
     'sensor.xiaomi_miio_cooker_state': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen State',
+      'friendly_name': 'Xiaomi Miio Cooker State',
       'icon': 'mdi:playlist-check',
       'max': None,
       'min': None,
@@ -6162,7 +6162,7 @@
     'sensor.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -6176,7 +6176,7 @@
     'sensor.xiaomi_miio_cooker_taste_phase': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste Phase',
+      'friendly_name': 'Xiaomi Miio Cooker Taste Phase',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -6190,7 +6190,7 @@
     'sensor.xiaomi_miio_cooker_temperature': dict({
       'device_class': 'temperature',
       'entity_category': None,
-      'friendly_name': 'Kitchen Temperature',
+      'friendly_name': 'Xiaomi Miio Cooker Temperature',
       'icon': None,
       'max': None,
       'min': None,
@@ -6204,7 +6204,7 @@
     'switch.xiaomi_miio_cooker_auto_keep_warm': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Auto keep warm',
+      'friendly_name': 'Xiaomi Miio Cooker Auto keep warm',
       'icon': 'mdi:heat-wave',
       'max': None,
       'min': None,
@@ -6218,7 +6218,7 @@
     'switch.xiaomi_miio_cooker_cooking': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking',
       'icon': 'mdi:pot-steam',
       'max': None,
       'min': None,
@@ -6232,7 +6232,7 @@
     'switch.xiaomi_miio_cooker_display_always_on': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Display always on',
+      'friendly_name': 'Xiaomi Miio Cooker Display always on',
       'icon': 'mdi:monitor',
       'max': None,
       'min': None,
@@ -6250,7 +6250,7 @@
     'button.xiaomi_miio_cooker_start': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Start',
+      'friendly_name': 'Xiaomi Miio Cooker Start',
       'icon': 'mdi:play',
       'max': None,
       'min': None,
@@ -6264,7 +6264,7 @@
     'button.xiaomi_miio_cooker_stop': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stop',
+      'friendly_name': 'Xiaomi Miio Cooker Stop',
       'icon': 'mdi:stop',
       'max': None,
       'min': None,
@@ -6275,24 +6275,10 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_stop',
       'unit_of_measurement': None,
     }),
-    'number.xiaomi_miio_cooker_display_timeout': dict({
-      'device_class': 'duration',
-      'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Display timeout',
-      'icon': 'mdi:monitor-off',
-      'max': 10,
-      'min': 5,
-      'options': None,
-      'state': '5',
-      'state_class': None,
-      'step': 1,
-      'unique_id': 'aa:bb:cc:dd:ee:ff_display_timeout',
-      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
-    }),
-    'number.xiaomi_miio_cooker_duration': dict({
+    'number.xiaomi_miio_cooker_cooking_duration': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking duration',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking duration',
       'icon': 'mdi:timelapse',
       'max': 0,
       'min': 0,
@@ -6303,10 +6289,24 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_duration',
       'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
     }),
+    'number.xiaomi_miio_cooker_display_timeout': dict({
+      'device_class': 'duration',
+      'entity_category': <EntityCategory.CONFIG: 'config'>,
+      'friendly_name': 'Xiaomi Miio Cooker Display timeout',
+      'icon': 'mdi:monitor-off',
+      'max': 10,
+      'min': 5,
+      'options': None,
+      'state': '5',
+      'state_class': None,
+      'step': 1,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_display_timeout',
+      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
+    }),
     'number.xiaomi_miio_cooker_lid_open_timeout': dict({
       'device_class': 'duration',
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Lid open timeout',
+      'friendly_name': 'Xiaomi Miio Cooker Lid open timeout',
       'icon': 'mdi:pot-steam-outline',
       'max': 10,
       'min': 2,
@@ -6320,7 +6320,7 @@
     'number.xiaomi_miio_cooker_lid_warning_time': dict({
       'device_class': 'duration',
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Lid warning time',
+      'friendly_name': 'Xiaomi Miio Cooker Lid warning time',
       'icon': 'mdi:bell-ring',
       'max': 120,
       'min': 15,
@@ -6334,7 +6334,7 @@
     'number.xiaomi_miio_cooker_start_delay': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Start delay',
+      'friendly_name': 'Xiaomi Miio Cooker Start delay',
       'icon': 'mdi:timer-sand',
       'max': 1440,
       'min': 0,
@@ -6348,7 +6348,7 @@
     'select.xiaomi_miio_cooker_favorite': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Favorite',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite',
       'icon': 'mdi:star',
       'max': None,
       'min': None,
@@ -6370,7 +6370,7 @@
     'select.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -6396,7 +6396,7 @@
     'select.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -6414,7 +6414,7 @@
     'sensor.xiaomi_miio_cooker_duration': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Duration',
+      'friendly_name': 'Xiaomi Miio Cooker Duration',
       'icon': 'mdi:timelapse',
       'max': None,
       'min': None,
@@ -6428,7 +6428,7 @@
     'sensor.xiaomi_miio_cooker_favorite': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite',
       'icon': 'mdi:star',
       'max': None,
       'min': None,
@@ -6442,7 +6442,7 @@
     'sensor.xiaomi_miio_cooker_favorite_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite Id',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -6456,7 +6456,7 @@
     'sensor.xiaomi_miio_cooker_mode': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Mode',
+      'friendly_name': 'Xiaomi Miio Cooker Mode',
       'icon': 'mdi:bowl',
       'max': None,
       'min': None,
@@ -6470,7 +6470,7 @@
     'sensor.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -6484,7 +6484,7 @@
     'sensor.xiaomi_miio_cooker_program_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program Id',
+      'friendly_name': 'Xiaomi Miio Cooker Program Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -6498,7 +6498,7 @@
     'sensor.xiaomi_miio_cooker_remaining': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Remaining',
+      'friendly_name': 'Xiaomi Miio Cooker Remaining',
       'icon': 'mdi:timer',
       'max': None,
       'min': None,
@@ -6512,7 +6512,7 @@
     'sensor.xiaomi_miio_cooker_rice_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Rice Id',
+      'friendly_name': 'Xiaomi Miio Cooker Rice Id',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -6526,7 +6526,7 @@
     'sensor.xiaomi_miio_cooker_stage_description': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Description',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Description',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -6540,7 +6540,7 @@
     'sensor.xiaomi_miio_cooker_stage_name': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Name',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Name',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -6554,7 +6554,7 @@
     'sensor.xiaomi_miio_cooker_state': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen State',
+      'friendly_name': 'Xiaomi Miio Cooker State',
       'icon': 'mdi:playlist-check',
       'max': None,
       'min': None,
@@ -6568,7 +6568,7 @@
     'sensor.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -6582,7 +6582,7 @@
     'sensor.xiaomi_miio_cooker_taste_phase': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste Phase',
+      'friendly_name': 'Xiaomi Miio Cooker Taste Phase',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -6596,7 +6596,7 @@
     'sensor.xiaomi_miio_cooker_temperature': dict({
       'device_class': 'temperature',
       'entity_category': None,
-      'friendly_name': 'Kitchen Temperature',
+      'friendly_name': 'Xiaomi Miio Cooker Temperature',
       'icon': None,
       'max': None,
       'min': None,
@@ -6610,7 +6610,7 @@
     'switch.xiaomi_miio_cooker_auto_keep_warm': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Auto keep warm',
+      'friendly_name': 'Xiaomi Miio Cooker Auto keep warm',
       'icon': 'mdi:heat-wave',
       'max': None,
       'min': None,
@@ -6624,7 +6624,7 @@
     'switch.xiaomi_miio_cooker_cooking': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking',
       'icon': 'mdi:pot-steam',
       'max': None,
       'min': None,
@@ -6638,7 +6638,7 @@
     'switch.xiaomi_miio_cooker_delayed_lid_warning': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Delayed lid warning',
+      'friendly_name': 'Xiaomi Miio Cooker Delayed lid warning',
       'icon': 'mdi:bell-sleep',
       'max': None,
       'min': None,
@@ -6652,7 +6652,7 @@
     'switch.xiaomi_miio_cooker_display_always_on': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Display always on',
+      'friendly_name': 'Xiaomi Miio Cooker Display always on',
       'icon': 'mdi:monitor',
       'max': None,
       'min': None,
@@ -6670,7 +6670,7 @@
     'button.xiaomi_miio_cooker_start': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Start',
+      'friendly_name': 'Xiaomi Miio Cooker Start',
       'icon': 'mdi:play',
       'max': None,
       'min': None,
@@ -6684,7 +6684,7 @@
     'button.xiaomi_miio_cooker_stop': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stop',
+      'friendly_name': 'Xiaomi Miio Cooker Stop',
       'icon': 'mdi:stop',
       'max': None,
       'min': None,
@@ -6695,24 +6695,10 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_stop',
       'unit_of_measurement': None,
     }),
-    'number.xiaomi_miio_cooker_display_timeout': dict({
-      'device_class': 'duration',
-      'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Display timeout',
-      'icon': 'mdi:monitor-off',
-      'max': 10,
-      'min': 5,
-      'options': None,
-      'state': '5',
-      'state_class': None,
-      'step': 1,
-      'unique_id': 'aa:bb:cc:dd:ee:ff_display_timeout',
-      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
-    }),
-    'number.xiaomi_miio_cooker_duration': dict({
+    'number.xiaomi_miio_cooker_cooking_duration': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking duration',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking duration',
       'icon': 'mdi:timelapse',
       'max': 0,
       'min': 0,
@@ -6723,10 +6709,24 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_duration',
       'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
     }),
+    'number.xiaomi_miio_cooker_display_timeout': dict({
+      'device_class': 'duration',
+      'entity_category': <EntityCategory.CONFIG: 'config'>,
+      'friendly_name': 'Xiaomi Miio Cooker Display timeout',
+      'icon': 'mdi:monitor-off',
+      'max': 10,
+      'min': 5,
+      'options': None,
+      'state': '5',
+      'state_class': None,
+      'step': 1,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_display_timeout',
+      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
+    }),
     'number.xiaomi_miio_cooker_lid_open_timeout': dict({
       'device_class': 'duration',
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Lid open timeout',
+      'friendly_name': 'Xiaomi Miio Cooker Lid open timeout',
       'icon': 'mdi:pot-steam-outline',
       'max': 10,
       'min': 2,
@@ -6740,7 +6740,7 @@
     'number.xiaomi_miio_cooker_lid_warning_time': dict({
       'device_class': 'duration',
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Lid warning time',
+      'friendly_name': 'Xiaomi Miio Cooker Lid warning time',
       'icon': 'mdi:bell-ring',
       'max': 120,
       'min': 15,
@@ -6754,7 +6754,7 @@
     'number.xiaomi_miio_cooker_start_delay': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Start delay',
+      'friendly_name': 'Xiaomi Miio Cooker Start delay',
       'icon': 'mdi:timer-sand',
       'max': 1440,
       'min': 0,
@@ -6768,7 +6768,7 @@
     'select.xiaomi_miio_cooker_favorite': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Favorite',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite',
       'icon': 'mdi:star',
       'max': None,
       'min': None,
@@ -6790,7 +6790,7 @@
     'select.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -6816,7 +6816,7 @@
     'select.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -6834,7 +6834,7 @@
     'sensor.xiaomi_miio_cooker_duration': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Duration',
+      'friendly_name': 'Xiaomi Miio Cooker Duration',
       'icon': 'mdi:timelapse',
       'max': None,
       'min': None,
@@ -6848,7 +6848,7 @@
     'sensor.xiaomi_miio_cooker_favorite': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite',
       'icon': 'mdi:star',
       'max': None,
       'min': None,
@@ -6862,7 +6862,7 @@
     'sensor.xiaomi_miio_cooker_favorite_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite Id',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -6876,7 +6876,7 @@
     'sensor.xiaomi_miio_cooker_mode': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Mode',
+      'friendly_name': 'Xiaomi Miio Cooker Mode',
       'icon': 'mdi:bowl',
       'max': None,
       'min': None,
@@ -6890,7 +6890,7 @@
     'sensor.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -6904,7 +6904,7 @@
     'sensor.xiaomi_miio_cooker_program_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program Id',
+      'friendly_name': 'Xiaomi Miio Cooker Program Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -6918,7 +6918,7 @@
     'sensor.xiaomi_miio_cooker_remaining': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Remaining',
+      'friendly_name': 'Xiaomi Miio Cooker Remaining',
       'icon': 'mdi:timer',
       'max': None,
       'min': None,
@@ -6932,7 +6932,7 @@
     'sensor.xiaomi_miio_cooker_rice_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Rice Id',
+      'friendly_name': 'Xiaomi Miio Cooker Rice Id',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -6946,7 +6946,7 @@
     'sensor.xiaomi_miio_cooker_stage_description': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Description',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Description',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -6960,7 +6960,7 @@
     'sensor.xiaomi_miio_cooker_stage_name': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Name',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Name',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -6974,7 +6974,7 @@
     'sensor.xiaomi_miio_cooker_state': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen State',
+      'friendly_name': 'Xiaomi Miio Cooker State',
       'icon': 'mdi:playlist-check',
       'max': None,
       'min': None,
@@ -6988,7 +6988,7 @@
     'sensor.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -7002,7 +7002,7 @@
     'sensor.xiaomi_miio_cooker_taste_phase': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste Phase',
+      'friendly_name': 'Xiaomi Miio Cooker Taste Phase',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -7016,7 +7016,7 @@
     'sensor.xiaomi_miio_cooker_temperature': dict({
       'device_class': 'temperature',
       'entity_category': None,
-      'friendly_name': 'Kitchen Temperature',
+      'friendly_name': 'Xiaomi Miio Cooker Temperature',
       'icon': None,
       'max': None,
       'min': None,
@@ -7030,7 +7030,7 @@
     'switch.xiaomi_miio_cooker_auto_keep_warm': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Auto keep warm',
+      'friendly_name': 'Xiaomi Miio Cooker Auto keep warm',
       'icon': 'mdi:heat-wave',
       'max': None,
       'min': None,
@@ -7044,7 +7044,7 @@
     'switch.xiaomi_miio_cooker_cooking': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking',
       'icon': 'mdi:pot-steam',
       'max': None,
       'min': None,
@@ -7058,7 +7058,7 @@
     'switch.xiaomi_miio_cooker_delayed_lid_warning': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Delayed lid warning',
+      'friendly_name': 'Xiaomi Miio Cooker Delayed lid warning',
       'icon': 'mdi:bell-sleep',
       'max': None,
       'min': None,
@@ -7072,7 +7072,7 @@
     'switch.xiaomi_miio_cooker_display_always_on': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Display always on',
+      'friendly_name': 'Xiaomi Miio Cooker Display always on',
       'icon': 'mdi:monitor',
       'max': None,
       'min': None,
@@ -7090,7 +7090,7 @@
     'button.xiaomi_miio_cooker_stop': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stop',
+      'friendly_name': 'Xiaomi Miio Cooker Stop',
       'icon': 'mdi:stop',
       'max': None,
       'min': None,
@@ -7104,7 +7104,7 @@
     'sensor.xiaomi_miio_cooker_duration': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Duration',
+      'friendly_name': 'Xiaomi Miio Cooker Duration',
       'icon': 'mdi:timelapse',
       'max': None,
       'min': None,
@@ -7118,7 +7118,7 @@
     'sensor.xiaomi_miio_cooker_error': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Error',
+      'friendly_name': 'Xiaomi Miio Cooker Error',
       'icon': 'mdi:alert-circle-outline',
       'max': None,
       'min': None,
@@ -7132,7 +7132,7 @@
     'sensor.xiaomi_miio_cooker_favorite_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite Id',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -7146,7 +7146,7 @@
     'sensor.xiaomi_miio_cooker_mode': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Mode',
+      'friendly_name': 'Xiaomi Miio Cooker Mode',
       'icon': 'mdi:bowl',
       'max': None,
       'min': None,
@@ -7160,7 +7160,7 @@
     'sensor.xiaomi_miio_cooker_power_level': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Power level',
+      'friendly_name': 'Xiaomi Miio Cooker Power level',
       'icon': 'mdi:fire',
       'max': None,
       'min': None,
@@ -7174,7 +7174,7 @@
     'sensor.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -7188,7 +7188,7 @@
     'sensor.xiaomi_miio_cooker_program_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program Id',
+      'friendly_name': 'Xiaomi Miio Cooker Program Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -7202,7 +7202,7 @@
     'sensor.xiaomi_miio_cooker_recipe_name': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Recipe name',
+      'friendly_name': 'Xiaomi Miio Cooker Recipe name',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -7216,7 +7216,7 @@
     'sensor.xiaomi_miio_cooker_remaining': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Remaining',
+      'friendly_name': 'Xiaomi Miio Cooker Remaining',
       'icon': 'mdi:timer',
       'max': None,
       'min': None,
@@ -7230,7 +7230,7 @@
     'sensor.xiaomi_miio_cooker_rice_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Rice Id',
+      'friendly_name': 'Xiaomi Miio Cooker Rice Id',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -7244,7 +7244,7 @@
     'sensor.xiaomi_miio_cooker_stage_description': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Description',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Description',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -7258,7 +7258,7 @@
     'sensor.xiaomi_miio_cooker_stage_name': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Name',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Name',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -7272,7 +7272,7 @@
     'sensor.xiaomi_miio_cooker_state': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen State',
+      'friendly_name': 'Xiaomi Miio Cooker State',
       'icon': 'mdi:playlist-check',
       'max': None,
       'min': None,
@@ -7286,7 +7286,7 @@
     'sensor.xiaomi_miio_cooker_target_temperature': dict({
       'device_class': 'temperature',
       'entity_category': None,
-      'friendly_name': 'Kitchen Target temperature',
+      'friendly_name': 'Xiaomi Miio Cooker Target temperature',
       'icon': None,
       'max': None,
       'min': None,
@@ -7300,7 +7300,7 @@
     'sensor.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -7314,7 +7314,7 @@
     'sensor.xiaomi_miio_cooker_taste_phase': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste Phase',
+      'friendly_name': 'Xiaomi Miio Cooker Taste Phase',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -7328,7 +7328,7 @@
     'sensor.xiaomi_miio_cooker_temperature': dict({
       'device_class': 'temperature',
       'entity_category': None,
-      'friendly_name': 'Kitchen Temperature',
+      'friendly_name': 'Xiaomi Miio Cooker Temperature',
       'icon': None,
       'max': None,
       'min': None,
@@ -7346,7 +7346,7 @@
     'button.xiaomi_miio_cooker_pause': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Pause',
+      'friendly_name': 'Xiaomi Miio Cooker Pause',
       'icon': 'mdi:pause',
       'max': None,
       'min': None,
@@ -7360,7 +7360,7 @@
     'button.xiaomi_miio_cooker_resume': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Resume',
+      'friendly_name': 'Xiaomi Miio Cooker Resume',
       'icon': 'mdi:play-pause',
       'max': None,
       'min': None,
@@ -7374,7 +7374,7 @@
     'button.xiaomi_miio_cooker_start': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Start',
+      'friendly_name': 'Xiaomi Miio Cooker Start',
       'icon': 'mdi:play',
       'max': None,
       'min': None,
@@ -7388,7 +7388,7 @@
     'button.xiaomi_miio_cooker_stop': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stop',
+      'friendly_name': 'Xiaomi Miio Cooker Stop',
       'icon': 'mdi:stop',
       'max': None,
       'min': None,
@@ -7399,10 +7399,10 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_stop',
       'unit_of_measurement': None,
     }),
-    'number.xiaomi_miio_cooker_duration': dict({
+    'number.xiaomi_miio_cooker_cooking_duration': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking duration',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking duration',
       'icon': 'mdi:timelapse',
       'max': 240,
       'min': 1,
@@ -7416,7 +7416,7 @@
     'number.xiaomi_miio_cooker_power_level': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Power level',
+      'friendly_name': 'Xiaomi Miio Cooker Power level',
       'icon': 'mdi:fire',
       'max': 99,
       'min': 1,
@@ -7430,7 +7430,7 @@
     'number.xiaomi_miio_cooker_target_temperature': dict({
       'device_class': 'temperature',
       'entity_category': None,
-      'friendly_name': 'Kitchen Target temperature',
+      'friendly_name': 'Xiaomi Miio Cooker Target temperature',
       'icon': 'mdi:thermometer-chevron-up',
       'max': 190,
       'min': 40,
@@ -7444,7 +7444,7 @@
     'select.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -7464,7 +7464,7 @@
     'sensor.xiaomi_miio_cooker_duration': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Duration',
+      'friendly_name': 'Xiaomi Miio Cooker Duration',
       'icon': 'mdi:timelapse',
       'max': None,
       'min': None,
@@ -7478,7 +7478,7 @@
     'sensor.xiaomi_miio_cooker_electronics_temperature': dict({
       'device_class': 'temperature',
       'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
-      'friendly_name': 'Kitchen Electronics temperature',
+      'friendly_name': 'Xiaomi Miio Cooker Electronics temperature',
       'icon': None,
       'max': None,
       'min': None,
@@ -7492,7 +7492,7 @@
     'sensor.xiaomi_miio_cooker_error': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Error',
+      'friendly_name': 'Xiaomi Miio Cooker Error',
       'icon': 'mdi:alert-circle-outline',
       'max': None,
       'min': None,
@@ -7506,7 +7506,7 @@
     'sensor.xiaomi_miio_cooker_favorite_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite Id',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -7520,7 +7520,7 @@
     'sensor.xiaomi_miio_cooker_mode': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Mode',
+      'friendly_name': 'Xiaomi Miio Cooker Mode',
       'icon': 'mdi:bowl',
       'max': None,
       'min': None,
@@ -7534,7 +7534,7 @@
     'sensor.xiaomi_miio_cooker_power_level': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Power level',
+      'friendly_name': 'Xiaomi Miio Cooker Power level',
       'icon': 'mdi:fire',
       'max': None,
       'min': None,
@@ -7548,7 +7548,7 @@
     'sensor.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -7562,7 +7562,7 @@
     'sensor.xiaomi_miio_cooker_program_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program Id',
+      'friendly_name': 'Xiaomi Miio Cooker Program Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -7576,7 +7576,7 @@
     'sensor.xiaomi_miio_cooker_recipe_name': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Recipe name',
+      'friendly_name': 'Xiaomi Miio Cooker Recipe name',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -7590,7 +7590,7 @@
     'sensor.xiaomi_miio_cooker_remaining': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Remaining',
+      'friendly_name': 'Xiaomi Miio Cooker Remaining',
       'icon': 'mdi:timer',
       'max': None,
       'min': None,
@@ -7604,7 +7604,7 @@
     'sensor.xiaomi_miio_cooker_rice_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Rice Id',
+      'friendly_name': 'Xiaomi Miio Cooker Rice Id',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -7618,7 +7618,7 @@
     'sensor.xiaomi_miio_cooker_stage_description': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Description',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Description',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -7632,7 +7632,7 @@
     'sensor.xiaomi_miio_cooker_stage_name': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Name',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Name',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -7646,7 +7646,7 @@
     'sensor.xiaomi_miio_cooker_state': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen State',
+      'friendly_name': 'Xiaomi Miio Cooker State',
       'icon': 'mdi:playlist-check',
       'max': None,
       'min': None,
@@ -7660,7 +7660,7 @@
     'sensor.xiaomi_miio_cooker_target_temperature': dict({
       'device_class': 'temperature',
       'entity_category': None,
-      'friendly_name': 'Kitchen Target temperature',
+      'friendly_name': 'Xiaomi Miio Cooker Target temperature',
       'icon': None,
       'max': None,
       'min': None,
@@ -7674,7 +7674,7 @@
     'sensor.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -7688,7 +7688,7 @@
     'sensor.xiaomi_miio_cooker_taste_phase': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste Phase',
+      'friendly_name': 'Xiaomi Miio Cooker Taste Phase',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -7702,7 +7702,7 @@
     'sensor.xiaomi_miio_cooker_temperature': dict({
       'device_class': 'temperature',
       'entity_category': None,
-      'friendly_name': 'Kitchen Temperature',
+      'friendly_name': 'Xiaomi Miio Cooker Temperature',
       'icon': None,
       'max': None,
       'min': None,
@@ -7716,7 +7716,7 @@
     'sensor.xiaomi_miio_cooker_voltage': dict({
       'device_class': 'voltage',
       'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
-      'friendly_name': 'Kitchen Voltage',
+      'friendly_name': 'Xiaomi Miio Cooker Voltage',
       'icon': None,
       'max': None,
       'min': None,
@@ -7730,7 +7730,7 @@
     'switch.xiaomi_miio_cooker_cooking': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking',
       'icon': 'mdi:pot-steam',
       'max': None,
       'min': None,
@@ -7741,10 +7741,10 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_cooking',
       'unit_of_measurement': None,
     }),
-    'switch.xiaomi_miio_cooker_wifi_light': dict({
+    'switch.xiaomi_miio_cooker_wi_fi_light': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Wi-Fi light',
+      'friendly_name': 'Xiaomi Miio Cooker Wi-Fi light',
       'icon': 'mdi:wifi',
       'max': None,
       'min': None,
@@ -7762,7 +7762,7 @@
     'binary_sensor.xiaomi_miio_cooker_lid': dict({
       'device_class': 'opening',
       'entity_category': None,
-      'friendly_name': 'Kitchen Lid',
+      'friendly_name': 'Xiaomi Miio Cooker Lid',
       'icon': None,
       'max': None,
       'min': None,
@@ -7776,7 +7776,7 @@
     'binary_sensor.xiaomi_miio_cooker_lid_lock': dict({
       'device_class': 'lock',
       'entity_category': None,
-      'friendly_name': 'Kitchen Lid lock',
+      'friendly_name': 'Xiaomi Miio Cooker Lid lock',
       'icon': None,
       'max': None,
       'min': None,
@@ -7790,7 +7790,7 @@
     'button.xiaomi_miio_cooker_start': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Start',
+      'friendly_name': 'Xiaomi Miio Cooker Start',
       'icon': 'mdi:play',
       'max': None,
       'min': None,
@@ -7804,7 +7804,7 @@
     'button.xiaomi_miio_cooker_stop': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stop',
+      'friendly_name': 'Xiaomi Miio Cooker Stop',
       'icon': 'mdi:stop',
       'max': None,
       'min': None,
@@ -7815,10 +7815,10 @@
       'unique_id': 'aa:bb:cc:dd:ee:ff_stop',
       'unit_of_measurement': None,
     }),
-    'number.xiaomi_miio_cooker_duration': dict({
+    'number.xiaomi_miio_cooker_cooking_duration': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking duration',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking duration',
       'icon': 'mdi:timelapse',
       'max': 25,
       'min': 6,
@@ -7832,7 +7832,7 @@
     'number.xiaomi_miio_cooker_start_delay': dict({
       'device_class': 'duration',
       'entity_category': None,
-      'friendly_name': 'Kitchen Start delay',
+      'friendly_name': 'Xiaomi Miio Cooker Start delay',
       'icon': 'mdi:timer-sand',
       'max': 1440,
       'min': 0,
@@ -7846,7 +7846,7 @@
     'select.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -7869,7 +7869,7 @@
     'sensor.xiaomi_miio_cooker_duration': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Duration',
+      'friendly_name': 'Xiaomi Miio Cooker Duration',
       'icon': 'mdi:timelapse',
       'max': None,
       'min': None,
@@ -7883,7 +7883,7 @@
     'sensor.xiaomi_miio_cooker_error': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Error',
+      'friendly_name': 'Xiaomi Miio Cooker Error',
       'icon': 'mdi:alert-circle-outline',
       'max': None,
       'min': None,
@@ -7897,7 +7897,7 @@
     'sensor.xiaomi_miio_cooker_favorite_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite Id',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -7911,7 +7911,7 @@
     'sensor.xiaomi_miio_cooker_mode': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Mode',
+      'friendly_name': 'Xiaomi Miio Cooker Mode',
       'icon': 'mdi:bowl',
       'max': None,
       'min': None,
@@ -7925,7 +7925,7 @@
     'sensor.xiaomi_miio_cooker_pressure': dict({
       'device_class': 'pressure',
       'entity_category': None,
-      'friendly_name': 'Kitchen Pressure',
+      'friendly_name': 'Xiaomi Miio Cooker Pressure',
       'icon': None,
       'max': None,
       'min': None,
@@ -7939,7 +7939,7 @@
     'sensor.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -7953,7 +7953,7 @@
     'sensor.xiaomi_miio_cooker_program_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program Id',
+      'friendly_name': 'Xiaomi Miio Cooker Program Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -7967,7 +7967,7 @@
     'sensor.xiaomi_miio_cooker_remaining': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Remaining',
+      'friendly_name': 'Xiaomi Miio Cooker Remaining',
       'icon': 'mdi:timer',
       'max': None,
       'min': None,
@@ -7981,7 +7981,7 @@
     'sensor.xiaomi_miio_cooker_rice_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Rice Id',
+      'friendly_name': 'Xiaomi Miio Cooker Rice Id',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -7995,7 +7995,7 @@
     'sensor.xiaomi_miio_cooker_stage_description': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Description',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Description',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -8009,7 +8009,7 @@
     'sensor.xiaomi_miio_cooker_stage_name': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Name',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Name',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -8023,7 +8023,7 @@
     'sensor.xiaomi_miio_cooker_state': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen State',
+      'friendly_name': 'Xiaomi Miio Cooker State',
       'icon': 'mdi:playlist-check',
       'max': None,
       'min': None,
@@ -8037,7 +8037,7 @@
     'sensor.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -8051,7 +8051,7 @@
     'sensor.xiaomi_miio_cooker_taste_phase': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste Phase',
+      'friendly_name': 'Xiaomi Miio Cooker Taste Phase',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -8065,7 +8065,7 @@
     'sensor.xiaomi_miio_cooker_temperature': dict({
       'device_class': 'temperature',
       'entity_category': None,
-      'friendly_name': 'Kitchen Temperature',
+      'friendly_name': 'Xiaomi Miio Cooker Temperature',
       'icon': None,
       'max': None,
       'min': None,
@@ -8079,7 +8079,7 @@
     'switch.xiaomi_miio_cooker_auto_keep_warm': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Auto keep warm',
+      'friendly_name': 'Xiaomi Miio Cooker Auto keep warm',
       'icon': 'mdi:heat-wave',
       'max': None,
       'min': None,
@@ -8093,7 +8093,7 @@
     'switch.xiaomi_miio_cooker_cooking': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Cooking',
+      'friendly_name': 'Xiaomi Miio Cooker Cooking',
       'icon': 'mdi:pot-steam',
       'max': None,
       'min': None,
@@ -8107,7 +8107,7 @@
     'switch.xiaomi_miio_cooker_display_always_on': dict({
       'device_class': None,
       'entity_category': <EntityCategory.CONFIG: 'config'>,
-      'friendly_name': 'Kitchen Display always on',
+      'friendly_name': 'Xiaomi Miio Cooker Display always on',
       'icon': 'mdi:monitor',
       'max': None,
       'min': None,
@@ -8125,7 +8125,7 @@
     'button.xiaomi_miio_cooker_stop': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stop',
+      'friendly_name': 'Xiaomi Miio Cooker Stop',
       'icon': 'mdi:stop',
       'max': None,
       'min': None,
@@ -8139,7 +8139,7 @@
     'sensor.xiaomi_miio_cooker_duration': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Duration',
+      'friendly_name': 'Xiaomi Miio Cooker Duration',
       'icon': 'mdi:timelapse',
       'max': None,
       'min': None,
@@ -8153,7 +8153,7 @@
     'sensor.xiaomi_miio_cooker_error': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Error',
+      'friendly_name': 'Xiaomi Miio Cooker Error',
       'icon': 'mdi:alert-circle-outline',
       'max': None,
       'min': None,
@@ -8167,7 +8167,7 @@
     'sensor.xiaomi_miio_cooker_favorite_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Favorite Id',
+      'friendly_name': 'Xiaomi Miio Cooker Favorite Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -8181,7 +8181,7 @@
     'sensor.xiaomi_miio_cooker_mode': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Mode',
+      'friendly_name': 'Xiaomi Miio Cooker Mode',
       'icon': 'mdi:bowl',
       'max': None,
       'min': None,
@@ -8195,7 +8195,7 @@
     'sensor.xiaomi_miio_cooker_program': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program',
+      'friendly_name': 'Xiaomi Miio Cooker Program',
       'icon': 'mdi:chef-hat',
       'max': None,
       'min': None,
@@ -8209,7 +8209,7 @@
     'sensor.xiaomi_miio_cooker_program_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Program Id',
+      'friendly_name': 'Xiaomi Miio Cooker Program Id',
       'icon': 'mdi:identifier',
       'max': None,
       'min': None,
@@ -8223,7 +8223,7 @@
     'sensor.xiaomi_miio_cooker_remaining': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Remaining',
+      'friendly_name': 'Xiaomi Miio Cooker Remaining',
       'icon': 'mdi:timer',
       'max': None,
       'min': None,
@@ -8237,7 +8237,7 @@
     'sensor.xiaomi_miio_cooker_remaining_rice': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Remaining rice',
+      'friendly_name': 'Xiaomi Miio Cooker Remaining rice',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -8251,7 +8251,7 @@
     'sensor.xiaomi_miio_cooker_reminder': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Reminder',
+      'friendly_name': 'Xiaomi Miio Cooker Reminder',
       'icon': 'mdi:bell-outline',
       'max': None,
       'min': None,
@@ -8265,7 +8265,7 @@
     'sensor.xiaomi_miio_cooker_rice_id': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Rice Id',
+      'friendly_name': 'Xiaomi Miio Cooker Rice Id',
       'icon': 'mdi:rice',
       'max': None,
       'min': None,
@@ -8279,7 +8279,7 @@
     'sensor.xiaomi_miio_cooker_stage_description': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Description',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Description',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -8293,7 +8293,7 @@
     'sensor.xiaomi_miio_cooker_stage_name': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Stage Name',
+      'friendly_name': 'Xiaomi Miio Cooker Stage Name',
       'icon': 'mdi:stairs',
       'max': None,
       'min': None,
@@ -8307,7 +8307,7 @@
     'sensor.xiaomi_miio_cooker_state': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen State',
+      'friendly_name': 'Xiaomi Miio Cooker State',
       'icon': 'mdi:playlist-check',
       'max': None,
       'min': None,
@@ -8321,7 +8321,7 @@
     'sensor.xiaomi_miio_cooker_taste': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste',
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -8335,7 +8335,7 @@
     'sensor.xiaomi_miio_cooker_taste_phase': dict({
       'device_class': None,
       'entity_category': None,
-      'friendly_name': 'Kitchen Taste Phase',
+      'friendly_name': 'Xiaomi Miio Cooker Taste Phase',
       'icon': 'mdi:flash-outline',
       'max': None,
       'min': None,
@@ -8349,7 +8349,7 @@
     'sensor.xiaomi_miio_cooker_temperature': dict({
       'device_class': 'temperature',
       'entity_category': None,
-      'friendly_name': 'Kitchen Temperature',
+      'friendly_name': 'Xiaomi Miio Cooker Temperature',
       'icon': None,
       'max': None,
       'min': None,
@@ -9939,8 +9939,8 @@
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'button.xiaomi_miio_cooker_synchronize_clock': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_display_timeout': '5',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
     'number.xiaomi_miio_cooker_lid_open_timeout': '4',
     'number.xiaomi_miio_cooker_lid_warning_time': '21',
     'number.xiaomi_miio_cooker_start_delay': '0',
@@ -9972,8 +9972,8 @@
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'button.xiaomi_miio_cooker_synchronize_clock': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_display_timeout': '5',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
     'number.xiaomi_miio_cooker_lid_open_timeout': '4',
     'number.xiaomi_miio_cooker_lid_warning_time': '21',
     'number.xiaomi_miio_cooker_start_delay': '0',
@@ -10005,8 +10005,8 @@
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'button.xiaomi_miio_cooker_synchronize_clock': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_display_timeout': '5',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
     'number.xiaomi_miio_cooker_lid_open_timeout': '4',
     'number.xiaomi_miio_cooker_lid_warning_time': '21',
     'number.xiaomi_miio_cooker_start_delay': '0',
@@ -10038,8 +10038,8 @@
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'button.xiaomi_miio_cooker_synchronize_clock': 'unknown',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_display_timeout': '5',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
     'number.xiaomi_miio_cooker_lid_open_timeout': '4',
     'number.xiaomi_miio_cooker_lid_warning_time': '21',
     'number.xiaomi_miio_cooker_start_delay': '0',
@@ -10071,8 +10071,8 @@
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'button.xiaomi_miio_cooker_synchronize_clock': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_display_timeout': '5',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
     'number.xiaomi_miio_cooker_lid_open_timeout': '4',
     'number.xiaomi_miio_cooker_lid_warning_time': '21',
     'number.xiaomi_miio_cooker_start_delay': '0',
@@ -10104,8 +10104,8 @@
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'button.xiaomi_miio_cooker_synchronize_clock': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_display_timeout': '5',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
     'number.xiaomi_miio_cooker_lid_open_timeout': '4',
     'number.xiaomi_miio_cooker_lid_warning_time': '21',
     'number.xiaomi_miio_cooker_start_delay': '0',
@@ -10137,8 +10137,8 @@
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'button.xiaomi_miio_cooker_synchronize_clock': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_display_timeout': '5',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
     'number.xiaomi_miio_cooker_lid_open_timeout': '4',
     'number.xiaomi_miio_cooker_lid_warning_time': '21',
     'number.xiaomi_miio_cooker_start_delay': '0',
@@ -10170,8 +10170,8 @@
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'button.xiaomi_miio_cooker_synchronize_clock': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_display_timeout': '5',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
     'number.xiaomi_miio_cooker_lid_open_timeout': '4',
     'number.xiaomi_miio_cooker_lid_warning_time': '21',
     'number.xiaomi_miio_cooker_start_delay': '0',
@@ -10203,8 +10203,8 @@
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'button.xiaomi_miio_cooker_synchronize_clock': 'unknown',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_display_timeout': '5',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
     'number.xiaomi_miio_cooker_lid_open_timeout': '4',
     'number.xiaomi_miio_cooker_lid_warning_time': '21',
     'number.xiaomi_miio_cooker_start_delay': '0',
@@ -10235,7 +10235,7 @@
   dict({
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_start_delay': '0',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_duration': '60',
@@ -10261,7 +10261,7 @@
   dict({
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_start_delay': '0',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_duration': '60',
@@ -10287,7 +10287,7 @@
   dict({
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_start_delay': '0',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_duration': '60',
@@ -10313,7 +10313,7 @@
   dict({
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_start_delay': '0',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_duration': '60',
@@ -10339,7 +10339,7 @@
   dict({
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_start_delay': '0',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_duration': '60',
@@ -10365,7 +10365,7 @@
   dict({
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_start_delay': '0',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_duration': '60',
@@ -10391,7 +10391,7 @@
   dict({
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_start_delay': '0',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_duration': '60',
@@ -10417,7 +10417,7 @@
   dict({
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_start_delay': '0',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_duration': '60',
@@ -10443,7 +10443,7 @@
   dict({
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_start_delay': '0',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_duration': '60',
@@ -10469,7 +10469,7 @@
   dict({
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_start_delay': '0',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_duration': '60',
@@ -10495,7 +10495,7 @@
   dict({
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_start_delay': '0',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_duration': '60',
@@ -10521,7 +10521,7 @@
   dict({
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_start_delay': '0',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_duration': '60',
@@ -10547,7 +10547,7 @@
   dict({
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_start_delay': '0',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'select.xiaomi_miio_cooker_taste': 'moderate',
@@ -10574,7 +10574,7 @@
   dict({
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_start_delay': '0',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'select.xiaomi_miio_cooker_taste': 'moderate',
@@ -10601,7 +10601,7 @@
   dict({
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_start_delay': '0',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'select.xiaomi_miio_cooker_taste': 'moderate',
@@ -10628,7 +10628,7 @@
   dict({
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_start_delay': '0',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'select.xiaomi_miio_cooker_taste': 'moderate',
@@ -10655,7 +10655,7 @@
   dict({
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_start_delay': '0',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'select.xiaomi_miio_cooker_taste': 'moderate',
@@ -10682,7 +10682,7 @@
   dict({
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_start_delay': '0',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'select.xiaomi_miio_cooker_taste': 'moderate',
@@ -10709,7 +10709,7 @@
   dict({
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_start_delay': '0',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'select.xiaomi_miio_cooker_taste': 'moderate',
@@ -10736,7 +10736,7 @@
   dict({
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
-    'number.xiaomi_miio_cooker_duration': 'unavailable',
+    'number.xiaomi_miio_cooker_cooking_duration': 'unavailable',
     'number.xiaomi_miio_cooker_start_delay': '0',
     'select.xiaomi_miio_cooker_program': 'fine_rice',
     'select.xiaomi_miio_cooker_taste': 'moderate',

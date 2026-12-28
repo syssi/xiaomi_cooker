@@ -1,6 +1,7 @@
 """Test the sensors."""
 
 from freezegun.api import FrozenDateTimeFactory
+from homeassistant.config_entries import SOURCE_IMPORT, SOURCE_USER
 from homeassistant.const import CONF_HOST, CONF_TOKEN, STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
@@ -12,6 +13,7 @@ from pytest_homeassistant_custom_component.common import (
 
 from custom_components.xiaomi_miio_cooker.const import (
     CONF_MODEL,
+    DEFAULT_NAME,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
 )
@@ -52,16 +54,27 @@ async def update(hass: HomeAssistant, freezer: FrozenDateTimeFactory) -> None:
     await hass.async_block_till_done(wait_background_tasks=True)
 
 
-@pytest.mark.parametrize("title", ["Xiaomi Miio Cooker", "Kitchen"])
+@pytest.mark.parametrize(
+    ("source", "title", "prefix"),
+    [
+        (SOURCE_USER, "Xiaomi Miio Cooker", PREFIX),
+        (SOURCE_USER, "Kitchen", "sensor.kitchen_"),
+        # The ids of the YAML setup didn't depend on the name
+        (SOURCE_IMPORT, "Kitchen", PREFIX),
+    ],
+)
 async def test_entity_ids(
     hass: HomeAssistant,
     cooker: FakeCooker,
     entity_registry: er.EntityRegistry,
+    source: str,
     title: str,
+    prefix: str,
 ) -> None:
-    """Test the entity ids don't depend on the name of the cooker."""
+    """Test the ids follow the name of the cooker unless it was imported."""
     entry = MockConfigEntry(
         domain=DOMAIN,
+        source=source,
         title=title,
         unique_id=UNIQUE_ID,
         data={
@@ -80,9 +93,9 @@ async def test_entity_ids(
         if entity.domain == "sensor"
     ]
     assert {entity.entity_id: entity.unique_id for entity in entities} == {
-        PREFIX + key: f"{UNIQUE_ID}_{key}" for key in SENSORS
+        prefix + key: f"{UNIQUE_ID}_{key}" for key in SENSORS
     }
-    state = hass.states.get(PREFIX + "stage_name")
+    state = hass.states.get(prefix + "stage_name")
     assert state is not None
     assert state.name == f"{title} Stage Name"
 
@@ -219,6 +232,7 @@ async def test_multi_cooker(
     cooker.model = MODEL_MULTI
     entry = MockConfigEntry(
         domain=DOMAIN,
+        title=DEFAULT_NAME,
         unique_id=UNIQUE_ID,
         data={CONF_HOST: HOST, CONF_TOKEN: TOKEN, CONF_MODEL: MODEL_MULTI},
     )

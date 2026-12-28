@@ -16,6 +16,7 @@ from custom_components.xiaomi_miio_cooker.config_flow import CONF_CORRECT_CHECKS
 from custom_components.xiaomi_miio_cooker.const import (
     CONF_MODEL,
     CONF_PROFILE,
+    DEFAULT_NAME,
     DOMAIN,
     SUBENTRY_TYPE_RECIPE,
     SUPPORTED_MODELS,
@@ -70,7 +71,7 @@ async def setup(
     entry = MockConfigEntry(
         domain=DOMAIN,
         unique_id=UNIQUE_ID,
-        title="Kitchen",
+        title=DEFAULT_NAME,
         data={CONF_HOST: HOST, CONF_TOKEN: TOKEN, CONF_MODEL: model},
         subentries_data=recipes,
     )

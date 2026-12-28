@@ -266,6 +266,6 @@ async def test_favorite(hass: HomeAssistant, cooker: FakeCooker) -> None:
     """Test the favorite can't be changed."""
     await setup(hass, cooker, MODEL_NORMALCD2)
     assert hass.states.get(FAVORITE) is None
-    with pytest.raises(ServiceValidationError, match="Kitchen"):
+    with pytest.raises(ServiceValidationError, match="Xiaomi Miio Cooker"):
         await set_favorite(hass, profile=PROGRAMS["cake"])
     assert not cooker.sent

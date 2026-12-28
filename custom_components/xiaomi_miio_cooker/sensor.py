@@ -10,6 +10,7 @@ from homeassistant.components.sensor import (
     SensorEntityDescription,
     SensorStateClass,
 )
+from homeassistant.config_entries import SOURCE_IMPORT
 from homeassistant.const import (
     PERCENTAGE,
     EntityCategory,
@@ -21,7 +22,8 @@ from homeassistant.const import (
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .coordinator import XiaomiCookerConfigEntry
+from .const import DOMAIN
+from .coordinator import XiaomiCookerConfigEntry, XiaomiCookerCoordinator
 from .devices.chunmi.cooker.interface import Feature
 from .entity import XiaomiCookerEntity
 
@@ -186,8 +188,18 @@ async def async_setup_entry(
 class XiaomiCookerSensor(XiaomiCookerEntity, SensorEntity):
     """Representation of a sensor of the cooker."""
 
-    _entity_id_format = ENTITY_ID_FORMAT
     entity_description: XiaomiCookerSensorDescription
+
+    def __init__(
+        self,
+        coordinator: XiaomiCookerCoordinator,
+        description: XiaomiCookerSensorDescription,
+    ) -> None:
+        """Initialize the sensor."""
+        super().__init__(coordinator, description)
+        if coordinator.config_entry.source == SOURCE_IMPORT:
+            # Keep the ids of the YAML setup, which was limited to sensors
+            self.entity_id = ENTITY_ID_FORMAT.format(f"{DOMAIN}_{description.key}")
 
     @property
     def native_value(self) -> Any:

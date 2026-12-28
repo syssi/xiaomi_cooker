@@ -25,6 +25,7 @@ from pytest_homeassistant_custom_component.common import (
 
 from custom_components.xiaomi_miio_cooker.const import (
     CONF_MODEL,
+    DEFAULT_NAME,
     DOMAIN,
     SUPPORTED_MODELS,
 )
@@ -50,7 +51,7 @@ CLASSIC_MODELS = [m for m in SUPPORTED_MODELS if issubclass(COOKERS[m], ClassicC
 MODELS_WITH_PROGRAMS = [m for m in SUPPORTED_MODELS if COOKERS[m].programs]
 
 PROGRAM = "select.xiaomi_miio_cooker_program"
-DURATION = "number.xiaomi_miio_cooker_duration"
+DURATION = "number.xiaomi_miio_cooker_cooking_duration"
 START_DELAY = "number.xiaomi_miio_cooker_start_delay"
 AUTO_KEEP_WARM = "switch.xiaomi_miio_cooker_auto_keep_warm"
 TASTE = "select.xiaomi_miio_cooker_taste"
@@ -71,7 +72,7 @@ async def setup(
     entry = MockConfigEntry(
         domain=DOMAIN,
         unique_id=UNIQUE_ID,
-        title="Kitchen",
+        title=DEFAULT_NAME,
         data={CONF_HOST: HOST, CONF_TOKEN: TOKEN, CONF_MODEL: model},
     )
     entry.add_to_hass(hass)
@@ -517,7 +518,7 @@ async def test_unreachable(
     await setup(hass, cooker)
     await set_number(hass, START_DELAY, 60)
     cooker.disconnect()
-    with pytest.raises(HomeAssistantError, match="Kitchen"):
+    with pytest.raises(HomeAssistantError, match=DEFAULT_NAME):
         await press(hass, button)
     assert value(hass, START_DELAY) == "60"
 
@@ -873,7 +874,7 @@ async def test_favorite_errors(hass: HomeAssistant, cooker: FakeCooker) -> None:
     with pytest.raises(ServiceValidationError):
         await select_favorite(hass, "fine_rice")
     cooker.disconnect()
-    with pytest.raises(HomeAssistantError, match="Kitchen"):
+    with pytest.raises(HomeAssistantError, match=DEFAULT_NAME):
         await select_favorite(hass, "yogurt")
     assert not cooker.sent
 

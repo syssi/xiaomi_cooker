@@ -3,7 +3,6 @@
 from dataclasses import dataclass
 
 from homeassistant.components.binary_sensor import (
-    ENTITY_ID_FORMAT,
     BinarySensorDeviceClass,
     BinarySensorEntity,
     BinarySensorEntityDescription,
@@ -58,7 +57,6 @@ async def async_setup_entry(
 class XiaomiCookerBinarySensor(XiaomiCookerEntity, BinarySensorEntity):
     """Representation of a binary sensor of the cooker."""
 
-    _entity_id_format = ENTITY_ID_FORMAT
     entity_description: XiaomiCookerBinarySensorDescription
 
     @property
