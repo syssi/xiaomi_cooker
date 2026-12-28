@@ -143,7 +143,7 @@ Supported programs (the default duration in brackets):
 | Fine rice | 1 (`0001`) | 60 min | yes | yes | no |
 | Quick rice | 2 (`0002`) | 40 min | yes | yes | no |
 | Congee | 3 (`0003`) | 40-240 min (90) | yes | yes | no |
-| Cake | 9 (`0009`) | 55-60 min (60) | yes | yes | no |
+| Cake | 2814 (`0afe`), 9 (`0009`) is known too | 55-60 min (60) | yes | yes | no |
 | Keep warm | 4 (`0004`) | 1-1440 min | yes | yes | no |
 
 Start delay and auto keep warm are offered for all programs. It isn't known whether the cooker accepts them for each one.

@@ -162,7 +162,7 @@ Supported programs (the default duration in brackets):
 | Quick rice | 2 (`0002`) | 40 min | yes | yes | no |
 | Congee | 3 (`0003`) | 40-240 min (90) | yes | yes | no |
 | Keep warm | 4 (`0004`) | 1440 min | no | no | no |
-| Steaming | 5 (`0005`) | 100 min | yes | yes | no |
+| Brown rice | 5 (`0005`) | 100 min | yes | yes | no |
 | Stewed soup | 6 (`0006`) | 60-240 min (60) | yes | yes | no |
 | Cake | 7 (`0007`) | 40-60 min (50) | no | no | no |
 | Yogurt | 8 (`0008`) | 360-720 min (480) | no | no | no |

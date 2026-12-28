@@ -17,7 +17,7 @@ from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.profile import (
 )
 
 from .conftest import MODEL_K1PRO1, FakeCooker
-from .test_controls import COOKING, START, STOP, press, setup, value
+from .test_controls import COOKING, START, STOP, press, select, setup, value
 from .test_services import build_profile, start
 
 NOW = datetime(2026, 1, 15, 23, 30)
@@ -123,6 +123,14 @@ async def test_start_and_stop(hass: HomeAssistant, cooker: FakeCooker) -> None:
     cooker.sent.clear()
     await press(hass, STOP)
     assert cooker.sent == [("cancel_cooking", [])]
+
+
+async def test_brown_rice(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test the name of the recipe which is sent to the cooker."""
+    await setup(hass, cooker, MODEL_K1PRO1)
+    await select(hass, "brown_rice")
+    await press(hass, START)
+    assert sent(cooker) == ("糙米饭", bytes.fromhex(K1Pro1.programs["brown_rice"]))
 
 
 async def test_service(hass: HomeAssistant, cooker: FakeCooker) -> None:

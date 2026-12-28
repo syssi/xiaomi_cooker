@@ -272,7 +272,7 @@ async def test_adjustable_duration(
         assert (state.attributes["min"], state.attributes["max"]) == limits, program
 
 
-@pytest.mark.parametrize("model", [*CLASSIC_MODELS, MODEL_NORMALCD1, MODEL_K1PRO1])
+@pytest.mark.parametrize("model", [*CLASSIC_MODELS, MODEL_NORMALCD1])
 async def test_steaming(hass: HomeAssistant, cooker: FakeCooker, model: str) -> None:
     """Test the start can be delayed and the heating curve isn't shifted."""
     await setup(hass, cooker, model)
