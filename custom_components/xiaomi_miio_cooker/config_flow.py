@@ -30,6 +30,7 @@ from homeassistant.helpers.selector import (
     TextSelector,
     TextSelectorConfig,
 )
+from homeassistant.helpers.service_info.dhcp import DhcpServiceInfo
 from miio import Device, DeviceException
 from miio.device import DeviceInfo
 import probatio as vol
@@ -112,6 +113,9 @@ class XiaomiCookerConfigFlow(ConfigFlow, domain=DOMAIN):
 
     VERSION = 1
 
+    # Provided by the discovery
+    _suggested_values: dict[str, Any] | None = None
+
     @staticmethod
     @callback
     def async_get_options_flow(config_entry: ConfigEntry) -> OptionsFlow:
@@ -142,7 +146,10 @@ class XiaomiCookerConfigFlow(ConfigFlow, domain=DOMAIN):
                 placeholders["model"] = str(device_info.model)
 
             if device_info and not errors:
-                await self.async_set_unique_id(format_mac(device_info.mac_address))
+                # The cooker could be discovered at the same time
+                await self.async_set_unique_id(
+                    format_mac(device_info.mac_address), raise_on_progress=False
+                )
                 self._abort_if_unique_id_configured()
                 return self.async_create_entry(
                     title=DEFAULT_NAME,
@@ -152,11 +159,39 @@ class XiaomiCookerConfigFlow(ConfigFlow, domain=DOMAIN):
         return self.async_show_form(
             step_id="user",
             data_schema=self.add_suggested_values_to_schema(
-                STEP_USER_DATA_SCHEMA, user_input
+                STEP_USER_DATA_SCHEMA,
+                user_input or self._suggested_values,
             ),
             errors=errors,
             description_placeholders=placeholders,
         )
+
+    async def async_step_dhcp(
+        self, discovery_info: DhcpServiceInfo
+    ) -> ConfigFlowResult:
+        """Handle a new IP address or a new cooker."""
+        entry = await self.async_set_unique_id(format_mac(discovery_info.macaddress))
+        self._abort_if_unique_id_configured(
+            updates={CONF_HOST: discovery_info.ip},
+            # Reloaded by the listener if there is one
+            reload_on_update=not (entry and entry.update_listeners),
+        )
+
+        # The model is followed by an id: chunmi-cooker-normal2_miio12345678
+        model = next(
+            (
+                model
+                for model in SUPPORTED_MODELS
+                if discovery_info.hostname.startswith(f"{model.replace('.', '-')}_")
+            ),
+            None,
+        )
+        if model is None:
+            return self.async_abort(reason="unsupported_model")
+
+        self._suggested_values = {CONF_HOST: discovery_info.ip}
+        self.context["title_placeholders"] = {"name": f"{model} ({discovery_info.ip})"}
+        return await self.async_step_user()
 
     async def async_step_import(self, import_data: dict[str, Any]) -> ConfigFlowResult:
         """Import the YAML configuration."""
