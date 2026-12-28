@@ -145,6 +145,11 @@ Supported programs (the default duration in brackets):
 | Congee | 3 (`0003`) | 40-240 min (90) | yes | yes | no |
 | Cake | 2814 (`0afe`), 9 (`0009`) is known too | 55-60 min (60) | yes | yes | no |
 | Keep warm | 4 (`0004`) | 1-1440 min | yes | yes | no |
+| Stew | 5 (`0005`) | 30-240 min (60) | yes | yes | no |
+| Yogurt | 6 (`0006`) | 360-720 min (480) | yes | yes | no |
+| Baby congee | 7 (`0007`) | 150-240 min (180) | yes | yes | no |
+| Instant noodles | 8 (`0008`) | 20 min | yes | yes | no |
+| Reheat | 11 (`000b`) | 25-35 min (30) | yes | yes | no |
 
 Start delay and auto keep warm are offered for all programs. It isn't known whether the cooker accepts them for each one.
 Other profiles can be started by the service `xiaomi_miio_cooker.start`.
