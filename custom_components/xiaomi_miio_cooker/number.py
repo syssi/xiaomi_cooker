@@ -1,5 +1,7 @@
 """Numbers of the Xiaomi rice cookers."""
 
+from typing import cast
+
 from homeassistant.components.number import (
     NumberDeviceClass,
     NumberEntity,
@@ -159,8 +161,7 @@ class XiaomiCookerHeatNumber(XiaomiCookerEntity, NumberEntity):
     @property
     def native_value(self) -> int | None:
         """Return the setting."""
-        value: int | None = getattr(self.settings, self.entity_description.key)
-        return value
+        return cast(int | None, getattr(self.settings, self.entity_description.key))
 
     async def async_set_native_value(self, value: float) -> None:
         """Change the setting."""
@@ -193,8 +194,7 @@ class XiaomiCookerDeviceSettingNumber(XiaomiCookerDeviceSettingEntity, NumberEnt
     @property
     def native_value(self) -> int | None:
         """Return the setting of the cooker."""
-        value: int | None = self._device_setting
-        return value
+        return cast(int | None, self._device_setting)
 
     async def async_set_native_value(self, value: float) -> None:
         """Change the setting of the cooker."""

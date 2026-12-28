@@ -1,6 +1,7 @@
 """Binary sensors of the Xiaomi rice cookers."""
 
 from dataclasses import dataclass
+from typing import cast
 
 from homeassistant.components.binary_sensor import (
     BinarySensorDeviceClass,
@@ -63,5 +64,4 @@ class XiaomiCookerBinarySensor(XiaomiCookerEntity, BinarySensorEntity):
     def is_on(self) -> bool | None:
         """Return the state or None if it's unknown."""
         status = self.coordinator.data.status
-        value: bool | None = getattr(status, self.entity_description.attribute)
-        return value
+        return cast(bool | None, getattr(status, self.entity_description.attribute))

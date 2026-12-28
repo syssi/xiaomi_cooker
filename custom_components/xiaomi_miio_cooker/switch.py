@@ -1,6 +1,6 @@
 """Switches of the Xiaomi rice cookers."""
 
-from typing import Any
+from typing import Any, cast
 
 from homeassistant.components.switch import (
     SwitchEntity,
@@ -107,8 +107,7 @@ class XiaomiCookerDeviceSettingSwitch(XiaomiCookerDeviceSettingEntity, SwitchEnt
     @property
     def is_on(self) -> bool | None:
         """Return the setting of the cooker."""
-        value: bool | None = self._device_setting
-        return value
+        return cast(bool | None, self._device_setting)
 
     async def async_turn_on(self, **kwargs: Any) -> None:
         """Enable the setting of the cooker."""

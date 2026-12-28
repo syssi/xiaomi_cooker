@@ -1,7 +1,7 @@
 """Support for the Mijia Smart Electric Pressure Cooker (chunmi.pre_cooker.eh1)."""
 
 import time
-from typing import Any
+from typing import Any, cast
 
 from miio import DeviceException
 from miio.device import DeviceStatus
@@ -96,8 +96,7 @@ class PreEh1Stage(DeviceStatus):
     @property
     def state(self) -> int:
         """Return the number of the stage."""
-        value: int = self.data["s_cook1"]
-        return value
+        return cast(int, self.data["s_cook1"])
 
     @property
     def name(self) -> str:
@@ -167,8 +166,7 @@ class PreEh1Status(DeviceStatus):
     @property
     def pressure(self) -> int:
         """Return the pressure in kPa."""
-        value: int = self.data["kpa"]
-        return value
+        return cast(int, self.data["kpa"])
 
     @property
     def program_id(self) -> int:
@@ -184,8 +182,7 @@ class PreEh1Status(DeviceStatus):
     @property
     def temperature(self) -> int:
         """Return the current temperature."""
-        value: int = self.data["temp"]
-        return value
+        return cast(int, self.data["temp"])
 
     @property
     def remaining(self) -> int | None:
@@ -198,8 +195,7 @@ class PreEh1Status(DeviceStatus):
     @property
     def duration(self) -> int:
         """Return the cooking duration in minutes."""
-        value: int = self.data["t_cook"]
-        return value
+        return cast(int, self.data["t_cook"])
 
     @property
     def error(self) -> str | None:

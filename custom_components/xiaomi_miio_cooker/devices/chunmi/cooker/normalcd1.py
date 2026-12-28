@@ -1,7 +1,7 @@
 """Support for the chunmi.cooker.normalcd1."""
 
 from datetime import datetime
-from typing import Any
+from typing import Any, cast
 
 from miio.device import DeviceStatus
 
@@ -64,8 +64,7 @@ class Normalcd1Stage(DeviceStatus):
     @property
     def state(self) -> int:
         """Return the number of the stage."""
-        value: int = self.data["phase"]
-        return value
+        return cast(int, self.data["phase"])
 
     @property
     def name(self) -> str:
@@ -80,14 +79,12 @@ class Normalcd1Stage(DeviceStatus):
     @property
     def rice_id(self) -> int:
         """Return the id of the rice."""
-        value: int = self.data["ricekind"]
-        return value
+        return cast(int, self.data["ricekind"])
 
     @property
     def taste(self) -> int:
         """Return the hardness of the rice in three steps."""
-        value: int = self.data["taste"]
-        return value
+        return cast(int, self.data["taste"])
 
     @property
     def taste_phase(self) -> int:
@@ -131,8 +128,7 @@ class Normalcd1Status(DeviceStatus):
     @property
     def temperature(self) -> int:
         """Return the current temperature."""
-        value: int = self.data["temp"]
-        return value
+        return cast(int, self.data["temp"])
 
     @property
     def remaining(self) -> int:
@@ -148,8 +144,7 @@ class Normalcd1Status(DeviceStatus):
     @property
     def duration(self) -> int:
         """Return the cooking duration in minutes."""
-        value: int = self.data["t_cook"]
-        return value
+        return cast(int, self.data["t_cook"])
 
     @property
     def stage(self) -> Normalcd1Stage | None:
