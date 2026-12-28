@@ -43,9 +43,16 @@ This integration supports devices which use the legacy miIO protocol only. Suppo
 
 The miIO commands of each model and their support by this integration are documented at [docs/devices](docs/devices).
 
+<!-- ha-marketplace:exclude-start -->
 ## Install
 
-You can install this custom component by adding this repository ([https://github.com/syssi/xiaomi_cooker](https://github.com/syssi/xiaomi_cooker/)) to [HACS](https://hacs.xyz/) in the settings menu of HACS first. You will find the custom component in the integration menu afterwards, look for 'Xiaomi Mi Electric Rice Cooker Integration'. Alternatively, you can install it manually by copying the custom_component folder to your Home Assistant configuration folder.
+[![Open your Home Assistant instance and open the repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=syssi&repository=xiaomi_cooker&category=integration)
+
+1. Use the button or search for `Xiaomi Mi Electric Rice Cooker` in the Marketplace of Home Assistant.
+2. Download the integration and restart Home Assistant.
+
+The Marketplace replaces HACS since Home Assistant 2026.11. Alternatively, copy the folder `custom_components/xiaomi_miio_cooker` to the folder `custom_components` of your Home Assistant configuration and restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## Setup
 
@@ -58,6 +65,14 @@ Repeat the steps to add another cooker. Use *Reconfigure* at the menu of the int
 ### Migration from YAML
 
 An existing `xiaomi_miio_cooker` configuration is imported automatically. The ids of the sensors don't change. Remove the configuration from your `configuration.yaml` afterwards and restart Home Assistant. All options including `scan_interval` are retained.
+
+### Removal
+
+1. Go to *Settings* > *Devices & services* > *Xiaomi Mi Electric Rice Cooker*, open the menu of the cooker and select *Delete*. Your own recipes are deleted, too: Copy the profiles first if you want to keep them.
+2. Remove the `xiaomi_miio_cooker` configuration from your `configuration.yaml` if there is still one. Otherwise the cooker is imported again.
+3. Remove the integration in the Marketplace or delete the folder `custom_components/xiaomi_miio_cooker`. Restart Home Assistant.
+
+The favorite and the device settings are stored at the cooker and aren't changed.
 
 ## Cooking
 
