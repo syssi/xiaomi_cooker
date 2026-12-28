@@ -173,6 +173,80 @@ entities:
   - sensor.xiaomi_miio_cooker_temperature
 ```
 
+## Use cases
+
+* Fill the cooker in the morning and let the rice be ready for dinner.
+* Get a notification when the rice is ready or if the cooker reports a failure.
+* Use your own recipes which aren't provided by the cooker.
+
+### Notify when the rice is ready
+
+```yaml
+alias: Rice is ready
+triggers:
+  - trigger: state
+    entity_id: sensor.xiaomi_miio_cooker_mode
+    from: Running
+    to:
+      - AutoKeepWarm
+      - Waiting
+actions:
+  - action: notify.notify
+    data:
+      message: The rice cooker has finished.
+```
+
+The mode changes to `Waiting`, too, if cooking is stopped by hand. The pressure cooker `chunmi.pre_cooker.eh1` reports `Finished` instead.
+
+### Cook with a delay
+
+This script starts the program five hours later. Fill the pot and close the lid before you run it: The cooker doesn't know if there is food and water in the pot.
+
+```yaml
+alias: Rice in five hours
+sequence:
+  - action: select.select_option
+    target:
+      entity_id: select.xiaomi_miio_cooker_program
+    data:
+      option: fine_rice
+  - action: number.set_value
+    target:
+      entity_id: number.xiaomi_miio_cooker_start_delay
+    data:
+      value: 300
+  - action: button.press
+    target:
+      entity_id: button.xiaomi_miio_cooker_start
+```
+
+The order is important because the start delay is reset if another program is selected.
+
+## Data updates
+
+The integration polls the cooker locally every 30 seconds. The cloud isn't used. The interval can be changed at the options of the integration. The state is updated immediately after a command was sent by Home Assistant. Changes made at the cooker are visible after the next update.
+
+## Known limitations
+
+* Only the [supported devices](#supported-devices) can be used. Models which use the MIoT protocol aren't supported and there are no plans to support them. Try [Xiaomi Miot Auto](https://github.com/al-one/hass-xiaomi-miot) instead.
+* A running program can't be changed. Stop the cooker and start it again.
+* The cooker provides the id of the favorite only, not its profile. A favorite which was replaced can't be restored unless it's one of the programs or own recipes.
+* The start delay depends on the clock of the cooker at most of the models.
+
+## Troubleshooting
+
+### The cooker can't be added
+
+Make sure the cooker is connected to your Wi-Fi network and can be reached by Home Assistant. Home Assistant and the cooker should be part of the same subnet because some devices ignore requests of other networks. Check the token: It consists of 32 hexadecimal characters.
+
+### The entities are unavailable
+
+The cooker is unplugged, has got another IP address or its token has changed. Assign a fixed IP address at your router. Use *Reconfigure* at the menu of the integration to change the IP address or the token.
+
+### Cooking starts at the wrong time
+
+Compare the clock of the cooker with the time of Home Assistant. Press the button **synchronize clock** if your model provides it.
+
 ## Services
 
 The services are required to cook your own profiles only.
