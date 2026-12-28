@@ -1,3 +1,4 @@
 construct>=2.10.68
+habluetooth==7.1.2
 pytest-homeassistant-custom-component==0.13.375
 python-miio==0.5.12
