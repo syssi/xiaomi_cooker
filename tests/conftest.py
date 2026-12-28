@@ -207,6 +207,15 @@ def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
 
 
 @pytest.fixture(autouse=True)
+def enable_all_entities() -> Generator[None]:
+    """Enable the entities which are disabled by default."""
+    with patch(
+        "homeassistant.helpers.entity.Entity.entity_registry_enabled_default", True
+    ):
+        yield
+
+
+@pytest.fixture(autouse=True)
 def sleep() -> Generator[MagicMock]:
     """Don't wait before a cooker is stopped."""
     with patch(
