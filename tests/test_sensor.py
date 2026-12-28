@@ -17,6 +17,9 @@ from custom_components.xiaomi_miio_cooker.const import (
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
 )
+from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.classic import (
+    PROPERTIES,
+)
 
 from .conftest import (
     FINISHED,
@@ -319,3 +322,32 @@ async def test_favorite_of_multi_cooker(
     await setup(hass, cooker, MODEL_MULTI)
     assert get_state(hass, "favorite_id") == "0"
     assert hass.states.get(f"{PREFIX}favorite") is None
+
+
+@pytest.mark.parametrize(
+    ("values", "remaining"),
+    [
+        # The duration is reported instead of the time for a moment
+        ({"func": "running", "stage": "precook", "t_func": "10"}, STATE_UNKNOWN),
+        ({"func": "precook", "stage": "precook", "t_func": "10"}, STATE_UNKNOWN),
+        # The meal is ready at 0:20. It's 19:11 and 0:05
+        ({"func": "precook", "stage": "00010000ff", "t_func": "1151"}, "309"),
+        ({"func": "precook", "stage": "00010000ff", "t_func": "5"}, "15"),
+        ({"func": "running", "stage": "00010000ff", "t_func": "9"}, "9"),
+        ({"func": "autokeepwarm", "stage": "1001000000", "t_func": "3"}, "0"),
+        ({"func": "waiting", "stage": "null", "t_func": "70"}, "0"),
+    ],
+)
+async def test_remaining(
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    config_entry: MockConfigEntry,
+    values: dict[str, str],
+    remaining: str,
+) -> None:
+    """Test the remaining time is provided only if it's known."""
+    status = {**dict(zip(PROPERTIES, RUNNING, strict=True)), "t_precook": "20"}
+    cooker.properties = list({**status, **values}.values())
+    assert await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+    assert get_state(hass, "remaining") == remaining

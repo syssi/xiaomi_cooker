@@ -110,7 +110,7 @@ Other numbers are shown as `Error 12` for example.
 | `1` | Idle | ✔ `Waiting` |
 | `2` | Cooking | ✔ `Running` |
 | `3` | Keeping warm | ✔ `AutoKeepWarm` |
-| `4` | Waiting for the delayed start | ✔ `PreCook`. The remaining time doesn't include the delay |
+| `4` | Waiting for the delayed start | ✔ `PreCook`. The remaining time is unknown because it doesn't include the delay |
 | `6` | Adjusted at the cooker | ◐ handled as idle, shown as `Unknown` |
 | `8` | Failure | ✔ `Error` and sensor error |
 

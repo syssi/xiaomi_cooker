@@ -11,7 +11,12 @@ from miio.device import DeviceStatus
 from .device_settings import DeviceSettings
 from .errors import ERRORS, get_error
 from .interface import Cooker, Feature, Mode
-from .profile import ClassicProfile, CookingProfile, correct_checksum
+from .profile import (
+    MINUTES_PER_DAY,
+    ClassicProfile,
+    CookingProfile,
+    correct_checksum,
+)
 from .stages import COOKING_STAGES, UNKNOWN_STAGE
 
 _LOGGER = logging.getLogger(__name__)
@@ -145,9 +150,17 @@ class ClassicStatus(DeviceStatus):
         return None
 
     @property
-    def remaining(self) -> int:
-        """Return the remaining minutes of the cooking process."""
-        return int(self.data["t_func"])
+    def remaining(self) -> int | None:
+        """Return the minutes until the meal is ready including the start delay."""
+        # The times aren't valid yet right after a delayed start
+        if self.data["stage"] == "precook":
+            return None
+        if self.mode == Mode.PRE_COOK:
+            # Both are minutes since midnight
+            ready, now = int(self.data["t_precook"]), int(self.data["t_func"])
+            return (ready - now) % MINUTES_PER_DAY
+        # The elapsed time or the duration of the program is reported otherwise
+        return int(self.data["t_func"]) if self.mode == Mode.RUNNING else 0
 
     @property
     def duration(self) -> int:

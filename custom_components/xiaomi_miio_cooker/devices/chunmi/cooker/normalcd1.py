@@ -131,12 +131,13 @@ class Normalcd1Status(DeviceStatus):
         return cast(int, self.data["temp"])
 
     @property
-    def remaining(self) -> int:
-        """Return the remaining minutes without the delay of the start."""
-        if self.mode not in (Mode.RUNNING, Mode.PRE_COOK):
-            return 0
-        # The elapsed time is reported instead
-        if self.program_id == KEEP_WARM_ID:
+    def remaining(self) -> int | None:
+        """Return the remaining minutes of the cooking process."""
+        if self.mode == Mode.PRE_COOK:
+            # The delay isn't included
+            return None
+        # The elapsed time is reported while keeping warm
+        if self.mode != Mode.RUNNING or self.program_id == KEEP_WARM_ID:
             return 0
         # Seconds followed by a timestamp
         return int(self.data["t_left"][:8], 16) // 60

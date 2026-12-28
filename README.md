@@ -145,6 +145,8 @@ The sensors **program** and **favorite** provide the name of the selected progra
 
 The sensors program id, favorite id, state, rice_id, taste_phase, voltage and electronics temperature are disabled by default. Enable them at the settings of the entity if you need them. They are still enabled if the cooker was imported from YAML.
 
+The sensor **remaining** provides the minutes until the meal is ready. It's `0` if the cooker is idle or keeps the food warm automatically. Some models don't report it while they wait for a delayed start: It's unknown until cooking starts.
+
 The sensor **error** provides the reason of a failure, `no_pot` for example. Unknown numbers are shown as `Error 12` for example. It's `none` if there is no failure.
 
 The stop button, the switch and the service `stop` select the command which is supported by the model and the firmware version of the cooker.
