@@ -49,9 +49,6 @@ FAULTS = {
 # Fine rice and quick rice. The order depends on the model.
 RICE_IDS = (1, 2)
 KEEP_WARM_ID = 4
-# Other recipes don't belong to a button of the cooker
-LAST_MENU_ID = 4
-TEMPORARY_POSITION = 5
 
 # Display always on, unknown, mute the notification and unknown. A byte each.
 # The last byte must be written but isn't reported by all models.
@@ -88,12 +85,6 @@ class WyProfile(MiotProfile):
     """Cooking profile. The defaults belong to the chunmi.cooker.wy3 and wy4."""
 
     _lengths: tuple[int, ...] = (133,)
-
-    def mark_as_temporary(self) -> None:
-        """Don't replace the recipe which is stored at the cooker."""
-        if self.recipe_id > LAST_MENU_ID:
-            self._data[2] = TEMPORARY_POSITION
-            self._data[7] &= 0x7F
 
 
 class WyCooker(MiotCooker):

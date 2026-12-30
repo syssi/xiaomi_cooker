@@ -30,7 +30,7 @@ from custom_components.xiaomi_miio_cooker.const import (
 from .conftest import HOST, MAC, MODEL_NORMAL2, TOKEN, UNIQUE_ID, FakeCooker
 
 USER_INPUT = {CONF_HOST: HOST, CONF_TOKEN: TOKEN}
-OTHER_MODEL = "chunmi.cooker.r2"
+OTHER_MODEL = "chunmi.cooker.mini1"
 ERRORS = [
     ({"error": DeviceException("offline")}, "cannot_connect"),
     ({"error": RuntimeError("bug")}, "unknown"),
@@ -477,7 +477,7 @@ async def test_user_ignores_discovery(hass: HomeAssistant, cooker: FakeCooker) -
     assert not hass.config_entries.flow.async_progress()
 
 
-@pytest.mark.parametrize("hostname", ["chunmi-cooker-r2_miio12345678", "rice", ""])
+@pytest.mark.parametrize("hostname", ["chunmi-cooker-mini1_miio12345678", "rice", ""])
 async def test_dhcp_unsupported_model(
     hass: HomeAssistant, cooker: FakeCooker, hostname: str
 ) -> None:

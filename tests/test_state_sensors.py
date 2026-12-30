@@ -21,6 +21,7 @@ from .conftest import (
     MODEL_NORMALCD1,
     MODEL_NORMALCD2,
     MODEL_PRE,
+    MODEL_R2,
     MODEL_ROBOT,
     MODEL_WY3,
     MODEL_WY4,
@@ -45,12 +46,14 @@ def set_error(cooker: FakeCooker, code: Any) -> None:
     cooker.normalcd2_properties = [*NORMALCD1_IDLE[:-1], code]
     cooker.wy_properties[2, 2] = code
     cooker.cmk7_properties[2, 2] = code
+    cooker.custom_properties[4, 29] = code
 
 
 @pytest.mark.parametrize(
     "model",
     [
         MODEL_CMK7,
+        MODEL_R2,
         MODEL_MULTI,
         MODEL_EH402,
         MODEL_K1PRO1,
@@ -93,6 +96,7 @@ async def test_error(
         (MODEL_MULTI, "Error 2"),
         (MODEL_PRE, "Error 2"),
         (MODEL_CMK7, "Error 2"),
+        (MODEL_R2, "Error 2"),
     ],
 )
 async def test_error_of_models(

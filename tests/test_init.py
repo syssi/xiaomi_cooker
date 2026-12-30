@@ -309,7 +309,7 @@ async def test_yaml_import_retry(
 @pytest.mark.parametrize(
     ("state", "token", "reason"),
     [
-        ({"model": "chunmi.cooker.r2"}, TOKEN, "unsupported_model"),
+        ({"model": "chunmi.cooker.mini1"}, TOKEN, "unsupported_model"),
         ({"error": RuntimeError("bug")}, TOKEN, "unknown"),
         ({}, "z" * 32, "invalid_token"),
         ({"error": REJECTED}, TOKEN, "invalid_auth"),
