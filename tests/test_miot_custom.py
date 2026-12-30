@@ -2,6 +2,7 @@
 
 from datetime import datetime
 from typing import Any
+from unittest.mock import patch
 
 from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNKNOWN
 from homeassistant.core import HomeAssistant
@@ -17,7 +18,14 @@ from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.profile import (
 )
 from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.r2 import R2
 
-from .conftest import CUSTOM_MODELS, MODEL_R2, MODEL_R401, MODEL_ZWZ02, FakeCooker
+from .conftest import (
+    CUSTOM_MODELS,
+    MODEL_R2,
+    MODEL_R401,
+    MODEL_ZWZ02,
+    FakeCooker,
+    build_device_error,
+)
 from .test_controls import (
     COOKING,
     START,
@@ -189,6 +197,18 @@ async def test_history_of_rice(
         if command == "action"
     ]
     assert (HISTORY in actions) == requested
+
+
+@pytest.mark.parametrize("code", [-9999, -30001, -4003])
+async def test_device_error_of_history(
+    hass: HomeAssistant, cooker: FakeCooker, code: int
+) -> None:
+    """Test the cooker is available if it doesn't provide the history."""
+    cooker.custom_properties[STATUS] = 2
+    with patch.object(cooker, "call_miot_action", side_effect=build_device_error(code)):
+        await setup(hass, cooker, MODEL_R2)
+    assert value(hass, f"{SENSOR}mode") == "Running"
+    assert value(hass, f"{SENSOR}program_phase_id") == STATE_UNKNOWN
 
 
 async def test_unknown_temperature(hass: HomeAssistant, cooker: FakeCooker) -> None:
