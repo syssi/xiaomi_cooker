@@ -6384,6 +6384,7 @@
         'warm_up_rice',
         'tasty_rice',
         'stewed_soup',
+        'brown_rice',
       ]),
       'state': 'cake',
       'state_class': None,
@@ -6408,6 +6409,7 @@
         'warm_up_rice',
         'tasty_rice',
         'stewed_soup',
+        'brown_rice',
       ]),
       'state': 'fine_rice',
       'state_class': None,
@@ -6475,6 +6477,7 @@
         'warm_up_rice',
         'tasty_rice',
         'stewed_soup',
+        'brown_rice',
       ]),
       'state': 'cake',
       'state_class': None,
@@ -6512,6 +6515,7 @@
         'warm_up_rice',
         'tasty_rice',
         'stewed_soup',
+        'brown_rice',
       ]),
       'state': 'fine_rice',
       'state_class': None,
@@ -13494,6 +13498,18 @@
       'set_start',
       list([
         '064f62040004000100971e00018255280601002800000000000001b855280601002800000000000001e0562806000028000000000000ffff57280600002800000000000000280a0082001e914e730e01001e82ff736e0610ff756e02690a1e75826e0469100f75826e0469100069005a0000000000000058ed',
+      ]),
+    ),
+    tuple(
+      'set_start',
+      list([
+        '01ed61012d0000000000800200730069040102780000085a020000af006b0401027a0000095a04000119006e0501027b00000a5a0401ffff00700601037d00000a5a0401002d0a2d2d0a1e91ff820e01ff0bff78826eff10ff786e02690f1eff826eff691000ff826eff69100069ff55ff0000000000002654',
+      ]),
+    ),
+    tuple(
+      'set_start',
+      list([
+        '01ed61012d00000000950f0200730069040102780000085a020000af006b0401027a0000095a04000119006e0501027b00000a5a0401ffff00700601037d00000a5a0401002d0a2d2d0a1e91ff820e01ff0bff78826eff10ff786e02690f1eff826eff691000ff826eff69100069ff55ff00000000000026d8',
       ]),
     ),
   ])
