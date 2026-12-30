@@ -133,8 +133,8 @@ The parts of the profile which are used by the integration:
 | Others | Name, flags and heating curve | ⊘ never modified |
 
 The delayed start is a period, not a time of day: the clock of the cooker doesn't matter. The integration adds the
-duration of the program to the start delay, as it does for the `chunmi.cooker.eh402`. **This wasn't tested at a real
-cooker yet.**
+duration of the program to the start delay, as it does for the `chunmi.cooker.eh402`. An owner
+confirmed that the delayed start works (#167). The exact time wasn't verified yet.
 
 Supported programs (the default duration in brackets):
 
