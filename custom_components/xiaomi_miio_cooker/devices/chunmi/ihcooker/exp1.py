@@ -15,22 +15,18 @@ from .common import TEMPERATURE_CONTROL, IhCookerStage, get_error
 # The order of the values reported by the cooker. The remaining ones aren't used.
 PROPERTIES = ("func", "menu", "action", "t_func")
 
-ERROR = "Error"
-SHUTDOWN = "Shutdown"
-FINISH = "Finish"
-TIMING = "Timing"
-PAUSE_TIME = "PauseTime"
-
 MODES: dict[str, str] = {
     "waiting": Mode.WAITING,
     "running": Mode.RUNNING,
-    "shutdown": SHUTDOWN,
-    "finish": FINISH,
+    "shutdown": Mode.SHUTDOWN,
+    "finish": Mode.FINISHED,
     # The timer set by the user is running
-    "timing": TIMING,
-    "pause": "Pause",
-    "pause_time": PAUSE_TIME,
-    "error": ERROR,
+    "timing": Mode.TIMING,
+    "pause": Mode.PAUSE,
+    "pause_time": Mode.PAUSE_TIME,
+    "error": Mode.ERROR,
+    "set02": Mode.ADJUSTING,
+    "set03": Mode.ADJUSTING,
 }
 
 
@@ -54,7 +50,7 @@ class Exp1Status(DeviceStatus):
     @property
     def is_idle(self) -> bool:
         """Return True if the cooker is switched off, waits for input or is done."""
-        return self.mode in (Mode.WAITING, SHUTDOWN, FINISH)
+        return self.mode in (Mode.WAITING, Mode.SHUTDOWN, Mode.FINISHED)
 
     @property
     def is_temperature_history_available(self) -> bool:
@@ -81,7 +77,7 @@ class Exp1Status(DeviceStatus):
     @property
     def error(self) -> str:
         """Return the reason of a failure or the reported code if it's unknown."""
-        return get_error(self.data["action"]) if self.mode == ERROR else "none"
+        return get_error(self.data["action"]) if self.mode == Mode.ERROR else "none"
 
     def _get_action(self, position: int) -> int | None:
         """Return a value of the current step.
@@ -115,7 +111,9 @@ class Exp1Status(DeviceStatus):
         """Return the remaining minutes of the recipe or of the timer."""
         if self.is_idle:
             return 0
-        return self._get_minutes(4 if self.mode in (TIMING, PAUSE_TIME) else 2)
+        return self._get_minutes(
+            4 if self.mode in (Mode.TIMING, Mode.PAUSE_TIME) else 2
+        )
 
     @property
     def duration(self) -> int:
@@ -141,6 +139,7 @@ class Exp1(Cooker):
     # An unattended induction cooker is dangerous: Heating can't be started
     programs = {}
     profile_class = None
+    modes = tuple(MODES.values())
     features = frozenset({Feature.HEATING_DETAILS, Feature.ERROR})
 
     def status(self) -> Exp1Status:

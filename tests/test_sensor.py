@@ -131,14 +131,14 @@ async def test_update_and_availability(
     """Test the sensors follow the cooker."""
     assert await hass.config_entries.async_setup(config_entry.entry_id)
     await hass.async_block_till_done()
-    assert get_state(hass, "mode") == "Waiting"
+    assert get_state(hass, "mode") == "waiting"
     assert get_state(hass, "favorite") == "cake"
     assert get_state(hass, "program_phase") == STATE_UNKNOWN
 
     cooker.properties = RUNNING
     cooker.history = "262d2e"
     await update(hass, freezer)
-    assert get_state(hass, "mode") == "Running"
+    assert get_state(hass, "mode") == "running"
     assert get_state(hass, "remaining") == "58"
     assert get_state(hass, "temperature") == "46"
     assert get_state(hass, "program_phase") != STATE_UNKNOWN
@@ -150,7 +150,7 @@ async def test_update_and_availability(
     cooker.error = None
     cooker.properties = IDLE
     await update(hass, freezer)
-    assert get_state(hass, "mode") == "Waiting"
+    assert get_state(hass, "mode") == "waiting"
     assert get_state(hass, "temperature") == "29"
     assert get_state(hass, "program_phase") == STATE_UNKNOWN
 
@@ -191,7 +191,7 @@ async def test_program_phase(
     ("mode", "stage"),
     [("set01", "clocktime"), ("set02", "precook"), ("set03", "cooktime")],
 )
-async def test_unknown_mode(
+async def test_adjusting(
     hass: HomeAssistant,
     cooker: FakeCooker,
     config_entry: MockConfigEntry,
@@ -199,13 +199,13 @@ async def test_unknown_mode(
     mode: str,
     stage: str,
 ) -> None:
-    """Test the entities stay available if python-miio doesn't know the mode."""
+    """Test the entities stay available while the cooker is adjusted by its buttons."""
     assert await hass.config_entries.async_setup(config_entry.entry_id)
     await hass.async_block_till_done()
 
     cooker.properties = [mode, IDLE[1], stage, *IDLE[3:]]
     await update(hass, freezer)
-    assert get_state(hass, "mode") == mode
+    assert get_state(hass, "mode") == "adjusting"
     assert get_state(hass, "temperature") == "29"
     assert get_state(hass, "program_phase") == STATE_UNKNOWN
     # The favorite can be changed in idle mode only
@@ -215,7 +215,7 @@ async def test_unknown_mode(
 
     cooker.properties = IDLE
     await update(hass, freezer)
-    assert get_state(hass, "mode") == "Waiting"
+    assert get_state(hass, "mode") == "waiting"
 
 
 @pytest.mark.parametrize(
@@ -280,14 +280,14 @@ async def test_multi_cooker(
     entry.add_to_hass(hass)
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
-    assert get_state(hass, "mode") == "Waiting"
+    assert get_state(hass, "mode") == "waiting"
     assert get_state(hass, "temperature") == "29"
 
     cooker.multi_properties["status"] = 2
     cooker.multi_properties["phase"] = 2
     cooker.history = "262d2f"
     await update(hass, freezer)
-    assert get_state(hass, "mode") == "Running"
+    assert get_state(hass, "mode") == "running"
     assert get_state(hass, "remaining") == "94"
     assert get_state(hass, "temperature") == "47"
     assert get_state(hass, "taste") == "3"

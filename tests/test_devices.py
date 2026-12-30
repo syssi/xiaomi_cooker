@@ -100,7 +100,7 @@ async def test_without_programs(
         if not entity_id.startswith("sensor.")
     ]
     assert controls == [STOP]
-    assert value(hass, "sensor.xiaomi_miio_cooker_mode") == "Running"
+    assert value(hass, "sensor.xiaomi_miio_cooker_mode") == "running"
     assert value(hass, "sensor.xiaomi_miio_cooker_program") == "Recipe 1"
 
     with pytest.raises(ServiceValidationError, match="aren't supported"):

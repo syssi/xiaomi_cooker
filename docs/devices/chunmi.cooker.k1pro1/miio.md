@@ -99,13 +99,13 @@ Other numbers are shown as `Error 12` for example.
 
 | `status` | Meaning | Support |
 |---|---|---|
-| `1` | Idle | ✔ `Waiting` |
-| `2` | Cooking | ✔ `Running` |
-| `3` | Keeping warm | ✔ `AutoKeepWarm` |
-| `4` | Waiting for the delayed start | ✔ `PreCook` |
-| `5`, `6` | Adjusted at the cooker | ✔ `Setting`, handled as idle |
-| `8` | Failure | ✔ `Error` and sensor error |
-| `9` | Cooking is finished | ✔ `Finish`, handled as idle |
+| `1` | Idle | ✔ `waiting` |
+| `2` | Cooking | ✔ `running` |
+| `3` | Keeping warm | ✔ `auto_keep_warm` |
+| `4` | Waiting for the delayed start | ✔ `pre_cook` |
+| `5`, `6` | Adjusted at the cooker | ✔ `adjusting`, handled as idle |
+| `8` | Failure | ✔ `error` and sensor error |
+| `9` | Cooking is finished | ✔ `finished`, handled as idle |
 
 ### `get_temp_history` ⊘
 

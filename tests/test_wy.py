@@ -64,19 +64,19 @@ def confirmation_delay() -> Generator[MagicMock]:
 @pytest.mark.parametrize(
     ("properties", "mode", "remaining", "cooking"),
     [
-        ({STATUS: 1}, "Waiting", "0", STATE_OFF),
-        ({STATUS: 2, LEFT_TIME: 2530}, "Running", "42", STATE_ON),
+        ({STATUS: 1}, "waiting", "0", STATE_OFF),
+        ({STATUS: 2, LEFT_TIME: 2530}, "running", "42", STATE_ON),
         # The time until the meal is ready
-        ({STATUS: 3, LEFT_TIME: 9000}, "PreCook", "150", STATE_ON),
-        ({STATUS: 4, LEFT_TIME: 300}, "AutoKeepWarm", "0", STATE_ON),
-        ({STATUS: 5}, "Error", "0", STATE_ON),
-        ({STATUS: 6}, "Updating", "0", STATE_OFF),
-        ({STATUS: 7}, "Finish", "0", STATE_OFF),
+        ({STATUS: 3, LEFT_TIME: 9000}, "pre_cook", "150", STATE_ON),
+        ({STATUS: 4, LEFT_TIME: 300}, "auto_keep_warm", "0", STATE_ON),
+        ({STATUS: 5}, "error", "0", STATE_ON),
+        ({STATUS: 6}, "updating", "0", STATE_OFF),
+        ({STATUS: 7}, "finished", "0", STATE_OFF),
         ({STATUS: 8}, "8", "0", STATE_ON),
         # The elapsed time is reported while keeping warm
         (
             {STATUS: 2, MENU_ID: 4, COOK_TOTAL_TIME: 1440, LEFT_TIME: 2400},
-            "Running",
+            "running",
             "1400",
             STATE_ON,
         ),
@@ -157,7 +157,7 @@ async def test_optional_values(hass: HomeAssistant, cooker: FakeCooker) -> None:
         del cooker.wy_properties[key]
     cooker.wy_errors = {GET_SETTING: -4004, GET_HISTORY: -4004}
     await setup(hass, cooker, MODEL_WY3)
-    assert state(hass, f"{SENSOR}mode") == "Running"
+    assert state(hass, f"{SENSOR}mode") == "running"
     for name in ("temperature", "error", "rice_id", "taste"):
         assert state(hass, f"{SENSOR}{name}") == STATE_UNKNOWN
     assert state(hass, DISPLAY_ALWAYS_ON) == STATE_UNAVAILABLE
@@ -377,7 +377,7 @@ async def test_device_error_of_optional_action(
 
     with patch.object(cooker, "call_miot_action", fail):
         await setup(hass, cooker, MODEL_WY3)
-    assert state(hass, f"{SENSOR}mode") == "Waiting"
+    assert state(hass, f"{SENSOR}mode") == "waiting"
     assert state(hass, DISPLAY_ALWAYS_ON) == STATE_UNAVAILABLE
 
 

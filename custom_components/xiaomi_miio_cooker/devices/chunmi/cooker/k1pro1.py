@@ -29,12 +29,12 @@ MODES: dict[int, str] = {
     3: Mode.AUTO_KEEP_WARM,
     4: Mode.PRE_COOK,
     # The settings are adjusted at the device
-    5: "Setting",
-    6: "Setting",
-    8: "Error",
-    9: "Finish",
+    5: Mode.ADJUSTING,
+    6: Mode.ADJUSTING,
+    8: Mode.ERROR,
+    9: Mode.FINISHED,
 }
-IDLE_MODES = (Mode.WAITING, "Setting", "Finish")
+IDLE_MODES = (Mode.WAITING, Mode.ADJUSTING, Mode.FINISHED)
 
 FINE_RICE_ID = 1
 QUICK_RICE_ID = 2
@@ -244,6 +244,7 @@ class K1Pro1(Cooker):
 
     _supported_models = ["chunmi.cooker.k1pro1"]
     profile_class = K1Pro1Profile
+    modes = tuple(MODES.values())
     stage_names = tuple(COOKING_STAGES[stage] for stage in RICE_PHASES.values())
     features = frozenset(
         {

@@ -215,7 +215,38 @@
     },
     "sensor": {
       "mode": {
-        "name": "Mode"
+        "name": "Mode",
+        "state": {
+          "adjusting": "Adjusted at the device",
+          "auto_keep_warm": "Keeping warm",
+          "cancel": "Canceled",
+          "cleaning": "Cleaning",
+          "cooking": "Cooking",
+          "disinfecting": "Disinfecting",
+          "emptying_rice_box": "Emptying the rice box",
+          "error": "Error",
+          "finish_a": "Finished (A)",
+          "finished": "Finished",
+          "keep_temp": "Keep temperature",
+          "keep_warm": "Keep warm",
+          "lid_unlocked": "Lid not locked",
+          "notice": "Notice",
+          "offline": "Offline",
+          "online": "Online",
+          "pause": "Paused",
+          "pause_time": "Timer paused",
+          "pre_cook": "Waiting for the delayed start",
+          "pressurized": "Pressurized",
+          "resume": "Resume",
+          "resume_p": "Resume (P)",
+          "running": "Running",
+          "shutdown": "Switched off",
+          "start": "Start",
+          "start_p": "Start (P)",
+          "timing": "Timer running",
+          "updating": "Updating",
+          "waiting": "Waiting"
+        }
       },
       "program": {
         "name": "Program",

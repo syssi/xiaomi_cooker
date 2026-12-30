@@ -50,9 +50,9 @@ MODES: dict[int | None, str] = {
     PRE_COOK: Mode.PRE_COOK,
     **dict.fromkeys(range(2, 9), Mode.RUNNING),
     KEEP_WARM: Mode.AUTO_KEEP_WARM,
-    10: "Cleaning",
-    11: "Disinfecting",
-    12: "EmptyingRiceBox",
+    10: Mode.CLEANING,
+    11: Mode.DISINFECTING,
+    12: Mode.EMPTYING_RICE_BOX,
 }
 
 STAGES = {
@@ -160,9 +160,9 @@ class Mbihr3Status(DeviceStatus):
         self._state = decode(data["State"])
 
     @property
-    def mode(self) -> str:
-        """Return the operation mode."""
-        return MODES.get(self._state, "Unknown")
+    def mode(self) -> str | None:
+        """Return the operation mode or None if it's unknown."""
+        return MODES.get(self._state)
 
     @property
     def is_idle(self) -> bool:
@@ -254,6 +254,7 @@ class Mbihr3(Cooker):
 
     _supported_models = ["imibar.cooker.mbihr3"]
     programs = {}
+    modes = tuple(MODES.values())
     stage_names = tuple(STAGES.values())
     features = frozenset({Feature.ERROR, Feature.RICE_BOX})
     # Shown if the program was started at the cooker

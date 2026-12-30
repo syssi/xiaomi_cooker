@@ -107,12 +107,12 @@ Other numbers are shown as `Error 12` for example.
 
 | `status` | Meaning | Support |
 |---|---|---|
-| `1` | Idle | ✔ `Waiting` |
-| `2` | Cooking | ✔ `Running` |
-| `3` | Keeping warm | ✔ `AutoKeepWarm` |
-| `4` | Waiting for the delayed start | ✔ `PreCook`. The remaining time is unknown because it doesn't include the delay |
-| `6` | Adjusted at the cooker | ◐ handled as idle, shown as `Unknown` |
-| `8` | Failure | ✔ `Error` and sensor error |
+| `1` | Idle | ✔ `waiting` |
+| `2` | Cooking | ✔ `running` |
+| `3` | Keeping warm | ✔ `auto_keep_warm` |
+| `4` | Waiting for the delayed start | ✔ `pre_cook`. The remaining time is unknown because it doesn't include the delay |
+| `6` | Adjusted at the cooker | ◐ handled as idle, shown as unknown |
+| `8` | Failure | ✔ `error` and sensor error |
 
 ### `get_temp_history` ⊘
 

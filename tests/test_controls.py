@@ -598,7 +598,7 @@ async def test_new_delay_while_refreshing(
     assert value(hass, START_DELAY) == "120"
 
 
-@pytest.mark.parametrize(("button", "mode"), [(START, "Running"), (STOP, "Waiting")])
+@pytest.mark.parametrize(("button", "mode"), [(START, "running"), (STOP, "waiting")])
 async def test_refresh(
     hass: HomeAssistant, cooker: FakeCooker, button: str, mode: str
 ) -> None:

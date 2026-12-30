@@ -45,7 +45,9 @@ class XiaomiCookerSensorDescription(SensorEntityDescription):
 
 
 SENSORS = (
-    XiaomiCookerSensorDescription(key="mode", attribute="mode"),
+    XiaomiCookerSensorDescription(
+        key="mode", attribute="mode", device_class=SensorDeviceClass.ENUM
+    ),
     XiaomiCookerSensorDescription(
         key="program", attribute="program_id", device_class=SensorDeviceClass.ENUM
     ),
@@ -216,7 +218,7 @@ class XiaomiCookerSensor(XiaomiCookerEntity, SensorEntity):
         if self.entity_description.key == "program_phase_description":
             # The text is provided by the translations
             return value if value in DESCRIBED_STAGES else None
-        if self.entity_description.is_stage:
+        if self.entity_description.is_stage or self.entity_description.key == "mode":
             return value
         if self.device_class is SensorDeviceClass.ENUM and value is not None:
             return self.coordinator.cooker.get_program_name(value)
@@ -224,7 +226,7 @@ class XiaomiCookerSensor(XiaomiCookerEntity, SensorEntity):
 
     @property
     def options(self) -> list[str] | None:
-        """Return the stages or the programs including own recipes and unknown ones."""
+        """Return the possible states including own recipes and unknown values."""
         if self.device_class is not SensorDeviceClass.ENUM:
             return None
         cooker = self.coordinator.cooker
@@ -233,8 +235,13 @@ class XiaomiCookerSensor(XiaomiCookerEntity, SensorEntity):
             if self.entity_description.key == "program_phase_description":
                 return [name for name in stages if name in DESCRIBED_STAGES]
             return list(stages)
-        names = [*cooker.program_names.values(), self.native_value]
-        return [name for name in dict.fromkeys(names) if name is not None]
+        known = (
+            cooker.modes
+            if self.entity_description.key == "mode"
+            else cooker.program_names.values()
+        )
+        names = [*known, self.native_value]
+        return [str(name) for name in dict.fromkeys(names) if name is not None]
 
     @property
     def entity_registry_enabled_default(self) -> bool:

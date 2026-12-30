@@ -61,24 +61,24 @@ def sent_parameters(cooker: FakeCooker) -> list[tuple[int, Any]]:
 @pytest.mark.parametrize(
     ("properties", "mode", "remaining", "cooking"),
     [
-        ({STATUS: 1}, "Waiting", "0", STATE_OFF),
-        ({STATUS: 2, LEFT_TIME: 2530}, "Running", "42", STATE_ON),
+        ({STATUS: 1}, "waiting", "0", STATE_OFF),
+        ({STATUS: 2, LEFT_TIME: 2530}, "running", "42", STATE_ON),
         # The time until the meal is ready
-        ({STATUS: 3, LEFT_TIME: 9000}, "PreCook", "150", STATE_ON),
-        ({STATUS: 4, LEFT_TIME: 300}, "AutoKeepWarm", "0", STATE_ON),
-        ({STATUS: 5}, "Error", "0", STATE_ON),
-        ({STATUS: 6}, "Updating", "0", STATE_OFF),
-        ({STATUS: 7}, "Finish", "0", STATE_OFF),
+        ({STATUS: 3, LEFT_TIME: 9000}, "pre_cook", "150", STATE_ON),
+        ({STATUS: 4, LEFT_TIME: 300}, "auto_keep_warm", "0", STATE_ON),
+        ({STATUS: 5}, "error", "0", STATE_ON),
+        ({STATUS: 6}, "updating", "0", STATE_OFF),
+        ({STATUS: 7}, "finished", "0", STATE_OFF),
         # The elapsed time is reported by the program keep warm
         (
             {STATUS: 4, RECIPE_ID: 7, TARGET_TIME: 720, LEFT_TIME: 2400},
-            "AutoKeepWarm",
+            "auto_keep_warm",
             "680",
             STATE_ON,
         ),
         (
             {STATUS: 2, RECIPE_ID: 7, TARGET_TIME: 720, LEFT_TIME: 2400},
-            "Running",
+            "running",
             "680",
             STATE_ON,
         ),
@@ -116,7 +116,7 @@ async def test_history(
     """Test the stage and the temperature are taken from the history."""
     cooker.cmk7_properties.update({STATUS: 2, HISTORY: history})
     await setup(hass, cooker)
-    assert state(hass, f"{SENSOR}mode") == "Running"
+    assert state(hass, f"{SENSOR}mode") == "running"
     assert state(hass, f"{SENSOR}program_phase_id") == phase
     assert state(hass, f"{SENSOR}temperature") == temperature
 
@@ -136,7 +136,7 @@ async def test_device_error_of_history(
     cooker.cmk7_properties[STATUS] = 2
     with patch.object(cooker, "get_miot_property", fail):
         await setup(hass, cooker)
-    assert state(hass, f"{SENSOR}mode") == "Running"
+    assert state(hass, f"{SENSOR}mode") == "running"
     assert state(hass, f"{SENSOR}temperature") == STATE_UNKNOWN
 
 
@@ -173,7 +173,7 @@ async def test_unexpected_response_of_history(
     cooker.cmk7_properties[STATUS] = 2
     with patch.object(cooker, "get_miot_property", respond):
         await setup(hass, cooker)
-    assert state(hass, f"{SENSOR}mode") == "Running"
+    assert state(hass, f"{SENSOR}mode") == "running"
     assert state(hass, f"{SENSOR}temperature") == STATE_UNKNOWN
 
 

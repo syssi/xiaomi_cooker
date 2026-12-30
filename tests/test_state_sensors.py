@@ -182,7 +182,7 @@ async def test_missing_property(
 
     with patch.object(cooker, "get_properties", get):
         await setup(hass, cooker, model)
-        assert value(hass, MODE) in ("Waiting", "Running")
+        assert value(hass, MODE) in ("waiting", "running")
         assert value(hass, ERROR) == STATE_UNKNOWN
         if model == MODEL_K1PRO1:
             assert value(hass, LID) == STATE_UNKNOWN

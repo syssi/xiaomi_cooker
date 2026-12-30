@@ -65,7 +65,7 @@ The cooker must be asked for each property separately. The integration requests 
 | `t_cook` | Duration in minutes | ✔ sensor duration |
 | `taste` | Taste | ✔ sensor taste |
 | `temp` | Current temperature in °C | ✔ sensor temperature |
-| `kpa` | Pressure in kPa | ✔ sensor pressure, mode `Pressurized` and protection of the start |
+| `kpa` | Pressure in kPa | ✔ sensor pressure, mode `pressurized` and protection of the start |
 | `c_lock` | `1`: the lid is locked | ✔ binary sensor lid lock and protection of the start |
 | `c_status` | `2`: the lid is closed | ✔ binary sensor lid and protection of the start |
 | `favs` | Recipe ids of the favorites | ✘ diagnostics only |
@@ -83,13 +83,13 @@ communication failed. Other numbers are shown as `Error 2` for example.
 
 | `status` | Meaning | Support |
 |---|---|---|
-| `1` | Idle | ✔ `Waiting`, `Pressurized` if there is pressure left |
-| `2` | Cooking | ✔ `Running` |
-| `3` | Keeping warm | ✔ `AutoKeepWarm` |
-| `4` | Waiting for the delayed start | ✔ `PreCook` |
-| `6`, `8` | Operated by its buttons | ◐ handled as idle, shown as `Unknown` |
-| `9` | Cooking is finished, must be confirmed | ✔ `Finished`, handled as idle |
-| `10` | The lid isn't locked, must be confirmed | ✔ `LidUnlocked`, handled as idle |
+| `1` | Idle | ✔ `waiting`, `pressurized` if there is pressure left |
+| `2` | Cooking | ✔ `running` |
+| `3` | Keeping warm | ✔ `auto_keep_warm` |
+| `4` | Waiting for the delayed start | ✔ `pre_cook` |
+| `6`, `8` | Operated by its buttons | ◐ handled as idle, shown as unknown |
+| `9` | Cooking is finished, must be confirmed | ✔ `finished`, handled as idle |
+| `10` | The lid isn't locked, must be confirmed | ✔ `lid_unlocked`, handled as idle |
 
 | `s_cook1` | Stage |
 |---|---|

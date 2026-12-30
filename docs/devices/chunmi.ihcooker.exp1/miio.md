@@ -74,14 +74,14 @@ The names of the values 5 to 8 and the meaning of `action` follow
 
 | `func` | Meaning | Support |
 |---|---|---|
-| `shutdown` | Switched off | ✔ `Shutdown`, handled as idle |
-| `waiting` | Waiting for input | ✔ `Waiting` |
-| `running` | Heating | ✔ `Running` |
-| `timing` | The timer is running | ✔ `Timing` |
-| `pause`, `pause_time` | Paused, without and with a timer | ✔ `Pause`, `PauseTime` |
-| `finish` | Finished | ✔ `Finish`, handled as idle |
-| `error` | Failure, a missing pot for example | ✔ `Error` and sensor error |
-| `set02`, `set03` | Adjusted at the device | ◐ shown as reported |
+| `shutdown` | Switched off | ✔ `shutdown`, handled as idle |
+| `waiting` | Waiting for input | ✔ `waiting` |
+| `running` | Heating | ✔ `running` |
+| `timing` | The timer is running | ✔ `timing` |
+| `pause`, `pause_time` | Paused, without and with a timer | ✔ `pause`, `pause_time` |
+| `finish` | Finished | ✔ `finished`, handled as idle |
+| `error` | Failure, a missing pot for example | ✔ `error` and sensor error |
+| `set02`, `set03` | Adjusted at the device | ✔ `adjusting` |
 
 | `action` | Meaning | Support |
 |---|---|---|

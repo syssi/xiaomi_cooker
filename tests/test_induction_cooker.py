@@ -34,43 +34,43 @@ def with_state(func: str, times: str, action: str = "033c14083c") -> list[str]:
 @pytest.mark.parametrize(
     ("properties", "expected", "is_idle"),
     [
-        (INDUCTION_SHUTDOWN, ("Shutdown", "Recipe 0", "19", "0", "60"), True),
-        (SHUTDOWN_10_MINUTES, ("Shutdown", "Recipe 0", "19", "0", "10"), True),
-        (RUNNING, ("Running", "Recipe 30", "60", "4", "15"), False),
+        (INDUCTION_SHUTDOWN, ("shutdown", "Recipe 0", "19", "0", "60"), True),
+        (SHUTDOWN_10_MINUTES, ("shutdown", "Recipe 0", "19", "0", "10"), True),
+        (RUNNING, ("running", "Recipe 30", "60", "4", "15"), False),
         (
             with_state("waiting", "000f000100000000", "012b000000"),
-            ("Waiting", "Recipe 30", "43", "0", "15"),
+            ("waiting", "Recipe 30", "43", "0", "15"),
             True,
         ),
         (
             with_state("finish", "010f000000000000"),
-            ("Finish", "Recipe 30", "60", "0", "75"),
+            ("finished", "Recipe 30", "60", "0", "75"),
             True,
         ),
         (
             with_state("timing", "010f010a02050000"),
-            ("Timing", "Recipe 30", "60", "125", "75"),
+            ("timing", "Recipe 30", "60", "125", "75"),
             False,
         ),
         (
             with_state("pause", "010f010a02050009"),
-            ("Pause", "Recipe 30", "60", "70", "75"),
+            ("pause", "Recipe 30", "60", "70", "75"),
             False,
         ),
         (
             with_state("pause_time", "010f010a02050009"),
-            ("PauseTime", "Recipe 30", "60", "125", "75"),
+            ("pause_time", "Recipe 30", "60", "125", "75"),
             False,
         ),
         # The error code replaces the temperature
         (
             with_state("error", "010f010a00000000", "3"),
-            ("Error", "Recipe 30", STATE_UNKNOWN, "70", "75"),
+            ("error", "Recipe 30", STATE_UNKNOWN, "70", "75"),
             False,
         ),
         (
             with_state("set03", "010f010a00000000"),
-            ("set03", "Recipe 30", "60", "70", "75"),
+            ("adjusting", "Recipe 30", "60", "70", "75"),
             False,
         ),
     ],

@@ -99,19 +99,19 @@ The reminders weren't verified at a real device:
 
 | `State` | Character | Meaning | Mode |
 |---|---|---|---|
-| 0 | `0` | Idle | ✔ `Waiting` |
-| 1 | `1` | Waiting for the delayed start | ✔ `PreCook` |
-| 2 | `2` | Adding rice | ✔ `Running` |
-| 3 | `3` | Washing rice | ✔ `Running` |
-| 4 | `4` | Cooking | ✔ `Running` |
-| 5 | `5` | Adding water | ✔ `Running` |
-| 6 | `6` | Heating over a slow fire | ✔ `Running` |
-| 7 | `7` | Boiling at full load | ✔ `Running` |
-| 8 | `8` | Braising rice | ✔ `Running` |
-| 9 | `9` | Keeping warm | ✔ `AutoKeepWarm` |
-| 10 | `:` | Cleaning | ✔ `Cleaning` |
-| 11 | `;` | Disinfecting | ✔ `Disinfecting` |
-| 12 | `<` | Emptying the rice box | ✔ `EmptyingRiceBox` |
+| 0 | `0` | Idle | ✔ `waiting` |
+| 1 | `1` | Waiting for the delayed start | ✔ `pre_cook` |
+| 2 | `2` | Adding rice | ✔ `running` |
+| 3 | `3` | Washing rice | ✔ `running` |
+| 4 | `4` | Cooking | ✔ `running` |
+| 5 | `5` | Adding water | ✔ `running` |
+| 6 | `6` | Heating over a slow fire | ✔ `running` |
+| 7 | `7` | Boiling at full load | ✔ `running` |
+| 8 | `8` | Braising rice | ✔ `running` |
+| 9 | `9` | Keeping warm | ✔ `auto_keep_warm` |
+| 10 | `:` | Cleaning | ✔ `cleaning` |
+| 11 | `;` | Disinfecting | ✔ `disinfecting` |
+| 12 | `<` | Emptying the rice box | ✔ `emptying_rice_box` |
 
 The numbers of `Palate` and `Cook` overlap. For this reason the integration adds 100 to the number of the other programs:
 

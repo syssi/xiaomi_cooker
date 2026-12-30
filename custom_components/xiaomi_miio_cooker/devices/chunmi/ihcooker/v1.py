@@ -25,9 +25,11 @@ MODES: dict[str, str] = {
     "timing": Mode.TIMING,
     "pause": Mode.PAUSE,
     "pause_time": Mode.PAUSE_TIME,
-    "finish": "Finish",
-    "error": "Error",
-    "shutdown": "Shutdown",
+    "finish": Mode.FINISHED,
+    "error": Mode.ERROR,
+    "shutdown": Mode.SHUTDOWN,
+    "set02": Mode.ADJUSTING,
+    "set03": Mode.ADJUSTING,
 }
 
 IDLE_MODES = ("waiting", "finish", "shutdown")
@@ -284,6 +286,7 @@ class IhCookerV1(Cooker):
 
     _supported_models = ["chunmi.ihcooker.v1"]
     profile_class = IhCookerV1Profile
+    modes = tuple(MODES.values())
     features = frozenset(
         {
             Feature.OWN_RECIPES,

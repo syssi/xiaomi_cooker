@@ -5,7 +5,7 @@ import time
 
 from .device_settings import DisplaySettings
 from .interface import Feature, Mode
-from .miot import FINISH, MODES, MiotCooker, MiotProfile, MiotStatus, parse_history
+from .miot import MODES, MiotCooker, MiotProfile, MiotStatus, parse_history
 from .profile import CookerException
 
 # https://home.miot-spec.com/spec/chunmi.cooker.wy3
@@ -119,7 +119,7 @@ class WyCooker(MiotCooker):
         parsed.mark_as_temporary()
 
         mode = MODES.get(self._get_property(2, 1))
-        if mode == FINISH:
+        if mode == Mode.FINISHED:
             # Must be confirmed before another program can be started
             self._send_stop_command()
             time.sleep(CONFIRMATION_DELAY)
