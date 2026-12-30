@@ -2,6 +2,10 @@
 
 from .wy import MAPPING, WyCooker, WyProfile, WyStatus
 
+EXTRA_QUICK_RICE_ID = 1
+# Minutes. The program takes 28 minutes if it's started immediately.
+DELAYED_EXTRA_QUICK_RICE_DURATION = 40
+
 
 class Eh3Status(WyStatus):
     """State of the chunmi.cooker.eh3."""
@@ -23,6 +27,13 @@ class Eh3Profile(WyProfile):
     _lengths = (176,)
     # The recipe id 1 belongs to the program extra quick rice
     _fine_rice_id = 2
+
+    @property
+    def _delayed_duration(self) -> int:
+        """Return the cooking duration in minutes if the start is delayed."""
+        if self.recipe_id == EXTRA_QUICK_RICE_ID:
+            return max(self.duration, DELAYED_EXTRA_QUICK_RICE_DURATION)
+        return self.duration
 
 
 class Eh3(WyCooker):

@@ -249,6 +249,11 @@ class WyProfile(CookingProfile):
         # Soft (0), moderate (1) or rigid (2)
         self._data[19] = (hardness > 33) + (hardness > 67)
 
+    @property
+    def _delayed_duration(self) -> int:
+        """Return the cooking duration in minutes if the start is delayed."""
+        return self.duration
+
     def set_schedule(self, minutes: int, now: datetime) -> None:
         """Start cooking after a delay in minutes. Zero disables the schedule."""
         if minutes == 0:
@@ -259,13 +264,13 @@ class WyProfile(CookingProfile):
             raise CookerException("This cooking profile doesn't support a schedule")
 
         # The cooker expects the minutes until the meal should be ready
-        if not 0 < minutes < MINUTES_PER_DAY - self.duration:
+        if not 0 < minutes < MINUTES_PER_DAY - self._delayed_duration:
             raise CookerException(
                 f"Invalid schedule: {minutes}. "
                 "The meal must be ready within the next 24 hours"
             )
 
-        self._write_schedule(minutes + self.duration, enabled=True)
+        self._write_schedule(minutes + self._delayed_duration, enabled=True)
 
     def set_auto_keep_warm(self, enabled: bool) -> None:
         """Enable or disable auto keep warm."""

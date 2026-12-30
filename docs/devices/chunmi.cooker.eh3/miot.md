@@ -152,7 +152,8 @@ The recipe id decides whether the started profile is stored at the cooker:
 
 Recipes with an id above 4 are sent with the position `5` and without the flag `80`.
 
-A delayed start is the time until the meal is ready. It doesn't depend on the clock of the cooker.
+A delayed start is the time until the meal is ready. It doesn't depend on the clock of the cooker. Extra quick rice is
+expected to take 40 instead of 28 minutes if the start is delayed. The integration takes it into account.
 
 Supported programs (the default duration in brackets):
 

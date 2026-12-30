@@ -142,12 +142,31 @@ async def test_taste(hass: HomeAssistant, cooker: FakeCooker) -> None:
     assert state(hass, TASTE) == STATE_UNAVAILABLE
 
 
-def test_schedule() -> None:
+@pytest.mark.parametrize(
+    ("program", "delay", "hours", "minutes"),
+    [
+        ("fine_rice", 60, 2, 0),
+        # 40 instead of 28 minutes cooking if the start is delayed
+        ("extra_quick_rice", 60, 1, 40),
+        ("extra_quick_rice", 1, 0, 41),
+        ("extra_quick_rice", 1399, 23, 59),
+    ],
+)
+def test_schedule(program: str, delay: int, hours: int, minutes: int) -> None:
     """Test the minutes until the meal is ready are sent."""
-    profile = Eh3Profile(Eh3.programs["extra_quick_rice"])
-    profile.set_schedule(60, NOW)
-    # 60 minutes delay and 28 minutes cooking, auto keep warm is retained
-    assert bytes.fromhex(profile.to_hex())[14:16] == bytes([0x80 | 1, 0x80 | 28])
+    profile = Eh3Profile(Eh3.programs[program])
+    duration = profile.duration
+    profile.set_schedule(delay, NOW)
+    # Auto keep warm and the duration are retained
+    data = bytes.fromhex(profile.to_hex())
+    assert data[14:16] == bytes([0x80 | hours, 0x80 | minutes])
+    assert profile.duration == duration
+
+
+def test_rejected_schedule() -> None:
+    """Test the longer duration is part of the limit."""
+    with pytest.raises(CookerException, match="24 hours"):
+        Eh3Profile(Eh3.programs["extra_quick_rice"]).set_schedule(1400, NOW)
     with pytest.raises(CookerException, match="schedule"):
         Eh3Profile(Eh3.programs["yogurt"]).set_schedule(60, NOW)
 
