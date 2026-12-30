@@ -266,3 +266,12 @@ class ClassicProfile(CookingProfile):
             raise CookerException("This cooking profile doesn't support auto keep warm")
 
         super().set_auto_keep_warm(enabled)
+
+
+class TasteStepsProfile(ClassicProfile):
+    """Cooking profile of the models which expect the taste in three steps."""
+
+    def set_taste(self, hardness: int) -> None:
+        """Set the hardness of the rice in percent."""
+        # Soft (0), moderate (1) or rigid (2)
+        self._data[7] = (hardness > 33) + (hardness > 67)
