@@ -28,8 +28,8 @@ Credits: Thanks to [Rytilahti](https://github.com/rytilahti/python-miio) for all
 | Mi IH Rice Cooker 1S      | chunmi.cooker.k1pro1   | YLIH02CM. Experimental, not tested yet |
 | Mi Smart Multi Cooker     | chunmi.cooker.eh1      | |
 |                           | chunmi.cooker.eh402    | Experimental, not tested yet |
-|                           | chunmi.cooker.wy3      | MIoT protocol. Experimental, not tested yet. [Supported commands](docs/devices/chunmi.cooker.wy3/miot.md) |
-|                           | chunmi.cooker.wy4      | MIoT protocol. Experimental, not tested yet. [Supported commands](docs/devices/chunmi.cooker.wy4/miot.md) |
+| Mijia Smart Rice Cooker 3L | chunmi.cooker.wy3      | MIoT protocol. Experimental, not tested yet. [Supported commands](docs/devices/chunmi.cooker.wy3/miot.md) |
+| Mijia Smart Rice Cooker 4L | chunmi.cooker.wy4      | MIoT protocol. Experimental, not tested yet. [Supported commands](docs/devices/chunmi.cooker.wy4/miot.md) |
 | Mijia Smart Electric Pressure Cooker 5L | chunmi.pre_cooker.eh1 | YLG01CM. Experimental, not tested yet |
 | Mi Induction Cooker       | chunmi.ihcooker.exp1   | DCL01CM. Experimental, not tested yet. State and stop only |
 |                           | chunmi.ihcooker.v1     | Experimental, not tested yet |
