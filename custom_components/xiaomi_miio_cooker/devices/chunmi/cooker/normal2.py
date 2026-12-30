@@ -10,7 +10,11 @@ class Normal2(ClassicCooker):
     """The chunmi.cooker.normal2."""
 
     _supported_models = ["chunmi.cooker.normal2"]
-    features = ClassicCooker.features | {Feature.CLOCK, Feature.SILENCE_REMINDER}
+    features = ClassicCooker.features | {
+        Feature.CLOCK,
+        Feature.ERROR,
+        Feature.SILENCE_REMINDER,
+    }
     min_mcu_firmware_of_current_stop_command = 22
     programs = {
         "fine_rice": "0001e101000000000000800200a00069030103730000085a020000eb006b040103740000095a0400012d006e0501037400000a5a0401ffff00700601047600000c5a0401052d0a0f3c0a1e91ff820e01ff05ff78826eff10ff786e02690f0dff826eff691000ff826eff69100069ff5aff00000000000081e9",

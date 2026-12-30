@@ -158,7 +158,7 @@ The support is experimental and wasn't tested yet. Please stay close to the cook
 | Sensor | mode, program, temperature, remaining, duration, favorite (not available for `chunmi.cooker.k1pro1`, `chunmi.cooker.eh3`, `chunmi.cooker.r2`, `chunmi.cooker.r401`, `chunmi.cooker.wy3`, `chunmi.cooker.wy4`, `chunmi.cooker.zwz02`, `chunmi.pre_cooker.eh1`, `chunmi.pre_cooker.mini1` and `xiaomi.cooker.cmk7`) |
 | Sensor (`chunmi.ihcooker.v1` and `chunmi.ihcooker.exp1` only) | recipe name, power level, target temperature |
 | Sensor (`chunmi.ihcooker.v1` only) | voltage, electronics temperature |
-| Sensor | error (not available for `chunmi.cooker.normal2`, `chunmi.cooker.normal3`, `chunmi.cooker.press1` and `chunmi.cooker.press2`) |
+| Sensor | error (not available for `chunmi.cooker.normal3`, `chunmi.cooker.press1` and `chunmi.cooker.press2`) |
 | Sensor (`chunmi.pre_cooker.eh1` only) | pressure |
 | Sensor (`imibar.cooker.mbihr3` only) | remaining rice, reminder |
 | Binary sensor | lid (`chunmi.pre_cooker.eh1` and `chunmi.cooker.k1pro1` only), lid lock (`chunmi.pre_cooker.eh1` and `chunmi.pre_cooker.mini1` only) |
