@@ -1,26 +1,11 @@
 """Names and descriptions of the cooking stages."""
 
-_PREHEAT = (
-    "Quickly preheat",
-    "Increase temperature in a controlled manner to soften rice",
-)
-_ABSORB_WATER = (
-    "Absorb water at moderate temp.",
-    "Increase temperature steadily and let rice absorb enough water to provide full grains and a taste of fragrance and sweetness.",
-)
-_BOILING = (
-    "Operate at full load to boil rice",
-    "Keep heating at high temperature. Let rice to receive thermal energy uniformly.",
-)
+_PREHEAT = ("Preheating", "Warms up gently to soften the rice.")
+_ABSORB_WATER = ("Soaking", "The rice absorbs water.")
+_BOILING = ("Boiling", "Cooks at high heat.")
 _STEAMING = ("Steaming", "Keep the water boiling to steam the food.")
-_SLOW_FIRE = (
-    "Cook rice over a slow fire",
-    "Keep rice warm uniformly to lock lateral heat inside. So the rice will get gelatinized sufficiently.",
-)
-_GELATINIZATION = (
-    "High temperature gelatinization",
-    "High-temperature steam generates crystal clear rice grains and saves its original sweet taste.",
-)
+_SLOW_FIRE = ("Simmering", "Cooks gently at low heat.")
+_GELATINIZATION = ("High heat", "Hot steam finishes the grains.")
 _FINISHED = ("Cooking finished", "")
 
 # The stage 9 was never observed
@@ -48,7 +33,7 @@ COOKING_STAGES_MULTI = {
     4: _BOILING,
     5: _BOILING,
     6: _BOILING,
-    7: ("Ultra high", _GELATINIZATION[1]),
+    7: _GELATINIZATION,
     9: _SLOW_FIRE,
     10: _SLOW_FIRE,
 }
