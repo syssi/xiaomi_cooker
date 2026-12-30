@@ -1,5 +1,6 @@
 """Support for the chunmi.pre_cooker.mini1."""
 
+import logging
 from typing import Any, cast
 
 from miio import DeviceException
@@ -16,6 +17,8 @@ from ..cooker.miot import (
     is_rejected,
 )
 from ..cooker.profile import CookerException
+
+_LOGGER = logging.getLogger(__name__)
 
 REQUIRED_PROPERTIES = ("cook_status", "menu_id", "left_time", "cook_time")
 
@@ -134,9 +137,12 @@ class PreMini1Status(MiotStatus):
         return bool(self.data["cover_state"] != LID_LOCKED)
 
     @property
-    def program_id(self) -> int:
-        """Return the recipe id of the selected program."""
-        return int(self.data["menu_id"], 16)
+    def program_id(self) -> int | None:
+        """Return the recipe id of the selected program or None if it's unknown."""
+        try:
+            return int(self.data["menu_id"], 16)
+        except (TypeError, ValueError):
+            return None
 
     @property
     def temperature(self) -> int | None:
@@ -296,20 +302,25 @@ class PreMini1(MiotCooker):
 
     def _send_stop_command(self) -> None:
         """Stop cooking, cancel the delayed start or confirm the end."""
-        rejection: DeviceException | None = None
         try:
             self._call("cooking_cancel")
         except DeviceException as err:
             if not is_rejected(err):
                 raise
-            rejection = err
+            status = self.status()
+            # The command is rejected if there is nothing to stop
+            if not status.is_idle:
+                raise
+            if status.is_finished:
+                self._confirm_end()
+            return
 
-        status = self.status()
-        # The command is rejected if there is nothing to stop
-        if rejection and not status.is_idle:
-            raise rejection
-        if status.is_finished:
-            self._confirm_end()
+        try:
+            if self.status().is_finished:
+                self._confirm_end()
+        except DeviceException as err:
+            # Cooking is stopped nevertheless
+            _LOGGER.warning("The end of cooking couldn't be confirmed: %s", err)
 
     def _confirm_end(self) -> None:
         """Confirm the end of cooking."""

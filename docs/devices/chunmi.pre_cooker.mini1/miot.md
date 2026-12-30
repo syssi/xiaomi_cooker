@@ -120,7 +120,7 @@ The parts of the profile which are used by the integration:
 |---|---|---|
 | 2 | Position. `10`: the recipe is used once and not stored | ✔ see below |
 | 3-6 | Recipe id | ✔ |
-| 7 | Flags. `40`: the start can be delayed, `20`: auto keep warm is possible | ✔ |
+| 7 | Flags. `40`: the start can be delayed, `20`: auto keep warm is possible. `80`: provided as stored recipe, not changed because the position is expected to decide whether a recipe is stored | ✔ |
 | 8-9 | Time to build up the pressure (hours, minutes) | ✔ delayed start |
 | 10-11 | Longest time the pressure is held | ✔ |
 | 12-13 | Shortest time the pressure is held | ✔ |

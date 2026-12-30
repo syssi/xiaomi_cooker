@@ -130,7 +130,7 @@ class MiotStatus(DeviceStatus):
         return False
 
     @property
-    def program_id(self) -> int:
+    def program_id(self) -> int | None:
         """Return the recipe id of the selected program."""
         return int(self.data["menu_id"])
 

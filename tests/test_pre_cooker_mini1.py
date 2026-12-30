@@ -159,6 +159,9 @@ async def test_taste(
         ({RECIPE_ID: "0000000c"}, "program", "pork"),
         # Not provided by the integration
         ({RECIPE_ID: "00000007"}, "program", "Recipe 7"),
+        ({RECIPE_ID: ""}, "program", STATE_UNKNOWN),
+        ({RECIPE_ID: "?"}, "program", STATE_UNKNOWN),
+        ({RECIPE_ID: 7}, "program", STATE_UNKNOWN),
         ({ERROR: 5}, "error", "pot_too_hot"),
         ({ERROR: 9}, "error", "Error 9"),
         ({ERROR: None}, "error", STATE_UNKNOWN),
@@ -469,11 +472,51 @@ def test_failed_stop(
         PreMini1("127.0.0.1", "0" * 32).stop()
 
 
+async def test_stop_without_confirmation(
+    hass: HomeAssistant, cooker: FakeCooker, caplog: pytest.LogCaptureFixture
+) -> None:
+    """Test stopping succeeds if the end can't be confirmed."""
+    cooker.mini1_properties.update({STATUS: 3, FINISHED: 1})
+    cooker.mini1_set_error = -4005
+    await setup(hass, cooker)
+    await press(hass, STOP)
+    assert cooker.sent == [CANCEL, CONFIRM]
+    assert "couldn't be confirmed" in caplog.text
+
+
+def test_stop_without_state(
+    cooker: FakeCooker,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """Test stopping succeeds if the cooker doesn't respond afterwards."""
+
+    def fail(names: list[Any]) -> None:
+        raise DeviceException("No response from the device")
+
+    monkeypatch.setattr(cooker, "get_properties", fail)
+    cooker.model = MODEL_MINI1
+    PreMini1("127.0.0.1", "0" * 32).stop()
+    assert cooker.sent == [CANCEL]
+    assert "No response" in caplog.text
+
+
+async def test_unconfirmed_end(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test the user is informed if there is nothing but the end to confirm."""
+    cooker.mini1_properties[FINISHED] = 1
+    cooker.mini1_set_error = -4005
+    cooker.wy_errors[5, 4] = 1
+    await setup(hass, cooker)
+    with pytest.raises(HomeAssistantError, match="Error -4005"):
+        await press(hass, STOP)
+
+
 @pytest.mark.parametrize("response", [["ok"], [], None])
 def test_unexpected_confirmation(
     cooker: FakeCooker, monkeypatch: pytest.MonkeyPatch, response: Any
 ) -> None:
     """Test an incomplete response is reported."""
+    cooker.wy_errors[5, 4] = 1
     device = PreMini1("127.0.0.1", "0" * 32)
     monkeypatch.setattr(device, "set_property", lambda key, value: response)
     cooker.model = MODEL_MINI1

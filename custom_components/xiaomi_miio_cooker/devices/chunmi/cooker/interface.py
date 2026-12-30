@@ -110,8 +110,8 @@ class CookerStatus(Protocol):
         """Return True if the cooker records the temperature."""
 
     @property
-    def program_id(self) -> int:
-        """Return the recipe id of the selected program."""
+    def program_id(self) -> int | None:
+        """Return the recipe id of the selected program or None if it's unknown."""
 
     @property
     def favorite(self) -> Any:
