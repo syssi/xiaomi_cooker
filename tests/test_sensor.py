@@ -247,6 +247,25 @@ async def test_temperature(
     assert get_state(hass, "temperature") == temperature
 
 
+@pytest.mark.parametrize(
+    ("taste", "phase"),
+    [(0, "0"), (1, "1"), (2, "2"), (33, "1"), (66, "2"), (100, "2")],
+)
+async def test_taste_phase(
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    config_entry: MockConfigEntry,
+    taste: int,
+    phase: str,
+) -> None:
+    """Test the taste is reported in percent or in three steps."""
+    cooker.properties = [*RUNNING[:2], f"010000{taste:02x}ff", *RUNNING[3:]]
+    assert await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+    assert get_state(hass, "taste") == str(taste)
+    assert get_state(hass, "taste_phase") == phase
+
+
 async def test_multi_cooker(
     hass: HomeAssistant, cooker: FakeCooker, freezer: FrozenDateTimeFactory
 ) -> None:
