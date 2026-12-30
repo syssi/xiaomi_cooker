@@ -38,6 +38,7 @@ from .conftest import (
     HOST,
     IDLE,
     KEEP_WARM,
+    MODEL_CMK7,
     MODEL_EH3,
     MODEL_K1PRO1,
     MODEL_MULTI,
@@ -127,9 +128,10 @@ def sent_profile(cooker: FakeCooker) -> bytes:
     """Return the only profile sent to the cooker."""
     ((command, parameters),) = cooker.sent
     if command == "action":
-        assert (parameters["siid"], parameters["aiid"]) == (3, 1)
-        (parameter,) = parameters["in"]
-        assert parameter["piid"] == 10
+        assert (parameters["siid"], parameters["aiid"]) in ((3, 1), (2, 1))
+        # The profile is the last parameter
+        parameter = parameters["in"][-1]
+        assert parameter["piid"] == (10 if parameters["siid"] == 3 else 16)
         parameters = [parameter["value"]]
     else:
         assert command == "set_start"
@@ -195,6 +197,12 @@ async def test_all_programs(
         # The profile of the vendor is set to soft
         if program == "fine_rice" and model == MODEL_EH3:
             expected[19] = 1
+        if model == MODEL_CMK7:
+            # The unit is percent. The food is kept warm for 4 hours.
+            if program == "fine_rice":
+                expected[19] = 66
+            if expected[7] & 0x20:
+                expected[23] = 4
         # The cooker must not replace its favorite
         if model in CLASSIC_MODELS and expected[0]:
             expected[2] &= 0x7F

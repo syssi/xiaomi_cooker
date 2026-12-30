@@ -8,7 +8,7 @@ from unittest.mock import MagicMock, patch
 from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
-from miio import DeviceError
+from miio import DeviceException
 import pytest
 
 from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.profile import (
@@ -21,7 +21,7 @@ from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.wy import (
 from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.wy3 import Wy3
 from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.wy4 import Wy4
 
-from .conftest import MODEL_WY3, MODEL_WY4, FakeCooker
+from .conftest import MODEL_WY3, MODEL_WY4, FakeCooker, build_device_error
 from .test_controls import COOKING, START, STOP, press, select, sent_profile, setup
 from .test_controls import value as state
 from .test_device_settings import DISPLAY_ALWAYS_ON, change
@@ -363,21 +363,33 @@ def test_unexpected_response(response: Any) -> None:
             device.stop()
 
 
+@pytest.mark.parametrize("code", [-9999, -30001, -4003])
 async def test_device_error_of_optional_action(
-    hass: HomeAssistant, cooker: FakeCooker
+    hass: HomeAssistant, cooker: FakeCooker, code: int
 ) -> None:
     """Test an unknown command doesn't affect the state."""
     call = cooker.call_miot_action
 
     def fail(action: dict[str, Any]) -> dict[str, Any]:
         if (action["siid"], action["aiid"]) == GET_SETTING:
-            raise DeviceError({"code": -9999, "message": "user ack timeout"})
+            raise build_device_error(code)
         return call(action)
 
     with patch.object(cooker, "call_miot_action", fail):
         await setup(hass, cooker, MODEL_WY3)
     assert state(hass, f"{SENSOR}mode") == "Waiting"
     assert state(hass, DISPLAY_ALWAYS_ON) == STATE_UNAVAILABLE
+
+
+def test_disconnect_during_optional_action(cooker: FakeCooker) -> None:
+    """Test a missing response isn't ignored."""
+    cooker.model = MODEL_WY3
+    error = DeviceException("No response from the device")
+    with (
+        patch.object(cooker, "call_miot_action", side_effect=error),
+        pytest.raises(DeviceException, match="No response"),
+    ):
+        Wy3("127.0.0.1", "0" * 32).status()
 
 
 @pytest.mark.parametrize(("hardness", "taste"), [(33, 0), (66, 1), (100, 2)])

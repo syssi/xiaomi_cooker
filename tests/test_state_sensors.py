@@ -11,6 +11,7 @@ import pytest
 from .conftest import (
     IDLE,
     INDUCTION_SHUTDOWN,
+    MODEL_CMK7,
     MODEL_EH3,
     MODEL_EH402,
     MODEL_INDUCTION,
@@ -43,11 +44,13 @@ def set_error(cooker: FakeCooker, code: Any) -> None:
     cooker.normalcd1_properties = [*NORMALCD1_IDLE[:-1], code]
     cooker.normalcd2_properties = [*NORMALCD1_IDLE[:-1], code]
     cooker.wy_properties[2, 2] = code
+    cooker.cmk7_properties[2, 2] = code
 
 
 @pytest.mark.parametrize(
     "model",
     [
+        MODEL_CMK7,
         MODEL_MULTI,
         MODEL_EH402,
         MODEL_K1PRO1,
@@ -89,6 +92,7 @@ async def test_error(
         # The meaning is known for the failures of the sensors only
         (MODEL_MULTI, "Error 2"),
         (MODEL_PRE, "Error 2"),
+        (MODEL_CMK7, "Error 2"),
     ],
 )
 async def test_error_of_models(
