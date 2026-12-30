@@ -370,9 +370,9 @@ class Wy3(Cooker, MiotDevice):
         parsed = Wy3Profile(profile)
         parsed.mark_as_temporary()
 
-        # The status is requested by its numbers and is the only value
-        (status,) = self._parse_properties(self.get_property_by(2, 1)).values()
-        mode = MODES.get(status)
+        # The status is the only requested value. The response may be empty.
+        status = self._parse_properties(self.get_property_by(2, 1))
+        mode = MODES.get(next(iter(status.values()), 0))
         if mode == FINISH:
             # Must be confirmed before another program can be started
             self._send_stop_command()

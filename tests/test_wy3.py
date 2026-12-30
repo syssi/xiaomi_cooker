@@ -236,6 +236,17 @@ async def test_start_of_busy_cooker(
     assert not cooker.sent
 
 
+async def test_start_without_status(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test nothing is started if the response of the cooker is empty."""
+    await setup(hass, cooker, MODEL_WY3)
+    with (
+        patch.object(cooker, "get_properties", return_value=[]),
+        pytest.raises(HomeAssistantError, match="must be idle"),
+    ):
+        await press(hass, START)
+    assert not cooker.sent
+
+
 async def test_rejected_start(hass: HomeAssistant, cooker: FakeCooker) -> None:
     """Test the user is informed if the cooker rejects the profile."""
     await setup(hass, cooker, MODEL_WY3)
