@@ -32,6 +32,7 @@ MODEL_NORMALCD1 = "chunmi.cooker.normalcd1"
 MODEL_NORMALCD2 = "chunmi.cooker.normalcd2"
 MODEL_K1PRO1 = "chunmi.cooker.k1pro1"
 MODEL_PRE = "chunmi.pre_cooker.eh1"
+MODEL_WY3 = "chunmi.cooker.wy3"
 
 HOST = "192.168.1.15"
 TOKEN = "0123456789abcdef0123456789abcdef"
@@ -130,6 +131,18 @@ class FakeCooker:
             "en_backlit": 0, "en_coverbell": 1, "en_endbell": 0, "en_push": 1,
             "t_covercancel": 6,
         }  # fmt: skip
+        # Properties of a chunmi.cooker.wy3 by service and property id, not recorded
+        self.wy3_properties: dict[tuple[int, int], Any] = {
+            (2, 1): 1, (2, 2): 0, (3, 1): 1, (3, 2): 60, (3, 3): 0, (3, 8): 0,
+            (3, 9): 1, (3, 21): 0,
+        }  # fmt: skip
+        # Results of the actions by service, action and property id
+        self.wy3_results: dict[tuple[int, int], dict[int, Any]] = {
+            (3, 6): {12: "00050000"},
+            (3, 9): {18: "0000191eaa2d"},
+        }
+        # Error code by service and action id
+        self.wy3_errors: dict[tuple[int, int], int] = {}
         # Response of the pre_cooker to a command: 1 if it's accepted
         self.pre_result = 1
         self.history = "0"
@@ -160,16 +173,19 @@ class FakeCooker:
             return [self.history]
         if command == "get_setting":
             return [self.setting]
-        if command in ("get_prop", "get_interaction"):
+        if command in ("get_prop", "get_interaction", "get_properties"):
             return self.get_properties(parameters)
+        if command == "action":
+            return self.call_miot_action(parameters)
 
         self.sent.append((command, parameters))
-        if self.model == MODEL_PRE:
-            return [self.pre_result]
-        return self.stop_response if command == "Set_Off" else ["ok"]
+        result = [self.pre_result] if self.model == MODEL_PRE else ["ok"]
+        return self.stop_response if command == "Set_Off" else result
 
-    def get_properties(self, names: list[str]) -> list[Any]:
+    def get_properties(self, names: list[Any]) -> list[Any]:
         """Return the state."""
+        if self.model == MODEL_WY3:
+            return [self.get_miot_property(item) for item in names]
         if self.model in MULTI_MODELS:
             return [self.multi_properties.get(name, 0) for name in names]
         if self.model == MODEL_K1PRO1:
@@ -184,6 +200,29 @@ class FakeCooker:
             MODEL_NORMALCD2: self.normalcd2_properties,
             MODEL_ROBOT: self.robot_properties,
         }.get(self.model, self.properties)
+
+    def get_miot_property(self, item: dict[str, Any]) -> dict[str, Any]:
+        """Return a property or an error code if the cooker doesn't know it."""
+        value = self.wy3_properties.get((item["siid"], item["piid"]))
+        return (
+            {**item, "code": -4003}
+            if value is None
+            else {**item, "code": 0, "value": value}
+        )
+
+    def call_miot_action(self, action: dict[str, Any]) -> dict[str, Any]:
+        """Return the results of an action."""
+        key = (action["siid"], action["aiid"])
+        # Values without the property id are rejected
+        assert all(set(item) == {"piid", "value"} for item in action["in"])
+        if key not in self.wy3_results:
+            self.sent.append(("action", action))
+        response = {name: action[name] for name in ("did", "siid", "aiid")}
+        if code := self.wy3_errors.get(key):
+            return {**response, "code": code}
+        results = self.wy3_results.get(key, {})
+        out = [{"piid": piid, "value": value} for piid, value in results.items()]
+        return {**response, "code": 0, "out": out}
 
     def reject_token(self) -> None:
         """Simulate a cooker which was reset."""

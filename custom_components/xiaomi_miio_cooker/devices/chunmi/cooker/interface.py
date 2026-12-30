@@ -70,8 +70,8 @@ class CookingStage(Protocol):
     """Current stage of the cooking process."""
 
     @property
-    def state(self) -> int:
-        """Return the number of the stage."""
+    def state(self) -> int | None:
+        """Return the number of the stage or None if it's unknown."""
 
     @property
     def name(self) -> str:
@@ -205,10 +205,14 @@ class Cooker(Device):
     def start(self, profile: str) -> None:
         """Start cooking a profile."""
         try:
-            self.send("set_start", [profile])
+            self._send_start_command(profile)
         finally:
             # The cooker may have been started even if the response is missing
             self._last_start = time.monotonic()
+
+    def _send_start_command(self, profile: str) -> None:
+        """Send the command which is used by the most models."""
+        self.send("set_start", [profile])
 
     def stop(self) -> None:
         """Stop cooking as soon as possible."""

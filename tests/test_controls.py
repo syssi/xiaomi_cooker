@@ -41,6 +41,7 @@ from .conftest import (
     MODEL_K1PRO1,
     MODEL_MULTI,
     MODEL_NORMALCD1,
+    MODEL_WY3,
     RUNNING,
     TOKEN,
     UNIQUE_ID,
@@ -123,8 +124,15 @@ async def switch(
 
 def sent_profile(cooker: FakeCooker) -> bytes:
     """Return the only profile sent to the cooker."""
-    ((command, (profile,)),) = cooker.sent
-    assert command == "set_start"
+    ((command, parameters),) = cooker.sent
+    if command == "action":
+        assert (parameters["siid"], parameters["aiid"]) == (3, 1)
+        (parameter,) = parameters["in"]
+        assert parameter["piid"] == 10
+        parameters = [parameter["value"]]
+    else:
+        assert command == "set_start"
+    (profile,) = parameters
     # Some models expect the name of the recipe in front of the profile
     data = bytes.fromhex(profile.rpartition(",")[2])
     assert crc_hqx(data, 0) == 0
@@ -186,6 +194,9 @@ async def test_all_programs(
         # The cooker must not replace its favorite
         if model in CLASSIC_MODELS and expected[0]:
             expected[2] &= 0x7F
+        if model == MODEL_WY3 and expected[6] > 4:
+            expected[2] = 5
+            expected[7] &= 0x7F
         assert sent_profile(cooker)[:-2] == expected
 
 

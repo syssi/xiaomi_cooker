@@ -1,0 +1,206 @@
+# chunmi.cooker.wy3 – MIoT properties and actions and their support
+
+This document lists the known properties and actions of the cooker and shows how far they are supported by this
+integration. The code of the model is located at `devices/chunmi/cooker/wy3.py` and based on the `MiotDevice` of
+python-miio.
+
+**Nothing was verified at a real `chunmi.cooker.wy3` yet.** The commands and responses are the expected ones, the
+examples weren't recorded at a device. Please add the responses of a real device to
+[#166](https://github.com/syssi/xiaomi_cooker/issues/166).
+
+The cooker uses the MIoT protocol. The commands of the other cookers (`get_prop`, `set_start`, …) don't exist. There are
+`get_properties`, `set_properties` and `action` instead, which address a property by `siid` and `piid` and an action by
+`siid` and `aiid`. The numbers are part of the
+[public specification](https://home.miot-spec.com/spec/chunmi.cooker.wy3).
+
+Support:
+
+- ✔ **supported:** used by the integration.
+- ◐ **partly supported:** some of the values or functions aren't used or their meaning is unknown.
+- ✘ **not supported:** could be useful but isn't implemented.
+- ⊘ **omitted intentionally:** not useful for Home Assistant, redundant or dangerous.
+
+## Overview
+
+| Action | Name | Purpose | Support |
+|---|---|---|---|
+| 3.1 | `cooking-start` | Start a cooking profile | ✔ |
+| 3.2 | `cooking-cancel` | Stop cooking, confirm the end | ✔ |
+| 3.3 | `set-menu` | Store a recipe at the cooker | ✘ |
+| 3.4 | `factory-reset` | Factory reset | ⊘ dangerous |
+| 3.5, 3.6 | `set-setting`, `get-setting` | Display and notification settings | ◐ |
+| 3.9 | `get-temp-history` | Temperatures of the current cooking process | ✔ |
+| 3.7, 3.8, 3.10 | `get-inspection-data`, `get-log-data`, `get-selfcheck` | Diagnosis of the vendor | ⊘ |
+| 2.1, 2.2 | `start-cook`, `cancel-cooking` | Start a built-in program and stop | ⊘ 3.1 and 3.2 are used |
+| 4.1 to 4.3 | `start-check`, `stop-check`, `sync-manual-check` | Self-check | ⊘ |
+
+What a user can do:
+
+| Function | Support | Remark |
+|---|---|---|
+| Show the mode, program, remaining time and duration | ✔ | |
+| Show the temperature and the stage | ◐ | While cooking fine rice and quick rice only |
+| Start and stop a program | ✔ | The cooker must be idle |
+| Duration, start delay, taste, auto keep warm | ✔ | If supported by the program |
+| Own recipes | ✔ | Profiles of 133 bytes |
+| Show the reason of a failure | ✔ | Sensor error |
+| Keep the display switched on | ✔ | Switch display always on |
+| Change the recipe which is stored at the cooker | ✘ | |
+
+## Reading
+
+### `get_properties` ◐
+
+```
+→ get_properties [{"did": "status", "siid": 2, "piid": 1}, …]
+← [{"did": "status", "siid": 2, "piid": 1, "code": 0, "value": 1}, …]
+```
+
+All properties are requested at once and assigned by `siid` and `piid`. A property is skipped if its `code` isn't `0`.
+
+| Property | Name | Meaning | Support |
+|---|---|---|---|
+| 2.1 | `status` | Operation mode, see below | ✔ sensor mode |
+| 2.2 | `fault` | Error number, `0` if there is none. See below | ✔ sensor error |
+| 3.1 | `menu-id` | Recipe id | ✔ sensor program |
+| 3.2 | `cook-total-time` | Cooking duration in minutes | ✔ sensor duration |
+| 3.3 | `left-time` | Seconds until the meal is ready. The elapsed ones if the program is keep warm | ✔ sensor remaining |
+| 3.8 | `rice-type` | Rice id | ✔ sensor rice id |
+| 3.9 | `taste` | `0`: soft, `1`: moderate, `2`: rigid | ✔ sensor taste |
+| 3.21 | `no-pan-flag` | `1`: no pot | ✔ sensor error |
+| 3.4 | `keepwarm-time` | Minutes of keeping warm | ✘ |
+| 3.5 | `auto-keepwarm-flag` | Auto keep warm | ✘ |
+| 3.6 | `recipe-type` | `0`: built-in, `1`: official, `2`: own recipe | ✘ |
+| 3.7 | `pre-left-time` | Minutes until cooking starts | ✘ |
+| 1.5 | | Serial number | ⊘ |
+| 4.2, 4.3 | `self-check-results`, `manual-check-results` | Self-check | ⊘ |
+
+| `status` | Meaning | Support |
+|---|---|---|
+| `1` | Idle | ✔ `Waiting` |
+| `2` | Cooking | ✔ `Running` |
+| `3` | Waiting for the delayed start | ✔ `PreCook` |
+| `4` | Keeping warm | ✔ `AutoKeepWarm` |
+| `5` | Failure | ✔ `Error` and sensor error |
+| `6` | The firmware is updated | ✔ `Updating`, handled as idle but can't be started |
+| `7` | Cooking is finished | ✔ `Finish`, handled as idle |
+
+| `fault` | Meaning |
+|---|---|
+| `1` | No pot |
+| `2`, `3` | Voltage too high or too low |
+| `4`, `5` | Pot or lid too hot |
+| `6` | Electronics too hot |
+| `7` | Temperature sensor of the electronics defective |
+| `8`, `9` | Temperature sensor of the lid or of the pot defective |
+| `10` | Internal communication failed |
+| `11` | Electronics defective |
+
+Other numbers are shown as `Error 12` for example.
+
+### `get-temp-history` (3.9) ✔
+
+```
+→ action {"did": "call-3-9", "siid": 3, "aiid": 9, "in": []}
+← {"did": "call-3-9", "siid": 3, "aiid": 9, "code": 0, "out": [{"piid": 18, "value": "0000191eaa2d…"}]}
+```
+
+Two unknown bytes and a byte per temperature in °C. `aa` marks the beginning of the next stage. The integration requests
+the history while the programs fine rice and quick rice are running. The last temperature is shown, the number of
+markers is the stage: quickly preheat, absorb water, boil, gelatinization and slow fire.
+
+### `miIO.info` ✔
+
+Used to detect the model and to show the MAC address and the firmware version. **The response contains the token,
+remove it before you publish the response.**
+
+## Cooking
+
+### `cooking-start` (3.1) ✔
+
+```
+→ action {"did": "call-3-1", "siid": 3, "aiid": 1, "in": [{"piid": 10, "value": "<profile, 133 bytes hex>"}]}
+← {"did": "call-3-1", "siid": 3, "aiid": 1, "code": 0, "out": []}
+```
+
+The cooker expects each parameter including its `piid`. An error is shown if the `code` isn't `0`.
+
+The integration requests the `status` directly before. Cooking is started only if the cooker is idle. If the previous
+program is finished (`7`), the end is confirmed by `cooking-cancel` first.
+
+The parts of the profile which are used by the integration:
+
+| Byte | Meaning | Support |
+|---|---|---|
+| 2 | Position at the menu. `1` to `4`: buttons, `4` or above: other recipes | ✔ see below |
+| 3-6 | Recipe id | ✔ |
+| 7 | Flags. `80`: stored at the cooker, `40`: the start can be delayed, `20`: auto keep warm is possible | ✔ |
+| 8-9 | Duration (hours, minutes) | ✔ |
+| 10-11 | Longest duration | ✔ |
+| 12-13 | Shortest duration | ✔ |
+| 14 | Bit `80`: delayed start. The other bits are the hours until the meal is ready | ✔ |
+| 15 | Bit `80`: auto keep warm. The other bits are the minutes until the meal is ready | ✔ |
+| 19 | Taste. `0`: soft, `1`: moderate, `2`: rigid | ✔ fine rice only |
+| 131-132 | Checksum, CRC-16/XMODEM of the bytes 0-130 | ✔ |
+| Others | Heating curve and unknown values | ⊘ never modified |
+
+**Recipes with an id above 4 are sent with the position `5` and without the flag `80`.** They would replace the recipe
+which is stored at the cooker otherwise.
+
+A delayed start is the time until the meal is ready. It doesn't depend on the clock of the cooker.
+
+Supported programs (the default duration in brackets):
+
+| Program | Recipe id | Duration | Start delay | Auto keep warm | Taste |
+|---|---|---|---|---|---|
+| Fine rice | 1 | 60 min | yes | yes | yes |
+| Quick rice | 2 | 30-40 min (30) | yes | yes | no |
+| Congee | 3 | 40-240 min (90) | yes | yes | no |
+| Keep warm | 4 | 1-1440 min (1440) | no | no | no |
+| Brown rice | 5 | 105 min | yes | yes | no |
+| Stewed soup | 6 | 60-240 min (120) | yes | yes | no |
+| Cake | 7 | 60 min | no | no | no |
+| Yogurt | 8 | 360-720 min (480) | no | no | no |
+| Tasty rice | 9 | 70 min | yes | yes | no |
+| Steaming | 10 | 10-60 min (30) | yes | yes | no |
+| Warm up rice | 11 | 25-35 min (30) | no | yes | no |
+
+Other profiles can be started by the service `xiaomi_miio_cooker.start`.
+
+### `cooking-cancel` (3.2) ✔
+
+```
+→ action {"did": "call-3-2", "siid": 3, "aiid": 2, "in": []}
+```
+
+Stops cooking, keeping warm and a delayed start.
+
+### `set-menu` (3.3) ✘
+
+The parameter `11` is `info_<profile>,bell_01`. Stores a recipe at the cooker without starting it. `bell_00` turns the
+tone off.
+
+## Settings
+
+### `set-setting` (3.5), `get-setting` (3.6) ◐
+
+```
+→ action {"did": "call-3-6", "siid": 3, "aiid": 6, "in": []}
+← {…, "code": 0, "out": [{"piid": 12, "value": "00050000"}]}
+→ action {"did": "call-3-5", "siid": 3, "aiid": 5, "in": [{"piid": 12, "value": "01050000"}]}
+```
+
+All settings are written at once. The integration retains the other ones.
+
+| Byte | Meaning | Support |
+|---|---|---|
+| 0 | `01`: the display is always on | ✔ switch display always on |
+| 1 | Unknown, always `05` | ⊘ |
+| 2 | `01`: no notification of the vendor if the meal is ready | ⊘ |
+| 3 | Unknown | ⊘ |
+
+## To do
+
+1. **Test at a real device** ([#166](https://github.com/syssi/xiaomi_cooker/issues/166)): state, start, stop and start delay.
+2. Add example responses of the device to this document.
+3. Optional: store a recipe by `set-menu`.

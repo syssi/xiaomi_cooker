@@ -28,6 +28,7 @@ Credits: Thanks to [Rytilahti](https://github.com/rytilahti/python-miio) for all
 | Mi IH Rice Cooker 1S      | chunmi.cooker.k1pro1   | YLIH02CM. Experimental, not tested yet |
 | Mi Smart Multi Cooker     | chunmi.cooker.eh1      | |
 |                           | chunmi.cooker.eh402    | Experimental, not tested yet |
+|                           | chunmi.cooker.wy3      | MIoT protocol. Experimental, not tested yet. [Supported commands](docs/devices/chunmi.cooker.wy3/miot.md) |
 | Mijia Smart Electric Pressure Cooker 5L | chunmi.pre_cooker.eh1 | YLG01CM. Experimental, not tested yet |
 | Mi Induction Cooker       | chunmi.ihcooker.exp1   | DCL01CM. Experimental, not tested yet. State and stop only |
 |                           | chunmi.ihcooker.v1     | Experimental, not tested yet |
@@ -39,9 +40,9 @@ The `chunmi.ihcooker.v1` is an induction cooker which can be started. **Heating 
 
 The `imibar.cooker.mbihr3` can't be started by Home Assistant. The state and the stop button are provided only.
 
-This integration supports devices which use the legacy miIO protocol only. Support for devices which use the newer MIoT protocol is not planned. Please try [Xiaomi Miot Auto](https://github.com/al-one/hass-xiaomi-miot) for these models.
+This integration focuses on devices which use the legacy miIO protocol. The `chunmi.cooker.wy3` is the only supported device which uses the newer MIoT protocol. Please try [Xiaomi Miot Auto](https://github.com/al-one/hass-xiaomi-miot) for other MIoT models.
 
-The miIO commands of each model and their support by this integration are documented at [docs/devices](docs/devices).
+The commands of each model and their support by this integration are documented at [docs/devices](docs/devices).
 
 <!-- ha-marketplace:exclude-start -->
 ## Install
@@ -86,7 +87,7 @@ The switch **cooking** is an alternative to the buttons. Turning it on starts th
 
 The **taste** is the hardness of the rice: soft, moderate (default) or rigid. It's supported by the program fine rice only.
 
-The start delay is used once and reset afterwards. All models except the `chunmi.cooker.eh1` and `chunmi.cooker.eh402` are programmed with a time of day: the clock of the cooker must match the time zone of Home Assistant. The meal must be ready within the next 24 hours.
+The start delay is used once and reset afterwards. All models except the `chunmi.cooker.eh1`, `chunmi.cooker.eh402` and `chunmi.cooker.wy3` are programmed with a time of day: the clock of the cooker must match the time zone of Home Assistant. The meal must be ready within the next 24 hours.
 
 The button **synchronize clock** sets the clock of the `chunmi.cooker.normal2` and `chunmi.cooker.normal3` to the time of Home Assistant. It's available only while the cooker is idle. Press it if the display shows the wrong time and after the change to or from daylight saving time.
 
@@ -121,18 +122,18 @@ The support is experimental and wasn't tested yet. Please stay close to the cook
 
 | Type   | Entities |
 |--------|----------|
-| Select | program, taste, favorite (taste is not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402` and `chunmi.pre_cooker.eh1`, favorite is not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1` and `chunmi.pre_cooker.eh1`) |
+| Select | program, taste, favorite (taste is not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402` and `chunmi.pre_cooker.eh1`, favorite is not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1`, `chunmi.cooker.wy3` and `chunmi.pre_cooker.eh1`) |
 | Number | cooking duration, start delay (not available for `chunmi.ihcooker.v1`) |
 | Number (`chunmi.ihcooker.v1` only) | power level, target temperature |
 | Switch | cooking, auto keep warm (not available for `chunmi.ihcooker.v1`) |
 | Switch (`chunmi.ihcooker.v1` only) | Wi-Fi light |
-| Number (device settings) | display timeout, lid open timeout, lid warning time (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1` and `chunmi.pre_cooker.eh1`) |
+| Number (device settings) | display timeout, lid open timeout, lid warning time (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1`, `chunmi.cooker.wy3` and `chunmi.pre_cooker.eh1`) |
 | Switch (device settings) | display always on |
-| Switch (device settings) | delayed lid warning (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1` and `chunmi.pre_cooker.eh1`) |
+| Switch (device settings) | delayed lid warning (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1`, `chunmi.cooker.wy3` and `chunmi.pre_cooker.eh1`) |
 | Button | start, stop |
 | Button (`chunmi.ihcooker.v1` only) | pause, resume |
 | Button (device settings) | synchronize clock (`chunmi.cooker.normal2` and `chunmi.cooker.normal3` only) |
-| Sensor | mode, program, temperature, remaining, duration, favorite (not available for `chunmi.cooker.k1pro1` and `chunmi.pre_cooker.eh1`) |
+| Sensor | mode, program, temperature, remaining, duration, favorite (not available for `chunmi.cooker.k1pro1`, `chunmi.cooker.wy3` and `chunmi.pre_cooker.eh1`) |
 | Sensor (`chunmi.ihcooker.v1` and `chunmi.ihcooker.exp1` only) | recipe name, power level, target temperature |
 | Sensor (`chunmi.ihcooker.v1` only) | voltage, electronics temperature |
 | Sensor | error (not available for `chunmi.cooker.normal2`, `chunmi.cooker.normal3`, `chunmi.cooker.press1` and `chunmi.cooker.press2`) |
@@ -146,6 +147,8 @@ The sensors **program** and **favorite** provide the name of the selected progra
 The sensors program phase id, rice_id, taste_phase, voltage and electronics temperature are disabled by default. Enable them at the settings of the entity if you need them. They are still enabled if the cooker was imported from YAML.
 
 The sensor **remaining** provides the minutes until the meal is ready. It's `0` if the cooker is idle or keeps the food warm automatically. Some models don't report it while they wait for a delayed start: It's unknown until cooking starts.
+
+The `chunmi.cooker.wy3` reports the **temperature** and the program phase only while it cooks fine rice or quick rice.
 
 The sensor **error** provides the reason of a failure, `no_pot` for example. Unknown numbers are shown as `Error 12` for example. It's `none` if there is no failure.
 
@@ -232,7 +235,7 @@ The integration polls the cooker locally every 30 seconds. The cloud isn't used.
 
 ## Known limitations
 
-* Only the [supported devices](#supported-devices) can be used. Models which use the MIoT protocol aren't supported and there are no plans to support them. Try [Xiaomi Miot Auto](https://github.com/al-one/hass-xiaomi-miot) instead.
+* Only the [supported devices](#supported-devices) can be used. Models which use the MIoT protocol aren't supported except for the `chunmi.cooker.wy3`. Try [Xiaomi Miot Auto](https://github.com/al-one/hass-xiaomi-miot) instead.
 * A running program can't be changed. Stop the cooker and start it again.
 * The cooker provides the id of the favorite only, not its profile. A favorite which was replaced can't be restored unless it's one of the programs or own recipes.
 * The start delay depends on the clock of the cooker at most of the models.
@@ -302,7 +305,7 @@ data:
 | `profile`   |       no | Profile data. The first two bytes are the id of the recipe: `0100` or higher. |
 | `device_id` |      yes | Cooker(s) to change. Required if there is more than one cooker.             |
 
-The cooker must be idle. The service isn't available for the `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1` and `chunmi.pre_cooker.eh1`.
+The cooker must be idle. The service isn't available for the `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1`, `chunmi.cooker.wy3` and `chunmi.pre_cooker.eh1`.
 
 ## Debugging
 
