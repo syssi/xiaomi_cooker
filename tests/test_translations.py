@@ -2,6 +2,8 @@
 
 import json
 from pathlib import Path
+import re
+from typing import Any
 
 import pytest
 
@@ -15,9 +17,36 @@ from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.stages import (
 )
 
 COMPONENT = Path(__file__).parents[1] / "custom_components" / "xiaomi_miio_cooker"
+TRANSLATIONS = sorted(
+    f"translations/{path.name}" for path in (COMPONENT / "translations").glob("*.json")
+)
+FILES = ["strings.json", *TRANSLATIONS]
 
 
-@pytest.mark.parametrize("file", ["strings.json", "translations/en.json"])
+def flatten(texts: dict[str, Any], prefix: str = "") -> dict[str, str]:
+    """Return the texts by their path."""
+    result: dict[str, str] = {}
+    for key, value in texts.items():
+        if isinstance(value, dict):
+            result |= flatten(value, f"{prefix}{key}.")
+        else:
+            result[f"{prefix}{key}"] = value
+    return result
+
+
+@pytest.mark.parametrize("file", TRANSLATIONS)
+def test_complete(file: str) -> None:
+    """Test each text is translated and uses the same placeholders."""
+    source = flatten(json.loads((COMPONENT / "strings.json").read_text("utf-8")))
+    texts = flatten(json.loads((COMPONENT / file).read_text("utf-8")))
+    assert set(texts) == set(source)
+    for key, text in texts.items():
+        placeholders = set(re.findall(r"{\w+}", source[key]))
+        assert text, key
+        assert set(re.findall(r"{\w+}", text)) == placeholders, key
+
+
+@pytest.mark.parametrize("file", FILES)
 def test_programs(file: str) -> None:
     """Test each program has got a name."""
     entities = json.loads((COMPONENT / file).read_text(encoding="utf-8"))["entity"]
@@ -33,7 +62,7 @@ def test_programs(file: str) -> None:
             assert programs <= set(entities["sensor"]["favorite"]["state"]), model
 
 
-@pytest.mark.parametrize("file", ["strings.json", "translations/en.json"])
+@pytest.mark.parametrize("file", FILES)
 def test_program_phases(file: str) -> None:
     """Test each program phase has got a name and a description if required."""
     entities = json.loads((COMPONENT / file).read_text(encoding="utf-8"))["entity"]
@@ -43,7 +72,7 @@ def test_program_phases(file: str) -> None:
     assert set(descriptions) == set(DESCRIBED_STAGES) <= phases
 
 
-@pytest.mark.parametrize("file", ["strings.json", "translations/en.json"])
+@pytest.mark.parametrize("file", FILES)
 def test_modes(file: str) -> None:
     """Test each mode has got a name and each cooker provides its modes."""
     entities = json.loads((COMPONENT / file).read_text(encoding="utf-8"))["entity"]
@@ -52,7 +81,7 @@ def test_modes(file: str) -> None:
         assert {Mode.WAITING, Mode.RUNNING} <= set(cooker.modes) <= set(Mode), model
 
 
-@pytest.mark.parametrize("file", ["strings.json", "translations/en.json"])
+@pytest.mark.parametrize("file", FILES)
 def test_errors_and_reminders(file: str) -> None:
     """Test each failure and each reminder has got a name."""
     entities = json.loads((COMPONENT / file).read_text(encoding="utf-8"))["entity"]

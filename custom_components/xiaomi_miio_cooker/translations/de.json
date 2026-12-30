@@ -1,0 +1,588 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Dieser Reiskocher ist bereits konfiguriert.",
+      "cannot_connect": "Verbindung zum Reiskocher fehlgeschlagen. Prüfe den Host und den Token.",
+      "different_device": "Der Host und der Token gehören zu einem anderen Reiskocher.",
+      "invalid_auth": "Der Reiskocher hat den Token abgelehnt. Der Token ändert sich, wenn der Reiskocher zurückgesetzt oder mit der App neu eingerichtet wird.",
+      "invalid_token": "Der Token muss aus 32 hexadezimalen Zeichen bestehen.",
+      "reauth_successful": "Der Token wurde aktualisiert.",
+      "reconfigure_successful": "Der Reiskocher wurde neu konfiguriert.",
+      "unknown": "Unerwarteter Fehler. Prüfe die Protokolle von Home Assistant.",
+      "unsupported_model": "Das Modell des Reiskochers wird nicht unterstützt."
+    },
+    "error": {
+      "cannot_connect": "Verbindung zum Reiskocher fehlgeschlagen. Prüfe den Host und den Token.",
+      "invalid_auth": "Der Reiskocher hat den Token abgelehnt. Der Token ändert sich, wenn der Reiskocher zurückgesetzt oder mit der App neu eingerichtet wird.",
+      "invalid_token": "Der Token muss aus 32 hexadezimalen Zeichen bestehen.",
+      "unknown": "Unerwarteter Fehler. Prüfe die Protokolle von Home Assistant.",
+      "unsupported_model": "Das Modell {model} wird nicht unterstützt. Bitte erstelle ein Issue unter {issue_url} und gib das Modell an."
+    },
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Reiskocher einrichten",
+        "description": "Gib die IP-Adresse und den Token des Reiskochers ein. Das Modell wird automatisch erkannt.",
+        "data": {
+          "host": "Host",
+          "token": "Token"
+        },
+        "data_description": {
+          "host": "Die IP-Adresse des Reiskochers.",
+          "token": "Der Zugangstoken des Reiskochers (32 Zeichen)."
+        }
+      },
+      "reconfigure": {
+        "title": "Reiskocher neu konfigurieren",
+        "description": "Aktualisiere die IP-Adresse oder den Token des Reiskochers.",
+        "data": {
+          "host": "Host",
+          "token": "Token"
+        },
+        "data_description": {
+          "host": "Die IP-Adresse des Reiskochers.",
+          "token": "Der Zugangstoken des Reiskochers (32 Zeichen)."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Neuer Token erforderlich",
+        "description": "Der Reiskocher unter {host} lehnt den gespeicherten Token ab. Der Token ändert sich, wenn der Reiskocher zurückgesetzt oder mit der App neu eingerichtet wird.",
+        "data": {
+          "token": "Token"
+        },
+        "data_description": {
+          "token": "Der Zugangstoken des Reiskochers (32 Zeichen)."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "recipe": {
+      "entry_type": "Rezept",
+      "initiate_flow": {
+        "user": "Rezept hinzufügen",
+        "reconfigure": "Rezept ändern"
+      },
+      "abort": {
+        "reconfigure_successful": "Das Rezept wurde geändert."
+      },
+      "error": {
+        "invalid_name": "Der Name muss aus 1 bis 100 Zeichen bestehen.",
+        "name_exists": "Es gibt bereits ein Programm mit diesem Namen.",
+        "invalid_profile": "Das Profil ist für diesen Reiskocher nicht geeignet. Stelle sicher, dass es vollständig und für dieses Modell bestimmt ist.",
+        "invalid_duration": "Die Dauer des Profils liegt außerhalb des im Profil festgelegten Bereichs.",
+        "invalid_checksum": "Die Prüfsumme stimmt nicht. Das Profil ist unvollständig oder wurde verändert. Falls du es absichtlich geändert hast, lass die Prüfsumme korrigieren."
+      },
+      "step": {
+        "user": {
+          "title": "Rezept hinzufügen",
+          "description": "Gib einen Namen und ein Profil ein, das für das Modell dieses Reiskochers bestimmt ist. Die Wirkung des Profils auf das Essen und den Reiskocher wird nicht geprüft: Bleib in der Nähe des Reiskochers, wenn du es zum ersten Mal verwendest.",
+          "data": {
+            "name": "Name",
+            "profile": "Profil",
+            "correct_checksum": "Prüfsumme korrigieren"
+          },
+          "data_description": {
+            "name": "Wird in der Programmauswahl angezeigt.",
+            "profile": "Profildaten (hexadezimal), die den Temperaturverlauf beschreiben.",
+            "correct_checksum": "Aktiviere die Option, wenn du das Profil absichtlich geändert hast."
+          }
+        },
+        "reconfigure": {
+          "title": "Rezept ändern",
+          "description": "Die Wirkung des Profils auf das Essen und den Reiskocher wird nicht geprüft: Bleib in der Nähe des Reiskochers, wenn du es zum ersten Mal verwendest.",
+          "data": {
+            "name": "Name",
+            "profile": "Profil",
+            "correct_checksum": "Prüfsumme korrigieren"
+          },
+          "data_description": {
+            "name": "Wird in der Programmauswahl angezeigt.",
+            "profile": "Profildaten (hexadezimal), die den Temperaturverlauf beschreiben.",
+            "correct_checksum": "Aktiviere die Option, wenn du das Profil absichtlich geändert hast."
+          }
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "lid": {
+        "name": "Deckel"
+      },
+      "lid_lock": {
+        "name": "Deckelverriegelung"
+      }
+    },
+    "button": {
+      "silence_reminder": {
+        "name": "Erinnerung stummschalten"
+      },
+      "start": {
+        "name": "Start"
+      },
+      "stop": {
+        "name": "Stopp"
+      },
+      "synchronize_clock": {
+        "name": "Uhr synchronisieren"
+      },
+      "pause": {
+        "name": "Pause"
+      },
+      "resume": {
+        "name": "Fortsetzen"
+      }
+    },
+    "number": {
+      "duration": {
+        "name": "Kochdauer"
+      },
+      "start_delay": {
+        "name": "Startverzögerung"
+      },
+      "display_timeout": {
+        "name": "Display-Abschaltzeit"
+      },
+      "lid_open_timeout": {
+        "name": "Zeitlimit bei offenem Deckel"
+      },
+      "lid_warning_time": {
+        "name": "Deckelwarnzeit"
+      },
+      "power_level": {
+        "name": "Leistungsstufe"
+      },
+      "target_temperature": {
+        "name": "Zieltemperatur"
+      }
+    },
+    "select": {
+      "favorite": {
+        "name": "Favorit",
+        "state": {
+          "brown_rice": "Naturreis",
+          "cake": "Kuchen",
+          "extra_quick_rice": "Extraschneller Reis",
+          "steaming": "Dampfgaren",
+          "stewed_soup": "Geschmorte Suppe",
+          "tasty_rice": "Aromatischer Reis",
+          "warm_up_rice": "Reis aufwärmen",
+          "yogurt": "Joghurt"
+        }
+      },
+      "program": {
+        "name": "Programm",
+        "state": {
+          "baby_congee": "Baby-Congee",
+          "beans_and_tendons": "Bohnen und Sehnen",
+          "beef_and_lamb": "Rind und Lamm",
+          "brown_rice": "Naturreis",
+          "cake": "Kuchen",
+          "chicken_rice": "Hähnchenreis",
+          "congee": "Congee",
+          "extra_quick_rice": "Extraschneller Reis",
+          "fine_rice": "Feiner Reis",
+          "high_heat": "Starke Hitze",
+          "instant_noodles": "Instantnudeln",
+          "keep_warm": "Warmhalten",
+          "low_heat": "Schwache Hitze",
+          "medium_heat": "Mittlere Hitze",
+          "nasi_kerabu": "Nasi Kerabu",
+          "nasi_lemak": "Nasi Lemak",
+          "oden": "Oden",
+          "pork": "Schweinefleisch",
+          "poultry": "Geflügel",
+          "quick_rice": "Schneller Reis",
+          "reheat": "Aufwärmen",
+          "simmer": "Köcheln",
+          "steaming": "Dampfgaren",
+          "stew": "Schmoren",
+          "stewed_soup": "Geschmorte Suppe",
+          "tasty_rice": "Aromatischer Reis",
+          "warm_up_rice": "Reis aufwärmen",
+          "yogurt": "Joghurt"
+        }
+      },
+      "taste": {
+        "name": "Konsistenz",
+        "state": {
+          "moderate": "Mittel",
+          "rigid": "Bissfest",
+          "soft": "Weich"
+        }
+      }
+    },
+    "sensor": {
+      "mode": {
+        "name": "Modus",
+        "state": {
+          "adjusting": "Einstellung am Gerät",
+          "auto_keep_warm": "Hält warm",
+          "cancel": "Abgebrochen",
+          "cleaning": "Reinigung",
+          "cooking": "Kochen",
+          "disinfecting": "Desinfektion",
+          "emptying_rice_box": "Reisbehälter wird geleert",
+          "error": "Fehler",
+          "finish_a": "Fertig (A)",
+          "finished": "Fertig",
+          "keep_temp": "Temperatur halten",
+          "keep_warm": "Warmhalten",
+          "lid_unlocked": "Deckel nicht verriegelt",
+          "notice": "Hinweis",
+          "offline": "Offline",
+          "online": "Online",
+          "pause": "Pausiert",
+          "pause_time": "Timer pausiert",
+          "pre_cook": "Wartet auf den verzögerten Start",
+          "pressurized": "Unter Druck",
+          "resume": "Fortsetzen",
+          "resume_p": "Fortsetzen (P)",
+          "running": "In Betrieb",
+          "shutdown": "Ausgeschaltet",
+          "start": "Start",
+          "start_p": "Start (P)",
+          "timing": "Timer läuft",
+          "updating": "Wird aktualisiert",
+          "waiting": "Bereit"
+        }
+      },
+      "program": {
+        "name": "Programm",
+        "state": {
+          "baby_congee": "Baby-Congee",
+          "baby_porridge": "Baby-Reisbrei",
+          "beans_and_tendons": "Bohnen und Sehnen",
+          "beef_and_lamb": "Rind und Lamm",
+          "brown_rice": "Naturreis",
+          "cake": "Kuchen",
+          "cantonese_porridge": "Kantonesischer Reisbrei",
+          "chicken_rice": "Hähnchenreis",
+          "claypot_rice": "Tontopfreis",
+          "congee": "Congee",
+          "dumplings": "Teigtaschen",
+          "extra_quick_rice": "Extraschneller Reis",
+          "fine_rice": "Feiner Reis",
+          "high_heat": "Starke Hitze",
+          "instant_noodles": "Instantnudeln",
+          "keep_warm": "Warmhalten",
+          "low_heat": "Schwache Hitze",
+          "medium_heat": "Mittlere Hitze",
+          "nasi_kerabu": "Nasi Kerabu",
+          "nasi_lemak": "Nasi Lemak",
+          "noodles": "Nudeln",
+          "oden": "Oden",
+          "pork": "Schweinefleisch",
+          "porridge": "Reisbrei",
+          "poultry": "Geflügel",
+          "quick_rice": "Schneller Reis",
+          "reheat": "Aufwärmen",
+          "rice_dumplings": "Zongzi",
+          "rice_noodles": "Reisnudeln",
+          "simmer": "Köcheln",
+          "soup": "Suppe",
+          "steamed_buns": "Gedämpfte Brötchen",
+          "steamed_corn": "Gedämpfter Mais",
+          "steamed_dumplings": "Gedämpfte Teigtaschen",
+          "steamed_fish": "Gedämpfter Fisch",
+          "steamed_pork_ribs": "Gedämpfte Schweinerippchen",
+          "steamed_sweet_potatoes": "Gedämpfte Süßkartoffeln",
+          "steaming": "Dampfgaren",
+          "stew": "Schmoren",
+          "stewed_soup": "Geschmorte Suppe",
+          "sweet_rice": "Süßer Reis",
+          "tasty_rice": "Aromatischer Reis",
+          "thick_porridge": "Dicker Reisbrei",
+          "warm_up_rice": "Reis aufwärmen",
+          "yogurt": "Joghurt"
+        }
+      },
+      "temperature": {
+        "name": "Temperatur"
+      },
+      "remaining": {
+        "name": "Restzeit"
+      },
+      "duration": {
+        "name": "Dauer"
+      },
+      "favorite": {
+        "name": "Favorit",
+        "state": {
+          "baby_congee": "Baby-Congee",
+          "brown_rice": "Naturreis",
+          "cake": "Kuchen",
+          "congee": "Congee",
+          "extra_quick_rice": "Extraschneller Reis",
+          "fine_rice": "Feiner Reis",
+          "instant_noodles": "Instantnudeln",
+          "keep_warm": "Warmhalten",
+          "oden": "Oden",
+          "quick_rice": "Schneller Reis",
+          "reheat": "Aufwärmen",
+          "steaming": "Dampfgaren",
+          "stew": "Schmoren",
+          "stewed_soup": "Geschmorte Suppe",
+          "tasty_rice": "Aromatischer Reis",
+          "warm_up_rice": "Reis aufwärmen",
+          "yogurt": "Joghurt"
+        }
+      },
+      "program_phase_id": {
+        "name": "Programmphasen-ID"
+      },
+      "rice_id": {
+        "name": "Reis-ID"
+      },
+      "taste": {
+        "name": "Konsistenz"
+      },
+      "taste_phase": {
+        "name": "Konsistenzphase"
+      },
+      "program_phase": {
+        "name": "Programmphase",
+        "state": {
+          "adding_rice": "Reis wird eingefüllt",
+          "adding_water": "Wasser wird eingefüllt",
+          "boiling": "Kochen",
+          "braising_rice": "Reis gart nach",
+          "building_up_pressure": "Druckaufbau",
+          "cleaning": "Reinigung",
+          "cooking": "Kochen",
+          "disinfecting": "Desinfektion",
+          "emptying_rice_box": "Reisbehälter wird geleert",
+          "finished": "Kochvorgang beendet",
+          "heating_up": "Aufheizen",
+          "high_heat": "Starke Hitze",
+          "holding_pressure": "Druck halten",
+          "keeping_warm": "Hält warm",
+          "preheating": "Vorheizen",
+          "releasing_pressure": "Druckabbau",
+          "releasing_pressure_to_open": "Druckabbau zum Öffnen des Deckels",
+          "simmering": "Köcheln",
+          "soaking": "Einweichen",
+          "steaming": "Dämpfen",
+          "waiting_for_ingredients": "Wartet auf Zutaten",
+          "waiting_for_lid_lock": "Wartet auf das Verriegeln des Deckels",
+          "waiting_for_lid_opening": "Wartet auf das Öffnen des Deckels",
+          "waiting_for_start": "Wartet auf den verzögerten Start",
+          "waiting_to_be_continued": "Wartet auf Fortsetzung",
+          "washing_rice": "Reis wird gewaschen"
+        }
+      },
+      "program_phase_description": {
+        "name": "Beschreibung der Programmphase",
+        "state": {
+          "boiling": "Kocht bei starker Hitze",
+          "high_heat": "Heißer Dampf gart die Körner fertig",
+          "preheating": "Erwärmt den Reis sanft, damit er weich wird",
+          "simmering": "Gart sanft bei schwacher Hitze",
+          "soaking": "Der Reis nimmt Wasser auf",
+          "steaming": "Hält das Wasser am Kochen, um das Essen zu dämpfen"
+        }
+      },
+      "recipe_name": {
+        "name": "Rezeptname"
+      },
+      "power_level": {
+        "name": "Leistungsstufe"
+      },
+      "target_temperature": {
+        "name": "Zieltemperatur"
+      },
+      "error": {
+        "name": "Fehler",
+        "state": {
+          "none": "Keiner",
+          "no_pot": "Kein Topf",
+          "high_voltage": "Spannung zu hoch",
+          "low_voltage": "Spannung zu niedrig",
+          "device_too_hot": "Gerät zu heiß",
+          "pot_too_hot": "Topf zu heiß",
+          "electronics_too_hot": "Elektronik zu heiß",
+          "electronics_sensor_failure": "Temperatursensor der Elektronik defekt",
+          "bottom_sensor_failure": "Temperatursensor des Topfs defekt",
+          "communication_failure": "Interne Kommunikation fehlgeschlagen",
+          "electronics_failure": "Elektronik defekt",
+          "lid_open": "Deckel offen",
+          "lid_too_hot": "Deckel zu heiß",
+          "top_sensor_failure": "Temperatursensor des Deckels defekt"
+        }
+      },
+      "voltage": {
+        "name": "Spannung"
+      },
+      "electronics_temperature": {
+        "name": "Temperatur der Elektronik"
+      },
+      "pressure": {
+        "name": "Druck"
+      },
+      "remaining_rice": {
+        "name": "Verbleibender Reis"
+      },
+      "reminder": {
+        "name": "Erinnerung",
+        "state": {
+          "none": "Keine",
+          "resetting": "Reiskocher wird zurückgesetzt",
+          "no_pot": "Topf einsetzen",
+          "lid_open": "Deckel schließen",
+          "empty_pot": "Topf leeren",
+          "add_claypot_ingredients": "Zutaten für den Tontopfreis hinzufügen",
+          "water_boils": "Wasser kocht, Zutaten hinzufügen",
+          "refill_rice": "Reis nachfüllen",
+          "power_failure": "Stromausfall",
+          "check_water_supply": "Wasserzulauf prüfen",
+          "check_drain": "Wasserablauf prüfen",
+          "rice_in_pot": "Abgebrochen, es ist bereits Reis im Topf",
+          "add_baby_porridge_ingredients": "Zutaten für den Baby-Reisbrei hinzufügen",
+          "add_porridge_ingredients": "Zutaten für den Reisbrei hinzufügen",
+          "rice_box_emptied": "Reisbehälter ist leer",
+          "best_within_two_hours": "Schmeckt innerhalb von zwei Stunden am besten"
+        }
+      }
+    },
+    "switch": {
+      "cooking": {
+        "name": "Kochen"
+      },
+      "auto_keep_warm": {
+        "name": "Automatisch warmhalten"
+      },
+      "display_always_on": {
+        "name": "Display immer an"
+      },
+      "delayed_lid_warning": {
+        "name": "Verzögerte Deckelwarnung"
+      },
+      "wifi_light": {
+        "name": "WLAN-Leuchte"
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "Der Befehl ist fehlgeschlagen für: {errors}"
+    },
+    "cooker_unreachable": {
+      "message": "Der Reiskocher ist nicht erreichbar: {error}"
+    },
+    "device_required": {
+      "message": "Es sind mehrere Reiskocher eingerichtet. Wähle den Reiskocher aus, der verwendet werden soll."
+    },
+    "invalid_device": {
+      "message": "Das Gerät {device_id} ist kein verfügbarer Reiskocher."
+    },
+    "invalid_response": {
+      "message": "Die Antwort des Reiskochers ist ungültig: {error}"
+    },
+    "no_cooker_found": {
+      "message": "Kein verfügbarer Reiskocher gefunden. Stelle sicher, dass der Reiskocher eingerichtet und erreichbar ist."
+    },
+    "favorite_not_changeable": {
+      "message": "Der Favorit von {cooker} kann nicht geändert werden. Der Reiskocher muss im Leerlauf sein und Favoriten unterstützen."
+    },
+    "invalid_option": {
+      "message": "Eine Option kann mit dem Profil bei {cooker} nicht verwendet werden: {error}"
+    },
+    "invalid_profile": {
+      "message": "Das Profil kann bei {cooker} nicht verwendet werden: {error}"
+    },
+    "invalid_favorite": {
+      "message": "Das Rezept {recipe_id} kann nicht als Favorit verwendet werden, weil es zu einem anderen Programm des Reiskochers gehört."
+    },
+    "token_rejected": {
+      "message": "Der Reiskocher hat den Token abgelehnt."
+    }
+  },
+  "issues": {
+    "deprecated_yaml_import_failed_cannot_connect": {
+      "title": "Die Konfiguration des Xiaomi Miio Cooker konnte nicht importiert werden",
+      "description": "Der Reiskocher unter {host} ist nicht erreichbar. Er ist in Home Assistant erst verfügbar, wenn der Import erfolgreich war.\n\nStelle sicher, dass der Reiskocher eingesteckt ist, und prüfe den Host und den Token in deiner configuration.yaml. Der Import wird automatisch jede Minute wiederholt."
+    },
+    "deprecated_yaml_import_failed_invalid_token": {
+      "title": "Die Konfiguration des Xiaomi Miio Cooker konnte nicht importiert werden",
+      "description": "Der Token des Reiskochers unter {host} ist ungültig.\n\nStelle sicher, dass der Token in deiner configuration.yaml aus 32 hexadezimalen Zeichen besteht, und starte Home Assistant neu."
+    },
+    "deprecated_yaml_import_failed_unknown": {
+      "title": "Die Konfiguration des Xiaomi Miio Cooker konnte nicht importiert werden",
+      "description": "Beim Verbinden mit dem Reiskocher unter {host} ist ein unerwarteter Fehler aufgetreten.\n\nPrüfe die Protokolle von Home Assistant und starte Home Assistant neu, um den Import zu wiederholen."
+    },
+    "deprecated_yaml_import_failed_unsupported_model": {
+      "title": "Die Konfiguration des Xiaomi Miio Cooker konnte nicht importiert werden",
+      "description": "Das Modell des Reiskochers unter {host} wird nicht unterstützt.\n\nEntferne die Konfiguration `xiaomi_miio_cooker` aus deiner configuration.yaml und starte Home Assistant neu."
+    },
+    "deprecated_yaml_import_failed_invalid_auth": {
+      "title": "Die Konfiguration des Xiaomi Miio Cooker konnte nicht importiert werden",
+      "description": "Der Reiskocher unter {host} hat den Token abgelehnt. Der Token ändert sich, wenn der Reiskocher zurückgesetzt oder mit der App neu eingerichtet wird.\n\nKorrigiere den Token in deiner configuration.yaml und starte Home Assistant neu."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen des Reiskochers",
+        "data": {
+          "scan_interval": "Aktualisierungsintervall"
+        },
+        "data_description": {
+          "scan_interval": "Der Zustand des Reiskochers wird in diesem Intervall abgerufen."
+        }
+      }
+    }
+  },
+  "services": {
+    "start": {
+      "name": "Kochen starten",
+      "description": "Startet das Kochen mit einem Profil.",
+      "fields": {
+        "device_id": {
+          "name": "Reiskocher",
+          "description": "Der Reiskocher, der gestartet werden soll. Erforderlich, wenn es mehr als einen Reiskocher gibt."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Profildaten, die den Temperaturverlauf beschreiben."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Kochdauer in Minuten. Muss vom Profil unterstützt werden."
+        },
+        "schedule": {
+          "name": "Startverzögerung",
+          "description": "Verzögerung in Minuten bis zum Start des Kochens. Verwende 0, um sofort zu starten. Muss vom Profil unterstützt werden."
+        },
+        "auto_keep_warm": {
+          "name": "Automatisch warmhalten",
+          "description": "Hält das Essen nach dem Kochen warm. Muss vom Profil unterstützt werden."
+        }
+      }
+    },
+    "stop": {
+      "name": "Kochen stoppen",
+      "description": "Stoppt den Kochvorgang.",
+      "fields": {
+        "device_id": {
+          "name": "Reiskocher",
+          "description": "Der Reiskocher, der gestoppt werden soll. Ohne Angabe werden alle Reiskocher gestoppt."
+        }
+      }
+    },
+    "set_favorite": {
+      "name": "Favorit festlegen",
+      "description": "Speichert ein Profil als Favorit des Reiskochers. Das Kochen wird nicht gestartet. Der Reiskocher muss im Leerlauf sein.",
+      "fields": {
+        "device_id": {
+          "name": "Reiskocher",
+          "description": "Der Reiskocher, der das Profil speichern soll. Erforderlich, wenn es mehr als einen Reiskocher gibt."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Profildaten, die den Temperaturverlauf beschreiben. Die ID des Rezepts muss 256 oder höher sein."
+        }
+      }
+    }
+  }
+}
