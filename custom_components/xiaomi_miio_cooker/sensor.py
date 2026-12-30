@@ -25,6 +25,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from .const import DOMAIN
 from .coordinator import XiaomiCookerConfigEntry, XiaomiCookerCoordinator
 from .devices.chunmi.cooker.interface import Feature
+from .devices.chunmi.cooker.stages import DESCRIBED_STAGES
 from .entity import XiaomiCookerEntity
 
 PARALLEL_UPDATES = 0
@@ -97,12 +98,14 @@ SENSORS = (
         attribute="name",
         is_stage=True,
         yaml_key="stage_name",
+        device_class=SensorDeviceClass.ENUM,
     ),
     XiaomiCookerSensorDescription(
         key="program_phase_description",
-        attribute="description",
+        attribute="name",
         is_stage=True,
         yaml_key="stage_description",
+        device_class=SensorDeviceClass.ENUM,
     ),
     XiaomiCookerSensorDescription(
         key="recipe_name",
@@ -210,16 +213,27 @@ class XiaomiCookerSensor(XiaomiCookerEntity, SensorEntity):
 
         source = data.status.stage if self.entity_description.is_stage else data.status
         value = getattr(source, self.entity_description.attribute, None)
+        if self.entity_description.key == "program_phase_description":
+            # The text is provided by the translations
+            return value if value in DESCRIBED_STAGES else None
+        if self.entity_description.is_stage:
+            return value
         if self.device_class is SensorDeviceClass.ENUM and value is not None:
             return self.coordinator.cooker.get_program_name(value)
         return value
 
     @property
     def options(self) -> list[str] | None:
-        """Return the programs including recipes of the user and unknown ones."""
+        """Return the stages or the programs including own recipes and unknown ones."""
         if self.device_class is not SensorDeviceClass.ENUM:
             return None
-        names = [*self.coordinator.cooker.program_names.values(), self.native_value]
+        cooker = self.coordinator.cooker
+        if self.entity_description.is_stage:
+            stages = dict.fromkeys(cooker.stage_names)
+            if self.entity_description.key == "program_phase_description":
+                return [name for name in stages if name in DESCRIBED_STAGES]
+            return list(stages)
+        names = [*cooker.program_names.values(), self.native_value]
         return [name for name in dict.fromkeys(names) if name is not None]
 
     @property

@@ -56,18 +56,18 @@ MODES: dict[int | None, str] = {
 }
 
 STAGES = {
-    PRE_COOK: "Waiting for the delayed start",
-    2: "Adding rice",
-    3: "Washing rice",
-    4: "Cooking",
-    5: "Adding water",
-    6: "Heating over a slow fire",
-    7: "Boiling at full load",
-    8: "Braising rice",
-    KEEP_WARM: "Keeping warm",
-    10: "Cleaning",
-    11: "Disinfecting",
-    12: "Emptying the rice box",
+    PRE_COOK: "waiting_for_start",
+    2: "adding_rice",
+    3: "washing_rice",
+    4: "cooking",
+    5: "adding_water",
+    6: "simmering",
+    7: "boiling",
+    8: "braising_rice",
+    KEEP_WARM: "keeping_warm",
+    10: "cleaning",
+    11: "disinfecting",
+    12: "emptying_rice_box",
 }
 
 # The numbers of the rice programs and of the other programs overlap
@@ -132,11 +132,6 @@ class Mbihr3Stage(DeviceStatus):
     def name(self) -> str:
         """Return the name of the step."""
         return STAGES[self._state]
-
-    @property
-    def description(self) -> str:
-        """Return an empty text because there is no description."""
-        return ""
 
     @property
     def rice_id(self) -> int | None:
@@ -259,6 +254,7 @@ class Mbihr3(Cooker):
 
     _supported_models = ["imibar.cooker.mbihr3"]
     programs = {}
+    stage_names = tuple(STAGES.values())
     features = frozenset({Feature.ERROR, Feature.RICE_BOX})
     # Shown if the program was started at the cooker
     program_names = {

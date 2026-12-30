@@ -76,12 +76,8 @@ class CookingStage(Protocol):
         """Return the number of the stage or None if it's unknown."""
 
     @property
-    def name(self) -> str:
-        """Return the name of the stage."""
-
-    @property
-    def description(self) -> str:
-        """Return the description of the stage."""
+    def name(self) -> str | None:
+        """Return the name of the stage or None if it's unknown."""
 
     @property
     def rice_id(self) -> int | None:
@@ -149,6 +145,8 @@ class Cooker(Device):
     # None if the format of the profiles is unknown
     profile_class: type[CookingProfile] | None = None
     features: frozenset[Feature] = frozenset()
+    # Names of all stages which can be reported. Empty if they are unknown.
+    stage_names: tuple[str, ...] = ()
 
     # Must be provided by the user of the class if it's known
     mcu_firmware_version: str | None = None

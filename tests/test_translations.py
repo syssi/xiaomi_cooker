@@ -1,4 +1,4 @@
-"""Test the names of the programs."""
+"""Test the names of the programs and the program phases."""
 
 import json
 from pathlib import Path
@@ -7,6 +7,9 @@ import pytest
 
 from custom_components.xiaomi_miio_cooker.devices import COOKERS
 from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.interface import Feature
+from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.stages import (
+    DESCRIBED_STAGES,
+)
 
 COMPONENT = Path(__file__).parents[1] / "custom_components" / "xiaomi_miio_cooker"
 
@@ -21,3 +24,13 @@ def test_programs(file: str) -> None:
         assert programs <= set(entities["sensor"]["program"]["state"]), model
         if Feature.SHOW_FAVORITE in cooker.features:
             assert programs <= set(entities["sensor"]["favorite"]["state"]), model
+
+
+@pytest.mark.parametrize("file", ["strings.json", "translations/en.json"])
+def test_program_phases(file: str) -> None:
+    """Test each program phase has got a name and a description if required."""
+    entities = json.loads((COMPONENT / file).read_text(encoding="utf-8"))["entity"]
+    phases = {name for cooker in COOKERS.values() for name in cooker.stage_names}
+    assert phases == set(entities["sensor"]["program_phase"]["state"])
+    descriptions = entities["sensor"]["program_phase_description"]["state"]
+    assert set(descriptions) == set(DESCRIBED_STAGES) <= phases

@@ -1,56 +1,49 @@
-"""Names and descriptions of the cooking stages."""
+"""Names of the cooking stages. The texts are part of the translations."""
 
-_PREHEAT = (
-    "Quickly preheat",
-    "Increase temperature in a controlled manner to soften rice",
+_PREHEATING = "preheating"
+_SOAKING = "soaking"
+_BOILING = "boiling"
+_HIGH_HEAT = "high_heat"
+_STEAMING = "steaming"
+_SIMMERING = "simmering"
+_FINISHED = "finished"
+
+# Stages which are explained by a description. The other names are sufficient.
+DESCRIBED_STAGES = (
+    _PREHEATING,
+    _SOAKING,
+    _BOILING,
+    _HIGH_HEAT,
+    _STEAMING,
+    _SIMMERING,
 )
-_ABSORB_WATER = (
-    "Absorb water at moderate temp.",
-    "Increase temperature steadily and let rice absorb enough water to provide full grains and a taste of fragrance and sweetness.",
-)
-_BOILING = (
-    "Operate at full load to boil rice",
-    "Keep heating at high temperature. Let rice to receive thermal energy uniformly.",
-)
-_STEAMING = ("Steaming", "Keep the water boiling to steam the food.")
-_SLOW_FIRE = (
-    "Cook rice over a slow fire",
-    "Keep rice warm uniformly to lock lateral heat inside. So the rice will get gelatinized sufficiently.",
-)
-_GELATINIZATION = (
-    "High temperature gelatinization",
-    "High-temperature steam generates crystal clear rice grains and saves its original sweet taste.",
-)
-_FINISHED = ("Cooking finished", "")
 
 # The stage 9 was never observed
 COOKING_STAGES = {
-    0: _PREHEAT,
-    1: _ABSORB_WATER,
-    2: _ABSORB_WATER,
+    0: _PREHEATING,
+    1: _SOAKING,
+    2: _SOAKING,
     3: _BOILING,
     4: _BOILING,
     5: _BOILING,
     6: _BOILING,
-    7: _GELATINIZATION,
+    7: _HIGH_HEAT,
     8: _STEAMING,
-    10: _SLOW_FIRE,
-    11: _SLOW_FIRE,
+    10: _SIMMERING,
+    11: _SIMMERING,
     16: _FINISHED,
     17: _FINISHED,
     18: _FINISHED,
 }
 
 COOKING_STAGES_MULTI = {
-    1: _PREHEAT,
-    2: _ABSORB_WATER,
+    1: _PREHEATING,
+    2: _SOAKING,
     3: _BOILING,
     4: _BOILING,
     5: _BOILING,
     6: _BOILING,
-    7: ("Ultra high", _GELATINIZATION[1]),
-    9: _SLOW_FIRE,
-    10: _SLOW_FIRE,
+    7: _HIGH_HEAT,
+    9: _SIMMERING,
+    10: _SIMMERING,
 }
-
-UNKNOWN_STAGE = ("Unknown stage", "")

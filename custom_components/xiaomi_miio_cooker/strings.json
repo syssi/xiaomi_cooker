@@ -294,10 +294,46 @@
         "name": "Taste Phase"
       },
       "program_phase": {
-        "name": "Program phase"
+        "name": "Program phase",
+        "state": {
+          "adding_rice": "Adding rice",
+          "adding_water": "Adding water",
+          "boiling": "Boiling",
+          "braising_rice": "Braising rice",
+          "building_up_pressure": "Building up pressure",
+          "cleaning": "Cleaning",
+          "cooking": "Cooking",
+          "disinfecting": "Disinfecting",
+          "emptying_rice_box": "Emptying the rice box",
+          "finished": "Cooking finished",
+          "heating_up": "Heating up",
+          "high_heat": "High heat",
+          "holding_pressure": "Holding pressure",
+          "keeping_warm": "Keeping warm",
+          "preheating": "Preheating",
+          "releasing_pressure": "Releasing pressure",
+          "releasing_pressure_to_open": "Releasing pressure to open the lid",
+          "simmering": "Simmering",
+          "soaking": "Soaking",
+          "steaming": "Steaming",
+          "waiting_for_ingredients": "Waiting for ingredients",
+          "waiting_for_lid_lock": "Waiting for the lid to be locked",
+          "waiting_for_lid_opening": "Waiting for the lid to be opened",
+          "waiting_for_start": "Waiting for the delayed start",
+          "waiting_to_be_continued": "Waiting to be continued",
+          "washing_rice": "Washing rice"
+        }
       },
       "program_phase_description": {
-        "name": "Program phase description"
+        "name": "Program phase description",
+        "state": {
+          "boiling": "Cooks at high heat",
+          "high_heat": "Hot steam finishes the grains",
+          "preheating": "Warms up gently to soften the rice",
+          "simmering": "Cooks gently at low heat",
+          "soaking": "The rice absorbs water",
+          "steaming": "Keeps the water boiling to steam the food"
+        }
       },
       "recipe_name": {
         "name": "Recipe name"

@@ -17,7 +17,7 @@ from .profile import (
     CookingProfile,
     correct_checksum,
 )
-from .stages import COOKING_STAGES, UNKNOWN_STAGE
+from .stages import COOKING_STAGES
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -78,14 +78,9 @@ class ClassicStage(DeviceStatus):
         return int(self._stage[:2], 16)
 
     @property
-    def name(self) -> str:
-        """Return the name of the stage."""
-        return COOKING_STAGES.get(self.state, UNKNOWN_STAGE)[0]
-
-    @property
-    def description(self) -> str:
-        """Return the description of the stage."""
-        return COOKING_STAGES.get(self.state, UNKNOWN_STAGE)[1]
+    def name(self) -> str | None:
+        """Return the name of the stage or None if it's unknown."""
+        return COOKING_STAGES.get(self.state)
 
     @property
     def rice_id(self) -> int:
@@ -200,6 +195,7 @@ class ClassicCooker(Cooker):
     """Base of all models which use this protocol."""
 
     profile_class = ClassicProfile
+    stage_names = tuple(COOKING_STAGES.values())
     features = frozenset(
         {
             Feature.OWN_RECIPES,

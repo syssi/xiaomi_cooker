@@ -101,16 +101,16 @@ async def test_modes(
 @pytest.mark.parametrize(
     ("history", "phase", "stage", "temperature"),
     [
-        ("0000191e", "0", "Quickly preheat", "30"),
-        ("0000191eaa2d", "1", "Absorb water at moderate temp.", "45"),
-        ("000019aa2daa62aa63aa64", "4", "Cook rice over a slow fire", "100"),
+        ("0000191e", "0", "preheating", "30"),
+        ("0000191eaa2d", "1", "soaking", "45"),
+        ("000019aa2daa62aa63aa64", "4", "simmering", "100"),
         # The next stage has just been started
-        ("000019aa", "1", "Absorb water at moderate temp.", "25"),
-        ("000019aa1aaa1baa1caa1daa1e", "5", "Unknown stage", "30"),
-        ("0000", STATE_UNKNOWN, "Unknown stage", STATE_UNKNOWN),
-        ("", STATE_UNKNOWN, "Unknown stage", STATE_UNKNOWN),
-        ("0000191", STATE_UNKNOWN, "Unknown stage", STATE_UNKNOWN),
-        (None, STATE_UNKNOWN, "Unknown stage", STATE_UNKNOWN),
+        ("000019aa", "1", "soaking", "25"),
+        ("000019aa1aaa1baa1caa1daa1e", "5", STATE_UNKNOWN, "30"),
+        ("0000", STATE_UNKNOWN, STATE_UNKNOWN, STATE_UNKNOWN),
+        ("", STATE_UNKNOWN, STATE_UNKNOWN, STATE_UNKNOWN),
+        ("0000191", STATE_UNKNOWN, STATE_UNKNOWN, STATE_UNKNOWN),
+        (None, STATE_UNKNOWN, STATE_UNKNOWN, STATE_UNKNOWN),
     ],
 )
 async def test_stage(

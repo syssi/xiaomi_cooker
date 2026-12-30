@@ -39,9 +39,9 @@ LID_LOCKED = 1
 
 # Zero if the cooker doesn't use pressure
 STAGES = {
-    1: "Heat up",
-    2: "Build up pressure",
-    3: "Hold pressure",
+    1: "heating_up",
+    2: "building_up_pressure",
+    3: "holding_pressure",
 }
 
 ERRORS = {
@@ -83,14 +83,9 @@ class PreMini1Stage(DeviceStatus):
         return cast(int, self.data["press_status"])
 
     @property
-    def name(self) -> str:
-        """Return the name of the stage."""
-        return STAGES.get(self.state, "Unknown stage")
-
-    @property
-    def description(self) -> str:
-        """Return an empty text because the name is sufficient."""
-        return ""
+    def name(self) -> str | None:
+        """Return the name of the stage or None if it's unknown."""
+        return STAGES.get(self.state)
 
     @property
     def rice_id(self) -> None:
@@ -264,6 +259,7 @@ class PreMini1(MiotCooker):
         }
     }
     profile_class = PreMini1Profile
+    stage_names = tuple(STAGES.values())
     features = frozenset({Feature.OWN_RECIPES, Feature.ERROR, Feature.LID_LOCK})
     programs = {
         "fine_rice": "02030000000001e40013001900060000000002050a14000000000000000500913c2012011900737d2020010100917d2000010d00af7820ff010a00ff9120ff00ffffff7320ff000000917d2000000000917d2000000000917d2000000000917d20000a0020207d18a5000000000e0020208020a500000000140020208620a50000000004070604020a0c0e10121416181a000000c534",

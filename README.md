@@ -166,6 +166,8 @@ The support is experimental and wasn't tested yet. Please stay close to the cook
 
 The sensors **program** and **favorite** provide the name of the selected program and of the favorite, `cake` for example. Your own recipes are shown by their name. Unknown programs are shown by their number, `Recipe 291` for example.
 
+The sensors **program phase** and **program phase description** provide a key, `preheating` for example. Dashboards show the translated text. Use the key in automations and `state_translated()` in templates if you need the text. The state is unknown if the name of the phase isn't known.
+
 The sensors program phase id, rice_id, taste_phase, voltage and electronics temperature are disabled by default. Enable them at the settings of the entity if you need them. They are still enabled if the cooker was imported from YAML.
 
 The sensor **remaining** provides the minutes until the meal is ready. It's `0` if the cooker is idle or keeps the food warm automatically. Some models don't report it while they wait for a delayed start: It's unknown until cooking starts.

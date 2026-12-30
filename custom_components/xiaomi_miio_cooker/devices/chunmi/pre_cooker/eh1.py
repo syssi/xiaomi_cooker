@@ -50,17 +50,17 @@ LID_LOCKED = 1
 LID_CLOSED = 2
 
 STAGES = {
-    1: "Heat up",
-    2: "Wait for the lid to be locked",
-    3: "Build up pressure",
-    4: "Hold pressure",
-    5: "Release pressure",
-    6: "Keep warm",
-    7: "Cooking finished",
-    8: "Release pressure to open the lid",
-    9: "Wait for the lid to be opened",
-    10: "Add ingredients",
-    11: "Wait to be continued",
+    1: "heating_up",
+    2: "waiting_for_lid_lock",
+    3: "building_up_pressure",
+    4: "holding_pressure",
+    5: "releasing_pressure",
+    6: "keeping_warm",
+    7: "finished",
+    8: "releasing_pressure_to_open",
+    9: "waiting_for_lid_opening",
+    10: "waiting_for_ingredients",
+    11: "waiting_to_be_continued",
 }
 
 # Names shown by the cooker
@@ -101,14 +101,9 @@ class PreEh1Stage(DeviceStatus):
         return cast(int, self.data["s_cook1"])
 
     @property
-    def name(self) -> str:
-        """Return the name of the stage."""
-        return STAGES.get(self.state, "Unknown stage")
-
-    @property
-    def description(self) -> str:
-        """Return an empty text because the name is sufficient."""
-        return ""
+    def name(self) -> str | None:
+        """Return the name of the stage or None if it's unknown."""
+        return STAGES.get(self.state)
 
     @property
     def rice_id(self) -> Any:
@@ -285,6 +280,7 @@ class PreEh1(Cooker):
 
     _supported_models = ["chunmi.pre_cooker.eh1"]
     profile_class = PreEh1Profile
+    stage_names = tuple(STAGES.values())
     features = frozenset(
         {
             Feature.ERROR,

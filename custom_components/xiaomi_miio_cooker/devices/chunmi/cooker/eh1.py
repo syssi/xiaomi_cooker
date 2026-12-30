@@ -14,7 +14,7 @@ from .device_settings import DisplaySettings, change_flag
 from .errors import SENSOR_ERRORS, get_error
 from .interface import Cooker, Feature, Mode
 from .profile import MINUTES_PER_DAY, CookerException, CookingProfile
-from .stages import COOKING_STAGES_MULTI, UNKNOWN_STAGE
+from .stages import COOKING_STAGES_MULTI
 
 # Flag of the reported settings
 DISPLAY_ALWAYS_ON = 0x01
@@ -40,14 +40,9 @@ class Eh1Stage(DeviceStatus):
         return cast(int, self.data["phase"])
 
     @property
-    def name(self) -> str:
-        """Return the name of the current stage."""
-        return COOKING_STAGES_MULTI.get(self.state, UNKNOWN_STAGE)[0]
-
-    @property
-    def description(self) -> str:
-        """Return the description of the current stage."""
-        return COOKING_STAGES_MULTI.get(self.state, UNKNOWN_STAGE)[1]
+    def name(self) -> str | None:
+        """Return the name of the current stage or None if it's unknown."""
+        return COOKING_STAGES_MULTI.get(self.state)
 
     @property
     def rice_id(self) -> Any:
@@ -163,6 +158,7 @@ class Eh1(Cooker):
 
     _supported_models = ["chunmi.cooker.eh1"]
     profile_class = Eh1Profile
+    stage_names = tuple(COOKING_STAGES_MULTI.values())
     features = frozenset(
         {
             Feature.OWN_RECIPES,

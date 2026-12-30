@@ -121,10 +121,10 @@ async def test_modes(
     ("pressure", "phase"),
     [
         (0, STATE_UNKNOWN),
-        (1, "Heat up"),
-        (2, "Build up pressure"),
-        (3, "Hold pressure"),
-        (4, "Unknown stage"),
+        (1, "heating_up"),
+        (2, "building_up_pressure"),
+        (3, "holding_pressure"),
+        (4, STATE_UNKNOWN),
         (None, STATE_UNKNOWN),
     ],
 )
