@@ -1,19 +1,19 @@
 {
   "config": {
     "abort": {
-      "already_configured": "Dieser Reiskocher ist bereits konfiguriert.",
-      "cannot_connect": "Verbindung zum Reiskocher fehlgeschlagen. Prüfe den Host und den Token.",
-      "different_device": "Der Host und der Token gehören zu einem anderen Reiskocher.",
-      "invalid_auth": "Der Reiskocher hat den Token abgelehnt. Der Token ändert sich, wenn der Reiskocher zurückgesetzt oder mit der App neu eingerichtet wird.",
+      "already_configured": "Dieses Gerät ist bereits konfiguriert.",
+      "cannot_connect": "Verbindung zum Gerät fehlgeschlagen. Prüfe den Host und den Token.",
+      "different_device": "Der Host und der Token gehören nicht zum Gerät.",
+      "invalid_auth": "Das Gerät hat den Token abgelehnt. Der Token ändert sich, wenn das Gerät zurückgesetzt oder mit der App neu eingerichtet wird.",
       "invalid_token": "Der Token muss aus 32 hexadezimalen Zeichen bestehen.",
       "reauth_successful": "Der Token wurde aktualisiert.",
-      "reconfigure_successful": "Der Reiskocher wurde neu konfiguriert.",
+      "reconfigure_successful": "Das Gerät wurde neu konfiguriert.",
       "unknown": "Unerwarteter Fehler. Prüfe die Protokolle von Home Assistant.",
-      "unsupported_model": "Das Modell des Reiskochers wird nicht unterstützt."
+      "unsupported_model": "Das Modell des Geräts wird nicht unterstützt."
     },
     "error": {
-      "cannot_connect": "Verbindung zum Reiskocher fehlgeschlagen. Prüfe den Host und den Token.",
-      "invalid_auth": "Der Reiskocher hat den Token abgelehnt. Der Token ändert sich, wenn der Reiskocher zurückgesetzt oder mit der App neu eingerichtet wird.",
+      "cannot_connect": "Verbindung zum Gerät fehlgeschlagen. Prüfe den Host und den Token.",
+      "invalid_auth": "Das Gerät hat den Token abgelehnt. Der Token ändert sich, wenn das Gerät zurückgesetzt oder mit der App neu eingerichtet wird.",
       "invalid_token": "Der Token muss aus 32 hexadezimalen Zeichen bestehen.",
       "unknown": "Unerwarteter Fehler. Prüfe die Protokolle von Home Assistant.",
       "unsupported_model": "Das Modell {model} wird nicht unterstützt. Bitte erstelle ein Issue unter {issue_url} und gib das Modell an."
@@ -21,37 +21,37 @@
     "flow_title": "{name}",
     "step": {
       "user": {
-        "title": "Reiskocher einrichten",
-        "description": "Gib die IP-Adresse und den Token des Reiskochers ein. Das Modell wird automatisch erkannt.",
+        "title": "Gerät einrichten",
+        "description": "Gib die IP-Adresse und den Token des Geräts ein. Das Modell wird automatisch erkannt.",
         "data": {
           "host": "Host",
           "token": "Token"
         },
         "data_description": {
-          "host": "Die IP-Adresse des Reiskochers.",
-          "token": "Der Zugangstoken des Reiskochers (32 Zeichen)."
+          "host": "Die IP-Adresse des Geräts.",
+          "token": "Der Zugangstoken des Geräts (32 Zeichen)."
         }
       },
       "reconfigure": {
-        "title": "Reiskocher neu konfigurieren",
-        "description": "Aktualisiere die IP-Adresse oder den Token des Reiskochers.",
+        "title": "Gerät neu konfigurieren",
+        "description": "Aktualisiere die IP-Adresse oder den Token des Geräts.",
         "data": {
           "host": "Host",
           "token": "Token"
         },
         "data_description": {
-          "host": "Die IP-Adresse des Reiskochers.",
-          "token": "Der Zugangstoken des Reiskochers (32 Zeichen)."
+          "host": "Die IP-Adresse des Geräts.",
+          "token": "Der Zugangstoken des Geräts (32 Zeichen)."
         }
       },
       "reauth_confirm": {
         "title": "Neuer Token erforderlich",
-        "description": "Der Reiskocher unter {host} lehnt den gespeicherten Token ab. Der Token ändert sich, wenn der Reiskocher zurückgesetzt oder mit der App neu eingerichtet wird.",
+        "description": "Das Gerät unter {host} lehnt den gespeicherten Token ab. Der Token ändert sich, wenn das Gerät zurückgesetzt oder mit der App neu eingerichtet wird.",
         "data": {
           "token": "Token"
         },
         "data_description": {
-          "token": "Der Zugangstoken des Reiskochers (32 Zeichen)."
+          "token": "Der Zugangstoken des Geräts (32 Zeichen)."
         }
       }
     }
@@ -69,14 +69,14 @@
       "error": {
         "invalid_name": "Der Name muss aus 1 bis 100 Zeichen bestehen.",
         "name_exists": "Es gibt bereits ein Programm mit diesem Namen.",
-        "invalid_profile": "Das Profil ist für diesen Reiskocher nicht geeignet. Stelle sicher, dass es vollständig und für dieses Modell bestimmt ist.",
+        "invalid_profile": "Das Profil ist für dieses Gerät nicht geeignet. Stelle sicher, dass es vollständig und für dieses Modell bestimmt ist.",
         "invalid_duration": "Die Dauer des Profils liegt außerhalb des im Profil festgelegten Bereichs.",
         "invalid_checksum": "Die Prüfsumme stimmt nicht. Das Profil ist unvollständig oder wurde verändert. Falls du es absichtlich geändert hast, lass die Prüfsumme korrigieren."
       },
       "step": {
         "user": {
           "title": "Rezept hinzufügen",
-          "description": "Gib einen Namen und ein Profil ein, das für das Modell dieses Reiskochers bestimmt ist. Die Wirkung des Profils auf das Essen und den Reiskocher wird nicht geprüft: Bleib in der Nähe des Reiskochers, wenn du es zum ersten Mal verwendest.",
+          "description": "Gib einen Namen und ein Profil ein, das für das Modell dieses Geräts bestimmt ist. Die Wirkung des Profils auf das Essen und das Gerät wird nicht geprüft: Bleib in der Nähe des Geräts, wenn du es zum ersten Mal verwendest.",
           "data": {
             "name": "Name",
             "profile": "Profil",
@@ -90,7 +90,7 @@
         },
         "reconfigure": {
           "title": "Rezept ändern",
-          "description": "Die Wirkung des Profils auf das Essen und den Reiskocher wird nicht geprüft: Bleib in der Nähe des Reiskochers, wenn du es zum ersten Mal verwendest.",
+          "description": "Die Wirkung des Profils auf das Essen und das Gerät wird nicht geprüft: Bleib in der Nähe des Geräts, wenn du es zum ersten Mal verwendest.",
           "data": {
             "name": "Name",
             "profile": "Profil",
@@ -427,7 +427,7 @@
         "name": "Erinnerung",
         "state": {
           "none": "Keine",
-          "resetting": "Reiskocher wird zurückgesetzt",
+          "resetting": "Gerät wird zurückgesetzt",
           "no_pot": "Topf einsetzen",
           "lid_open": "Deckel schließen",
           "empty_pot": "Topf leeren",
@@ -468,22 +468,22 @@
       "message": "Der Befehl ist fehlgeschlagen für: {errors}"
     },
     "cooker_unreachable": {
-      "message": "Der Reiskocher ist nicht erreichbar: {error}"
+      "message": "Das Gerät ist nicht erreichbar: {error}"
     },
     "device_required": {
-      "message": "Es sind mehrere Reiskocher eingerichtet. Wähle den Reiskocher aus, der verwendet werden soll."
+      "message": "Es sind mehrere Geräte eingerichtet. Wähle das Gerät aus, das verwendet werden soll."
     },
     "invalid_device": {
-      "message": "Das Gerät {device_id} ist kein verfügbarer Reiskocher."
+      "message": "Das Gerät {device_id} ist nicht verfügbar oder gehört nicht zu dieser Integration."
     },
     "invalid_response": {
-      "message": "Die Antwort des Reiskochers ist ungültig: {error}"
+      "message": "Die Antwort des Geräts ist ungültig: {error}"
     },
     "no_cooker_found": {
-      "message": "Kein verfügbarer Reiskocher gefunden. Stelle sicher, dass der Reiskocher eingerichtet und erreichbar ist."
+      "message": "Kein verfügbares Gerät gefunden. Stelle sicher, dass das Gerät eingerichtet und erreichbar ist."
     },
     "favorite_not_changeable": {
-      "message": "Der Favorit von {cooker} kann nicht geändert werden. Der Reiskocher muss im Leerlauf sein und Favoriten unterstützen."
+      "message": "Der Favorit von {cooker} kann nicht geändert werden. Das Gerät muss im Leerlauf sein und Favoriten unterstützen."
     },
     "invalid_option": {
       "message": "Eine Option kann mit dem Profil bei {cooker} nicht verwendet werden: {error}"
@@ -492,43 +492,43 @@
       "message": "Das Profil kann bei {cooker} nicht verwendet werden: {error}"
     },
     "invalid_favorite": {
-      "message": "Das Rezept {recipe_id} kann nicht als Favorit verwendet werden, weil es zu einem anderen Programm des Reiskochers gehört."
+      "message": "Das Rezept {recipe_id} kann nicht als Favorit verwendet werden, weil es zu einem anderen Programm des Geräts gehört."
     },
     "token_rejected": {
-      "message": "Der Reiskocher hat den Token abgelehnt."
+      "message": "Das Gerät hat den Token abgelehnt."
     }
   },
   "issues": {
     "deprecated_yaml_import_failed_cannot_connect": {
       "title": "Die Konfiguration des Xiaomi Miio Cooker konnte nicht importiert werden",
-      "description": "Der Reiskocher unter {host} ist nicht erreichbar. Er ist in Home Assistant erst verfügbar, wenn der Import erfolgreich war.\n\nStelle sicher, dass der Reiskocher eingesteckt ist, und prüfe den Host und den Token in deiner configuration.yaml. Der Import wird automatisch jede Minute wiederholt."
+      "description": "Das Gerät unter {host} ist nicht erreichbar. Es ist in Home Assistant erst verfügbar, wenn der Import erfolgreich war.\n\nStelle sicher, dass das Gerät eingesteckt ist, und prüfe den Host und den Token in deiner configuration.yaml. Der Import wird automatisch jede Minute wiederholt."
     },
     "deprecated_yaml_import_failed_invalid_token": {
       "title": "Die Konfiguration des Xiaomi Miio Cooker konnte nicht importiert werden",
-      "description": "Der Token des Reiskochers unter {host} ist ungültig.\n\nStelle sicher, dass der Token in deiner configuration.yaml aus 32 hexadezimalen Zeichen besteht, und starte Home Assistant neu."
+      "description": "Der Token des Geräts unter {host} ist ungültig.\n\nStelle sicher, dass der Token in deiner configuration.yaml aus 32 hexadezimalen Zeichen besteht, und starte Home Assistant neu."
     },
     "deprecated_yaml_import_failed_unknown": {
       "title": "Die Konfiguration des Xiaomi Miio Cooker konnte nicht importiert werden",
-      "description": "Beim Verbinden mit dem Reiskocher unter {host} ist ein unerwarteter Fehler aufgetreten.\n\nPrüfe die Protokolle von Home Assistant und starte Home Assistant neu, um den Import zu wiederholen."
+      "description": "Beim Verbinden mit dem Gerät unter {host} ist ein unerwarteter Fehler aufgetreten.\n\nPrüfe die Protokolle von Home Assistant und starte Home Assistant neu, um den Import zu wiederholen."
     },
     "deprecated_yaml_import_failed_unsupported_model": {
       "title": "Die Konfiguration des Xiaomi Miio Cooker konnte nicht importiert werden",
-      "description": "Das Modell des Reiskochers unter {host} wird nicht unterstützt.\n\nEntferne die Konfiguration `xiaomi_miio_cooker` aus deiner configuration.yaml und starte Home Assistant neu."
+      "description": "Das Modell des Geräts unter {host} wird nicht unterstützt.\n\nEntferne die Konfiguration `xiaomi_miio_cooker` aus deiner configuration.yaml und starte Home Assistant neu."
     },
     "deprecated_yaml_import_failed_invalid_auth": {
       "title": "Die Konfiguration des Xiaomi Miio Cooker konnte nicht importiert werden",
-      "description": "Der Reiskocher unter {host} hat den Token abgelehnt. Der Token ändert sich, wenn der Reiskocher zurückgesetzt oder mit der App neu eingerichtet wird.\n\nKorrigiere den Token in deiner configuration.yaml und starte Home Assistant neu."
+      "description": "Das Gerät unter {host} hat den Token abgelehnt. Der Token ändert sich, wenn das Gerät zurückgesetzt oder mit der App neu eingerichtet wird.\n\nKorrigiere den Token in deiner configuration.yaml und starte Home Assistant neu."
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Optionen des Reiskochers",
+        "title": "Optionen des Geräts",
         "data": {
           "scan_interval": "Aktualisierungsintervall"
         },
         "data_description": {
-          "scan_interval": "Der Zustand des Reiskochers wird in diesem Intervall abgerufen."
+          "scan_interval": "Der Zustand des Geräts wird in diesem Intervall abgerufen."
         }
       }
     }
@@ -539,8 +539,8 @@
       "description": "Startet das Kochen mit einem Profil.",
       "fields": {
         "device_id": {
-          "name": "Reiskocher",
-          "description": "Der Reiskocher, der gestartet werden soll. Erforderlich, wenn es mehr als einen Reiskocher gibt."
+          "name": "Gerät",
+          "description": "Das Gerät, das gestartet werden soll. Erforderlich, wenn es mehr als ein Gerät gibt."
         },
         "profile": {
           "name": "Profil",
@@ -565,18 +565,18 @@
       "description": "Stoppt den Kochvorgang.",
       "fields": {
         "device_id": {
-          "name": "Reiskocher",
-          "description": "Der Reiskocher, der gestoppt werden soll. Ohne Angabe werden alle Reiskocher gestoppt."
+          "name": "Gerät",
+          "description": "Das Gerät, das gestoppt werden soll. Ohne Angabe werden alle Geräte gestoppt."
         }
       }
     },
     "set_favorite": {
       "name": "Favorit festlegen",
-      "description": "Speichert ein Profil als Favorit des Reiskochers. Das Kochen wird nicht gestartet. Der Reiskocher muss im Leerlauf sein.",
+      "description": "Speichert ein Profil als Favorit des Geräts. Das Kochen wird nicht gestartet. Das Gerät muss im Leerlauf sein.",
       "fields": {
         "device_id": {
-          "name": "Reiskocher",
-          "description": "Der Reiskocher, der das Profil speichern soll. Erforderlich, wenn es mehr als einen Reiskocher gibt."
+          "name": "Gerät",
+          "description": "Das Gerät, das das Profil speichern soll. Erforderlich, wenn es mehr als ein Gerät gibt."
         },
         "profile": {
           "name": "Profil",

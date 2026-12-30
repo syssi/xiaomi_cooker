@@ -168,7 +168,7 @@ async def test_setup_retry(
             "chunmi.cooker.normal2",
             DeviceError({"code": -1, "message": "bug"}),
             logging.ERROR,
-            "response of the cooker is invalid",
+            "response of the device is invalid",
             id="error-response",
         ),
         pytest.param(
