@@ -218,6 +218,7 @@ Supported programs (the default duration in brackets):
 | Warm up rice | 258 (`0102`) | 25-35 min (30) | yes | yes | no |
 | Tasty rice | 260 (`0104`) | 70 min | yes | yes | no |
 | Stewed soup | 1615 (`064f`) | 60-240 min (60) | yes | yes | no |
+| Brown rice | 493 (`01ed`) | 105 min | yes | yes | no |
 
 Other profiles can be started by the service `xiaomi_miio_cooker.start`.
 
