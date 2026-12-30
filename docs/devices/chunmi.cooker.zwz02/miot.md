@@ -13,6 +13,9 @@ The numbers are part of the [public specification](https://home.miot-spec.com/sp
 ## Differences
 
 - The property 4.22 (`t-pre`) reports minutes instead of seconds.
+- The property 4.21 (`t-left`) is expected to start at 0 again after 65535 seconds. The integration takes it into account
+  while the program keep warm is running. The remaining time is too high if Home Assistant is restarted after more than
+  18 hours of keeping warm.
 - There is the additional program instant noodles. Nasi lemak, chicken rice and nasi kerabu don't exist.
 
 ## Programs

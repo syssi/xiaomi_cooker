@@ -17,6 +17,7 @@ from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.profile import (
     CookerException,
 )
 from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.r2 import R2
+from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.zwz02 import Zwz02
 
 from .conftest import (
     CUSTOM_MODELS,
@@ -117,6 +118,58 @@ async def test_delayed_start(
     await setup(hass, cooker, model)
     assert value(hass, f"{SENSOR}mode") == "PreCook"
     assert value(hass, f"{SENSOR}remaining") == "1350"
+
+
+@pytest.mark.parametrize("status", [2, 3])
+@pytest.mark.parametrize(
+    ("duration", "reports"),
+    [
+        # The counter overflows after 65535 seconds
+        (1440, [(65500, 349), (4, 348), (20000, 15), (20864, 0)]),
+        # The update interval doesn't matter
+        (1440, [(40000, 774), (4464, 274)]),
+        # Another start
+        (1440, [(600, 1430), (0, 1440)]),
+        (1440, [(65500, 349), (10000, 182), (0, 1440)]),
+        # A program which is too short
+        (600, [(35000, 17), (0, 600)]),
+    ],
+)
+def test_overflow_of_elapsed_time(
+    cooker: FakeCooker, status: int, duration: int, reports: list[tuple[int, int]]
+) -> None:
+    """Test the remaining time if keep warm takes more than 18 hours."""
+    cooker.model = MODEL_ZWZ02
+    cooker.custom_properties.update(
+        {STATUS: status, MENU: "00000000000004", DURATION: duration}
+    )
+    device = Zwz02("127.0.0.1", "0" * 32)
+    for left_time, remaining in reports:
+        cooker.custom_properties[LEFT_TIME] = left_time
+        assert device.status().remaining == remaining
+
+
+def test_elapsed_time_after_stop(cooker: FakeCooker) -> None:
+    """Test the overflow is forgotten if the program is stopped."""
+    cooker.model = MODEL_ZWZ02
+    keep_warm = {STATUS: 3, MENU: "00000000000004", DURATION: 1440}
+    device = Zwz02("127.0.0.1", "0" * 32)
+    cooker.custom_properties.update({**keep_warm, LEFT_TIME: 65500})
+    assert device.status().remaining == 349
+    cooker.custom_properties.update({STATUS: 1})
+    assert device.status().remaining == 0
+    cooker.custom_properties.update({**keep_warm, LEFT_TIME: 60})
+    assert device.status().remaining == 1439
+
+
+@pytest.mark.parametrize("model", [MODEL_R2, MODEL_R401])
+def test_elapsed_time_without_overflow(cooker: FakeCooker, model: str) -> None:
+    """Test values above 65535 seconds are supported."""
+    cooker.model = model
+    cooker.custom_properties.update(
+        {STATUS: 3, MENU: "00000000000004", DURATION: 1440, LEFT_TIME: 72000}
+    )
+    assert COOKERS[model]("127.0.0.1", "0" * 32).status().remaining == 240
 
 
 @pytest.mark.parametrize(

@@ -1,6 +1,10 @@
 """Support for the chunmi.cooker.zwz02."""
 
-from .miot_custom import MAPPING, CustomCooker, CustomStatus
+from .interface import Mode
+from .miot_custom import KEEP_WARM_ID, MAPPING, CustomCooker, CustomStatus
+
+# The elapsed seconds start at 0 again after 18.2 hours
+ELAPSED_TIME_LIMIT = 0x10000
 
 
 class Zwz02Status(CustomStatus):
@@ -17,6 +21,8 @@ class Zwz02(CustomCooker):
     # https://home.miot-spec.com/spec/chunmi.cooker.zwz02
     _mappings = {"chunmi.cooker.zwz02": MAPPING}
     status_class = Zwz02Status
+    # Seconds since the program keep warm was started
+    _elapsed_time = 0
     programs = {
         "fine_rice": "02010000000001e101000000000000800100000000000000002091827d7800050091822d781c080091823c781c280091ff857820ffff91828578000700ffff8578ffffff91828578000d00ff828778ff000091827d7800000091827d7800ffff91826078ff01114b02667d0801086b0078090301f75602667d09010a6d00780a02025a5701667d0e010a71007a0c02ffff5701667d10010a72007d0c03200502030a0000000000000000000000000c43",
         "quick_rice": "02010100000002e10028000000000080010000000000000000209182827800000091823c7820000091823c781c280091ff857820ffff91828578000600ffff8578ffffff91828578000d00ff828778ff000082827d7800000091827d7800ffff91826078ff015f4b03667d08010a6b0074070302465602667d09010a6d0076080302915701667d0f010a7100780803ffff5701667d11010a72007b0803200502030a00000000000000000000000001bb",
@@ -34,3 +40,28 @@ class Zwz02(CustomCooker):
         "tasty_rice": "0201000000000ee1010a0000000000800100000000000000002091827d7800060091822d781c0a0091823c781c280091ff857820ffff91828578000700ffff8578ffffff91828578001400ff828778ff000091827d7800000091827d7800ffff91826078ff01114b02667d0801056e00780c0301f75202667d0901056f00780c04025a5402667d0e010571007a0f04ffff5701667d10010672007d0f04200502030500000000000000000000000026c9",
         "extra_quick_rice": "0201010000000fe1001e000000000080010000000000000000209182827800000091823c7820000091823c781c280091ff857820ffff91828578000300ffff8578ffffff91828578000a00ff828778ff000082827d7800000091827d7800ffff91826078ff015f48015d7d0802086e00740403024650015e7d0902096f0076040302915201667d0e010d7000780503ffff5201667d10010d72007b05032000010213000000000000000000000000f44b",
     }
+
+    def status(self) -> CustomStatus:
+        """Fetch the state."""
+        status = super().status()
+        if status.program_id == KEEP_WARM_ID and status.mode in (
+            Mode.RUNNING,
+            Mode.AUTO_KEEP_WARM,
+        ):
+            self._elapsed_time = self._get_elapsed_time(status)
+            status.data["left_time"] = self._elapsed_time
+        else:
+            self._elapsed_time = 0
+        return status
+
+    def _get_elapsed_time(self, status: CustomStatus) -> int:
+        """Return the elapsed seconds even if the counter of the cooker overflowed."""
+        reported = int(status.data["left_time"])
+        total = reported + ELAPSED_TIME_LIMIT
+        # A small value is reported if the program was started again, too
+        overflowed = (
+            status.duration * 60 > ELAPSED_TIME_LIMIT
+            and self._elapsed_time - reported > ELAPSED_TIME_LIMIT // 2
+            and total >= self._elapsed_time
+        )
+        return total if overflowed else reported
