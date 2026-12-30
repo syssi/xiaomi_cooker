@@ -31,7 +31,7 @@ Support:
 | 2.26 | `texture` | `0`: soft, `1`: moderate, `2`: rigid | ✔ sensor taste |
 | 2.28 | `cook-temp-history` | Temperatures of the current cooking process | ✔ sensors temperature and program phase |
 | 7.1 | `remote-controllable` | The cooker may be started remotely | ✔ checked before a program is started |
-| 2.29 | `pan-status` | Probably boiling water | ✘ the meaning isn't confirmed |
+| 2.29 | `pan-status` | Expected to report that the water is boiling and the noodles can be added, not a missing pot | ✘ not verified at a real cooker |
 | 2.30 | `recipe-type` | `0`: official, `1`: cloud, `2`: own recipe | ✘ |
 | 2.3 | `cook-mode` | Cooking type of the built-in programs | ⊘ |
 | 2.31 | `set-factory-reset-flag` | Factory reset | ⊘ dangerous, never write it |
