@@ -10,7 +10,7 @@ class Normal3(ClassicCooker):
     """The chunmi.cooker.normal3."""
 
     _supported_models = ["chunmi.cooker.normal3"]
-    features = ClassicCooker.features | {Feature.CLOCK}
+    features = ClassicCooker.features | {Feature.CLOCK, Feature.ERROR}
     min_mcu_firmware_of_current_stop_command = 9
     programs = {
         "fine_rice": "0001e101000000000000800200500069030103690000085a020000af006b0401036c0000095a04000119006e0701046f00000a5a0401ffff00700801047100000c5a0401052d0a0f3c0a1e91ff820e01ff05ff78826eff10ff786e02690f0fff826eff691000ff826eff69100069ff55ff000000000000ac60",

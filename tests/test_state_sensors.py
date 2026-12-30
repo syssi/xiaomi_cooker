@@ -109,7 +109,7 @@ async def test_error_of_models(
 
 
 @pytest.mark.parametrize(
-    "model", ["normal1", "normal2", "normal4", "normal5", "najpn1"]
+    "model", ["normal1", "normal2", "normal3", "normal4", "normal5", "najpn1"]
 )
 @pytest.mark.parametrize(
     ("func", "stage", "error"),
@@ -148,7 +148,7 @@ async def test_missing_pot(hass: HomeAssistant, cooker: FakeCooker) -> None:
 
 async def test_no_error_sensor(hass: HomeAssistant, cooker: FakeCooker) -> None:
     """Test the sensors aren't provided if the cooker doesn't report the values."""
-    await setup(hass, cooker, "chunmi.cooker.normal3")
+    await setup(hass, cooker, "chunmi.cooker.press1")
     for entity_id in (ERROR, LID, LID_LOCK, f"{SENSOR}pressure", f"{SENSOR}reminder"):
         assert hass.states.get(entity_id) is None
 

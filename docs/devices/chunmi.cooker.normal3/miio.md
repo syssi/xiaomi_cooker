@@ -43,6 +43,7 @@ What a user can do:
 | Show and change the favorite | ✔ | |
 | Display timeout, display always on, delayed lid warning, lid timeout, lid warning time | ✔ | |
 | Synchronize the clock | ✔ | |
+| Show the reason of a failure | ✔ | Expected at `get_prop`, see [stage](#stage) |
 | Turn the lid warning on or off | ✘ | The current value is retained, see [set_interaction](#set_interaction-) |
 | Show the start time | ✘ | Reported by `get_prop`, see [temp](#temp) |
 | Silence the reminder tone | ✘ | See [set_func](#set_func-) |
@@ -91,6 +92,7 @@ Idle:          ["waiting", "0001", "null", "29", "60", "-1", "60", "0204", "0504
 | `precook` | Waiting for the delayed start | ✔ `PreCook` |
 | `autokeepwarm` | Keeping warm | ✔ `AutoKeepWarm` |
 | `set01`, `set02`, `set03` | The clock, the start time or the duration is adjusted at the cooker | ◐ handled as idle, shown as reported |
+| `error` | Failure, expected | ✔ shown as reported, sensor error |
 
 #### stage
 
@@ -99,6 +101,23 @@ Idle:          ["waiting", "0001", "null", "29", "60", "-1", "60", "0204", "0504
 | `null` | No cooking process since the cooker was switched on | ✔ |
 | 5 bytes, `01000064ff` for example | Stage (byte 0), rice id (bytes 1-2), taste in percent (byte 3) and an unknown byte | ✔ sensors program phase, program phase id, rice id and taste |
 | `precook`, `cooktime`, `clocktime` | Text while the cooker waits or is adjusted | ⊘ same information as `func` |
+| Decimal number | Error number if `func` is `error`, expected. See below | ✔ sensor error |
+
+The error number `2` was verified at a `normal2` which was started without a pot. The meaning of the other numbers wasn't
+verified at a real cooker:
+
+| Error number | Meaning |
+|---|---|
+| `1` | The lid is open |
+| `2` | No pot |
+| `3`, `4` | Voltage too high or too low |
+| `5`, `6` | Lid or pot too hot |
+| `7` | Electronics too hot |
+| `8` | Temperature sensor of the electronics defective |
+| `9`, `10` | Temperature sensor of the lid or of the pot defective |
+| `11` | Internal communication failed |
+
+Other numbers are shown as `Error 12` for example.
 
 The stages 0 to 7, 10 and 16 (keep warm) were observed one after another at a `normal2`, 17 after cooking was stopped.
 The program steaming consists of the stages 0, 3, 8 (steaming) and 17.
@@ -314,8 +333,8 @@ models too. Use `get_prop ["all"]`.
 
 ## Events ⊘
 
-The cooker reports events to the vendor's cloud only, they can't be requested locally: failures of the temperature
-sensors, missing pot, too high or too low voltage, meal is ready. The end of cooking is recognizable by the mode.
+The cooker reports events to the vendor's cloud only, they can't be requested locally. Failures are expected to be
+provided by `get_prop`, too, see [stage](#stage). The end of cooking is recognizable by the mode.
 
 ## To do
 
