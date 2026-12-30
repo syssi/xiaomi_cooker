@@ -197,7 +197,7 @@ async def test_all_programs(
         expected = bytearray.fromhex(profile)[:-2]
         # The moderate taste is part of the profiles of the other models
         if program == "fine_rice" and model in CLASSIC_MODELS:
-            expected[7] = 66
+            expected[7] = 1 if model == "chunmi.cooker.normal3" else 66
         # The profiles of the vendor are set to soft
         if program == "fine_rice" and model in (MODEL_EH3, *CUSTOM_MODELS):
             expected[19] = 1
@@ -254,6 +254,19 @@ async def test_taste(hass: HomeAssistant, cooker: FakeCooker) -> None:
     # The default is used after changing the program
     await select(hass, "fine_rice")
     assert value(hass, TASTE) == "moderate"
+
+
+@pytest.mark.parametrize(
+    ("taste", "expected"), [("soft", 0), ("moderate", 1), ("rigid", 2)]
+)
+async def test_taste_in_steps(
+    hass: HomeAssistant, cooker: FakeCooker, taste: str, expected: int
+) -> None:
+    """Test the chunmi.cooker.normal3 receives the taste in three steps."""
+    await setup(hass, cooker, "chunmi.cooker.normal3")
+    await select_taste(hass, taste)
+    await press(hass, START)
+    assert sent_profile(cooker)[7] == expected
 
 
 async def test_no_taste_of_multi_cooker(

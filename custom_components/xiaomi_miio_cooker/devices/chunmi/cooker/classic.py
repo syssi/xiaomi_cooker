@@ -94,13 +94,14 @@ class ClassicStage(DeviceStatus):
 
     @property
     def taste(self) -> int:
-        """Return the hardness of the rice in percent."""
+        """Return the hardness of the rice in percent or in three steps."""
         return int(self._stage[6:8], 16)
 
     @property
     def taste_phase(self) -> int:
         """Return the hardness of the rice in three steps."""
-        return min(self.taste // 33, 2)
+        # Some models use the steps 0 to 2 instead of percent
+        return self.taste if self.taste <= 2 else min(self.taste // 33, 2)
 
 
 class ClassicStatus(DeviceStatus):
