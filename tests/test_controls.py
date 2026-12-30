@@ -54,7 +54,11 @@ from .conftest import (
 
 CLASSIC_MODELS = [m for m in SUPPORTED_MODELS if issubclass(COOKERS[m], ClassicCooker)]
 # These models expect the taste in three steps instead of percent
-TASTE_STEPS_MODELS = ["chunmi.cooker.normal3", "chunmi.cooker.press1"]
+TASTE_STEPS_MODELS = [
+    "chunmi.cooker.normal3",
+    "chunmi.cooker.normal4",
+    "chunmi.cooker.press1",
+]
 MODELS_WITH_PROGRAMS = [m for m in SUPPORTED_MODELS if COOKERS[m].programs]
 
 PROGRAM = "select.xiaomi_miio_cooker_program"
