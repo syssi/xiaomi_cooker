@@ -78,7 +78,7 @@ class Exp1Status(DeviceStatus):
     @property
     def error(self) -> str:
         """Return the reason of a failure or the reported code if it's unknown."""
-        return get_error(self.data["action"]) if self.mode == Mode.ERROR else "none"
+        return get_error(self.data["action"]) if self.mode == Mode.ERROR else NO_ERROR
 
     def _get_action(self, position: int) -> int | None:
         """Return a value of the current step.

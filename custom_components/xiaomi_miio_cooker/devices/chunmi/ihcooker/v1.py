@@ -86,7 +86,7 @@ class IhCookerV1Status(DeviceStatus):
     def error(self) -> str:
         """Return the reason of a failure or the reported code if it's unknown."""
         if self._func != "error":
-            return "none"
+            return NO_ERROR
         return get_error(self._action)
 
     @property
