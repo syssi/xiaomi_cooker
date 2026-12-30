@@ -81,7 +81,7 @@ async def test_running(hass: HomeAssistant, cooker: FakeCooker) -> None:
         "duration": "60",
         "favorite": "brown_rice",
         "program_phase_id": "7",
-        "program_phase": "Unknown stage",
+        "program_phase": STATE_UNKNOWN,
         "rice_id": "1",
         "taste": "1",
         "taste_phase": "1",

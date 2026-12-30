@@ -10,7 +10,7 @@ from .device_settings import DisplaySettings
 from .errors import get_error
 from .interface import Cooker, CookingStage, Mode
 from .profile import MINUTES_PER_DAY, CookerException, CookingProfile
-from .stages import COOKING_STAGES, UNKNOWN_STAGE
+from .stages import COOKING_STAGES
 
 ERROR = "Error"
 FINISH = "Finish"
@@ -27,7 +27,7 @@ MODES: dict[int, str] = {
 }
 
 # Common cooking stages by the number of completed stages
-RICE_STAGES = (0, 1, 3, 7, 10)
+RICE_STAGES = tuple(COOKING_STAGES[stage] for stage in (0, 1, 3, 7, 10))
 STAGE_SEPARATOR = 0xAA
 # Two bytes in front of the temperatures
 HISTORY_OFFSET = 2
@@ -65,10 +65,10 @@ class MiotStage(DeviceStatus):
         """Initialize."""
         self.data = data
         state = self.state
-        self._texts = (
-            COOKING_STAGES[RICE_STAGES[state]]
+        self._name = (
+            RICE_STAGES[state]
             if state is not None and state < len(RICE_STAGES)
-            else UNKNOWN_STAGE
+            else None
         )
 
     @property
@@ -78,14 +78,9 @@ class MiotStage(DeviceStatus):
         return history.count(STAGE_SEPARATOR) if history else None
 
     @property
-    def name(self) -> str:
-        """Return the name of the stage."""
-        return self._texts[0]
-
-    @property
-    def description(self) -> str:
-        """Return the description of the stage."""
-        return self._texts[1]
+    def name(self) -> str | None:
+        """Return the name of the stage or None if it's unknown."""
+        return self._name
 
     @property
     def rice_id(self) -> int | None:
@@ -252,6 +247,8 @@ class MiotProfile(CookingProfile):
 
 class MiotCooker(Cooker, MiotDevice):
     """Cooker which uses the MIoT protocol."""
+
+    stage_names = RICE_STAGES
 
     def _get_properties(self, required: tuple[str, ...]) -> dict[str, Any]:
         """Fetch the properties of the mapping by name."""

@@ -255,7 +255,7 @@ async def test_stop(hass: HomeAssistant, cooker: FakeCooker, result: int) -> Non
     """Test cooking is stopped and the remaining pressure is shown."""
     cooker.pre_properties.update(STATUS["running"])
     await setup(hass, cooker, MODEL_PRE)
-    assert value(hass, STAGE) == "Hold pressure"
+    assert value(hass, STAGE) == "holding_pressure"
 
     cooker.pre_result = result
     cooker.pre_properties.update(status=1, s_cook1=0)

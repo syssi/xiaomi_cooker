@@ -9,7 +9,6 @@ from .device_settings import DisplaySettings, change_flag
 from .errors import SENSOR_ERRORS, get_error
 from .interface import Cooker, Feature, Mode
 from .profile import MINUTES_PER_DAY, CookerException, CookingProfile
-from .stages import UNKNOWN_STAGE
 
 ADJUSTING = "Adjusting"
 FINISH = "Finish"
@@ -57,14 +56,9 @@ class Eh402Stage(DeviceStatus):
         return cast(int, self.data["phase"])
 
     @property
-    def name(self) -> str:
-        """Return the name of the stage."""
-        return UNKNOWN_STAGE[0]
-
-    @property
-    def description(self) -> str:
-        """Return the description of the stage."""
-        return UNKNOWN_STAGE[1]
+    def name(self) -> None:
+        """Return None because the meaning of the numbers is unknown."""
+        return None
 
     @property
     def rice_id(self) -> int:

@@ -77,12 +77,12 @@ async def test_modes(
 @pytest.mark.parametrize(
     ("menu", "phase", "program", "stage"),
     [
-        ("0000000001", 1, "fine_rice", "Preheating"),
-        ("0000000001", 5, "fine_rice", "High heat"),
-        ("0100000002", 6, "quick_rice", "Simmering"),
-        ("0000000001", 7, "fine_rice", "Unknown stage"),
-        ("0200000003", 1, "congee", "Unknown stage"),
-        ("0500000123", 1, "Recipe 291", "Unknown stage"),
+        ("0000000001", 1, "fine_rice", "preheating"),
+        ("0000000001", 5, "fine_rice", "high_heat"),
+        ("0100000002", 6, "quick_rice", "simmering"),
+        ("0000000001", 7, "fine_rice", STATE_UNKNOWN),
+        ("0200000003", 1, "congee", STATE_UNKNOWN),
+        ("0500000123", 1, "Recipe 291", STATE_UNKNOWN),
     ],
 )
 async def test_stage(

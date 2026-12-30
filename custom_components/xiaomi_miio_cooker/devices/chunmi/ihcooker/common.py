@@ -44,11 +44,6 @@ class IhCookerStage(DeviceStatus):
         return None
 
     @property
-    def description(self) -> Any:
-        """Return None because it isn't supported."""
-        return None
-
-    @property
     def rice_id(self) -> Any:
         """Return None because it isn't supported."""
         return None

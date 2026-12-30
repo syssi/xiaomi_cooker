@@ -9,7 +9,7 @@ from .device_settings import DisplaySettings
 from .errors import ERRORS, get_error
 from .interface import Cooker, Feature, Mode
 from .profile import MINUTES_PER_DAY, CookerException, CookingProfile
-from .stages import COOKING_STAGES, UNKNOWN_STAGE
+from .stages import COOKING_STAGES
 
 # Not essential
 OPTIONAL_PROPERTIES = ("errorcode", "c_enable")
@@ -70,7 +70,7 @@ class K1Pro1Stage(DeviceStatus):
         self.data = data
         # The meaning of the phases is known for the rice programs only
         stage = RICE_PHASES.get(self.state) if is_rice else None
-        self._texts = UNKNOWN_STAGE if stage is None else COOKING_STAGES[stage]
+        self._name = None if stage is None else COOKING_STAGES[stage]
 
     @property
     def state(self) -> int:
@@ -78,14 +78,9 @@ class K1Pro1Stage(DeviceStatus):
         return int(self.data["phase"])
 
     @property
-    def name(self) -> str:
-        """Return the name of the stage."""
-        return self._texts[0]
-
-    @property
-    def description(self) -> str:
-        """Return the description of the stage."""
-        return self._texts[1]
+    def name(self) -> str | None:
+        """Return the name of the stage or None if it's unknown."""
+        return self._name
 
     @property
     def rice_id(self) -> int:
@@ -249,6 +244,7 @@ class K1Pro1(Cooker):
 
     _supported_models = ["chunmi.cooker.k1pro1"]
     profile_class = K1Pro1Profile
+    stage_names = tuple(COOKING_STAGES[stage] for stage in RICE_PHASES.values())
     features = frozenset(
         {
             Feature.OWN_RECIPES,
