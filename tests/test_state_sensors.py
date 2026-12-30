@@ -11,6 +11,7 @@ import pytest
 from .conftest import (
     IDLE,
     INDUCTION_SHUTDOWN,
+    MODEL_CMC301,
     MODEL_CMK7,
     MODEL_EH3,
     MODEL_EH402,
@@ -46,6 +47,7 @@ def set_error(cooker: FakeCooker, code: Any) -> None:
     cooker.normalcd2_properties = [*NORMALCD1_IDLE[:-1], code]
     cooker.wy_properties[2, 2] = code
     cooker.cmk7_properties[2, 2] = code
+    cooker.cmc301_properties[2, 2] = code
     cooker.custom_properties[4, 29] = code
 
 
@@ -96,6 +98,7 @@ async def test_error(
         (MODEL_MULTI, "Error 2"),
         (MODEL_PRE, "Error 2"),
         (MODEL_CMK7, "Error 2"),
+        (MODEL_CMC301, "Error 2"),
         (MODEL_R2, "Error 2"),
     ],
 )

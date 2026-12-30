@@ -43,6 +43,7 @@ from .conftest import (
     HOST,
     IDLE,
     KEEP_WARM,
+    MODEL_CMC301,
     MODEL_CMK7,
     MODEL_EH3,
     MODEL_K1PRO1,
@@ -155,10 +156,11 @@ def sent_profile(cooker: FakeCooker) -> bytes:
     """Return the only profile sent to the cooker."""
     ((command, parameters),) = cooker.sent
     if command == "action":
-        assert parameters["aiid"] == 1
+        assert parameters["aiid"] == (6 if cooker.model == MODEL_CMC301 else 1)
         # The profile is the last parameter
         parameter = parameters["in"][-1]
-        assert parameter["piid"] == {2: 16, 3: 10, 4: 15, 5: 1}[parameters["siid"]]
+        piids = {(2, 1): 16, (2, 6): 27, (3, 1): 10, (4, 1): 15, (5, 1): 1}
+        assert parameter["piid"] == piids[parameters["siid"], parameters["aiid"]]
         parameters = [parameter["value"]]
     else:
         assert command == "set_start"
@@ -223,7 +225,11 @@ async def test_all_programs(
         if program == "fine_rice" and model in CLASSIC_MODELS:
             expected[7] = 1 if model in TASTE_STEPS_MODELS else 66
         # The profiles of the vendor are set to soft
-        if program == "fine_rice" and model in (MODEL_EH3, *CUSTOM_MODELS):
+        if program == "fine_rice" and model in (
+            MODEL_EH3,
+            MODEL_CMC301,
+            *CUSTOM_MODELS,
+        ):
             expected[19] = 1
         if model == MODEL_CMK7:
             # The unit is percent. The food is kept warm for 4 hours.
