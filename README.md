@@ -124,8 +124,8 @@ The support is experimental and wasn't tested yet. Please stay close to the cook
 * Cooking can be started only if the lid is closed and locked, the cooker is idle and the pressure is released completely.
 * The **cooking duration** is the time the pressure is held. Heating up and releasing the pressure takes additional time.
 * The start can't be delayed by the integration and the taste can't be changed. The service `start` accepts the provided programs only.
-* Stopping switches the heating off. The pot is still under pressure afterwards: the **mode** is `Pressurized` until the pressure is released. Don't open the lid before.
-* The modes `Finished` and `LidUnlocked` must be confirmed at the cooker or by the stop button before cooking can be started again.
+* Stopping switches the heating off. The pot is still under pressure afterwards: the **mode** is `pressurized` until the pressure is released. Don't open the lid before.
+* The modes `finished` and `lid_unlocked` must be confirmed at the cooker or by the stop button before cooking can be started again.
 
 ### Pressure cooker `chunmi.pre_cooker.mini1`
 
@@ -137,7 +137,7 @@ The support is experimental and wasn't tested yet. Please stay close to the cook
 * **Own recipes are cooked under pressure without any check of their content.** Use profiles which are made for this model only and stay close to the cooker.
 * The programs for low temperature cooking and for cooking with an open lid aren't provided.
 * Stopping switches the heating off. The pot can still be under pressure afterwards. Don't open the lid before the pressure is released.
-* The mode `Finish` is confirmed by the stop button or by starting the next program. The mode `LidUnlocked` must be confirmed by the stop button before cooking can be started again.
+* The mode `finished` is confirmed by the stop button or by starting the next program. The mode `lid_unlocked` must be confirmed by the stop button before cooking can be started again.
 
 ## Entities
 
@@ -166,7 +166,7 @@ The support is experimental and wasn't tested yet. Please stay close to the cook
 
 The sensors **program** and **favorite** provide the name of the selected program and of the favorite, `cake` for example. Your own recipes are shown by their name. Unknown programs are shown by their number, `Recipe 291` for example.
 
-The sensors **program phase** and **program phase description** provide a key, `preheating` for example. Dashboards show the translated text. Use the key in automations and `state_translated()` in templates if you need the text. The state is unknown if the name of the phase isn't known.
+The sensors **mode**, **program phase** and **program phase description** provide a key, `running` or `preheating` for example. Dashboards show the translated text. Use the key in automations and `state_translated()` in templates if you need the text. The state is unknown if the name of the phase isn't known. Unknown modes are shown as reported by some models.
 
 The sensors program phase id, rice_id, taste_phase, voltage and electronics temperature are disabled by default. Enable them at the settings of the entity if you need them. They are still enabled if the cooker was imported from YAML.
 
@@ -217,17 +217,17 @@ alias: Rice is ready
 triggers:
   - trigger: state
     entity_id: sensor.xiaomi_miio_cooker_mode
-    from: Running
+    from: running
     to:
-      - AutoKeepWarm
-      - Waiting
+      - auto_keep_warm
+      - waiting
 actions:
   - action: notify.notify
     data:
       message: The rice cooker has finished.
 ```
 
-The mode changes to `Waiting`, too, if cooking is stopped by hand. The pressure cooker `chunmi.pre_cooker.eh1` reports `Finished` and the `chunmi.pre_cooker.mini1` reports `Finish` instead.
+The mode changes to `waiting`, too, if cooking is stopped by hand. The pressure cookers `chunmi.pre_cooker.eh1` and `chunmi.pre_cooker.mini1` report `finished` instead.
 
 ### Cook with a delay
 

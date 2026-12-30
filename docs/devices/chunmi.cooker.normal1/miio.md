@@ -85,11 +85,11 @@ Idle:          ["waiting", "0001", "null", "29", "60", "-1", "60", "0204", "0504
 
 | Value | Meaning | Support |
 |---|---|---|
-| `waiting` | Idle | ✔ `Waiting` |
-| `running` | Cooking | ✔ `Running` |
-| `precook` | Waiting for the delayed start | ✔ `PreCook` |
-| `autokeepwarm` | Keeping warm | ✔ `AutoKeepWarm` |
-| `set01`, `set02`, `set03` | The clock, the start time or the duration is adjusted at the cooker | ◐ handled as idle, shown as reported |
+| `waiting` | Idle | ✔ `waiting` |
+| `running` | Cooking | ✔ `running` |
+| `precook` | Waiting for the delayed start | ✔ `pre_cook` |
+| `autokeepwarm` | Keeping warm | ✔ `auto_keep_warm` |
+| `set01`, `set02`, `set03` | The clock, the start time or the duration is adjusted at the cooker | ✔ `adjusting`, handled as idle |
 | `error` | Failure, expected | ✔ shown as reported, sensor error |
 
 #### stage

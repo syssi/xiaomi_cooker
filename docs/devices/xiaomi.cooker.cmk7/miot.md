@@ -69,13 +69,13 @@ All properties are requested at once and assigned by `siid` and `piid`. A proper
 
 | `status` | Meaning | Support |
 |---|---|---|
-| `1` | Idle | ✔ `Waiting` |
-| `2` | Cooking | ✔ `Running` |
-| `3` | Waiting for the delayed start | ✔ `PreCook` |
-| `4` | Keeping warm | ✔ `AutoKeepWarm` |
-| `5` | Failure | ✔ `Error` and sensor error |
-| `6` | The firmware is updated | ✔ `Updating`, handled as idle but can't be started |
-| `7` | Cooking is finished | ✔ `Finish`, handled as idle |
+| `1` | Idle | ✔ `waiting` |
+| `2` | Cooking | ✔ `running` |
+| `3` | Waiting for the delayed start | ✔ `pre_cook` |
+| `4` | Keeping warm | ✔ `auto_keep_warm` |
+| `5` | Failure | ✔ `error` and sensor error |
+| `6` | The firmware is updated | ✔ `updating`, handled as idle but can't be started |
+| `7` | Cooking is finished | ✔ `finished`, handled as idle |
 
 | `fault` | Meaning |
 |---|---|

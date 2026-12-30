@@ -80,24 +80,24 @@ def modify(profile: str, position: int, number: int) -> str:
 @pytest.mark.parametrize(
     ("properties", "mode", "remaining", "cooking"),
     [
-        ({STATUS: 1}, "Waiting", "0", STATE_OFF),
-        ({STATUS: 1, FINISHED: 1}, "Finish", "0", STATE_OFF),
-        ({STATUS: 2, LEFT_TIME: 42}, "Running", "42", STATE_ON),
+        ({STATUS: 1}, "waiting", "0", STATE_OFF),
+        ({STATUS: 1, FINISHED: 1}, "finished", "0", STATE_OFF),
+        ({STATUS: 2, LEFT_TIME: 42}, "running", "42", STATE_ON),
         # Food is kept warm after cooking
-        ({STATUS: 3, LEFT_TIME: 1400}, "AutoKeepWarm", "0", STATE_ON),
-        ({STATUS: 3, FINISHED: 1}, "AutoKeepWarm", "0", STATE_ON),
+        ({STATUS: 3, LEFT_TIME: 1400}, "auto_keep_warm", "0", STATE_ON),
+        ({STATUS: 3, FINISHED: 1}, "auto_keep_warm", "0", STATE_ON),
         (
             {STATUS: 3, LEFT_TIME: 1400, RECIPE_ID: "00000005"},
-            "AutoKeepWarm",
+            "auto_keep_warm",
             "1400",
             STATE_ON,
         ),
         # The time until the meal is ready
-        ({STATUS: 4, LEFT_TIME: 150}, "PreCook", "150", STATE_ON),
+        ({STATUS: 4, LEFT_TIME: 150}, "pre_cook", "150", STATE_ON),
         ({STATUS: 5}, "5", "0", STATE_OFF),
         ({STATUS: 6}, "6", "0", STATE_OFF),
-        ({STATUS: 7}, "LidUnlocked", "0", STATE_OFF),
-        ({STATUS: 8}, "Error", "0", STATE_ON),
+        ({STATUS: 7}, "lid_unlocked", "0", STATE_OFF),
+        ({STATUS: 8}, "error", "0", STATE_ON),
         ({STATUS: 9}, "9", "0", STATE_ON),
     ],
 )
@@ -192,13 +192,13 @@ def test_missing_property(cooker: FakeCooker, key: tuple[int, int]) -> None:
 @pytest.mark.parametrize(
     ("status", "mode"),
     [
-        (2, "Running"),
-        (3, "AutoKeepWarm"),
-        (4, "PreCook"),
+        (2, "running"),
+        (3, "auto_keep_warm"),
+        (4, "pre_cook"),
         (5, "5"),
         (6, "6"),
-        (7, "LidUnlocked"),
-        (8, "Error"),
+        (7, "lid_unlocked"),
+        (8, "error"),
     ],
 )
 async def test_start_of_busy_cooker(
@@ -434,7 +434,7 @@ async def test_stop_of_idle_cooker(
     await setup(hass, cooker)
     await press(hass, STOP)
     assert cooker.sent == sent
-    assert value(hass, MODE) == "Waiting"
+    assert value(hass, MODE) == "waiting"
 
 
 async def test_rejected_stop(hass: HomeAssistant, cooker: FakeCooker) -> None:

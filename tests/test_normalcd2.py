@@ -74,7 +74,7 @@ async def test_running(hass: HomeAssistant, cooker: FakeCooker) -> None:
     assert cooker.requests[-1] == ("get_prop", ["all"])
     assert value(hass, COOKING) == STATE_ON
     for key, expected in {
-        "mode": "Running",
+        "mode": "running",
         "program": "fine_rice",
         "temperature": "102",
         "remaining": "24",
@@ -92,12 +92,12 @@ async def test_running(hass: HomeAssistant, cooker: FakeCooker) -> None:
 @pytest.mark.parametrize(
     ("status", "mode", "cooking", "remaining"),
     [
-        (1, "Waiting", STATE_OFF, "0"),
-        (3, "AutoKeepWarm", STATE_ON, "0"),
-        (4, "PreCook", STATE_ON, STATE_UNKNOWN),
-        (6, "Unknown", STATE_OFF, "0"),
-        (8, "Error", STATE_ON, "0"),
-        (99, "Unknown", STATE_ON, "0"),
+        (1, "waiting", STATE_OFF, "0"),
+        (3, "auto_keep_warm", STATE_ON, "0"),
+        (4, "pre_cook", STATE_ON, STATE_UNKNOWN),
+        (6, STATE_UNKNOWN, STATE_OFF, "0"),
+        (8, "error", STATE_ON, "0"),
+        (99, STATE_UNKNOWN, STATE_ON, "0"),
     ],
 )
 async def test_modes(

@@ -57,15 +57,15 @@ def build_response(func: str, action: str = ACTION, time: str = TIME) -> list[st
 @pytest.mark.parametrize(
     ("func", "mode", "is_idle", "remaining"),
     [
-        ("waiting", "Waiting", True, 0),
-        ("running", "Running", False, 70),
-        ("timing", "Timing", False, 25),
-        ("pause", "Pause", False, 70),
-        ("pause_time", "PauseTime", False, 25),
-        ("set02", "set02", False, 70),
-        ("set03", "set03", False, 70),
-        ("finish", "Finish", True, 0),
-        ("shutdown", "Shutdown", True, 0),
+        ("waiting", "waiting", True, 0),
+        ("running", "running", False, 70),
+        ("timing", "timing", False, 25),
+        ("pause", "pause", False, 70),
+        ("pause_time", "pause_time", False, 25),
+        ("set02", "adjusting", False, 70),
+        ("set03", "adjusting", False, 70),
+        ("finish", "finished", True, 0),
+        ("shutdown", "shutdown", True, 0),
         ("unknown", "unknown", False, 70),
     ],
 )
@@ -117,7 +117,7 @@ async def test_error(
     """Test the values are unknown if the error code is reported instead of them."""
     cooker.ihcooker_properties = build_response("error", action=code)
     await setup(hass, cooker, MODEL_IHCOOKER_V1)
-    assert value(hass, f"{SENSOR}mode") == "Error"
+    assert value(hass, f"{SENSOR}mode") == "error"
     assert value(hass, f"{SENSOR}error") == error
     for name in (
         "temperature",
@@ -140,7 +140,7 @@ async def test_missing_values(hass: HomeAssistant, cooker: FakeCooker) -> None:
     """Test the optional values may be missing."""
     cooker.ihcooker_properties = IHCOOKER_V1_IDLE[:6]
     await setup(hass, cooker, MODEL_IHCOOKER_V1)
-    assert value(hass, f"{SENSOR}mode") == "Waiting"
+    assert value(hass, f"{SENSOR}mode") == "waiting"
     assert value(hass, f"{SENSOR}voltage") == STATE_UNKNOWN
     assert value(hass, f"{SENSOR}electronics_temperature") == STATE_UNKNOWN
     assert value(hass, WIFI_LIGHT) == STATE_UNAVAILABLE

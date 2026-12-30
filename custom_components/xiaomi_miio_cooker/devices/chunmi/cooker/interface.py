@@ -52,16 +52,42 @@ class Feature(Enum):
 
 
 class Mode(StrEnum):
-    """Operation modes of all cookers. Some models report additional ones."""
+    """Operation modes of all cookers. The texts are part of the translations."""
 
-    WAITING = "Waiting"
-    PRE_COOK = "PreCook"
-    RUNNING = "Running"
-    AUTO_KEEP_WARM = "AutoKeepWarm"
+    WAITING = "waiting"
+    PRE_COOK = "pre_cook"
+    RUNNING = "running"
+    AUTO_KEEP_WARM = "auto_keep_warm"
+    FINISHED = "finished"
+    ERROR = "error"
+    # The clock, the start time or the duration is adjusted at the device
+    ADJUSTING = "adjusting"
+    UPDATING = "updating"
+    SHUTDOWN = "shutdown"
     # Induction cookers only. The first and the last one refer to a running timer.
-    TIMING = "Timing"
-    PAUSE = "Pause"
-    PAUSE_TIME = "PauseTime"
+    TIMING = "timing"
+    PAUSE = "pause"
+    PAUSE_TIME = "pause_time"
+    # Pressure cookers only
+    LID_UNLOCKED = "lid_unlocked"
+    PRESSURIZED = "pressurized"
+    # Cooking robot only
+    CLEANING = "cleaning"
+    DISINFECTING = "disinfecting"
+    EMPTYING_RICE_BOX = "emptying_rice_box"
+    # Candidates of the classic protocol which were never observed
+    COOKING = "cooking"
+    FINISH_A = "finish_a"
+    KEEP_WARM = "keep_warm"
+    KEEP_TEMP = "keep_temp"
+    NOTICE = "notice"
+    OFFLINE = "offline"
+    ONLINE = "online"
+    RESUME = "resume"
+    RESUME_P = "resume_p"
+    START = "start"
+    START_P = "start_p"
+    CANCEL = "cancel"
 
 
 ACTIVE_MODES = (Mode.RUNNING, Mode.TIMING)
@@ -96,8 +122,8 @@ class CookerStatus(Protocol):
     """State of a cooker."""
 
     @property
-    def mode(self) -> str:
-        """Return the operation mode or the reported text if it's unknown."""
+    def mode(self) -> str | None:
+        """Return the operation mode, the reported value or None if it's unknown."""
 
     @property
     def is_idle(self) -> bool:
@@ -145,6 +171,8 @@ class Cooker(Device):
     # None if the format of the profiles is unknown
     profile_class: type[CookingProfile] | None = None
     features: frozenset[Feature] = frozenset()
+    # Modes which are expected to be reported
+    modes: tuple[str, ...] = ()
     # Names of all stages which can be reported. Empty if they are unknown.
     stage_names: tuple[str, ...] = ()
 

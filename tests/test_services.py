@@ -81,11 +81,11 @@ async def test_state_is_refreshed(
     """Test the new state is shown immediately."""
     setup_cooker.properties = RUNNING
     await start(hass, profile=RICE)
-    assert value(hass, MODE) == "Running"
+    assert value(hass, MODE) == "running"
 
     setup_cooker.properties = IDLE
     await hass.services.async_call(DOMAIN, "stop", {}, blocking=True)
-    assert value(hass, MODE) == "Waiting"
+    assert value(hass, MODE) == "waiting"
 
 
 async def test_checksum_is_corrected(

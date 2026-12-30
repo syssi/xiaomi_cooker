@@ -34,15 +34,13 @@ COOK_DATA = 15
 TEMPERATURE_HISTORY_DATA = 32
 SHOW_LED = 34
 
-PRE_SET = "PreSet"
-
 MODES: dict[int, str] = {
     1: Mode.WAITING,
     2: Mode.RUNNING,
     3: Mode.AUTO_KEEP_WARM,
     4: Mode.PRE_COOK,
     # Somebody uses the buttons of the cooker
-    6: PRE_SET,
+    6: Mode.ADJUSTING,
 }
 
 # Fine rice and quick rice
@@ -78,7 +76,7 @@ class CustomStatus(MiotStatus):
     @property
     def is_idle(self) -> bool:
         """Return True if the cooker neither cooks nor waits for a delayed start."""
-        return self.mode in (Mode.WAITING, PRE_SET)
+        return self.mode in (Mode.WAITING, Mode.ADJUSTING)
 
     @property
     def temperature(self) -> int | None:
@@ -120,6 +118,7 @@ class CustomProfile(MiotProfile):
 class CustomCooker(MiotCooker):
     """Common part of the models."""
 
+    modes = tuple(MODES.values())
     status_class: type[CustomStatus] = CustomStatus
     profile_class = CustomProfile
     features = frozenset(

@@ -12,18 +12,14 @@ from .interface import Cooker, CookingStage, Mode
 from .profile import MINUTES_PER_DAY, CookerException, CookingProfile
 from .stages import COOKING_STAGES
 
-ERROR = "Error"
-FINISH = "Finish"
-UPDATING = "Updating"
-
 MODES: dict[int, str] = {
     1: Mode.WAITING,
     2: Mode.RUNNING,
     3: Mode.PRE_COOK,
     4: Mode.AUTO_KEEP_WARM,
-    5: ERROR,
-    6: UPDATING,
-    7: FINISH,
+    5: Mode.ERROR,
+    6: Mode.UPDATING,
+    7: Mode.FINISHED,
 }
 
 # Common cooking stages by the number of completed stages
@@ -117,7 +113,7 @@ class MiotStatus(DeviceStatus):
     @property
     def is_idle(self) -> bool:
         """Return True if the cooker neither cooks nor waits for a delayed start."""
-        return self.mode in (Mode.WAITING, UPDATING, FINISH)
+        return self.mode in (Mode.WAITING, Mode.UPDATING, Mode.FINISHED)
 
     @property
     def is_temperature_history_available(self) -> bool:
@@ -248,6 +244,7 @@ class MiotProfile(CookingProfile):
 class MiotCooker(Cooker, MiotDevice):
     """Cooker which uses the MIoT protocol."""
 
+    modes = tuple(MODES.values())
     stage_names = RICE_STAGES
 
     def _get_properties(self, required: tuple[str, ...]) -> dict[str, Any]:

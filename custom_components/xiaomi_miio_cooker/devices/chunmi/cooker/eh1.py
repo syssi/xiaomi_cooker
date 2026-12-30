@@ -68,9 +68,9 @@ class Eh1Status(DeviceStatus):
         self.data = data
 
     @property
-    def mode(self) -> str:
-        """Return the operation mode."""
-        return MODES.get(self.data["status"], "Unknown")
+    def mode(self) -> str | None:
+        """Return the operation mode or None if it's unknown."""
+        return MODES.get(self.data["status"])
 
     @property
     def is_idle(self) -> bool:
@@ -158,6 +158,7 @@ class Eh1(Cooker):
 
     _supported_models = ["chunmi.cooker.eh1"]
     profile_class = Eh1Profile
+    modes = tuple(MODES.values())
     stage_names = tuple(COOKING_STAGES_MULTI.values())
     features = frozenset(
         {

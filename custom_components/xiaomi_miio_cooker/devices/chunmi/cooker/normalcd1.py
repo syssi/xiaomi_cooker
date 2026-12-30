@@ -43,7 +43,7 @@ MODES: dict[int, str] = {
     2: Mode.RUNNING,
     3: Mode.AUTO_KEEP_WARM,
     4: Mode.PRE_COOK,
-    8: "Error",
+    8: Mode.ERROR,
 }
 
 # The meaning of 5 and 6 is unknown but the cooker neither cooks nor waits for a
@@ -94,9 +94,9 @@ class Normalcd1Status(DeviceStatus):
         self.data = data
 
     @property
-    def mode(self) -> str:
-        """Return the operation mode."""
-        return MODES.get(self.data["status"], "Unknown")
+    def mode(self) -> str | None:
+        """Return the operation mode or None if it's unknown."""
+        return MODES.get(self.data["status"])
 
     @property
     def is_idle(self) -> bool:
@@ -221,6 +221,7 @@ class Normalcd1(Cooker):
 
     _supported_models = ["chunmi.cooker.normalcd1"]
     profile_class = Normalcd1Profile
+    modes = tuple(MODES.values())
     features = frozenset(
         {
             Feature.OWN_RECIPES,

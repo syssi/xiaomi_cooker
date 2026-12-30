@@ -42,24 +42,25 @@ MODES: dict[str, str] = {
     "precook": Mode.PRE_COOK,
     "running": Mode.RUNNING,
     "autokeepwarm": Mode.AUTO_KEEP_WARM,
+    # The clock, the start time and the duration are adjusted at the device
+    "set01": Mode.ADJUSTING,
+    "set02": Mode.ADJUSTING,
+    "set03": Mode.ADJUSTING,
     # Candidates which were never observed
-    "cooking": "Cooking",
-    "finish": "Finish",
-    "finisha": "FinishA",
-    "keepwarm": "KeepWarm",
-    "keep_temp": "KeepTemp",
-    "notice": "Notice",
-    "offline": "Offline",
-    "online": "Online",
-    "resume": "Resume",
-    "resumep": "ResumeP",
-    "start": "Start",
-    "startp": "StartP",
-    "cancel": "Cancel",
+    "cooking": Mode.COOKING,
+    "finish": Mode.FINISHED,
+    "finisha": Mode.FINISH_A,
+    "keepwarm": Mode.KEEP_WARM,
+    "keep_temp": Mode.KEEP_TEMP,
+    "notice": Mode.NOTICE,
+    "offline": Mode.OFFLINE,
+    "online": Mode.ONLINE,
+    "resume": Mode.RESUME,
+    "resumep": Mode.RESUME_P,
+    "start": Mode.START,
+    "startp": Mode.START_P,
+    "cancel": Mode.CANCEL,
 }
-
-# The clock, the start time and the duration are adjusted at the device
-ADJUSTING_MODES = ("set01", "set02", "set03")
 
 # Position of the current temperature within the custom property
 CUSTOM_TEMPERATURE = 14
@@ -116,7 +117,7 @@ class ClassicStatus(DeviceStatus):
     @property
     def is_idle(self) -> bool:
         """Return True if the cooker neither cooks nor waits for a delayed start."""
-        return self.mode in (Mode.WAITING, *ADJUSTING_MODES)
+        return self.mode in (Mode.WAITING, Mode.ADJUSTING)
 
     @property
     def is_temperature_history_available(self) -> bool:
@@ -195,6 +196,13 @@ class ClassicCooker(Cooker):
     """Base of all models which use this protocol."""
 
     profile_class = ClassicProfile
+    modes = (
+        Mode.WAITING,
+        Mode.PRE_COOK,
+        Mode.RUNNING,
+        Mode.AUTO_KEEP_WARM,
+        Mode.ADJUSTING,
+    )
     stage_names = tuple(COOKING_STAGES.values())
     features = frozenset(
         {

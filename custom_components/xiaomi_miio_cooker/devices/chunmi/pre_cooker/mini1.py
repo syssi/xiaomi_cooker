@@ -9,8 +9,6 @@ from miio.miot_device import DeviceStatus
 from ..cooker.errors import get_error
 from ..cooker.interface import Feature, Mode
 from ..cooker.miot import (
-    ERROR,
-    FINISH,
     MiotCooker,
     MiotProfile,
     MiotStatus,
@@ -29,8 +27,8 @@ MODES: dict[int, str] = {
     2: Mode.RUNNING,
     3: Mode.AUTO_KEEP_WARM,
     4: Mode.PRE_COOK,
-    STATUS_LID_UNLOCKED: "LidUnlocked",
-    8: ERROR,
+    STATUS_LID_UNLOCKED: Mode.LID_UNLOCKED,
+    8: Mode.ERROR,
 }
 # The cooker is operated by its buttons if it reports 5 (clock) or 6 (schedule)
 IDLE_STATUS = (STATUS_WAITING, 5, 6, STATUS_LID_UNLOCKED)
@@ -113,7 +111,7 @@ class PreMini1Status(MiotStatus):
         """Return the operation mode or the reported number if it's unknown."""
         status = self.data["cook_status"]
         if status == STATUS_WAITING and self.is_finished:
-            return FINISH
+            return Mode.FINISHED
         return MODES.get(status, str(status))
 
     @property
@@ -259,6 +257,7 @@ class PreMini1(MiotCooker):
         }
     }
     profile_class = PreMini1Profile
+    modes = (*MODES.values(), Mode.FINISHED)
     stage_names = tuple(STAGES.values())
     features = frozenset({Feature.OWN_RECIPES, Feature.ERROR, Feature.LID_LOCK})
     programs = {
@@ -284,7 +283,7 @@ class PreMini1(MiotCooker):
         parsed.mark_as_temporary()
 
         status = self.status()
-        if status.mode not in (Mode.WAITING, FINISH):
+        if status.mode not in (Mode.WAITING, Mode.FINISHED):
             raise CookerException(f"The cooker isn't ready: {status.mode}")
         if status.is_lid_unlocked:
             raise CookerException("The lid must be closed and locked")

@@ -43,7 +43,7 @@ MODES: dict[int, str] = {
     2: Mode.RUNNING,
     3: Mode.AUTO_KEEP_WARM,
     4: Mode.PRE_COOK,
-    8: "Error",
+    8: Mode.ERROR,
 }
 
 # The start time is adjusted at the device
@@ -94,9 +94,9 @@ class NormalCd2Status(DeviceStatus):
         self.data = data
 
     @property
-    def mode(self) -> str:
-        """Return the operation mode."""
-        return MODES.get(self.data["status"], "Unknown")
+    def mode(self) -> str | None:
+        """Return the operation mode or None if it's unknown."""
+        return MODES.get(self.data["status"])
 
     @property
     def is_idle(self) -> bool:
@@ -231,6 +231,7 @@ class NormalCd2(Cooker):
 
     _supported_models = ["chunmi.cooker.normalcd2"]
     profile_class = NormalCd2Profile
+    modes = tuple(MODES.values())
     features = frozenset(
         {
             Feature.OWN_RECIPES,

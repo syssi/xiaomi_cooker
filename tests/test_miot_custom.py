@@ -59,33 +59,33 @@ HISTORY = (4, 6)
 @pytest.mark.parametrize(
     ("properties", "mode", "remaining", "cooking"),
     [
-        ({STATUS: 1}, "Waiting", "0", STATE_OFF),
-        ({STATUS: 2, LEFT_TIME: 2530}, "Running", "42", STATE_ON),
-        ({STATUS: 3, LEFT_TIME: 300}, "AutoKeepWarm", "0", STATE_ON),
-        ({STATUS: 6}, "PreSet", "0", STATE_OFF),
+        ({STATUS: 1}, "waiting", "0", STATE_OFF),
+        ({STATUS: 2, LEFT_TIME: 2530}, "running", "42", STATE_ON),
+        ({STATUS: 3, LEFT_TIME: 300}, "auto_keep_warm", "0", STATE_ON),
+        ({STATUS: 6}, "adjusting", "0", STATE_OFF),
         ({STATUS: 9}, "9", "0", STATE_ON),
         # The elapsed time is reported by some of the programs
         (
             {STATUS: 3, MENU: "00000000000004", DURATION: 1440, LEFT_TIME: 2400},
-            "AutoKeepWarm",
+            "auto_keep_warm",
             "1400",
             STATE_ON,
         ),
         (
             {STATUS: 2, MENU: "00000000000004", DURATION: 1440, LEFT_TIME: 2400},
-            "Running",
+            "running",
             "1400",
             STATE_ON,
         ),
         (
             {STATUS: 2, MENU: "0000000000000c", DURATION: 90, LEFT_TIME: 2400},
-            "Running",
+            "running",
             "50",
             STATE_ON,
         ),
         (
             {STATUS: 2, MENU: "0000000000000c", DURATION: 90, LEFT_TIME: 6000},
-            "Running",
+            "running",
             "0",
             STATE_ON,
         ),
@@ -116,7 +116,7 @@ async def test_delayed_start(
     """Test the unit of the time until the meal is ready depends on the model."""
     cooker.custom_properties.update({STATUS: 4, PRE_TIME: pre_time})
     await setup(hass, cooker, model)
-    assert value(hass, f"{SENSOR}mode") == "PreCook"
+    assert value(hass, f"{SENSOR}mode") == "pre_cook"
     assert value(hass, f"{SENSOR}remaining") == "1350"
 
 
@@ -260,7 +260,7 @@ async def test_device_error_of_history(
     cooker.custom_properties[STATUS] = 2
     with patch.object(cooker, "call_miot_action", side_effect=build_device_error(code)):
         await setup(hass, cooker, MODEL_R2)
-    assert value(hass, f"{SENSOR}mode") == "Running"
+    assert value(hass, f"{SENSOR}mode") == "running"
     assert value(hass, f"{SENSOR}program_phase_id") == STATE_UNKNOWN
 
 

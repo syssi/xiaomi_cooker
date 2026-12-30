@@ -39,19 +39,19 @@ def sent(cooker: FakeCooker) -> tuple[str, bytes]:
 @pytest.mark.parametrize(
     ("properties", "mode", "remaining", "cooking"),
     [
-        ({"status": 1}, "Waiting", "0", STATE_OFF),
-        ({"status": 2, "t_left": 42}, "Running", "42", STATE_ON),
-        ({"status": 3, "t_left": 5}, "AutoKeepWarm", "0", STATE_ON),
-        ({"status": 4, "t_left": 0}, "PreCook", STATE_UNKNOWN, STATE_ON),
-        ({"status": 5}, "Setting", "0", STATE_OFF),
-        ({"status": 6}, "Setting", "0", STATE_OFF),
-        ({"status": 8, "t_left": 0}, "Error", "0", STATE_ON),
-        ({"status": 9}, "Finish", "0", STATE_OFF),
+        ({"status": 1}, "waiting", "0", STATE_OFF),
+        ({"status": 2, "t_left": 42}, "running", "42", STATE_ON),
+        ({"status": 3, "t_left": 5}, "auto_keep_warm", "0", STATE_ON),
+        ({"status": 4, "t_left": 0}, "pre_cook", STATE_UNKNOWN, STATE_ON),
+        ({"status": 5}, "adjusting", "0", STATE_OFF),
+        ({"status": 6}, "adjusting", "0", STATE_OFF),
+        ({"status": 8, "t_left": 0}, "error", "0", STATE_ON),
+        ({"status": 9}, "finished", "0", STATE_OFF),
         ({"status": 7}, "7", "0", STATE_ON),
         # The elapsed time is reported while keeping warm
         (
             {"status": 2, "menu": "0300000004", "t_cook": 1440, "t_left": 40},
-            "Running",
+            "running",
             "1400",
             STATE_ON,
         ),

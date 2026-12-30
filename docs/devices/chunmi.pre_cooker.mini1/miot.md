@@ -69,20 +69,20 @@ All properties are requested at once. A property is skipped if its `code` isn't 
 | 5.9 | Cooking duration in minutes | ✔ sensor duration |
 | 5.10 | Push notification at the end of cooking | ✘ |
 | 5.11 | `1`: the lid is locked or missing, `0`: not locked | ✔ binary sensor lid lock |
-| 5.12 | Cooking is finished. `0` is written to confirm it | ✔ mode `Finish` |
+| 5.12 | Cooking is finished. `0` is written to confirm it | ✔ mode `finished` |
 | 5.13 | Type of the recipe | ✘ |
 | 5.14 | Auto keep warm of the stored recipes | ✘ |
 | 5.15 | Error number, see below | ✔ sensor error |
 
 | 5.4 | Meaning | Support |
 |---|---|---|
-| `1` | Idle. Finished if 5.12 is set | ✔ `Waiting` or `Finish` |
-| `2` | Cooking | ✔ `Running` |
-| `3` | Keeping warm | ✔ `AutoKeepWarm` |
-| `4` | Waiting for the delayed start | ✔ `PreCook` |
+| `1` | Idle. Finished if 5.12 is set | ✔ `waiting` or `finished` |
+| `2` | Cooking | ✔ `running` |
+| `3` | Keeping warm | ✔ `auto_keep_warm` |
+| `4` | Waiting for the delayed start | ✔ `pre_cook` |
 | `5`, `6` | The clock or the schedule is set at the cooker | ◐ number, handled as idle but can't be started |
-| `7` | The lid isn't locked | ✔ `LidUnlocked`, handled as idle but can't be started |
-| `8` | Failure | ✔ `Error` and sensor error |
+| `7` | The lid isn't locked | ✔ `lid_unlocked`, handled as idle but can't be started |
+| `8` | Failure | ✔ `error` and sensor error |
 
 | 5.15 | Meaning |
 |---|---|

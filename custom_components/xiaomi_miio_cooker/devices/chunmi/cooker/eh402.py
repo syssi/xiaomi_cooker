@@ -10,9 +10,6 @@ from .errors import SENSOR_ERRORS, get_error
 from .interface import Cooker, Feature, Mode
 from .profile import MINUTES_PER_DAY, CookerException, CookingProfile
 
-ADJUSTING = "Adjusting"
-FINISH = "Finish"
-
 # Not essential
 OPTIONAL_PROPERTIES = ("code", "setting")
 
@@ -25,8 +22,8 @@ MODES: dict[int, str] = {
     3: Mode.AUTO_KEEP_WARM,
     4: Mode.PRE_COOK,
     # The start time is adjusted at the device
-    6: ADJUSTING,
-    10: FINISH,
+    6: Mode.ADJUSTING,
+    10: Mode.FINISHED,
 }
 
 PROPERTIES = (
@@ -84,14 +81,14 @@ class Eh402Status(DeviceStatus):
         self.data = data
 
     @property
-    def mode(self) -> str:
-        """Return the operation mode."""
-        return MODES.get(self.data["status"], "Unknown")
+    def mode(self) -> str | None:
+        """Return the operation mode or None if it's unknown."""
+        return MODES.get(self.data["status"])
 
     @property
     def is_idle(self) -> bool:
         """Return True if the cooker neither cooks nor waits for a delayed start."""
-        return self.mode in (Mode.WAITING, ADJUSTING, FINISH)
+        return self.mode in (Mode.WAITING, Mode.ADJUSTING, Mode.FINISHED)
 
     @property
     def is_temperature_history_available(self) -> bool:
@@ -196,6 +193,7 @@ class Eh402(Cooker):
 
     _supported_models = ["chunmi.cooker.eh402"]
     profile_class = Eh402Profile
+    modes = tuple(MODES.values())
     features = frozenset(
         {
             Feature.OWN_RECIPES,

@@ -74,15 +74,15 @@ async def test_states(
 @pytest.mark.parametrize(
     ("status", "mode", "cooking"),
     [
-        (1, "Waiting", STATE_OFF),
-        (2, "Running", STATE_ON),
-        (3, "AutoKeepWarm", STATE_ON),
-        (4, "PreCook", STATE_ON),
-        (5, "Unknown", STATE_ON),
-        (6, "Unknown", STATE_OFF),
-        (8, "Unknown", STATE_OFF),
-        (9, "Finished", STATE_OFF),
-        (10, "LidUnlocked", STATE_OFF),
+        (1, "waiting", STATE_OFF),
+        (2, "running", STATE_ON),
+        (3, "auto_keep_warm", STATE_ON),
+        (4, "pre_cook", STATE_ON),
+        (5, STATE_UNKNOWN, STATE_ON),
+        (6, STATE_UNKNOWN, STATE_OFF),
+        (8, STATE_UNKNOWN, STATE_OFF),
+        (9, "finished", STATE_OFF),
+        (10, "lid_unlocked", STATE_OFF),
     ],
 )
 async def test_modes(
@@ -184,7 +184,7 @@ def test_duration(program: str) -> None:
 @pytest.mark.parametrize(
     ("status", "error"),
     [
-        ({"kpa": 5}, "isn't ready: Pressurized"),
+        ({"kpa": 5}, "isn't ready: pressurized"),
         ({"c_lock": 2}, "closed and locked"),
         ({"c_status": 1}, "closed and locked"),
     ],
@@ -261,7 +261,7 @@ async def test_stop(hass: HomeAssistant, cooker: FakeCooker, result: int) -> Non
     cooker.pre_properties.update(status=1, s_cook1=0)
     await press(hass, STOP)
     assert cooker.sent == [("cancel_cooking", [])]
-    assert value(hass, MODE) == "Pressurized"
+    assert value(hass, MODE) == "pressurized"
     assert value(hass, COOKING) == STATE_OFF
 
 

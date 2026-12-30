@@ -81,12 +81,12 @@ communication failed. Other numbers are shown as `Error 2` for example.
 
 | `status` | Meaning | Support |
 |---|---|---|
-| `1` | Idle | ✔ `Waiting` |
-| `2` | Cooking | ✔ `Running` |
-| `3` | Keeping warm | ✔ `AutoKeepWarm` |
-| `4` | Waiting for the delayed start | ✔ `PreCook` |
-| `6` | The start time is adjusted at the cooker | ✔ `Adjusting`, handled as idle |
-| `10` | Cooking is finished | ✔ `Finish`, handled as idle |
+| `1` | Idle | ✔ `waiting` |
+| `2` | Cooking | ✔ `running` |
+| `3` | Keeping warm | ✔ `auto_keep_warm` |
+| `4` | Waiting for the delayed start | ✔ `pre_cook` |
+| `6` | The start time is adjusted at the cooker | ✔ `adjusting`, handled as idle |
+| `10` | Cooking is finished | ✔ `finished`, handled as idle |
 
 ### `get_temp_history` ✔
 

@@ -38,11 +38,9 @@ MODES: dict[int, str] = {
     3: Mode.AUTO_KEEP_WARM,
     4: Mode.PRE_COOK,
     # Both must be confirmed at the cooker or by the stop command
-    9: "Finished",
-    10: "LidUnlocked",
+    9: Mode.FINISHED,
+    10: Mode.LID_UNLOCKED,
 }
-# The cooker is idle but the pressure isn't released completely
-MODE_PRESSURIZED = "Pressurized"
 # The cooker is operated by its buttons if it reports 6 or 8
 IDLE_STATUS = (STATUS_WAITING, 6, 8, 9, 10)
 
@@ -129,11 +127,12 @@ class PreEh1Status(DeviceStatus):
         self.data = data
 
     @property
-    def mode(self) -> str:
-        """Return the operation mode."""
+    def mode(self) -> str | None:
+        """Return the operation mode or None if it's unknown."""
         if self.data["status"] == STATUS_WAITING and self.pressure:
-            return MODE_PRESSURIZED
-        return MODES.get(self.data["status"], "Unknown")
+            # The cooker is idle but the pressure isn't released completely
+            return Mode.PRESSURIZED
+        return MODES.get(self.data["status"])
 
     @property
     def is_idle(self) -> bool:
@@ -280,6 +279,7 @@ class PreEh1(Cooker):
 
     _supported_models = ["chunmi.pre_cooker.eh1"]
     profile_class = PreEh1Profile
+    modes = (*MODES.values(), Mode.PRESSURIZED)
     stage_names = tuple(STAGES.values())
     features = frozenset(
         {
@@ -336,7 +336,7 @@ class PreEh1(Cooker):
         status = self.status()
         # Never start again as long as there is pressure left
         if status.mode != Mode.WAITING:
-            raise CookerException(f"The cooker isn't ready: {status.mode}")
+            raise CookerException(f"The cooker isn't ready: {status.mode or 'unknown'}")
         if not status.is_lid_locked:
             raise CookerException("The lid must be closed and locked")
 

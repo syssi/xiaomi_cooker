@@ -81,11 +81,11 @@ All properties are requested at once and assigned by `siid` and `piid`. A proper
 
 | `status` | Meaning | Support |
 |---|---|---|
-| `1` | Idle | ✔ `Waiting` |
-| `2` | Cooking | ✔ `Running` |
-| `3` | Keeping warm | ✔ `AutoKeepWarm` |
-| `4` | Waiting for the delayed start | ✔ `PreCook` |
-| `6` | Somebody uses the buttons of the cooker | ✔ `PreSet`, handled as idle but can't be started |
+| `1` | Idle | ✔ `waiting` |
+| `2` | Cooking | ✔ `running` |
+| `3` | Keeping warm | ✔ `auto_keep_warm` |
+| `4` | Waiting for the delayed start | ✔ `pre_cook` |
+| `6` | Somebody uses the buttons of the cooker | ✔ `adjusting`, handled as idle but can't be started |
 
 | `e-code` | Meaning |
 |---|---|

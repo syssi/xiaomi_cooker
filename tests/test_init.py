@@ -244,7 +244,7 @@ async def test_yaml_import(
     assert entry.title == "Rice"
     assert entry.options == {CONF_SCAN_INTERVAL: 45}
     assert entry.runtime_data.update_interval == timedelta(seconds=45)
-    assert hass.states.get("sensor.xiaomi_miio_cooker_mode").state == "Waiting"
+    assert hass.states.get("sensor.xiaomi_miio_cooker_mode").state == "waiting"
     assert issue_registry.async_get_issue(*DEPRECATED)
     assert not issue_registry.async_get_issue(*FAILED)
 

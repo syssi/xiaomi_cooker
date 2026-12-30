@@ -5,7 +5,6 @@ from miio import DeviceException
 from ...chunmi.cooker.errors import SENSOR_ERRORS
 from ...chunmi.cooker.interface import Feature, Mode
 from ...chunmi.cooker.miot import (
-    FINISH,
     MODES,
     MiotCooker,
     MiotProfile,
@@ -136,7 +135,7 @@ class Cmk7(MiotCooker):
         parsed = Cmk7Profile(profile)
         parsed.set_keep_warm_duration()
 
-        if MODES.get(self._get_property(2, 1)) not in (Mode.WAITING, FINISH):
+        if MODES.get(self._get_property(2, 1)) not in (Mode.WAITING, Mode.FINISHED):
             raise CookerException("The cooker must be idle to start a program")
         super().start(parsed.to_hex())
 
