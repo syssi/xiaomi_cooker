@@ -36,7 +36,7 @@ Credits: Thanks to [Rytilahti](https://github.com/rytilahti/python-miio) for all
 | 知吾煮1.6L电饭煲 | chunmi.cooker.zwz02 | MIoT protocol. Experimental, not tested yet. [Supported commands](docs/devices/chunmi.cooker.zwz02/miot.md) |
 | Xiaomi Smart Multifunctional Rice Cooker | xiaomi.cooker.cmk7 | MIoT protocol. Experimental, not tested yet. [Supported commands](docs/devices/xiaomi.cooker.cmk7/miot.md) |
 | Mijia Smart Electric Pressure Cooker 5L | chunmi.pre_cooker.eh1 | YLG01CM. Experimental, not tested yet |
-|                           | chunmi.pre_cooker.mini1 | Pressure cooker. MIoT protocol. Experimental, not tested yet. [Supported commands](docs/devices/chunmi.pre_cooker.mini1/miot.md) |
+| Mijia Smart Electric Pressure Cooker 2.5L | chunmi.pre_cooker.mini1 | MIoT protocol. Experimental, not tested yet. [Supported commands](docs/devices/chunmi.pre_cooker.mini1/miot.md) |
 | Mi Induction Cooker       | chunmi.ihcooker.exp1   | DCL01CM. Experimental, not tested yet. State and stop only |
 |                           | chunmi.ihcooker.v1     | Experimental, not tested yet |
 | Cooking robot             | imibar.cooker.mbihr3   | Experimental, not tested yet |
