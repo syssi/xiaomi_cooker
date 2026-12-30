@@ -14,6 +14,7 @@ from .interface import Cooker, Feature, Mode
 from .profile import MINUTES_PER_DAY, CookerException, CookingProfile
 from .stages import COOKING_STAGES, UNKNOWN_STAGE
 
+ERROR = "Error"
 FINISH = "Finish"
 UPDATING = "Updating"
 
@@ -47,7 +48,7 @@ MODES: dict[int, str] = {
     2: Mode.RUNNING,
     3: Mode.PRE_COOK,
     4: Mode.AUTO_KEEP_WARM,
-    5: "Error",
+    5: ERROR,
     6: UPDATING,
     7: FINISH,
 }
