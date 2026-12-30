@@ -21,6 +21,7 @@ from .conftest import (
     MODEL_PRE,
     MODEL_ROBOT,
     MODEL_WY3,
+    MODEL_WY4,
     NORMALCD1_IDLE,
     ROBOT_IDLE,
     FakeCooker,
@@ -40,7 +41,7 @@ def set_error(cooker: FakeCooker, code: Any) -> None:
     cooker.pre_properties["e_code"] = code
     cooker.normalcd1_properties = [*NORMALCD1_IDLE[:-1], code]
     cooker.normalcd2_properties = [*NORMALCD1_IDLE[:-1], code]
-    cooker.wy3_properties[2, 2] = code
+    cooker.wy_properties[2, 2] = code
 
 
 @pytest.mark.parametrize(
@@ -82,6 +83,7 @@ async def test_error(
         (MODEL_NORMALCD1, "no_pot"),
         # The numbers differ from the ones of the other models
         (MODEL_WY3, "high_voltage"),
+        (MODEL_WY4, "high_voltage"),
         # The meaning is known for the failures of the sensors only
         (MODEL_MULTI, "Error 2"),
         (MODEL_PRE, "Error 2"),

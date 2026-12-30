@@ -1,4 +1,4 @@
-"""Test the chunmi.cooker.wy3 which uses the MIoT protocol."""
+"""Test the chunmi.cooker.wy3 and chunmi.cooker.wy4 which use the MIoT protocol."""
 
 from collections.abc import Generator
 from datetime import datetime
@@ -14,12 +14,14 @@ import pytest
 from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.profile import (
     CookerException,
 )
-from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.wy3 import (
-    Wy3,
-    Wy3Profile,
+from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.wy import (
+    WyCooker,
+    WyProfile,
 )
+from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.wy3 import Wy3
+from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.wy4 import Wy4
 
-from .conftest import MODEL_WY3, FakeCooker
+from .conftest import MODEL_WY3, MODEL_WY4, FakeCooker
 from .test_controls import COOKING, START, STOP, press, select, sent_profile, setup
 from .test_controls import value as state
 from .test_device_settings import DISPLAY_ALWAYS_ON, change
@@ -54,7 +56,7 @@ def sent_actions(cooker: FakeCooker) -> list[tuple[int, int]]:
 def confirmation_delay() -> Generator[MagicMock]:
     """Don't wait before a program is started."""
     with patch(
-        "custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.wy3.time"
+        "custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.wy.time"
     ) as mock:
         yield mock.sleep
 
@@ -89,7 +91,7 @@ async def test_modes(
     cooking: str,
 ) -> None:
     """Test the operation modes."""
-    cooker.wy3_properties.update(properties)
+    cooker.wy_properties.update(properties)
     await setup(hass, cooker, MODEL_WY3)
     assert state(hass, f"{SENSOR}mode") == mode
     assert state(hass, f"{SENSOR}remaining") == remaining
@@ -120,8 +122,8 @@ async def test_stage(
     temperature: str,
 ) -> None:
     """Test the stage and the temperature are taken from the history."""
-    cooker.wy3_properties[STATUS] = 2
-    cooker.wy3_results[GET_HISTORY] = {18: history}
+    cooker.wy_properties[STATUS] = 2
+    cooker.wy_results[GET_HISTORY] = {18: history}
     await setup(hass, cooker, MODEL_WY3)
     assert state(hass, f"{SENSOR}program") == "fine_rice"
     assert state(hass, f"{SENSOR}program_phase_id") == phase
@@ -138,7 +140,7 @@ async def test_history_of_rice_programs(
     hass: HomeAssistant, cooker: FakeCooker, status: int, menu_id: int, requested: bool
 ) -> None:
     """Test the history is requested only if the cooker records it."""
-    cooker.wy3_properties.update({STATUS: status, MENU_ID: menu_id})
+    cooker.wy_properties.update({STATUS: status, MENU_ID: menu_id})
     await setup(hass, cooker, MODEL_WY3)
     actions = [
         (parameters["siid"], parameters["aiid"])
@@ -150,10 +152,10 @@ async def test_history_of_rice_programs(
 
 async def test_optional_values(hass: HomeAssistant, cooker: FakeCooker) -> None:
     """Test the cooker is available if it rejects the additional requests."""
-    cooker.wy3_properties.update({STATUS: 2, LEFT_TIME: 60})
+    cooker.wy_properties.update({STATUS: 2, LEFT_TIME: 60})
     for key in (FAULT, (3, 8), (3, 9), NO_PAN_FLAG):
-        del cooker.wy3_properties[key]
-    cooker.wy3_errors = {GET_SETTING: -4004, GET_HISTORY: -4004}
+        del cooker.wy_properties[key]
+    cooker.wy_errors = {GET_SETTING: -4004, GET_HISTORY: -4004}
     await setup(hass, cooker, MODEL_WY3)
     assert state(hass, f"{SENSOR}mode") == "Running"
     for name in ("temperature", "error", "rice_id", "taste"):
@@ -161,13 +163,16 @@ async def test_optional_values(hass: HomeAssistant, cooker: FakeCooker) -> None:
     assert state(hass, DISPLAY_ALWAYS_ON) == STATE_UNAVAILABLE
 
 
+@pytest.mark.parametrize(("model", "device"), [(MODEL_WY3, Wy3), (MODEL_WY4, Wy4)])
 @pytest.mark.parametrize("key", [STATUS, MENU_ID, COOK_TOTAL_TIME, LEFT_TIME])
-def test_missing_property(cooker: FakeCooker, key: tuple[int, int]) -> None:
+def test_missing_property(
+    cooker: FakeCooker, key: tuple[int, int], model: str, device: type[WyCooker]
+) -> None:
     """Test the essential values are required."""
-    cooker.model = MODEL_WY3
-    del cooker.wy3_properties[key]
+    cooker.model = model
+    del cooker.wy_properties[key]
     with pytest.raises(CookerException, match="Missing properties"):
-        Wy3("127.0.0.1", "0" * 32).status()
+        device("127.0.0.1", "0" * 32).status()
 
 
 @pytest.mark.parametrize(
@@ -185,7 +190,7 @@ async def test_error(
     hass: HomeAssistant, cooker: FakeCooker, fault: int, no_pan: int, error: str
 ) -> None:
     """Test the reason of a failure."""
-    cooker.wy3_properties.update({FAULT: fault, NO_PAN_FLAG: no_pan})
+    cooker.wy_properties.update({FAULT: fault, NO_PAN_FLAG: no_pan})
     await setup(hass, cooker, MODEL_WY3)
     assert state(hass, f"{SENSOR}error") == error
 
@@ -217,7 +222,7 @@ async def test_start_of_finished_cooker(
     hass: HomeAssistant, cooker: FakeCooker, confirmation_delay: MagicMock
 ) -> None:
     """Test the end of the previous program is confirmed first."""
-    cooker.wy3_properties[STATUS] = 7
+    cooker.wy_properties[STATUS] = 7
     await setup(hass, cooker, MODEL_WY3)
     await press(hass, START)
     assert sent_actions(cooker) == [CANCEL_COOKING, START_COOKING]
@@ -230,7 +235,7 @@ async def test_start_of_busy_cooker(
 ) -> None:
     """Test a running program isn't replaced."""
     await setup(hass, cooker, MODEL_WY3)
-    cooker.wy3_properties[STATUS] = status
+    cooker.wy_properties[STATUS] = status
     with pytest.raises(HomeAssistantError, match="must be idle"):
         await press(hass, START)
     assert not cooker.sent
@@ -250,31 +255,41 @@ async def test_start_without_status(hass: HomeAssistant, cooker: FakeCooker) -> 
 async def test_rejected_start(hass: HomeAssistant, cooker: FakeCooker) -> None:
     """Test the user is informed if the cooker rejects the profile."""
     await setup(hass, cooker, MODEL_WY3)
-    cooker.wy3_errors[START_COOKING] = -4005
+    cooker.wy_errors[START_COOKING] = -4005
     with pytest.raises(HomeAssistantError, match="Error -4005"):
         await press(hass, START)
 
 
 @pytest.mark.parametrize(
-    ("program", "position", "flags"),
+    ("model", "program", "recipe_id", "position", "flags"),
     [
         # Belong to the buttons of the cooker
-        ("fine_rice", 1, 0xE1),
-        ("congee", 3, 0xE2),
+        (MODEL_WY3, "fine_rice", 1, 1, 0xE1),
+        (MODEL_WY3, "congee", 3, 3, 0xE2),
+        (MODEL_WY4, "congee", 3, 3, 0xE2),
         # The recipe which is stored at the cooker isn't replaced
-        ("brown_rice", 5, 0x61),
-        ("cake", 5, 0x08),
+        (MODEL_WY3, "brown_rice", 5, 5, 0x61),
+        (MODEL_WY3, "cake", 7, 5, 0x08),
+        # The recipe ids of the models differ
+        (MODEL_WY4, "brown_rice", 10, 5, 0x61),
+        (MODEL_WY4, "cake", 6, 5, 0x08),
     ],
 )
 async def test_position(
-    hass: HomeAssistant, cooker: FakeCooker, program: str, position: int, flags: int
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    model: str,
+    program: str,
+    recipe_id: int,
+    position: int,
+    flags: int,
 ) -> None:
     """Test the position at the menu and the favorite flag of the sent profile."""
-    await setup(hass, cooker, MODEL_WY3)
+    await setup(hass, cooker, model)
     await select(hass, program)
     await press(hass, START)
     profile = sent_profile(cooker)
-    assert (profile[2], profile[7]) == (position, flags)
+    assert (profile[2], profile[6], profile[7]) == (position, recipe_id, flags)
 
 
 async def test_service(hass: HomeAssistant, cooker: FakeCooker) -> None:
@@ -314,7 +329,7 @@ async def test_display_always_on(
     sent: str,
 ) -> None:
     """Test the display setting."""
-    cooker.wy3_results[GET_SETTING] = {12: setting}
+    cooker.wy_results[GET_SETTING] = {12: setting}
     await setup(hass, cooker, MODEL_WY3)
     assert state(hass, DISPLAY_ALWAYS_ON) == before
 
@@ -329,7 +344,7 @@ async def test_unexpected_settings(
 ) -> None:
     """Test nothing is written if the other settings are unknown."""
     await setup(hass, cooker, MODEL_WY3)
-    cooker.wy3_results[GET_SETTING] = {12: setting}
+    cooker.wy_results[GET_SETTING] = {12: setting}
     with pytest.raises(HomeAssistantError, match="Unexpected settings"):
         await change(hass, DISPLAY_ALWAYS_ON, "on")
     assert not cooker.sent
@@ -368,14 +383,14 @@ async def test_device_error_of_optional_action(
 @pytest.mark.parametrize(("hardness", "taste"), [(33, 0), (66, 1), (100, 2)])
 def test_taste(hardness: int, taste: int) -> None:
     """Test the hardness is sent in three steps."""
-    profile = Wy3Profile(FINE_RICE)
+    profile = WyProfile(FINE_RICE)
     profile.set_taste(hardness)
     assert bytes.fromhex(profile.to_hex())[19] == taste
 
 
 def test_schedule() -> None:
     """Test the minutes until the meal is ready are sent regardless of the clock."""
-    profile = Wy3Profile(FINE_RICE)
+    profile = WyProfile(FINE_RICE)
     profile.set_schedule(95, NOW)
     # 95 minutes delay + 60 minutes cooking, auto keep warm is retained
     assert bytes.fromhex(profile.to_hex())[14:16] == bytes([0x80 | 2, 0x80 | 35])
@@ -386,11 +401,11 @@ def test_schedule() -> None:
 def test_rejected_options() -> None:
     """Test options which aren't supported by the profile."""
     with pytest.raises(CookerException, match="24 hours"):
-        Wy3Profile(FINE_RICE).set_schedule(1380, NOW)
+        WyProfile(FINE_RICE).set_schedule(1380, NOW)
     with pytest.raises(CookerException, match="is fixed"):
-        Wy3Profile(FINE_RICE).set_duration(70)
+        WyProfile(FINE_RICE).set_duration(70)
 
-    keep_warm = Wy3Profile(Wy3.programs["keep_warm"])
+    keep_warm = WyProfile(Wy3.programs["keep_warm"])
     with pytest.raises(CookerException, match="schedule"):
         keep_warm.set_schedule(10, NOW)
     with pytest.raises(CookerException, match="keep warm"):

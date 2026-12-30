@@ -240,6 +240,6 @@ async def test_communication(
     if hass.states.get(COOKING):
         await switch(hass, "on", COOKING)
     cooker.pre_properties["status"] = 2
-    cooker.wy3_properties[2, 1] = 2
+    cooker.wy_properties[2, 1] = 2
     await press(hass, STOP)
     assert cooker.requests == snapshot
