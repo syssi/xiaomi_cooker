@@ -1,6 +1,5 @@
 """Support for the chunmi.pre_cooker.mini1."""
 
-from datetime import datetime
 from typing import Any, cast
 
 from miio import DeviceException
@@ -58,11 +57,13 @@ SOFT = 2
 
 # The recipe isn't stored at the cooker
 TEMPORARY_POSITION = 10
+KEEP_WARM_POSITION = 4
 WITHOUT_PRESSURE = 0x55
 # Time the pressure is held. The time of the default level is used if it isn't set.
 HOLD_TIME = 64
 DEFAULT_LEVEL = 131
 LEVELS = 135
+MAX_LEVEL = 9
 UNSET = b"\xff\xff"
 
 
@@ -178,11 +179,23 @@ class PreMini1Profile(MiotProfile):
 
     _lengths = (150,)
 
+    def __init__(self, profile_hex: str) -> None:
+        """Initialize."""
+        super().__init__(profile_hex)
+        level = self._data[DEFAULT_LEVEL]
+        if self._hold_time == UNSET and not 1 <= level <= MAX_LEVEL:
+            raise CookerException(f"Invalid cooking profile: Unknown level {level}")
+
+    @property
+    def _hold_time(self) -> bytes:
+        """Return the time the pressure is held as stored by the profile."""
+        return bytes(self._data[HOLD_TIME : HOLD_TIME + 2])
+
     @property
     def duration(self) -> int:
         """Return the duration in minutes. Zero if the pressure isn't held."""
-        hours, minutes = hold_time = self._data[HOLD_TIME : HOLD_TIME + 2]
-        if hold_time == UNSET:
+        hours, minutes = self._hold_time
+        if self._hold_time == UNSET:
             return self._data[LEVELS + self._data[DEFAULT_LEVEL]]
         # The first byte contains minutes unless the flag is set
         return (hours & 0x7F) * 60 + minutes if hours & 0x80 else hours
@@ -215,19 +228,10 @@ class PreMini1Profile(MiotProfile):
         """Return the minutes including the time to build up and release pressure."""
         return self._get_minutes(0) + self.duration + self._data[21]
 
-    @property
-    def schedule(self) -> int:
-        """Return the delay of the start in minutes. Zero if it isn't delayed."""
-        if not self._data[14] & 0x80:
-            return 0
-        ready = (self._data[14] & 0x7F) * 60 + (self._data[15] & 0x7F)
-        # An invalid delay is negative or zero
-        return ready - self._delayed_duration or -1
-
     def mark_as_temporary(self) -> None:
         """Don't replace a recipe which is stored at the cooker."""
         # Keep warm is recognized by its position. It replaces itself.
-        if self.recipe_id != KEEP_WARM_ID:
+        if (self.recipe_id, self._data[2]) != (KEEP_WARM_ID, KEEP_WARM_POSITION):
             self._data[2] = TEMPORARY_POSITION
 
 
@@ -254,7 +258,7 @@ class PreMini1(MiotCooker):
         }
     }
     profile_class = PreMini1Profile
-    features = frozenset({Feature.ERROR, Feature.LID_LOCK})
+    features = frozenset({Feature.OWN_RECIPES, Feature.ERROR, Feature.LID_LOCK})
     programs = {
         "fine_rice": "02030000000001e40013001900060000000002050a14000000000000000500913c2012011900737d2020010100917d2000010d00af7820ff010a00ff9120ff00ffffff7320ff000000917d2000000000917d2000000000917d2000000000917d20000a0020207d18a5000000000e0020208020a500000000140020208620a50000000004070604020a0c0e10121416181a000000c534",
         "congee": "02030100000002e5000e0100000a000000000205061e000000000000000005917d2000011900697d2020010003917d2000010000917d20ff011e00917d20ff00ffffa57820ff000000a5782000000000a5782000000000916e2000000000916e200008001818911891000000000e00202091209100000000140020209120910000000005080705030e1114181c1e202224000000ccc5",
@@ -268,34 +272,13 @@ class PreMini1(MiotCooker):
         "reheat": "02030b0000000de5000a000a000a000000005505061e550000000000000005917d2000010f00697d2014010100917d2000010000917d20ff010000917d20ff000a00a569200f000000a5782000000000a5782000000000916e2000000000916e200008001818911891000000000e00202091209100000000140020209120910000000005080705030e110a0a0a0a0a0a2400000023f8",
     }
 
-    def parse_profile(self, profile: str) -> PreMini1Profile:
-        """Return the validated profile.
-
-        Only the provided programs are accepted because other profiles must not be used
-        to cook under pressure.
-        """
-        parsed = PreMini1Profile(profile)
-        for program in self.programs.values():
-            expected = PreMini1Profile(program)
-            if expected.recipe_id != parsed.recipe_id:
-                continue
-            if expected.duration != parsed.duration:
-                expected.set_duration(parsed.duration)
-            if parsed.schedule:
-                expected.set_schedule(parsed.schedule, datetime.now())
-            if expected.auto_keep_warm != parsed.auto_keep_warm:
-                expected.set_auto_keep_warm(parsed.auto_keep_warm)
-            if expected.to_hex() == parsed.to_hex():
-                return parsed
-        raise CookerException("The cooking profile isn't known to be safe")
-
     def status(self) -> PreMini1Status:
         """Fetch the state."""
         return PreMini1Status(self._get_properties(REQUIRED_PROPERTIES))
 
     def start(self, profile: str) -> None:
         """Start cooking a profile if the cooker is ready."""
-        parsed = self.parse_profile(profile)
+        parsed = PreMini1Profile(profile)
         parsed.mark_as_temporary()
 
         status = self.status()

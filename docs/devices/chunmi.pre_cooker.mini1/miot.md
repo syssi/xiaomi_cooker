@@ -41,7 +41,7 @@ What a user can do:
 | Start and stop a program | ✔ | The cooker must be idle and the lid locked |
 | Duration, start delay, auto keep warm | ✔ | If supported by the program |
 | Select the taste | ✘ | |
-| Own recipes | ⊘ | Other profiles aren't known to be safe |
+| Own recipes | ✔ | Profiles of 150 bytes |
 | Show the reason of a failure | ✔ | Sensor error |
 
 ## Reading
@@ -135,7 +135,8 @@ The parts of the profile which are used by the integration:
 | Others | Heating curve and unknown values | ⊘ never modified |
 
 The programs are sent as temporary recipes and aren't expected to replace a stored one. The exception is keep warm: It's
-recognized by its position and replaces itself.
+recognized by its position (`4`) and replaces itself. This applies to own recipes with the recipe id 5 and this position,
+too.
 
 A delayed start is the time until the meal is ready. It doesn't depend on the clock of the cooker.
 
@@ -157,8 +158,10 @@ Supported programs (the default duration in brackets). The duration is the time 
 Low temperature cooking (7) and cooking with an open lid (9) aren't provided: The temperature can't be selected and the
 integration requires a locked lid.
 
-**Other profiles are rejected** because they aren't known to be safe. The service `xiaomi_miio_cooker.start` accepts the
-provided programs with another duration, start delay and auto keep warm only.
+**Don't use the profiles of other models.** Only the length, the checksum and the default level of a profile are checked,
+not its effect. A wrong profile is cooked under pressure.
+
+Other profiles can be added as own recipes or started by the service `xiaomi_miio_cooker.start`.
 
 ### Stop (5.4) ✔
 

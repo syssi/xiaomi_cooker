@@ -33,7 +33,6 @@ from .conftest import (
     HOST,
     IDLE,
     MODEL_INDUCTION,
-    MODEL_MINI1,
     MODEL_NORMAL2,
     MODEL_PRE,
     MODEL_ROBOT,
@@ -270,9 +269,7 @@ async def test_change_rename_and_remove(
     assert value(hass, PROGRAM) == "fine_rice"
 
 
-@pytest.mark.parametrize(
-    "model", [MODEL_PRE, MODEL_MINI1, MODEL_ROBOT, MODEL_INDUCTION]
-)
+@pytest.mark.parametrize("model", [MODEL_PRE, MODEL_ROBOT, MODEL_INDUCTION])
 async def test_unsupported_model(
     hass: HomeAssistant, cooker: FakeCooker, model: str
 ) -> None:

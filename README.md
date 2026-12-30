@@ -113,7 +113,7 @@ The recipe is available immediately. It can be changed or deleted at the same pa
 * **The effect of the profile on the food and the cooker isn't checked.** Stay close to the cooker if you use it for the first time.
 * The cooker reports the number of a recipe only. For this reason a recipe is shown by the name of the provided program unless it has got its own number. It can be used as **favorite** only if it has got its own number of 256 or higher. The number is stored at the first two bytes of the profile of the `chunmi.cooker.normal1` to `normal5`, `najpn1`, `press1` and `press2`: Replace `0100` (cake) by `0123` for example.
 * The `chunmi.cooker.eh1` doesn't show the names of own recipes while cooking.
-* Own recipes aren't available for the `chunmi.pre_cooker.eh1`, `chunmi.pre_cooker.mini1`, `chunmi.ihcooker.exp1` and `imibar.cooker.mbihr3`.
+* Own recipes aren't available for the `chunmi.pre_cooker.eh1`, `chunmi.ihcooker.exp1` and `imibar.cooker.mbihr3`.
 
 ### Pressure cooker `chunmi.pre_cooker.eh1`
 
@@ -131,8 +131,9 @@ The support is experimental and wasn't tested yet. Please stay close to the cook
 
 * Cooking can be started only if the cooker is idle and reports a locked lid. **It doesn't report the pressure and might report a locked lid if there is no lid at all.** Please check both before you start or open it.
 * The **cooking duration** is the time the pressure is held. Heating up and releasing the pressure takes additional time.
-* The start can be delayed if the program supports it. The taste can't be changed. The service `start` accepts the provided programs only.
-* The programs for low temperature cooking and for cooking with an open lid can be started at the cooker only.
+* The start can be delayed if the program supports it. The taste can't be changed.
+* **Own recipes are cooked under pressure without any check of their content.** Use profiles which are made for this model only and stay close to the cooker.
+* The programs for low temperature cooking and for cooking with an open lid aren't provided.
 * Stopping switches the heating off. The pot can still be under pressure afterwards. Don't open the lid before the pressure is released.
 * The mode `Finish` is confirmed by the stop button or by starting the next program. The mode `LidUnlocked` must be confirmed by the stop button before cooking can be started again.
 

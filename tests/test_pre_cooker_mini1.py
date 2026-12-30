@@ -340,47 +340,48 @@ def test_schedule() -> None:
     # 19 minutes to build up pressure, 16 minutes and 20 minutes
     for minutes in (1, 1440 - 55 - 1):
         profile.set_schedule(minutes, NOW)
-        assert profile.schedule == minutes
+        hours, rest = divmod(minutes + 55, 60)
+        data = bytes.fromhex(profile.to_hex())
+        assert data[14:16] == bytes([0x80 | hours, rest])
     with pytest.raises(CookerException, match="24 hours"):
         profile.set_schedule(1440 - 55, NOW)
     profile.set_schedule(0, NOW)
-    assert profile.schedule == 0
     assert profile.to_hex() == PROGRAMS["fine_rice"]
 
 
 @pytest.mark.parametrize(
-    "profile",
-    [
-        # Unknown recipe
-        modify(PROGRAMS["fine_rice"], 6, 77),
-        # Another heating curve
-        modify(PROGRAMS["fine_rice"], 40, 0xEE),
-        # Held too long
-        modify(modify(PROGRAMS["fine_rice"], 64, 0x82), 65, 0),
-        # Not supported by the program
-        modify(PROGRAMS["warm_up_rice"], 15, 0x80),
-        modify(PROGRAMS["keep_warm"], 14, 0x85),
-        # The meal should be ready before it's cooked or as soon as it could be
-        modify(PROGRAMS["fine_rice"], 14, 0x80),
-        modify(modify(PROGRAMS["fine_rice"], 14, 0x80), 15, 55),
-        # Later than 24 hours
-        modify(PROGRAMS["fine_rice"], 14, 0xFF),
-        # Already marked as temporary
-        modify(PROGRAMS["fine_rice"], 2, 10),
-    ],
+    ("recipe_id", "position", "expected"),
+    [(77, 0, 10), (77, 4, 10), (5, 0, 10), (5, 4, 4)],
 )
-async def test_unknown_profile(
-    hass: HomeAssistant, cooker: FakeCooker, profile: str
+async def test_own_recipe(
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    recipe_id: int,
+    position: int,
+    expected: int,
 ) -> None:
-    """Test other profiles aren't used to cook under pressure."""
+    """Test other profiles are accepted and don't replace a stored recipe."""
+    profile = modify(PROGRAMS["poultry"], 6, recipe_id)
+    # Another heating curve
+    profile = modify(modify(profile, 40, 0x50), 2, position)
     await setup(hass, cooker)
-    with pytest.raises((HomeAssistantError, ServiceValidationError)):
-        await start(hass, profile=profile)
+    await start(hass, profile=profile)
+    assert sent_profile(cooker).hex() == modify(profile, 2, expected)
+
+
+@pytest.mark.parametrize("level", [0, 10, 255])
+async def test_invalid_level(
+    hass: HomeAssistant, cooker: FakeCooker, level: int
+) -> None:
+    """Test a profile of an unknown duration is rejected."""
+    await setup(hass, cooker)
+    with pytest.raises(ServiceValidationError):
+        await start(hass, profile=modify(PROGRAMS["poultry"], 131, level))
     assert not cooker.sent
 
 
 async def test_profile_of_other_model(hass: HomeAssistant, cooker: FakeCooker) -> None:
-    """Test the profile of a rice cooker is rejected."""
+    """Test a profile of another length is rejected."""
     await setup(hass, cooker)
     with pytest.raises(ServiceValidationError):
         await start(hass, profile="00" * 176)
@@ -388,7 +389,7 @@ async def test_profile_of_other_model(hass: HomeAssistant, cooker: FakeCooker) -
 
 
 async def test_service(hass: HomeAssistant, cooker: FakeCooker) -> None:
-    """Test the service accepts a provided program with options."""
+    """Test the service accepts the options."""
     await setup(hass, cooker)
     await start(
         hass,
@@ -399,7 +400,8 @@ async def test_service(hass: HomeAssistant, cooker: FakeCooker) -> None:
     )
     profile = PreMini1Profile(sent_profile(cooker).hex())
     assert profile.duration == 40
-    assert profile.schedule == 120
+    # 12 minutes to build up pressure, 40 minutes, 20 minutes and the delay
+    assert sent_profile(cooker)[14:16] == bytes([0x80 | 3, 0x80 | 12])
     assert profile.auto_keep_warm
 
 
