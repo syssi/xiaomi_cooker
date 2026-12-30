@@ -38,7 +38,8 @@ What a user can do:
 |---|---|---|
 | Show the mode, program, remaining time, duration, temperature and stage | ✔ | |
 | Start and stop a program | ✔ | |
-| Duration, start delay, taste, auto keep warm | ✔ | If supported by the program |
+| Duration, start delay, auto keep warm | ✔ | If supported by the program |
+| Change the taste | ⊘ | Not provided by this model |
 | Show and change the favorite | ✔ | |
 | Display timeout, display always on, delayed lid warning, lid timeout, lid warning time | ✔ | |
 | Program stewed soup | ✘ | It isn't known whether the profiles of the other models are suitable |
@@ -194,7 +195,7 @@ The parts of the profile which are used by the integration:
 | 2 | Flags. `80`: favorite, `40`: the start can be delayed, `20`: auto keep warm is possible | ✔ |
 | 3-4 | Duration (hours, minutes) | ✔ |
 | 5-6 | Longest duration. Rice programs: type of the rice | ◐ the type of the rice can't be selected |
-| 7-8 | Shortest duration. Rice programs: byte 7 is the taste in percent | ✔ |
+| 7-8 | Shortest duration. Rice programs: byte 7 is the taste in percent | ✔ the taste is never modified |
 | 9 | Bit `80`: delayed start. The other bits are the hour at which the meal is ready | ✔ |
 | 10 | Bit `80`: auto keep warm. The other bits are the minute at which the meal is ready | ✔ |
 | 11-118 | Heating curve | ⊘ never modified |
@@ -204,7 +205,7 @@ A delayed start is a time of day. The clock of the cooker must be correct.
 
 | Program | Recipe id | Duration | Start delay | Auto keep warm | Taste | Support |
 |---|---|---|---|---|---|---|
-| Fine rice | `0001` | 60 min | yes | yes | yes | ✔ |
+| Fine rice | `0001` | 60 min | yes | yes | no | ✔ |
 | Quick rice | `0002` | 40 min | yes | yes | no | ✔ |
 | Congee | `0003` | 40-240 min | yes | yes | no | ✔ |
 | Keep warm | `0004` | 1-1440 min | no | no | no | ✔ |

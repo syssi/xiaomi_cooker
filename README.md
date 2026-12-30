@@ -143,7 +143,7 @@ The support is experimental and wasn't tested yet. Please stay close to the cook
 
 | Type   | Entities |
 |--------|----------|
-| Select | program, taste, favorite (taste is not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.pre_cooker.eh1` and `chunmi.pre_cooker.mini1`, favorite is not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1`, `chunmi.cooker.eh3`, `chunmi.cooker.r2`, `chunmi.cooker.r401`, `chunmi.cooker.wy3`, `chunmi.cooker.wy4`, `chunmi.cooker.zwz02`, `chunmi.pre_cooker.eh1`, `chunmi.pre_cooker.mini1` and `xiaomi.cooker.cmk7`) |
+| Select | program, taste, favorite (taste is not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.najpn1`, `chunmi.pre_cooker.eh1` and `chunmi.pre_cooker.mini1`, favorite is not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1`, `chunmi.cooker.eh3`, `chunmi.cooker.r2`, `chunmi.cooker.r401`, `chunmi.cooker.wy3`, `chunmi.cooker.wy4`, `chunmi.cooker.zwz02`, `chunmi.pre_cooker.eh1`, `chunmi.pre_cooker.mini1` and `xiaomi.cooker.cmk7`) |
 | Number | cooking duration, start delay (not available for `chunmi.ihcooker.v1`) |
 | Number (`chunmi.ihcooker.v1` only) | power level, target temperature |
 | Switch | cooking, auto keep warm (not available for `chunmi.ihcooker.v1`) |

@@ -53,6 +53,8 @@ from .conftest import (
 )
 
 CLASSIC_MODELS = [m for m in SUPPORTED_MODELS if issubclass(COOKERS[m], ClassicCooker)]
+# This model doesn't provide the taste
+MODEL_NAJPN1 = "chunmi.cooker.najpn1"
 # These models expect the taste in three steps instead of percent
 TASTE_STEPS_MODELS = [
     "chunmi.cooker.normal3",
@@ -202,7 +204,7 @@ async def test_all_programs(
         await press(hass, START)
         expected = bytearray.fromhex(profile)[:-2]
         # The moderate taste is part of the profiles of the other models
-        if program == "fine_rice" and model in CLASSIC_MODELS:
+        if program == "fine_rice" and model in CLASSIC_MODELS and model != MODEL_NAJPN1:
             expected[7] = 1 if model in TASTE_STEPS_MODELS else 66
         # The profiles of the vendor are set to soft
         if program == "fine_rice" and model in (MODEL_EH3, *CUSTOM_MODELS):
@@ -276,12 +278,20 @@ async def test_taste_in_steps(
     assert sent_profile(cooker)[7] == expected
 
 
-async def test_no_taste_of_multi_cooker(
-    hass: HomeAssistant, cooker: FakeCooker
-) -> None:
-    """Test the taste isn't provided for the eh1."""
-    await setup(hass, cooker, MODEL_MULTI)
+@pytest.mark.parametrize("model", [MODEL_MULTI, MODEL_NAJPN1])
+async def test_no_taste(hass: HomeAssistant, cooker: FakeCooker, model: str) -> None:
+    """Test the taste isn't provided for some models."""
+    await setup(hass, cooker, model)
     assert hass.states.get(TASTE) is None
+
+
+async def test_ignore_restored_taste(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test a stored taste isn't sent if the model doesn't provide it anymore."""
+    data = {"program": "fine_rice", "taste": "rigid"}
+    mock_restore_cache_with_extra_data(hass, [(State(PROGRAM, "fine_rice"), data)])
+    await setup(hass, cooker, MODEL_NAJPN1)
+    await press(hass, START)
+    assert sent_profile(cooker)[7] == 0
 
 
 @pytest.mark.parametrize(
