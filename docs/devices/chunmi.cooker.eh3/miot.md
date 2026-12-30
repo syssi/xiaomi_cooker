@@ -69,7 +69,7 @@ All properties are requested at once and assigned by `siid` and `piid`. A proper
 | 3.3 | `left-time` | Seconds until the meal is ready. The elapsed ones if the program is keep warm | ✔ sensor remaining |
 | 3.8 | `rice-type` | Rice id | ✔ sensor rice id |
 | 3.9 | `taste` | `0`: soft, `1`: moderate, `2`: rigid | ✔ sensor taste |
-| 3.21 | `boil` | The water is boiling. It's the missing pot at the `chunmi.cooker.wy3` | ✘ |
+| 3.21 | `boil` | Expected to report that the water is boiling and the noodles can be added. It's the missing pot at the `chunmi.cooker.wy3` | ✘ not verified at a real cooker |
 | 3.22 | `finish-timestamp` | Time when the meal is ready | ✘ |
 | 3.4 | `keepwarm-time` | Minutes of keeping warm | ✘ |
 | 3.5 | `auto-keepwarm-flag` | Auto keep warm | ✘ |
