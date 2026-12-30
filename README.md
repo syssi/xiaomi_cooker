@@ -35,7 +35,7 @@ Credits: Thanks to [Rytilahti](https://github.com/rytilahti/python-miio) for all
 | joyami Smart Rice Cooker | chunmi.cooker.r401 | MIoT protocol. Experimental, not tested yet. [Supported commands](docs/devices/chunmi.cooker.r401/miot.md) |
 | 知吾煮1.6L电饭煲 | chunmi.cooker.zwz02 | MIoT protocol. Experimental, not tested yet. [Supported commands](docs/devices/chunmi.cooker.zwz02/miot.md) |
 | Xiaomi Smart Multifunctional Rice Cooker | xiaomi.cooker.cmk7 | MIoT protocol. Experimental, not tested yet. [Supported commands](docs/devices/xiaomi.cooker.cmk7/miot.md) |
-|                           | xiaomi.cooker.cmc301 | MIoT protocol. Experimental, not tested yet. [Supported commands](docs/devices/xiaomi.cooker.cmc301/miot.md) |
+| 米家智能小饭煲2           | xiaomi.cooker.cmc301 | MIoT protocol. Experimental, not tested yet. [Supported commands](docs/devices/xiaomi.cooker.cmc301/miot.md) |
 | Mijia Smart Electric Pressure Cooker 5L | chunmi.pre_cooker.eh1 | YLG01CM. Experimental, not tested yet |
 | Mijia Smart Electric Pressure Cooker 2.5L | chunmi.pre_cooker.mini1 | MIoT protocol. Experimental, not tested yet. [Supported commands](docs/devices/chunmi.pre_cooker.mini1/miot.md) |
 | Mi Induction Cooker       | chunmi.ihcooker.exp1   | DCL01CM. Experimental, not tested yet. State and stop only |
