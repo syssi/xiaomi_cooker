@@ -8,7 +8,8 @@ from unittest.mock import MagicMock, patch
 from construct import ChecksumError
 from homeassistant.const import CONF_HOST, CONF_TOKEN
 from homeassistant.core import HomeAssistant
-from miio import Device, DeviceException
+from miio import Device, DeviceError, DeviceException
+from miio.exceptions import RecoverableError
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 from syrupy.assertion import SnapshotAssertion
@@ -96,6 +97,17 @@ NORMALCD1_STOPPED = [
     1, 1, 31, 1, 2, 1, 0, 1, 1, 7, 1623039285, 1, 1623042485, 0, "0007570a",
     "00000009", 0,
 ]  # fmt: skip
+
+
+def build_device_error(code: int) -> DeviceException:
+    """Return the exception of the library if the cooker reports an error."""
+    error = {"code": code, "message": "user ack timeout"}
+    if code not in (-30001, -9999):
+        return DeviceError(error)
+    # Raised after some attempts
+    exception = DeviceException("Unable to recover failed command")
+    exception.__cause__ = RecoverableError(error)
+    return exception
 
 
 class FakeCooker:

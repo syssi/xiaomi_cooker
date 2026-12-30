@@ -1,6 +1,6 @@
 """Support for the xiaomi.cooker.cmk7."""
 
-from miio import DeviceError
+from miio import DeviceException
 
 from ...chunmi.cooker.errors import SENSOR_ERRORS
 from ...chunmi.cooker.interface import Feature, Mode
@@ -10,6 +10,7 @@ from ...chunmi.cooker.miot import (
     MiotCooker,
     MiotProfile,
     MiotStatus,
+    is_rejected,
     parse_history,
 )
 from ...chunmi.cooker.profile import CookerException
@@ -124,7 +125,9 @@ class Cmk7(MiotCooker):
         """Fetch the temperatures and the separators of the cooking stages."""
         try:
             history = self._get_property(2, 17)
-        except (CookerException, DeviceError):
+        except DeviceException as err:
+            if not is_rejected(err):
+                raise
             return None
         return parse_history(history) if isinstance(history, str) else None
 

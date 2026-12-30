@@ -7,7 +7,7 @@ from unittest.mock import patch
 from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNKNOWN
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
-from miio import DeviceError
+from miio import DeviceException
 import pytest
 
 from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.profile import (
@@ -18,7 +18,7 @@ from custom_components.xiaomi_miio_cooker.devices.xiaomi.cooker.cmk7 import (
     Cmk7Profile,
 )
 
-from .conftest import MODEL_CMK7, FakeCooker
+from .conftest import MODEL_CMK7, FakeCooker, build_device_error
 from .test_controls import (
     AUTO_KEEP_WARM,
     COOKING,
@@ -121,13 +121,16 @@ async def test_history(
     assert state(hass, f"{SENSOR}temperature") == temperature
 
 
-async def test_device_error_of_history(hass: HomeAssistant, cooker: FakeCooker) -> None:
+@pytest.mark.parametrize("code", [-9999, -30001, -4003])
+async def test_device_error_of_history(
+    hass: HomeAssistant, cooker: FakeCooker, code: int
+) -> None:
     """Test the cooker is available if it doesn't provide the history."""
     get_property = cooker.get_miot_property
 
     def fail(item: dict[str, Any]) -> dict[str, Any]:
         if (item["siid"], item["piid"]) == HISTORY:
-            raise DeviceError({"code": -9999, "message": "user ack timeout"})
+            raise build_device_error(code)
         return get_property(item)
 
     cooker.cmk7_properties[STATUS] = 2
@@ -135,6 +138,24 @@ async def test_device_error_of_history(hass: HomeAssistant, cooker: FakeCooker) 
         await setup(hass, cooker)
     assert state(hass, f"{SENSOR}mode") == "Running"
     assert state(hass, f"{SENSOR}temperature") == STATE_UNKNOWN
+
+
+def test_disconnect_during_request_of_history(cooker: FakeCooker) -> None:
+    """Test a missing response isn't ignored."""
+    cooker.model = MODEL_CMK7
+    cooker.cmk7_properties[STATUS] = 2
+    get_property = cooker.get_miot_property
+
+    def fail(item: dict[str, Any]) -> dict[str, Any]:
+        if (item["siid"], item["piid"]) == HISTORY:
+            raise DeviceException("No response from the device")
+        return get_property(item)
+
+    with (
+        patch.object(cooker, "get_miot_property", fail),
+        pytest.raises(DeviceException, match="No response"),
+    ):
+        Cmk7("127.0.0.1", "0" * 32).status()
 
 
 @pytest.mark.parametrize("response", [{"code": 0}, {"value": "0000191eaa2d"}, None])

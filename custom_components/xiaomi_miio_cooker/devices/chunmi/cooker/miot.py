@@ -3,7 +3,7 @@
 from datetime import datetime
 from typing import Any, cast
 
-from miio import DeviceError
+from miio import DeviceError, DeviceException
 from miio.miot_device import DeviceStatus, MiotDevice
 
 from .device_settings import DisplaySettings
@@ -39,6 +39,17 @@ def parse_history(history: str | None) -> list[int] | None:
         return list(bytes.fromhex(history or "")[HISTORY_OFFSET:])
     except ValueError:
         return None
+
+
+def is_rejected(err: DeviceException) -> bool:
+    """Return True if the cooker responded but didn't provide the expected data.
+
+    The library repeats a request if the cooker reports a temporary error. The number
+    of the error is known as the cause only if all attempts fail.
+    """
+    return isinstance(err, (CookerException, DeviceError)) or isinstance(
+        err.__cause__, DeviceError
+    )
 
 
 class MiotStage(DeviceStatus):
@@ -276,6 +287,8 @@ class MiotCooker(Cooker, MiotDevice):
         """Return the text provided by an action. None if there isn't any."""
         try:
             result = self._call(action).get(piid)
-        except (CookerException, DeviceError):
+        except DeviceException as err:
+            if not is_rejected(err):
+                raise
             return None
         return result if isinstance(result, str) else None
