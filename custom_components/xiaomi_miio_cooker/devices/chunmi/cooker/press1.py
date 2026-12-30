@@ -1,12 +1,14 @@
 """Support for the chunmi.cooker.press1."""
 
 from .classic import ClassicCooker
+from .profile import TasteStepsProfile
 
 
 class Press1(ClassicCooker):
     """The chunmi.cooker.press1."""
 
     _supported_models = ["chunmi.cooker.press1"]
+    profile_class = TasteStepsProfile
     min_mcu_firmware_of_current_stop_command = 39
     programs = {
         "fine_rice": "0001e10100000000000080026e10082b126e1412698caa555555550014280a6e0c02050506050505055a14040a0c0c0d00040505060a0f086e6e20000c0a5a28036468686a0004040500000000000000010202020204040506070708001212180c1e2d2d37000000000000000000000099a5",

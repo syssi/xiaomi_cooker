@@ -4,23 +4,14 @@ from datetime import datetime
 
 from .classic import ClassicCooker
 from .interface import Feature
-from .profile import ClassicProfile
-
-
-class Normal3Profile(ClassicProfile):
-    """Cooking profile of the chunmi.cooker.normal3."""
-
-    def set_taste(self, hardness: int) -> None:
-        """Set the hardness of the rice in percent."""
-        # Soft (0), moderate (1) or rigid (2)
-        self._data[7] = (hardness > 33) + (hardness > 67)
+from .profile import TasteStepsProfile
 
 
 class Normal3(ClassicCooker):
     """The chunmi.cooker.normal3."""
 
     _supported_models = ["chunmi.cooker.normal3"]
-    profile_class = Normal3Profile
+    profile_class = TasteStepsProfile
     features = ClassicCooker.features | {Feature.CLOCK, Feature.ERROR}
     min_mcu_firmware_of_current_stop_command = 9
     programs = {

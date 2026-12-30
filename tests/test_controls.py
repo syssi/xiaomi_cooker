@@ -53,6 +53,8 @@ from .conftest import (
 )
 
 CLASSIC_MODELS = [m for m in SUPPORTED_MODELS if issubclass(COOKERS[m], ClassicCooker)]
+# These models expect the taste in three steps instead of percent
+TASTE_STEPS_MODELS = ["chunmi.cooker.normal3", "chunmi.cooker.press1"]
 MODELS_WITH_PROGRAMS = [m for m in SUPPORTED_MODELS if COOKERS[m].programs]
 
 PROGRAM = "select.xiaomi_miio_cooker_program"
@@ -197,7 +199,7 @@ async def test_all_programs(
         expected = bytearray.fromhex(profile)[:-2]
         # The moderate taste is part of the profiles of the other models
         if program == "fine_rice" and model in CLASSIC_MODELS:
-            expected[7] = 1 if model == "chunmi.cooker.normal3" else 66
+            expected[7] = 1 if model in TASTE_STEPS_MODELS else 66
         # The profiles of the vendor are set to soft
         if program == "fine_rice" and model in (MODEL_EH3, *CUSTOM_MODELS):
             expected[19] = 1
@@ -256,14 +258,15 @@ async def test_taste(hass: HomeAssistant, cooker: FakeCooker) -> None:
     assert value(hass, TASTE) == "moderate"
 
 
+@pytest.mark.parametrize("model", TASTE_STEPS_MODELS)
 @pytest.mark.parametrize(
     ("taste", "expected"), [("soft", 0), ("moderate", 1), ("rigid", 2)]
 )
 async def test_taste_in_steps(
-    hass: HomeAssistant, cooker: FakeCooker, taste: str, expected: int
+    hass: HomeAssistant, cooker: FakeCooker, model: str, taste: str, expected: int
 ) -> None:
-    """Test the chunmi.cooker.normal3 receives the taste in three steps."""
-    await setup(hass, cooker, "chunmi.cooker.normal3")
+    """Test some models receive the taste in three steps."""
+    await setup(hass, cooker, model)
     await select_taste(hass, taste)
     await press(hass, START)
     assert sent_profile(cooker)[7] == expected
