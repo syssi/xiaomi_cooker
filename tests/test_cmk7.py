@@ -137,6 +137,25 @@ async def test_device_error_of_history(hass: HomeAssistant, cooker: FakeCooker) 
     assert state(hass, f"{SENSOR}temperature") == STATE_UNKNOWN
 
 
+@pytest.mark.parametrize("response", [{"code": 0}, {"value": "0000191eaa2d"}, None])
+async def test_unexpected_response_of_history(
+    hass: HomeAssistant, cooker: FakeCooker, response: dict[str, Any] | None
+) -> None:
+    """Test the cooker is available if the response is incomplete."""
+    get_property = cooker.get_miot_property
+
+    def respond(item: dict[str, Any]) -> Any:
+        if (item["siid"], item["piid"]) == HISTORY:
+            return response and {**item, **response}
+        return get_property(item)
+
+    cooker.cmk7_properties[STATUS] = 2
+    with patch.object(cooker, "get_miot_property", respond):
+        await setup(hass, cooker)
+    assert state(hass, f"{SENSOR}mode") == "Running"
+    assert state(hass, f"{SENSOR}temperature") == STATE_UNKNOWN
+
+
 @pytest.mark.parametrize(
     ("status", "recipe_id", "requested"),
     [(1, 1, False), (2, 1, True), (2, 2, False), (4, 1, False)],

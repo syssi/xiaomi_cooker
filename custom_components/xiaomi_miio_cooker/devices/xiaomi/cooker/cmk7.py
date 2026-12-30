@@ -124,7 +124,7 @@ class Cmk7(MiotCooker):
         """Fetch the temperatures and the separators of the cooking stages."""
         try:
             history = self._get_property(2, 17)
-        except DeviceError:
+        except (CookerException, DeviceError):
             return None
         return parse_history(history) if isinstance(history, str) else None
 
