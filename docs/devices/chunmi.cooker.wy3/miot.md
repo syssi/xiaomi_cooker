@@ -186,11 +186,11 @@ tone off.
 
 ```
 → action {"did": "call-3-6", "siid": 3, "aiid": 6, "in": []}
-← {…, "code": 0, "out": [{"piid": 12, "value": "00050000"}]}
+← {…, "code": 0, "out": [{"piid": 12, "value": "000500"}]}
 → action {"did": "call-3-5", "siid": 3, "aiid": 5, "in": [{"piid": 12, "value": "01050000"}]}
 ```
 
-All settings are written at once. The integration retains the other ones.
+Three bytes are reported, four bytes must be written. All settings are written at once. The integration retains the other ones.
 
 | Byte | Meaning | Support |
 |---|---|---|

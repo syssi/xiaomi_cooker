@@ -81,7 +81,9 @@ STAGE_SEPARATOR = 0xAA
 HISTORY_OFFSET = 2
 
 # Display always on, unknown, mute the notification and unknown. A byte each.
-SETTING_PATTERN = re.compile(r"[0-9a-fA-F]{8}")
+# The last byte must be written but isn't reported.
+SETTING_PATTERN = re.compile(r"[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?")
+SETTING_LENGTH = 8
 
 # Seconds between the confirmation of a finished program and the next start
 CONFIRMATION_DELAY = 0.5
@@ -394,4 +396,5 @@ class Wy3(Cooker, MiotDevice):
         setting = self._call("get_setting").get(SETTING_DATA)
         if not isinstance(setting, str) or not SETTING_PATTERN.fullmatch(setting):
             raise CookerException(f"Unexpected settings: {setting}")
-        self._call("set_setting", {SETTING_DATA: f"{int(value):02x}{setting[2:]}"})
+        setting = f"{int(value):02x}{setting[2:]}".ljust(SETTING_LENGTH, "0")
+        self._call("set_setting", {SETTING_DATA: setting})

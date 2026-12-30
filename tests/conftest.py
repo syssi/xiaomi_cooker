@@ -138,7 +138,7 @@ class FakeCooker:
         }  # fmt: skip
         # Results of the actions by service, action and property id
         self.wy3_results: dict[tuple[int, int], dict[int, Any]] = {
-            (3, 6): {12: "00050000"},
+            (3, 6): {12: "000500"},
             (3, 9): {18: "0000191eaa2d"},
         }
         # Error code by service and action id

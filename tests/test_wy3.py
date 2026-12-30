@@ -299,8 +299,10 @@ async def test_invalid_profile(
     ("setting", "before", "after", "sent"),
     [
         # The other settings are retained
-        ("00050100", STATE_OFF, STATE_ON, "01050100"),
-        ("01050000", STATE_ON, STATE_OFF, "00050000"),
+        ("000501", STATE_OFF, STATE_ON, "01050100"),
+        ("010500", STATE_ON, STATE_OFF, "00050000"),
+        # The last byte is retained if it's reported
+        ("00050102", STATE_OFF, STATE_ON, "01050102"),
     ],
 )
 async def test_display_always_on(
@@ -321,7 +323,7 @@ async def test_display_always_on(
     assert cooker.sent[0][1]["in"] == [{"piid": 12, "value": sent}]
 
 
-@pytest.mark.parametrize("setting", ["01", "0105000000", "zz050000", None])
+@pytest.mark.parametrize("setting", ["01", "0105000", "0105000000", "zz0500", None])
 async def test_unexpected_settings(
     hass: HomeAssistant, cooker: FakeCooker, setting: str | None
 ) -> None:
