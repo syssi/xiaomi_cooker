@@ -44,7 +44,7 @@ What a user can do:
 | Synchronize the clock | ✔ | |
 | Turn the lid warning on or off | ✘ | The current value is retained, see [set_interaction](#set_interaction-) |
 | Show the start time | ✘ | Reported by `get_prop`, see [temp](#temp) |
-| Silence the reminder tone | ✘ | See [set_func](#set_func-) |
+| Silence the reminder tone | ✔ | Not tested, see [set_func](#set_func-) |
 
 ## Reading
 
@@ -215,7 +215,7 @@ Stops cooking, keeping warm and a delayed start.
 |---|---|---|
 | `end02` | Stop, sent to microcontrollers with version `0022` or later | ✔ |
 | `end` | Stop, sent to former versions and if the version is unknown | ✔ |
-| `nowarn` | Silences the repeated reminder tone. Expected, not tested | ✘ |
+| `nowarn` | Silences the repeated reminder tone. Expected, not tested | ✔ button silence reminder |
 | `end04` and other numbers | Stop. The number is meant for the vendor's cloud | ⊘ same effect expected |
 
 ### `set_menu` ✔
@@ -324,6 +324,6 @@ sensors, missing pot, too high or too low voltage, meal is ready. The end of coo
 
 ## To do
 
-1. Optional: button to silence the reminder tone (`set_func ["nowarn"]`).
+1. Listen whether `set_func ["nowarn"]` silences the reminder tone and find out for how long.
 2. Optional: switch for the lid warning, sensor for the start time.
 3. Optional: find out the meaning of `get_cook_data` and the remaining bytes of `custom` and `setting`.

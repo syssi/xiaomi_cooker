@@ -115,6 +115,9 @@
       }
     },
     "button": {
+      "silence_reminder": {
+        "name": "Silence reminder"
+      },
       "start": {
         "name": "Start"
       },

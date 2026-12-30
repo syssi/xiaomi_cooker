@@ -32,6 +32,8 @@ class Feature(Enum):
     # Keep the display switched on, stored at the cooker
     DISPLAY_ALWAYS_ON = auto()
     CLOCK = auto()
+    # Silence the repeated reminder tone
+    SILENCE_REMINDER = auto()
     # Heating can be controlled: power level, target temperature, Wi-Fi light, pause and
     # resume. Reports the voltage and the temperature of the electronics. Neither a
     # delayed start nor auto keep warm.
@@ -244,4 +246,8 @@ class Cooker(Device):
 
     def set_clock(self, now: datetime) -> None:
         """Set the clock of the cooker."""
+        raise NotImplementedError
+
+    def silence_reminder(self) -> None:
+        """Silence the repeated reminder tone."""
         raise NotImplementedError

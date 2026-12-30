@@ -7,6 +7,9 @@
       "resume": {
         "default": "mdi:play-pause"
       },
+      "silence_reminder": {
+        "default": "mdi:bell-off"
+      },
       "start": {
         "default": "mdi:play"
       },
