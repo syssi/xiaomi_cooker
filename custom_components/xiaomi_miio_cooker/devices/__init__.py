@@ -4,6 +4,7 @@ The code of this package doesn't depend on Home Assistant.
 """
 
 from .chunmi.cooker.eh1 import Eh1
+from .chunmi.cooker.eh3 import Eh3
 from .chunmi.cooker.eh402 import Eh402
 from .chunmi.cooker.interface import Cooker
 from .chunmi.cooker.k1pro1 import K1Pro1
@@ -42,6 +43,7 @@ _COOKERS: tuple[type[Cooker], ...] = (
     Eh402,
     PreEh1,
     Eh1,
+    Eh3,
     Wy3,
     Wy4,
 )

@@ -32,10 +32,11 @@ MODEL_NORMALCD1 = "chunmi.cooker.normalcd1"
 MODEL_NORMALCD2 = "chunmi.cooker.normalcd2"
 MODEL_K1PRO1 = "chunmi.cooker.k1pro1"
 MODEL_PRE = "chunmi.pre_cooker.eh1"
+MODEL_EH3 = "chunmi.cooker.eh3"
 MODEL_WY3 = "chunmi.cooker.wy3"
 MODEL_WY4 = "chunmi.cooker.wy4"
 # Models which use the MIoT protocol
-WY_MODELS = (MODEL_WY3, MODEL_WY4)
+WY_MODELS = (MODEL_WY3, MODEL_WY4, MODEL_EH3)
 
 HOST = "192.168.1.15"
 TOKEN = "0123456789abcdef0123456789abcdef"
@@ -134,7 +135,7 @@ class FakeCooker:
             "en_backlit": 0, "en_coverbell": 1, "en_endbell": 0, "en_push": 1,
             "t_covercancel": 6,
         }  # fmt: skip
-        # Properties of the chunmi.cooker.wy* by service and property id, not recorded
+        # Properties of the MIoT models by service and property id, not recorded
         self.wy_properties: dict[tuple[int, int], Any] = {
             (2, 1): 1, (2, 2): 0, (3, 1): 1, (3, 2): 60, (3, 3): 0, (3, 8): 0,
             (3, 9): 1, (3, 21): 0,

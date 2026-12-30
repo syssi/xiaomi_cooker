@@ -1,4 +1,4 @@
-"""Common protocol of the chunmi.cooker.wy3 and chunmi.cooker.wy4."""
+"""Common protocol of the chunmi.cooker.wy3, chunmi.cooker.wy4 and chunmi.cooker.eh3."""
 
 from datetime import datetime
 import re
@@ -67,7 +67,8 @@ FAULTS = {
 }
 
 FINE_RICE_ID = 1
-QUICK_RICE_ID = 2
+# Fine rice and quick rice. The order depends on the model.
+RICE_IDS = (1, 2)
 KEEP_WARM_ID = 4
 # Other recipes don't belong to a button of the cooker
 LAST_MENU_ID = 4
@@ -80,7 +81,7 @@ STAGE_SEPARATOR = 0xAA
 HISTORY_OFFSET = 2
 
 # Display always on, unknown, mute the notification and unknown. A byte each.
-# The last byte must be written but isn't reported.
+# The last byte must be written but isn't reported by all models.
 SETTING_PATTERN = re.compile(r"[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?")
 SETTING_LENGTH = 8
 
@@ -135,6 +136,9 @@ class WyStage(DeviceStatus):
 
 class WyStatus(DeviceStatus):
     """State of the cooker."""
+
+    # Reasons of a failure by number
+    _faults: dict[int, str] = FAULTS
 
     def __init__(self, data: dict[str, Any]) -> None:
         """Initialize."""
@@ -199,9 +203,10 @@ class WyStatus(DeviceStatus):
     @property
     def error(self) -> str | None:
         """Return the reason of a failure or the number if it's unknown."""
-        if self.data["no_pan_flag"]:
-            return FAULTS[1]
-        return get_error(self.data["fault"], FAULTS)
+        # Not reported by all models
+        if self.data.get("no_pan_flag"):
+            return "no_pot"
+        return get_error(self.data["fault"], self._faults)
 
     @property
     def device_settings(self) -> DisplaySettings | None:
@@ -212,10 +217,12 @@ class WyStatus(DeviceStatus):
 
 
 class WyProfile(CookingProfile):
-    """Cooking profile of the chunmi.cooker.wy3 and chunmi.cooker.wy4."""
+    """Cooking profile. The defaults belong to the chunmi.cooker.wy3 and wy4."""
 
-    _lengths = (133,)
+    _lengths: tuple[int, ...] = (133,)
     _offset = 8
+    # The only program which supports the taste
+    _fine_rice_id = FINE_RICE_ID
 
     @property
     def recipe_id(self) -> int:
@@ -235,7 +242,7 @@ class WyProfile(CookingProfile):
     @property
     def is_taste_supported(self) -> bool:
         """Return True if the hardness of the rice can be changed."""
-        return self.recipe_id == FINE_RICE_ID
+        return self.recipe_id == self._fine_rice_id
 
     def set_taste(self, hardness: int) -> None:
         """Set the hardness of the rice in percent."""
@@ -277,6 +284,7 @@ class WyProfile(CookingProfile):
 class WyCooker(Cooker, MiotDevice):
     """Cooker which uses the MIoT protocol."""
 
+    status_class: type[WyStatus] = WyStatus
     profile_class: type[WyProfile] = WyProfile
     features = frozenset(
         {
@@ -296,12 +304,9 @@ class WyCooker(Cooker, MiotDevice):
         data["setting"] = self._get_optional_result("get_setting", SETTING_DATA)
         data["temperature_history"] = None
         # Recorded by the rice programs only
-        if MODES.get(data["status"]) == Mode.RUNNING and data["menu_id"] in (
-            FINE_RICE_ID,
-            QUICK_RICE_ID,
-        ):
+        if MODES.get(data["status"]) == Mode.RUNNING and data["menu_id"] in RICE_IDS:
             data["temperature_history"] = self._get_history()
-        return WyStatus(data)
+        return self.status_class(data)
 
     @staticmethod
     def _parse_properties(response: Any) -> dict[str, Any]:
@@ -353,7 +358,7 @@ class WyCooker(Cooker, MiotDevice):
 
     def start(self, profile: str) -> None:
         """Start cooking a profile if the cooker is idle."""
-        parsed = WyProfile(profile)
+        parsed = self.profile_class(profile)
         parsed.mark_as_temporary()
 
         # The status is the only requested value. The response may be empty.
