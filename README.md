@@ -98,6 +98,8 @@ The start delay is used once and reset afterwards. All models except the `chunmi
 
 The button **synchronize clock** sets the clock of the `chunmi.cooker.normal2` and `chunmi.cooker.normal3` to the time of Home Assistant. It's available only while the cooker is idle. Press it if the display shows the wrong time and after the change to or from daylight saving time.
 
+The button **silence reminder** silences the repeated reminder tone of the `chunmi.cooker.normal2`. It doesn't stop cooking or keeping warm.
+
 The **favorite** is a program which is stored at the cooker and can be started without Home Assistant. At the `chunmi.cooker.normal2` it's the last entry of the menu (自选): Select it by the right button and press start. Selecting another favorite replaces the stored recipe but doesn't start cooking. Starting a program doesn't change the favorite. It can be changed only while the cooker is idle. Your own favorite recipe is shown as `Recipe 291` for example. It can't be restored by the integration.
 
 ### Own recipes
@@ -150,6 +152,7 @@ The support is experimental and wasn't tested yet. Please stay close to the cook
 | Switch (device settings) | display always on (not available for `chunmi.pre_cooker.mini1` and `xiaomi.cooker.cmk7`) |
 | Switch (device settings) | delayed lid warning (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1`, `chunmi.cooker.eh3`, `chunmi.cooker.r2`, `chunmi.cooker.r401`, `chunmi.cooker.wy3`, `chunmi.cooker.wy4`, `chunmi.cooker.zwz02`, `chunmi.pre_cooker.eh1`, `chunmi.pre_cooker.mini1` and `xiaomi.cooker.cmk7`) |
 | Button | start, stop |
+| Button (`chunmi.cooker.normal2` only) | silence reminder |
 | Button (`chunmi.ihcooker.v1` only) | pause, resume |
 | Button (device settings) | synchronize clock (`chunmi.cooker.normal2` and `chunmi.cooker.normal3` only) |
 | Sensor | mode, program, temperature, remaining, duration, favorite (not available for `chunmi.cooker.k1pro1`, `chunmi.cooker.eh3`, `chunmi.cooker.r2`, `chunmi.cooker.r401`, `chunmi.cooker.wy3`, `chunmi.cooker.wy4`, `chunmi.cooker.zwz02`, `chunmi.pre_cooker.eh1`, `chunmi.pre_cooker.mini1` and `xiaomi.cooker.cmk7`) |

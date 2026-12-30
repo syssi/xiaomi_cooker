@@ -120,6 +120,7 @@ def test_commands_of_other_models(cooker: FakeCooker) -> None:
         (device.set_favorite, profile),
         (device.set_device_setting, "display_always_on", True),
         (device.set_clock, datetime(2026, 1, 1)),
+        (device.silence_reminder,),
     ):
         with pytest.raises(NotImplementedError):
             command(*arguments)

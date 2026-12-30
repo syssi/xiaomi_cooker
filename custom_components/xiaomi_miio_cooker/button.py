@@ -24,6 +24,7 @@ START = ButtonEntityDescription(key="start")
 STOP = ButtonEntityDescription(key="stop")
 PAUSE = ButtonEntityDescription(key="pause")
 RESUME = ButtonEntityDescription(key="resume")
+SILENCE_REMINDER = ButtonEntityDescription(key="silence_reminder")
 SYNCHRONIZE_CLOCK = ButtonEntityDescription(
     key="synchronize_clock",
     entity_category=EntityCategory.CONFIG,
@@ -43,6 +44,10 @@ async def async_setup_entry(
     if Feature.CLOCK in coordinator.cooker.features:
         entities.append(
             XiaomiCookerSynchronizeClockButton(coordinator, SYNCHRONIZE_CLOCK)
+        )
+    if Feature.SILENCE_REMINDER in coordinator.cooker.features:
+        entities.append(
+            XiaomiCookerSilenceReminderButton(coordinator, SILENCE_REMINDER)
         )
     if Feature.INDUCTION_COOKER in coordinator.cooker.features:
         entities.append(XiaomiCookerPauseButton(coordinator, PAUSE))
@@ -92,6 +97,14 @@ class XiaomiCookerResumeButton(XiaomiCookerEntity, ButtonEntity):
         """Continue heating."""
         await self._async_send(self.coordinator.cooker.resume)
         await self.coordinator.async_refresh()
+
+
+class XiaomiCookerSilenceReminderButton(XiaomiCookerEntity, ButtonEntity):
+    """Silence the repeated reminder tone."""
+
+    async def async_press(self) -> None:
+        """Silence the reminder tone."""
+        await self._async_send(self.coordinator.cooker.silence_reminder)
 
 
 class XiaomiCookerSynchronizeClockButton(XiaomiCookerEntity, ButtonEntity):

@@ -64,6 +64,7 @@ FAVORITE = "select.xiaomi_miio_cooker_favorite"
 COOKING = "switch.xiaomi_miio_cooker_cooking"
 START = "button.xiaomi_miio_cooker_start"
 STOP = "button.xiaomi_miio_cooker_stop"
+SILENCE_REMINDER = "button.xiaomi_miio_cooker_silence_reminder"
 SYNCHRONIZE_CLOCK = "button.xiaomi_miio_cooker_synchronize_clock"
 MODE = "sensor.xiaomi_miio_cooker_mode"
 
@@ -164,6 +165,7 @@ async def test_unique_ids(
         AUTO_KEEP_WARM: f"{UNIQUE_ID}_auto_keep_warm",
         START: f"{UNIQUE_ID}_start",
         STOP: f"{UNIQUE_ID}_stop",
+        SILENCE_REMINDER: f"{UNIQUE_ID}_silence_reminder",
         SYNCHRONIZE_CLOCK: f"{UNIQUE_ID}_synchronize_clock",
         "number.xiaomi_miio_cooker_display_timeout": f"{UNIQUE_ID}_display_timeout",
         "number.xiaomi_miio_cooker_lid_open_timeout": f"{UNIQUE_ID}_lid_open_timeout",
@@ -688,6 +690,27 @@ async def test_synchronize_clock_of_busy_cooker(
     cooker.properties = properties
     await setup(hass, cooker)
     assert value(hass, SYNCHRONIZE_CLOCK) == STATE_UNAVAILABLE
+
+
+@pytest.mark.parametrize("properties", [IDLE, RUNNING, KEEP_WARM])
+async def test_silence_reminder(
+    hass: HomeAssistant, cooker: FakeCooker, properties: list[str]
+) -> None:
+    """Test the reminder tone is silenced without stopping the cooker."""
+    cooker.properties = properties
+    await setup(hass, cooker)
+    await press(hass, SILENCE_REMINDER)
+    assert cooker.sent == [("set_func", ["nowarn"])]
+
+
+@pytest.mark.parametrize("model", SUPPORTED_MODELS)
+async def test_silence_reminder_models(
+    hass: HomeAssistant, cooker: FakeCooker, model: str
+) -> None:
+    """Test the button is provided by the chunmi.cooker.normal2 only."""
+    await setup(hass, cooker, model)
+    supported = model == "chunmi.cooker.normal2"
+    assert (hass.states.get(SILENCE_REMINDER) is not None) == supported
 
 
 async def test_successive_actions(hass: HomeAssistant, cooker: FakeCooker) -> None:

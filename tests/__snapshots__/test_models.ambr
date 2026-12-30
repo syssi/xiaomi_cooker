@@ -5842,6 +5842,19 @@
 # ---
 # name: test_entities[chunmi.cooker.normal2]
   dict({
+    'button.xiaomi_miio_cooker_silence_reminder': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Xiaomi Miio Cooker Silence reminder',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'unknown',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_silence_reminder',
+      'unit_of_measurement': None,
+    }),
     'button.xiaomi_miio_cooker_start': dict({
       'device_class': None,
       'entity_category': None,
@@ -17281,6 +17294,7 @@
 # ---
 # name: test_states[autokeepwarm]
   dict({
+    'button.xiaomi_miio_cooker_silence_reminder': 'unknown',
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'button.xiaomi_miio_cooker_synchronize_clock': 'unavailable',
@@ -17312,6 +17326,7 @@
 # ---
 # name: test_states[cancel]
   dict({
+    'button.xiaomi_miio_cooker_silence_reminder': 'unknown',
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'button.xiaomi_miio_cooker_synchronize_clock': 'unavailable',
@@ -17343,6 +17358,7 @@
 # ---
 # name: test_states[finish]
   dict({
+    'button.xiaomi_miio_cooker_silence_reminder': 'unknown',
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'button.xiaomi_miio_cooker_synchronize_clock': 'unavailable',
@@ -17374,6 +17390,7 @@
 # ---
 # name: test_states[finished]
   dict({
+    'button.xiaomi_miio_cooker_silence_reminder': 'unknown',
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'button.xiaomi_miio_cooker_synchronize_clock': 'unknown',
@@ -17405,6 +17422,7 @@
 # ---
 # name: test_states[precook]
   dict({
+    'button.xiaomi_miio_cooker_silence_reminder': 'unknown',
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'button.xiaomi_miio_cooker_synchronize_clock': 'unavailable',
@@ -17436,6 +17454,7 @@
 # ---
 # name: test_states[running]
   dict({
+    'button.xiaomi_miio_cooker_silence_reminder': 'unknown',
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'button.xiaomi_miio_cooker_synchronize_clock': 'unavailable',
@@ -17467,6 +17486,7 @@
 # ---
 # name: test_states[set01]
   dict({
+    'button.xiaomi_miio_cooker_silence_reminder': 'unknown',
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'button.xiaomi_miio_cooker_synchronize_clock': 'unavailable',
@@ -17498,6 +17518,7 @@
 # ---
 # name: test_states[short_custom]
   dict({
+    'button.xiaomi_miio_cooker_silence_reminder': 'unknown',
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'button.xiaomi_miio_cooker_synchronize_clock': 'unavailable',
@@ -17529,6 +17550,7 @@
 # ---
 # name: test_states[waiting]
   dict({
+    'button.xiaomi_miio_cooker_silence_reminder': 'unknown',
     'button.xiaomi_miio_cooker_start': 'unknown',
     'button.xiaomi_miio_cooker_stop': 'unknown',
     'button.xiaomi_miio_cooker_synchronize_clock': 'unknown',
