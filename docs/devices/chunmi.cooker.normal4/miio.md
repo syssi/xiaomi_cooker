@@ -94,7 +94,7 @@ Idle:          ["waiting", "0001", "null", "29", "60", "-1", "60", "0204", "0504
 | Value | Meaning | Support |
 |---|---|---|
 | `null` | No cooking process since the cooker was switched on | ✔ |
-| 5 bytes, `01000064ff` for example | Stage (byte 0), rice id (bytes 1-2), taste in percent (byte 3) and an unknown byte | ✔ sensors program phase, program phase id, rice id and taste |
+| 5 bytes, `01000064ff` for example | Stage (byte 0), rice id (bytes 1-2), taste (byte 3, `0` to `2` expected) and an unknown byte | ✔ sensors program phase, program phase id, rice id and taste |
 | `precook`, `cooktime`, `clocktime` | Text while the cooker waits or is adjusted | ⊘ same information as `func` |
 | Decimal number | Error number if `func` is `error`, expected. See below | ✔ sensor error |
 
@@ -190,7 +190,7 @@ The parts of the profile which are used by the integration:
 | 2 | Flags. `80`: favorite, `40`: the start can be delayed, `20`: auto keep warm is possible | ✔ |
 | 3-4 | Duration (hours, minutes) | ✔ |
 | 5-6 | Longest duration. Rice programs: type of the rice | ◐ the type of the rice can't be selected |
-| 7-8 | Shortest duration. Rice programs: byte 7 is the taste in percent | ✔ |
+| 7-8 | Shortest duration. Rice programs: byte 7 is the taste. `0`: soft, `1`: moderate, `2`: rigid | ✔ |
 | 9 | Bit `80`: delayed start. The other bits are the hour at which the meal is ready | ✔ |
 | 10 | Bit `80`: auto keep warm. The other bits are the minute at which the meal is ready | ✔ |
 | 11-118 | Heating curve | ⊘ never modified |
