@@ -41,7 +41,7 @@ What a user can do:
 | Duration, start delay, taste, auto keep warm | ✔ | If supported by the program |
 | Show and change the favorite | ✔ | |
 | Display timeout, display always on, delayed lid warning, lid timeout, lid warning time | ✔ | |
-| Programs warm up rice and stewed soup | ✘ | It isn't known whether the profiles of the other models are suitable |
+| Program stewed soup | ✘ | It isn't known whether the profiles of the other models are suitable |
 | Show the reason of a failure | ✔ | Reported by `get_prop`, see [stage](#stage) |
 | Turn the lid warning on or off | ✘ | The current value is retained, see [set_interaction](#set_interaction-) |
 | Show the start time | ✘ | Reported by `get_prop`, see [temp](#temp) |
@@ -210,13 +210,13 @@ A delayed start is a time of day. The clock of the cooker must be correct.
 | Keep warm | `0004` | 1-1440 min | no | no | no | ✔ |
 | Cake | `0100` | 50-60 min | no | no | no | ✔ |
 | Yogurt | `0101` | 360-720 min | no | no | no | ✔ |
-| Warm up rice | `0102` | | | | | ✘ no suitable profile known |
+| Warm up rice | `0102` | 25-35 min | yes | yes | no | ✔ |
 | Steaming | `0103` | 10-60 min | yes | yes | no | ✔ |
 | Tasty rice | `0104` | 70 min | yes | yes | no | ✔ |
 | Stewed soup | `064f` | | | | | ✘ no suitable profile known |
-| Brown rice | 493 (`01ed`) | 105 min | yes | yes | no |
+| Brown rice | `01ed` | 105 min | yes | yes | no | ✔ |
 
-The profiles are the ones of the `chunmi.cooker.normal1`. Other profiles can be started by the service `xiaomi_miio_cooker.start`.
+The profiles are the ones of the `chunmi.cooker.normal1`, warm up rice is the one of the `chunmi.cooker.normal3`. Other profiles can be started by the service `xiaomi_miio_cooker.start`.
 
 ### `set_func` ✔
 
@@ -340,6 +340,6 @@ sensors, missing pot, too high or too low voltage, meal is ready. The end of coo
 1. **Test at a real device** ([#24](https://github.com/syssi/xiaomi_cooker/issues/24)): `get_prop ["all"]` while the
    cooker is idle, cooks and keeps warm, start and stop, favorite, device settings.
 2. Replace the examples of this document by the ones of the device.
-3. Find suitable profiles for warm up rice and stewed soup.
+3. Find a suitable profile for stewed soup.
 4. Optional: switch for the lid warning, sensor for the start time.
 5. Optional: find out the meaning of `get_cook_data` and the remaining bytes of `custom` and `setting`.
