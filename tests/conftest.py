@@ -35,6 +35,7 @@ MODEL_PRE = "chunmi.pre_cooker.eh1"
 MODEL_EH3 = "chunmi.cooker.eh3"
 MODEL_WY3 = "chunmi.cooker.wy3"
 MODEL_WY4 = "chunmi.cooker.wy4"
+MODEL_CMK7 = "xiaomi.cooker.cmk7"
 # Models which use the MIoT protocol
 WY_MODELS = (MODEL_WY3, MODEL_WY4, MODEL_EH3)
 
@@ -140,6 +141,11 @@ class FakeCooker:
             (2, 1): 1, (2, 2): 0, (3, 1): 1, (3, 2): 60, (3, 3): 0, (3, 8): 0,
             (3, 9): 1, (3, 21): 0,
         }  # fmt: skip
+        # Properties of the xiaomi.cooker.cmk7, not recorded
+        self.cmk7_properties: dict[tuple[int, int], Any] = {
+            (2, 1): 1, (2, 2): 0, (2, 7): 0, (2, 8): 60, (2, 9): 1, (2, 12): 1,
+            (2, 14): 1, (2, 17): "0000191eaa2d",
+        }  # fmt: skip
         # Results of the actions by service, action and property id
         self.wy_results: dict[tuple[int, int], dict[int, Any]] = {
             (3, 6): {12: "000500"},
@@ -188,7 +194,7 @@ class FakeCooker:
 
     def get_properties(self, names: list[Any]) -> list[Any]:
         """Return the state."""
-        if self.model in WY_MODELS:
+        if self.model in (*WY_MODELS, MODEL_CMK7):
             return [self.get_miot_property(item) for item in names]
         if self.model in MULTI_MODELS:
             return [self.multi_properties.get(name, 0) for name in names]
@@ -207,7 +213,10 @@ class FakeCooker:
 
     def get_miot_property(self, item: dict[str, Any]) -> dict[str, Any]:
         """Return a property or an error code if the cooker doesn't know it."""
-        value = self.wy_properties.get((item["siid"], item["piid"]))
+        properties = (
+            self.cmk7_properties if self.model == MODEL_CMK7 else self.wy_properties
+        )
+        value = properties.get((item["siid"], item["piid"]))
         return (
             {**item, "code": -4003}
             if value is None

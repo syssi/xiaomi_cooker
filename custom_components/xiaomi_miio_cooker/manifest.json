@@ -11,7 +11,8 @@
     { "hostname": "chunmi-cooker-*" },
     { "hostname": "chunmi-ihcooker-*" },
     { "hostname": "chunmi-pre_cooker-*" },
-    { "hostname": "imibar-cooker-*" }
+    { "hostname": "imibar-cooker-*" },
+    { "hostname": "xiaomi-cooker-*" }
   ],
   "documentation": "https://github.com/syssi/xiaomi_cooker",
   "integration_type": "device",

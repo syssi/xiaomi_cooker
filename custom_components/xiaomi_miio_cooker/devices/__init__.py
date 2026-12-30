@@ -24,6 +24,7 @@ from .chunmi.ihcooker.exp1 import Exp1
 from .chunmi.ihcooker.v1 import IhCookerV1
 from .chunmi.pre_cooker.eh1 import PreEh1
 from .imibar.cooker.mbihr3 import Mbihr3
+from .xiaomi.cooker.cmk7 import Cmk7
 
 _COOKERS: tuple[type[Cooker], ...] = (
     Press1,
@@ -46,6 +47,7 @@ _COOKERS: tuple[type[Cooker], ...] = (
     Eh3,
     Wy3,
     Wy4,
+    Cmk7,
 )
 COOKERS: dict[str, type[Cooker]] = {
     model: cooker for cooker in _COOKERS for model in cooker._supported_models
