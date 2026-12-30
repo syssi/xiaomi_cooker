@@ -93,6 +93,9 @@ class WyCooker(MiotCooker):
 
     status_class: type[WyStatus] = WyStatus
     profile_class: type[WyProfile] = WyProfile
+    # Property ids of the profile and the settings
+    cook_data = COOK_DATA
+    setting_data = SETTING_DATA
     errors = (NO_ERROR, "no_pot", *FAULTS.values())
     features = frozenset(
         {
@@ -106,14 +109,16 @@ class WyCooker(MiotCooker):
     def status(self) -> WyStatus:
         """Fetch the state."""
         data = self._get_properties(REQUIRED_PROPERTIES)
-        data["setting"] = self._get_optional_result("get_setting", SETTING_DATA)
+        data["setting"] = self._get_optional_result("get_setting", self.setting_data)
         data["temperature_history"] = None
         # Recorded by the rice programs only
         if MODES.get(data["status"]) == Mode.RUNNING and data["menu_id"] in RICE_IDS:
-            data["temperature_history"] = parse_history(
-                self._get_optional_result("get_temp_history", TEMPERATURE_HISTORY_DATA)
-            )
+            data["temperature_history"] = parse_history(self._get_history())
         return self.status_class(data)
+
+    def _get_history(self) -> str | None:
+        """Fetch the temperatures of the current cooking process."""
+        return self._get_optional_result("get_temp_history", TEMPERATURE_HISTORY_DATA)
 
     def start(self, profile: str) -> None:
         """Start cooking a profile if the cooker is idle."""
@@ -131,7 +136,7 @@ class WyCooker(MiotCooker):
 
     def _send_start_command(self, profile: str) -> None:
         """Start cooking a profile."""
-        self._call("cooking_start", {COOK_DATA: profile})
+        self._call("cooking_start", {self.cook_data: profile})
 
     def _send_stop_command(self) -> None:
         """Stop cooking, cancel the delayed start or confirm the end."""
@@ -139,8 +144,8 @@ class WyCooker(MiotCooker):
 
     def set_device_setting(self, key: str, value: bool | int) -> None:
         """Change the display setting and retain the other ones."""
-        setting = self._call("get_setting").get(SETTING_DATA)
+        setting = self._call("get_setting").get(self.setting_data)
         if not isinstance(setting, str) or not SETTING_PATTERN.fullmatch(setting):
             raise CookerException(f"Unexpected settings: {setting}")
         setting = f"{int(value):02x}{setting[2:]}".ljust(SETTING_LENGTH, "0")
-        self._call("set_setting", {SETTING_DATA: setting})
+        self._call("set_setting", {self.setting_data: setting})

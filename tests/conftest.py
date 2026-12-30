@@ -38,8 +38,9 @@ MODEL_EH3 = "chunmi.cooker.eh3"
 MODEL_WY3 = "chunmi.cooker.wy3"
 MODEL_WY4 = "chunmi.cooker.wy4"
 MODEL_CMK7 = "xiaomi.cooker.cmk7"
+MODEL_CMC301 = "xiaomi.cooker.cmc301"
 # Models which use the MIoT protocol
-WY_MODELS = (MODEL_WY3, MODEL_WY4, MODEL_EH3)
+WY_MODELS = (MODEL_WY3, MODEL_WY4, MODEL_EH3, MODEL_CMC301)
 MODEL_R2 = "chunmi.cooker.r2"
 MODEL_R401 = "chunmi.cooker.r401"
 MODEL_ZWZ02 = "chunmi.cooker.zwz02"
@@ -163,6 +164,11 @@ class FakeCooker:
             (2, 1): 1, (2, 2): 0, (2, 7): 0, (2, 8): 60, (2, 9): 1, (2, 12): 1,
             (2, 14): 1, (2, 17): "0000191eaa2d",
         }  # fmt: skip
+        # Properties of the xiaomi.cooker.cmc301, not recorded
+        self.cmc301_properties: dict[tuple[int, int], Any] = {
+            (2, 1): 1, (2, 2): 0, (2, 19): 2, (2, 20): 60, (2, 21): 0, (2, 26): 1,
+            (2, 28): "0000191eaa2d", (7, 1): True,
+        }  # fmt: skip
         # Properties of the CUSTOM_MODELS, not recorded
         self.custom_properties: dict[tuple[int, int], Any] = {
             (4, 17): 1, (4, 19): "00000000000001", (4, 20): 60, (4, 21): 0,
@@ -178,6 +184,7 @@ class FakeCooker:
             (3, 6): {12: "000500"},
             (3, 9): {18: "0000191eaa2d"},
             (4, 6): {32: "191eaa2d"},
+            (6, 2): {1: "00050001"},
         }
         # Error code of a changed property of the chunmi.pre_cooker.mini1
         self.mini1_set_error = 0
@@ -246,6 +253,7 @@ class FakeCooker:
     def get_miot_property(self, item: dict[str, Any]) -> dict[str, Any]:
         """Return a property or an error code if the cooker doesn't know it."""
         properties = {
+            MODEL_CMC301: self.cmc301_properties,
             MODEL_CMK7: self.cmk7_properties,
             MODEL_MINI1: self.mini1_properties,
             **dict.fromkeys(CUSTOM_MODELS, self.custom_properties),
