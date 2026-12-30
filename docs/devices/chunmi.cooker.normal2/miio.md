@@ -42,6 +42,7 @@ What a user can do:
 | Show and change the favorite | ✔ | |
 | Display timeout, display always on, delayed lid warning, lid timeout, lid warning time | ✔ | |
 | Synchronize the clock | ✔ | |
+| Show the reason of a failure | ✔ | Reported by `get_prop`, see [stage](#stage) |
 | Turn the lid warning on or off | ✘ | The current value is retained, see [set_interaction](#set_interaction-) |
 | Show the start time | ✘ | Reported by `get_prop`, see [temp](#temp) |
 | Silence the reminder tone | ✔ | Not tested, see [set_func](#set_func-) |
@@ -79,6 +80,7 @@ More examples:
 Cooking:       ["running", "0001", "01000042ff", "0c1a0c20", "58", "-1", "60", "0204", "050415", "0003001a", "0100", …]
 Keeping warm:  ["autokeepwarm", "0103", "1001000000", "0b1a10270b1a", "0", "1009", "10", "020c", "050415", …]
 Idle:          ["waiting", "0001", "null", "29", "60", "-1", "60", "0204", "050415", "0003001a", "0100", …]
+No pot:        ["error", "0002", "2", "22", "40", "-1", "40", "060f", "050415", "0003001a", "0104", …]
 ```
 
 #### func
@@ -90,6 +92,7 @@ Idle:          ["waiting", "0001", "null", "29", "60", "-1", "60", "0204", "0504
 | `precook` | Waiting for the delayed start | ✔ `PreCook` |
 | `autokeepwarm` | Keeping warm | ✔ `AutoKeepWarm` |
 | `set01`, `set02`, `set03` | The clock, the start time or the duration is adjusted at the cooker | ◐ handled as idle, shown as reported |
+| `error` | Failure | ✔ shown as reported, sensor error |
 
 #### stage
 
@@ -98,6 +101,23 @@ Idle:          ["waiting", "0001", "null", "29", "60", "-1", "60", "0204", "0504
 | `null` | No cooking process since the cooker was switched on | ✔ |
 | 5 bytes, `01000064ff` for example | Stage (byte 0), rice id (bytes 1-2), taste in percent (byte 3) and an unknown byte | ✔ sensors program phase, program phase id, rice id and taste |
 | `precook`, `cooktime`, `clocktime` | Text while the cooker waits or is adjusted | ⊘ same information as `func` |
+| Decimal number | Error number if `func` is `error`. See below | ✔ sensor error |
+
+Only the error number `2` was verified: quick rice was started without a pot. The failure was reported within about two
+seconds and until the cooker was stopped. A missing pot isn't reported while the cooker is idle.
+
+| Error number | Meaning |
+|---|---|
+| `1` | The lid is open, expected |
+| `2` | No pot |
+| `3`, `4` | Voltage too high or too low, expected |
+| `5`, `6` | Lid or pot too hot, expected |
+| `7` | Electronics too hot, expected |
+| `8` | Temperature sensor of the electronics defective, expected |
+| `9`, `10` | Temperature sensor of the lid or of the pot defective, expected |
+| `11` | Internal communication failed, expected |
+
+Other numbers are shown as `Error 12` for example.
 
 The stages 0 to 7, 10 and 16 (keep warm) were observed one after another, 17 after cooking was stopped.
 The program steaming consists of the stages 0, 3, 8 (steaming) and 17.
@@ -319,8 +339,8 @@ models too. Use `get_prop ["all"]`.
 
 ## Events ⊘
 
-The cooker reports events to the vendor's cloud only, they can't be requested locally: failures of the temperature
-sensors, missing pot, too high or too low voltage, meal is ready. The end of cooking is recognizable by the mode.
+The cooker reports events to the vendor's cloud only, they can't be requested locally. Failures are provided by
+`get_prop`, too, see [stage](#stage). The end of cooking is recognizable by the mode.
 
 ## To do
 

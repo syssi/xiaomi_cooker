@@ -41,7 +41,7 @@ SENSORS = {
     "mode", "temperature", "remaining", "duration", "favorite",
     "rice_id", "taste", "taste_phase", "program_phase", "program_phase_id",
     "program_phase_description",
-    "program",
+    "program", "error",
 }  # fmt: skip
 # The entity ids of the YAML setup must never change
 YAML_KEYS = {

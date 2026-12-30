@@ -108,7 +108,9 @@ async def test_error_of_models(
     assert value(hass, ERROR) == error
 
 
-@pytest.mark.parametrize("model", ["normal1", "normal4", "normal5", "najpn1"])
+@pytest.mark.parametrize(
+    "model", ["normal1", "normal2", "normal4", "normal5", "najpn1"]
+)
 @pytest.mark.parametrize(
     ("func", "stage", "error"),
     [
@@ -132,9 +134,21 @@ async def test_error_of_classic_cookers(
     assert value(hass, ERROR) == error
 
 
+async def test_missing_pot(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test the response of a chunmi.cooker.normal2 which was started without a pot."""
+    cooker.properties = [
+        *("error", "0002", "2", "22", "40", "-1", "40", "060f", "050415", "0003001a"),
+        *("0104", "ffffffffffff011effff010a00001618"),
+    ]
+    await setup(hass, cooker, MODEL_NORMAL2)
+    assert value(hass, ERROR) == "no_pot"
+    assert value(hass, f"{SENSOR}mode") == "error"
+    assert value(hass, f"{SENSOR}temperature") == "22"
+
+
 async def test_no_error_sensor(hass: HomeAssistant, cooker: FakeCooker) -> None:
     """Test the sensors aren't provided if the cooker doesn't report the values."""
-    await setup(hass, cooker, MODEL_NORMAL2)
+    await setup(hass, cooker, "chunmi.cooker.normal3")
     for entity_id in (ERROR, LID, LID_LOCK, f"{SENSOR}pressure", f"{SENSOR}reminder"):
         assert hass.states.get(entity_id) is None
 
