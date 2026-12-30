@@ -9,7 +9,7 @@ from miio import DeviceException
 from miio.device import DeviceStatus
 
 from .device_settings import DeviceSettings
-from .errors import ERRORS, get_error
+from .errors import ERRORS, NO_ERROR, get_error
 from .interface import Cooker, Feature, Mode
 from .profile import (
     MINUTES_PER_DAY,
@@ -196,6 +196,7 @@ class ClassicCooker(Cooker):
     """Base of all models which use this protocol."""
 
     profile_class = ClassicProfile
+    errors = (NO_ERROR, *ERRORS.values())
     modes = (
         Mode.WAITING,
         Mode.PRE_COOK,

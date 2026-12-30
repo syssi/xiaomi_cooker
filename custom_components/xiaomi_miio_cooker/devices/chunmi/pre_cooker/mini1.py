@@ -6,7 +6,7 @@ from typing import Any, cast
 from miio import DeviceException
 from miio.miot_device import DeviceStatus
 
-from ..cooker.errors import get_error
+from ..cooker.errors import NO_ERROR, get_error
 from ..cooker.interface import Feature, Mode
 from ..cooker.miot import (
     MiotCooker,
@@ -258,6 +258,7 @@ class PreMini1(MiotCooker):
     }
     profile_class = PreMini1Profile
     modes = (*MODES.values(), Mode.FINISHED)
+    errors = (NO_ERROR, *ERRORS.values())
     stage_names = tuple(STAGES.values())
     features = frozenset({Feature.OWN_RECIPES, Feature.ERROR, Feature.LID_LOCK})
     programs = {

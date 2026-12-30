@@ -6,7 +6,7 @@ Everything is provided by the service "custom".
 from typing import Any
 
 from .device_settings import DisplaySettings
-from .errors import SENSOR_ERRORS
+from .errors import NO_ERROR, SENSOR_ERRORS
 from .interface import Feature, Mode
 from .miot import MiotCooker, MiotProfile, MiotStatus, parse_history
 from .profile import CookerException
@@ -119,6 +119,7 @@ class CustomCooker(MiotCooker):
     """Common part of the models."""
 
     modes = tuple(MODES.values())
+    errors = (NO_ERROR, *SENSOR_ERRORS.values())
     status_class: type[CustomStatus] = CustomStatus
     profile_class = CustomProfile
     features = frozenset(

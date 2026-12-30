@@ -42,11 +42,17 @@ class XiaomiCookerSensorDescription(SensorEntityDescription):
     feature: Feature | None = None
     # Used by the entity id of the YAML setup if it differs from the key
     yaml_key: str | None = None
+    # Attribute of the cooker which provides the known states of an enum sensor. The
+    # sensor provides a recipe id which is replaced by the program if there is none.
+    states: str | None = None
 
 
 SENSORS = (
     XiaomiCookerSensorDescription(
-        key="mode", attribute="mode", device_class=SensorDeviceClass.ENUM
+        key="mode",
+        attribute="mode",
+        device_class=SensorDeviceClass.ENUM,
+        states="modes",
     ),
     XiaomiCookerSensorDescription(
         key="program", attribute="program_id", device_class=SensorDeviceClass.ENUM
@@ -101,6 +107,7 @@ SENSORS = (
         is_stage=True,
         yaml_key="stage_name",
         device_class=SensorDeviceClass.ENUM,
+        states="stage_names",
     ),
     XiaomiCookerSensorDescription(
         key="program_phase_description",
@@ -108,6 +115,7 @@ SENSORS = (
         is_stage=True,
         yaml_key="stage_description",
         device_class=SensorDeviceClass.ENUM,
+        states="stage_names",
     ),
     XiaomiCookerSensorDescription(
         key="recipe_name",
@@ -131,6 +139,8 @@ SENSORS = (
         key="error",
         attribute="error",
         feature=Feature.ERROR,
+        device_class=SensorDeviceClass.ENUM,
+        states="errors",
     ),
     XiaomiCookerSensorDescription(
         key="voltage",
@@ -171,6 +181,8 @@ SENSORS = (
         key="reminder",
         attribute="reminder",
         feature=Feature.RICE_BOX,
+        device_class=SensorDeviceClass.ENUM,
+        states="reminders",
     ),
 )
 
@@ -218,9 +230,11 @@ class XiaomiCookerSensor(XiaomiCookerEntity, SensorEntity):
         if self.entity_description.key == "program_phase_description":
             # The text is provided by the translations
             return value if value in DESCRIBED_STAGES else None
-        if self.entity_description.is_stage or self.entity_description.key == "mode":
-            return value
-        if self.device_class is SensorDeviceClass.ENUM and value is not None:
+        if (
+            self.device_class is SensorDeviceClass.ENUM
+            and self.entity_description.states is None
+            and value is not None
+        ):
             return self.coordinator.cooker.get_program_name(value)
         return value
 
@@ -230,16 +244,12 @@ class XiaomiCookerSensor(XiaomiCookerEntity, SensorEntity):
         if self.device_class is not SensorDeviceClass.ENUM:
             return None
         cooker = self.coordinator.cooker
-        if self.entity_description.is_stage:
-            stages = dict.fromkeys(cooker.stage_names)
-            if self.entity_description.key == "program_phase_description":
-                return [name for name in stages if name in DESCRIBED_STAGES]
-            return list(stages)
-        known = (
-            cooker.modes
-            if self.entity_description.key == "mode"
-            else cooker.program_names.values()
-        )
+        if self.entity_description.key == "program_phase_description":
+            known = [name for name in cooker.stage_names if name in DESCRIBED_STAGES]
+        elif self.entity_description.states is not None:
+            known = getattr(cooker, self.entity_description.states)
+        else:
+            known = list(cooker.program_names.values())
         names = [*known, self.native_value]
         return [str(name) for name in dict.fromkeys(names) if name is not None]
 

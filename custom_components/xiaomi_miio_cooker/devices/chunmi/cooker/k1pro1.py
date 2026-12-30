@@ -6,7 +6,7 @@ from typing import Any
 from miio.device import DeviceStatus
 
 from .device_settings import DisplaySettings
-from .errors import ERRORS, get_error
+from .errors import ERRORS, NO_ERROR, get_error
 from .interface import Cooker, Feature, Mode
 from .profile import MINUTES_PER_DAY, CookerException, CookingProfile
 from .stages import COOKING_STAGES
@@ -245,6 +245,7 @@ class K1Pro1(Cooker):
     _supported_models = ["chunmi.cooker.k1pro1"]
     profile_class = K1Pro1Profile
     modes = tuple(MODES.values())
+    errors = (NO_ERROR, *ERRORS.values())
     stage_names = tuple(COOKING_STAGES[stage] for stage in RICE_PHASES.values())
     features = frozenset(
         {

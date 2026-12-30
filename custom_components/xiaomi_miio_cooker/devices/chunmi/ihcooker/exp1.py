@@ -9,8 +9,9 @@ from typing import Any
 
 from miio.device import DeviceStatus
 
+from ..cooker.errors import NO_ERROR
 from ..cooker.interface import Cooker, Feature, Mode
-from .common import TEMPERATURE_CONTROL, IhCookerStage, get_error
+from .common import ERRORS, TEMPERATURE_CONTROL, IhCookerStage, get_error
 
 # The order of the values reported by the cooker. The remaining ones aren't used.
 PROPERTIES = ("func", "menu", "action", "t_func")
@@ -140,6 +141,7 @@ class Exp1(Cooker):
     programs = {}
     profile_class = None
     modes = tuple(MODES.values())
+    errors = (NO_ERROR, *ERRORS.values())
     features = frozenset({Feature.HEATING_DETAILS, Feature.ERROR})
 
     def status(self) -> Exp1Status:

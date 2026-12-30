@@ -2,7 +2,7 @@
 
 from miio import DeviceException
 
-from ...chunmi.cooker.errors import SENSOR_ERRORS
+from ...chunmi.cooker.errors import NO_ERROR, SENSOR_ERRORS
 from ...chunmi.cooker.interface import Feature, Mode
 from ...chunmi.cooker.miot import (
     MODES,
@@ -97,6 +97,7 @@ class Cmk7(MiotCooker):
         }
     }
     profile_class = Cmk7Profile
+    errors = (NO_ERROR, *SENSOR_ERRORS.values())
     features = frozenset({Feature.OWN_RECIPES, Feature.TASTE, Feature.ERROR})
     programs = {
         "fine_rice": "01100000000001e101000100010000800100010002000004000000000000002091827d7800050091822d78180a0091823c781a1e00a0ff80781affff91828078000600ffff7878ffffff91828578000d00ff828778ff000091827d7800000091827d7800ffff91826078ff00f04d0166960b02066c00780c030191560166960e02077000780c0202be5801669610020874007a0c02ffff5801669612020878007d0c0320000000000000000000000000000000004564",
