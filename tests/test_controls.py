@@ -38,6 +38,7 @@ from .conftest import (
     HOST,
     IDLE,
     KEEP_WARM,
+    MODEL_EH3,
     MODEL_K1PRO1,
     MODEL_MULTI,
     MODEL_NORMALCD1,
@@ -191,6 +192,9 @@ async def test_all_programs(
         # The moderate taste is part of the profiles of the other models
         if program == "fine_rice" and model in CLASSIC_MODELS:
             expected[7] = 66
+        # The profile of the vendor is set to soft
+        if program == "fine_rice" and model == MODEL_EH3:
+            expected[19] = 1
         # The cooker must not replace its favorite
         if model in CLASSIC_MODELS and expected[0]:
             expected[2] &= 0x7F

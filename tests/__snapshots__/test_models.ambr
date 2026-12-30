@@ -404,6 +404,208 @@
     ),
   ])
 # ---
+# name: test_communication[chunmi.cooker.eh3]
+  list([
+    tuple(
+      'miIO.info',
+      None,
+    ),
+    tuple(
+      'get_properties',
+      list([
+        dict({
+          'did': 'status',
+          'piid': 1,
+          'siid': 2,
+        }),
+        dict({
+          'did': 'fault',
+          'piid': 2,
+          'siid': 2,
+        }),
+        dict({
+          'did': 'menu_id',
+          'piid': 1,
+          'siid': 3,
+        }),
+        dict({
+          'did': 'cook_total_time',
+          'piid': 2,
+          'siid': 3,
+        }),
+        dict({
+          'did': 'left_time',
+          'piid': 3,
+          'siid': 3,
+        }),
+        dict({
+          'did': 'rice_type',
+          'piid': 8,
+          'siid': 3,
+        }),
+        dict({
+          'did': 'taste',
+          'piid': 9,
+          'siid': 3,
+        }),
+      ]),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 6,
+        'did': 'call-3-6',
+        'in': list([
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'get_properties',
+      list([
+        dict({
+          'did': '2-1',
+          'piid': 1,
+          'siid': 2,
+        }),
+      ]),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '01020100000002e101000000000000800100000100000000002091827d7800050091822d781c080091823c781c280091ff857820ffff91828578000600ffff8578ffffff91828578000d00ff828778ff000091827d7800000091827d7800ffff91826078ff015f4b02667d0801086b0078090302465202667d09010a6d00780a0202dc5301667d0e010a71007a0c02ffff5501667d10010a72007d0c0320000501030a0000000000000000000000cb40',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'get_properties',
+      list([
+        dict({
+          'did': 'status',
+          'piid': 1,
+          'siid': 2,
+        }),
+        dict({
+          'did': 'fault',
+          'piid': 2,
+          'siid': 2,
+        }),
+        dict({
+          'did': 'menu_id',
+          'piid': 1,
+          'siid': 3,
+        }),
+        dict({
+          'did': 'cook_total_time',
+          'piid': 2,
+          'siid': 3,
+        }),
+        dict({
+          'did': 'left_time',
+          'piid': 3,
+          'siid': 3,
+        }),
+        dict({
+          'did': 'rice_type',
+          'piid': 8,
+          'siid': 3,
+        }),
+        dict({
+          'did': 'taste',
+          'piid': 9,
+          'siid': 3,
+        }),
+      ]),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 6,
+        'did': 'call-3-6',
+        'in': list([
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 2,
+        'did': 'call-3-2',
+        'in': list([
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'get_properties',
+      list([
+        dict({
+          'did': 'status',
+          'piid': 1,
+          'siid': 2,
+        }),
+        dict({
+          'did': 'fault',
+          'piid': 2,
+          'siid': 2,
+        }),
+        dict({
+          'did': 'menu_id',
+          'piid': 1,
+          'siid': 3,
+        }),
+        dict({
+          'did': 'cook_total_time',
+          'piid': 2,
+          'siid': 3,
+        }),
+        dict({
+          'did': 'left_time',
+          'piid': 3,
+          'siid': 3,
+        }),
+        dict({
+          'did': 'rice_type',
+          'piid': 8,
+          'siid': 3,
+        }),
+        dict({
+          'did': 'taste',
+          'piid': 9,
+          'siid': 3,
+        }),
+      ]),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 6,
+        'did': 'call-3-6',
+        'in': list([
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 9,
+        'did': 'call-3-9',
+        'in': list([
+        ]),
+        'siid': 3,
+      }),
+    ),
+  ])
+# ---
 # name: test_communication[chunmi.cooker.eh402]
   list([
     tuple(
@@ -2704,6 +2906,317 @@
       'min': None,
       'options': None,
       'state': '29',
+      'state_class': <SensorStateClass.MEASUREMENT: 'measurement'>,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_temperature',
+      'unit_of_measurement': <UnitOfTemperature.CELSIUS: '°C'>,
+    }),
+    'switch.xiaomi_miio_cooker_auto_keep_warm': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Xiaomi Miio Cooker Auto keep warm',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'on',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_auto_keep_warm',
+      'unit_of_measurement': None,
+    }),
+    'switch.xiaomi_miio_cooker_cooking': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Xiaomi Miio Cooker Cooking',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'off',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_cooking',
+      'unit_of_measurement': None,
+    }),
+    'switch.xiaomi_miio_cooker_display_always_on': dict({
+      'device_class': None,
+      'entity_category': <EntityCategory.CONFIG: 'config'>,
+      'friendly_name': 'Xiaomi Miio Cooker Display always on',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'off',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_display_always_on',
+      'unit_of_measurement': None,
+    }),
+  })
+# ---
+# name: test_entities[chunmi.cooker.eh3]
+  dict({
+    'button.xiaomi_miio_cooker_start': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Xiaomi Miio Cooker Start',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'unknown',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_start',
+      'unit_of_measurement': None,
+    }),
+    'button.xiaomi_miio_cooker_stop': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Xiaomi Miio Cooker Stop',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'unknown',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_stop',
+      'unit_of_measurement': None,
+    }),
+    'number.xiaomi_miio_cooker_cooking_duration': dict({
+      'device_class': 'duration',
+      'entity_category': None,
+      'friendly_name': 'Xiaomi Miio Cooker Cooking duration',
+      'max': 0,
+      'min': 0,
+      'options': None,
+      'state': 'unavailable',
+      'state_class': None,
+      'step': 1,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_duration',
+      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
+    }),
+    'number.xiaomi_miio_cooker_start_delay': dict({
+      'device_class': 'duration',
+      'entity_category': None,
+      'friendly_name': 'Xiaomi Miio Cooker Start delay',
+      'max': 1440,
+      'min': 0,
+      'options': None,
+      'state': '0',
+      'state_class': None,
+      'step': 1,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_start_delay',
+      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
+    }),
+    'select.xiaomi_miio_cooker_program': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Xiaomi Miio Cooker Program',
+      'max': None,
+      'min': None,
+      'options': list([
+        'fine_rice',
+        'extra_quick_rice',
+        'congee',
+        'keep_warm',
+        'stew',
+        'yogurt',
+        'baby_congee',
+        'instant_noodles',
+        'cake',
+        'stewed_soup',
+        'reheat',
+        'oden',
+        'brown_rice',
+        'tasty_rice',
+      ]),
+      'state': 'fine_rice',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_program',
+      'unit_of_measurement': None,
+    }),
+    'select.xiaomi_miio_cooker_taste': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
+      'max': None,
+      'min': None,
+      'options': list([
+        'soft',
+        'moderate',
+        'rigid',
+      ]),
+      'state': 'moderate',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_taste',
+      'unit_of_measurement': None,
+    }),
+    'sensor.xiaomi_miio_cooker_duration': dict({
+      'device_class': 'duration',
+      'entity_category': None,
+      'friendly_name': 'Xiaomi Miio Cooker Duration',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': '60',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_duration',
+      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
+    }),
+    'sensor.xiaomi_miio_cooker_error': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Xiaomi Miio Cooker Error',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'none',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_error',
+      'unit_of_measurement': None,
+    }),
+    'sensor.xiaomi_miio_cooker_mode': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Xiaomi Miio Cooker Mode',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'Waiting',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_mode',
+      'unit_of_measurement': None,
+    }),
+    'sensor.xiaomi_miio_cooker_program': dict({
+      'device_class': 'enum',
+      'entity_category': None,
+      'friendly_name': 'Xiaomi Miio Cooker Program',
+      'max': None,
+      'min': None,
+      'options': list([
+        'fine_rice',
+        'extra_quick_rice',
+        'congee',
+        'keep_warm',
+        'stew',
+        'yogurt',
+        'baby_congee',
+        'instant_noodles',
+        'cake',
+        'stewed_soup',
+        'reheat',
+        'oden',
+        'brown_rice',
+        'tasty_rice',
+      ]),
+      'state': 'extra_quick_rice',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_program',
+      'unit_of_measurement': None,
+    }),
+    'sensor.xiaomi_miio_cooker_program_phase': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Xiaomi Miio Cooker Program phase',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'unknown',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_program_phase',
+      'unit_of_measurement': None,
+    }),
+    'sensor.xiaomi_miio_cooker_program_phase_description': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Xiaomi Miio Cooker Program phase description',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'unknown',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_program_phase_description',
+      'unit_of_measurement': None,
+    }),
+    'sensor.xiaomi_miio_cooker_program_phase_id': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Xiaomi Miio Cooker Program phase ID',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'unknown',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_program_phase_id',
+      'unit_of_measurement': None,
+    }),
+    'sensor.xiaomi_miio_cooker_remaining': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Xiaomi Miio Cooker Remaining',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': '0',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_remaining',
+      'unit_of_measurement': <UnitOfTime.MINUTES: 'min'>,
+    }),
+    'sensor.xiaomi_miio_cooker_rice_id': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Xiaomi Miio Cooker Rice Id',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'unknown',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_rice_id',
+      'unit_of_measurement': None,
+    }),
+    'sensor.xiaomi_miio_cooker_taste': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Xiaomi Miio Cooker Taste',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'unknown',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_taste',
+      'unit_of_measurement': None,
+    }),
+    'sensor.xiaomi_miio_cooker_taste_phase': dict({
+      'device_class': None,
+      'entity_category': None,
+      'friendly_name': 'Xiaomi Miio Cooker Taste Phase',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'unknown',
+      'state_class': None,
+      'step': None,
+      'unique_id': 'aa:bb:cc:dd:ee:ff_taste_phase',
+      'unit_of_measurement': None,
+    }),
+    'sensor.xiaomi_miio_cooker_temperature': dict({
+      'device_class': 'temperature',
+      'entity_category': None,
+      'friendly_name': 'Xiaomi Miio Cooker Temperature',
+      'max': None,
+      'min': None,
+      'options': None,
+      'state': 'unknown',
       'state_class': <SensorStateClass.MEASUREMENT: 'measurement'>,
       'step': None,
       'unique_id': 'aa:bb:cc:dd:ee:ff_temperature',
@@ -9132,6 +9645,402 @@
       list([
         '0201050000000f61001e000000008200010000000000000000209182827800000091823c7820000091823c781c280091ff857820ffff91828578000300ffff8578ffffff91828578000a00ff828778ff000082827d7800000091827d7800ffff91826078ff015f48015d7d0802086e00740403024650015e7d0902096f0076040302915201667d0e010d7000780503ffff5201667d10010d72007b050320000102130000000000000000000000006a7d',
       ]),
+    ),
+  ])
+# ---
+# name: test_programs[chunmi.cooker.eh3]
+  list([
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '01020100000002e101000000000000800100000100000000002091827d7800050091822d781c080091823c781c280091ff857820ffff91828578000600ffff8578ffffff91828578000d00ff828778ff000091827d7800000091827d7800ffff91826078ff015f4b02667d0801086b0078090302465202667d09010a6d00780a0202dc5301667d0e010a71007a0c02ffff5501667d10010a72007d0c0320000501030a0000000000000000000000cb40',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '01020100000002e1010000000000821e0100000200000000002091827d7800050091822d781c080091823c781c280091ff857820ffff91828578000600ffff8578ffffff91828578000d00ff828778ff000091827d7800000091827d7800ffff91826078ff015f4b02667d0801086b0078090302465202667d09010a6d00780a0202dc5301667d0e010a71007a0c02ffff5501667d10010a72007d0c0320000501030a000000000000000000000018fe',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '01020000000001e1001c000000000080010000000000000000209182827800000091823c7820000091823c781c280091ff85781cffff91828578000500ffff8578ffffff91828578000d00ff828778ff000082827d7800000091827d7800ffff91826078ff01c34d02667d0a010d7000740403028c5202667d0d010c7000760503035f5401667d0f010a7100780803ffff5701667d11010a72007b080320000502020a0000000000000000000000511a',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '01020000000001e1001c00000000820a010000000000000000209182827800000091823c7820000091823c781c280091ff85781cffff91828578000500ffff8578ffffff91828578000d00ff828778ff000082827d7800000091827d7800ffff91826078ff01c34d02667d0a010d7000740403028c5202667d0d010c7000760503035f5401667d0f010a7100780803ffff5701667d11010a72007b080320000502020a00000000000000000000000fd0',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '02010200000003e2011e0400002800800100000000000000002091827d7800000091827d7800000091827d78001e0091ff877820ffff91827d78001e0091ff8278ffffff91828278001e0091828278060f0091827d7804000091827d7800000091827d780001914e02552c1802062a04820300025a4e02552a1802062b0482030003234e0252271802062f04820501ffff4e015224180206310482050120000000000000000000000000000000003629',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '02010200000003e2040004000028851e0100000000000000002091827d7800000091827d7800000091827d78001e0091ff877820ffff91827d78001e0091ff8278ffffff91828278001e0091828278060f0091827d7804000091827d7800000091827d780001914e02552c1802062a04820300025a4e02552a1802062b0482030003234e0252271802062f04820501ffff4e01522418020631048205012000000000000000000000000000000000983a',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '020103000000040c18001800000100800100000000000000002091827d7800000091827d7800000091827d78000000915a7d7820000091827d7800000091826e78ff000091827d7800000091826e7810000091826e7810000091827d7800000091827d780000a082007882140010871478030000eb820078821400108714780300012d8200788214001087147a0501ffff8200788214001087147d05012000000000000000000000000000000000f2d7',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '020103000000040c18001800000100800100000000000000002091827d7800000091827d7800000091827d78000000915a7d7820000091827d7800000091826e78ff000091827d7800000091826e7810000091826e7810000091827d7800000091827d780000a082007882140010871478030000eb820078821400108714780300012d8200788214001087147a0501ffff8200788214001087147d05012000000000000000000000000000000000f2d7',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '010205000000056701000400001e00800100000000000000002091827d7800000091827d7800000091827d78001e0091577d7820000091827d7800000091826e78ff000091827d7800000091826e7800ffff91827d780f000091827d7800000091827d780000a082007882140010871478030000eb820078821400108714780300012d8200788214001087147a0501ffff8200788214001087147d05012000075a000000000000000000000000006a6e',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '010205000000056704000400001e851e0100000000000000002091827d7800000091827d7800000091827d78001e0091577d7820000091827d7800000091826e78ff000091827d7800000091826e7800ffff91827d780f000091827d7800000091827d780000a082007882140010871478030000eb820078821400108714780300012d8200788214001087147a0501ffff8200788214001087147d05012000075a00000000000000000000000000ac62',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '020105000000060908000c00060000000100000000000000002091827d78001e009182297803000091827d78000000913c7d7814000091827d7800000091826e7800000091827d780000009182557810ffff9182287802000091827d780000009182557810000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000009ad2',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '02010500000006090c000c00060000000100000000000000002091827d78001e009182297803000091827d78000000913c7d7814000091827d7800000091826e7800000091827d780000009182557810ffff9182287802000091827d780000009182557810000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000007a3a',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '020105000000076203000400021e00800100000000000000002091827d7800000091827d7800000091827d78001e0091ff877820ffff91827d78001e0091ff8278ffffff91828278001e0091828278060f0091827d7804000091827d7800000091827d780001914e02552c1802062a04820300025a4e02552a1802062c0482030003234e0252271802062e04820501ffff4e015224180206320482050120000000000000000000000000000000006feb',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '020105000000076204000400021e851e0100000000000000002091827d7800000091827d7800000091827d78001e0091ff877820ffff91827d78001e0091ff8278ffffff91828278001e0091828278060f0091827d7804000091827d7800000091827d780001914e02552c1802062a04820300025a4e02552a1802062c0482030003234e0252271802062e04820501ffff4e01522418020632048205012000000000000000000000000000000000d993',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '010205000000080d00140014001400000100000000000000002091827d7800000091827d7800000091827d78001e00915a7d7820000091827d7800000091826e7800000091827d7800000091826e7810ffff91827d7818000091827d7800000091827d7800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020183c0000000000000000000000000000e5d3',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '010205000000080d00140014001400000100000000000000002091827d7800000091827d7800000091827d78001e00915a7d7820000091827d7800000091826e7800000091827d7800000091826e7810ffff91827d7818000091827d7800000091827d7800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020183c0000000000000000000000000000e5d3',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '020105000000090801000100003700000100000000000000002091827d7800000091827d7800000091827d78001e0066787d7816000091827d7800000091826e7800000091827d7800000091826e7810ffff918266780a000091827d7800000091827d78000000000078821400108714780300000000007882140010871478030000000000788214001087147a050100000000788214001087147d05012000000000000000000000000000000000740a',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '020105000000090801000100003700000100000000000000002091827d7800000091827d7800000091827d78001e0066787d7816000091827d7800000091826e7800000091827d7800000091826e7810ffff918266780a000091827d7800000091827d78000000000078821400108714780300000000007882140010871478030000000000788214001087147a050100000000788214001087147d05012000000000000000000000000000000000740a',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '0201050000000a6502000400011e00800100000000000000002091827d7800000091827d7800000091827d78001e0091ff877820ffff91827d78001e0091ff8278ffffff91828278001e0091828278070f0091827d7805000091827d7800000091827d780001914e0255251801062804820300025a4e025522180106280482030003234e0155211801062a04820501ffff4e0155241801062c048205012000000000000000000000000000000000a907',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '0201050000000a6504000400011e851e0100000000000000002091827d7800000091827d7800000091827d78001e0091ff877820ffff91827d78001e0091ff8278ffffff91828278001e0091828278070f0091827d7805000091827d7800000091827d780001914e0255251801062804820300025a4e025522180106280482030003234e0155211801062a04820501ffff4e0155241801062c0482050120000000000000000000000000000000002745',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '0201050000000b24001e0023001900800100000000000000002091827d7800000091827d7800000091827d78000f00912b7d7810000091827d7800000091826e78ff000091827d780000009182557810ffff9182507814000091827d78000000918255781000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000d507',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '0201050000000b2400230023001900000100000000000000002091827d7800000091827d7800000091827d78000f00912b7d7810000091827d7800000091826e78ff000091827d780000009182557810ffff9182507814000091827d780000009182557810000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000008417',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '0201050000000c6e011e011e011e00000100000000000000002091827d7800000091827d7800000091827d78001e00915882782000009182827800000091826e7800000091827d780000009182827818ffff9182827816000091827d7800000091827d7800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000f78000000000000000000000000001edd',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '0201050000000c6e011e011e011e83800100000000000000002091827d7800000091827d7800000091827d78001e00915882782000009182827800000091826e7800000091827d780000009182827818ffff9182827816000091827d7800000091827d7800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000f78000000000000000000000000005e23',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '0102050000000d61012d0000000000800100000000000000002091827d7800080091822d781c280091823c781c280091ff857820ffff91828578000700ffff8578ffffff91828578001e00ff828778ff000091827d7800000091827d7800ffff91826078ff00fa4b02667d0701057100780a0301825002667d0801057200780a0301e15302667d0d010573007a0c03ffff5701667d0d010675007d0c032005020305000000000000000000000000d79a',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '0102050000000d61012d00000000830f0100000000000000002091827d7800080091822d781c280091823c781c280091ff857820ffff91828578000700ffff8578ffffff91828578001e00ff828778ff000091827d7800000091827d7800ffff91826078ff00fa4b02667d0701057100780a0301825002667d0801057200780a0301e15302667d0d010573007a0c03ffff5701667d0d010675007d0c03200502030500000000000000000000000093a0',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '0201050000000e61010a0000000000800100000000000000002091827d7800060091822d781c0a0091823c781c280091ff857820ffff91828578000700ffff8578ffffff91828578001400ff828778ff000091827d7800000091827d7800ffff91826078ff01114b02667d0801056e00780c0301f75202667d0901056f00780c04025a5402667d0e010571007a0f04ffff5701667d10010672007d0f04200502030500000000000000000000000079dc',
+          }),
+        ]),
+        'siid': 3,
+      }),
+    ),
+    tuple(
+      'action',
+      dict({
+        'aiid': 1,
+        'did': 'call-3-1',
+        'in': list([
+          dict({
+            'piid': 10,
+            'value': '0201050000000e61010a0000000082280100000000000000002091827d7800060091822d781c0a0091823c781c280091ff857820ffff91828578000700ffff8578ffffff91828578001400ff828778ff000091827d7800000091827d7800ffff91826078ff01114b02667d0801056e00780c0301f75202667d0901056f00780c04025a5402667d0e010571007a0f04ffff5701667d10010672007d0f0420050203050000000000000000000000003d8e',
+          }),
+        ]),
+        'siid': 3,
+      }),
     ),
   ])
 # ---
