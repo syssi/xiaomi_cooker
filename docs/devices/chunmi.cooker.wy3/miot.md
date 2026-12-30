@@ -1,8 +1,8 @@
 # chunmi.cooker.wy3 – MIoT properties and actions and their support
 
 This document lists the known properties and actions of the cooker and shows how far they are supported by this
-integration. The code of the model is located at `devices/chunmi/cooker/wy3.py` and based on the `MiotDevice` of
-python-miio.
+integration. The code of the model is located at `devices/chunmi/cooker/wy3.py`. The protocol is
+located at `devices/chunmi/cooker/wy.py` and based on the `MiotDevice` of python-miio.
 
 **Nothing was verified at a real `chunmi.cooker.wy3` yet.** The commands and responses are the expected ones, the
 examples weren't recorded at a device. Please add the responses of a real device to

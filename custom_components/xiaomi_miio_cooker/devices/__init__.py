@@ -18,6 +18,7 @@ from .chunmi.cooker.normalcd2 import NormalCd2
 from .chunmi.cooker.press1 import Press1
 from .chunmi.cooker.press2 import Press2
 from .chunmi.cooker.wy3 import Wy3
+from .chunmi.cooker.wy4 import Wy4
 from .chunmi.ihcooker.exp1 import Exp1
 from .chunmi.ihcooker.v1 import IhCookerV1
 from .chunmi.pre_cooker.eh1 import PreEh1
@@ -42,6 +43,7 @@ _COOKERS: tuple[type[Cooker], ...] = (
     PreEh1,
     Eh1,
     Wy3,
+    Wy4,
 )
 COOKERS: dict[str, type[Cooker]] = {
     model: cooker for cooker in _COOKERS for model in cooker._supported_models

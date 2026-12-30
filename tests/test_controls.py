@@ -41,10 +41,10 @@ from .conftest import (
     MODEL_K1PRO1,
     MODEL_MULTI,
     MODEL_NORMALCD1,
-    MODEL_WY3,
     RUNNING,
     TOKEN,
     UNIQUE_ID,
+    WY_MODELS,
     FakeCooker,
 )
 
@@ -194,7 +194,7 @@ async def test_all_programs(
         # The cooker must not replace its favorite
         if model in CLASSIC_MODELS and expected[0]:
             expected[2] &= 0x7F
-        if model == MODEL_WY3 and expected[6] > 4:
+        if model in WY_MODELS and expected[6] > 4:
             expected[2] = 5
             expected[7] &= 0x7F
         assert sent_profile(cooker)[:-2] == expected
