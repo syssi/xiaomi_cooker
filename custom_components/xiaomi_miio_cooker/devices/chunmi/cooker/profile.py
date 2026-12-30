@@ -12,6 +12,10 @@ CHECKSUM_LENGTH = 2
 # Supported by induction cookers only
 POWER_LEVELS = range(1, 100)
 TARGET_TEMPERATURES = range(40, 191)
+# Values of the heating curve which depend on the hardness of the rice
+TASTE_CURVE_POSITIONS = (22, 36, 50, 64, 71)
+MODERATE_CURVE = (8, 9, 10, 12, 15)
+RIGID_CURVE = (6, 7, 8, 10, 12)
 
 
 class CookerException(DeviceException):
@@ -199,6 +203,8 @@ class CookingProfile:
 class ClassicProfile(CookingProfile):
     """Cooking profile of the chunmi.cooker.normal* and chunmi.cooker.press*."""
 
+    soft_curve: tuple[int, ...] = (12, 13, 14, 14, 18)
+
     _lengths = (114, 121)
     _offset = 3
 
@@ -231,6 +237,22 @@ class ClassicProfile(CookingProfile):
     def set_taste(self, hardness: int) -> None:
         """Set the hardness of the rice in percent."""
         self._data[7] = hardness
+        self._set_taste_curve(hardness)
+
+    def _set_taste_curve(self, hardness: int) -> None:
+        """Adjust the heating curve to the hardness of the rice."""
+        curve = tuple(self._data[position] for position in TASTE_CURVE_POSITIONS)
+        # Other curves, of a custom recipe for example, must be retained
+        if curve != MODERATE_CURVE:
+            return
+
+        if hardness <= 33:
+            curve = self.soft_curve
+        elif hardness > 67:
+            curve = RIGID_CURVE
+
+        for position, value in zip(TASTE_CURVE_POSITIONS, curve, strict=True):
+            self._data[position] = value
 
     def mark_as_favorite(self) -> None:
         """Mark the recipe as favorite."""
@@ -271,7 +293,10 @@ class ClassicProfile(CookingProfile):
 class TasteStepsProfile(ClassicProfile):
     """Cooking profile of the models which expect the taste in three steps."""
 
+    soft_curve = (11, 12, 12, 12, 18)
+
     def set_taste(self, hardness: int) -> None:
         """Set the hardness of the rice in percent."""
         # Soft (0), moderate (1) or rigid (2)
         self._data[7] = (hardness > 33) + (hardness > 67)
+        self._set_taste_curve(hardness)

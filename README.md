@@ -92,7 +92,7 @@ The favorite and the device settings are stored at the cooker and aren't changed
 
 The switch **cooking** is an alternative to the buttons. Turning it on starts the selected program unless the cooker is busy already. It's on until the cooker is idle again, that is also during the start delay and while keeping warm. Turning it off stops the cooker.
 
-The **taste** is the hardness of the rice: soft, moderate (default) or rigid. It's supported by the program fine rice only.
+The **taste** is the hardness of the rice: soft, moderate (default) or rigid. It's supported by the program fine rice only. At the `chunmi.cooker.normal1` to `chunmi.cooker.normal5` and the `chunmi.cooker.najpn1` it changes the heating curve: soft rice absorbs water for 18 minutes, moderate rice for 15 minutes and rigid rice for 12 minutes.
 
 The start delay is used once and reset afterwards. All models except the `chunmi.cooker.eh1`, `chunmi.cooker.eh3`, `chunmi.cooker.eh402`, `chunmi.cooker.r2`, `chunmi.cooker.r401`, `chunmi.cooker.wy3`, `chunmi.cooker.wy4`, `chunmi.cooker.zwz02`, `chunmi.pre_cooker.mini1` and `xiaomi.cooker.cmk7` are programmed with a time of day: the clock of the cooker must match the time zone of Home Assistant. The meal must be ready within the next 24 hours.
 
