@@ -105,8 +105,8 @@ Other numbers are shown as `Error 12` for example.
 ← {"did": "call-3-9", "siid": 3, "aiid": 9, "code": 0, "out": [{"piid": 18, "value": "0000191eaa2d…"}]}
 ```
 
-Two unknown bytes and a byte per temperature in °C. `aa` marks the beginning of the next stage. The integration requests
-the history while the programs fine rice and quick rice are running. The last temperature is shown, the number of
+Two bytes which contain the length of the data and a byte per temperature in °C. `aa` marks the beginning of the next
+stage. The integration requests the history while the programs fine rice and quick rice are running. The last temperature is shown, the number of
 markers is the stage: quickly preheat, absorb water, boil, gelatinization and slow fire.
 
 ### `miIO.info` ✔
@@ -144,8 +144,14 @@ The parts of the profile which are used by the integration:
 | 131-132 | Checksum, CRC-16/XMODEM of the bytes 0-130 | ✔ |
 | Others | Heating curve and unknown values | ⊘ never modified |
 
-**Recipes with an id above 4 are sent with the position `5` and without the flag `80`.** They would replace the recipe
-which is stored at the cooker otherwise.
+The recipe id decides whether the started profile is stored at the cooker:
+
+- **Ids 1 to 4 (fine rice, quick rice, congee and keep warm) replace the stored recipe permanently**, including the
+  taste, the duration and auto keep warm. This applies to own recipes with these ids, too.
+- Ids above 4 are used once and don't replace a stored recipe. The only exception is the additional recipe of the menu
+  if it has the same id.
+
+Recipes with an id above 4 are sent with the position `5` and without the flag `80`.
 
 A delayed start is the time until the meal is ready. It doesn't depend on the clock of the cooker.
 
@@ -173,7 +179,8 @@ Other profiles can be started by the service `xiaomi_miio_cooker.start`.
 → action {"did": "call-3-2", "siid": 3, "aiid": 2, "in": []}
 ```
 
-Stops cooking, keeping warm and a delayed start.
+Stops cooking, keeping warm and a delayed start. Confirms the end if cooking is finished. The cooker is expected to
+report an error if there is nothing to stop.
 
 ### `set-menu` (3.3) ✘
 
@@ -195,9 +202,9 @@ Three bytes are reported, four bytes must be written. All settings are written a
 | Byte | Meaning | Support |
 |---|---|---|
 | 0 | `01`: the display is always on | ✔ switch display always on |
-| 1 | Unknown, always `05` | ⊘ |
+| 1 | Probably the minutes until the display is switched off. `05` by default | ⊘ |
 | 2 | `01`: no notification of the vendor if the meal is ready | ⊘ |
-| 3 | Unknown | ⊘ |
+| 3 | Not reported and ignored, `00` | ⊘ |
 
 ## To do
 
