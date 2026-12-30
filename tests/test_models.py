@@ -243,5 +243,6 @@ async def test_communication(
     cooker.wy_properties[2, 1] = 2
     cooker.cmk7_properties[2, 1] = 2
     cooker.custom_properties[4, 17] = 2
+    cooker.mini1_properties[5, 4] = 2
     await press(hass, STOP)
     assert cooker.requests == snapshot

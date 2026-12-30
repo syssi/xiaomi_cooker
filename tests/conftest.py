@@ -33,6 +33,7 @@ MODEL_NORMALCD1 = "chunmi.cooker.normalcd1"
 MODEL_NORMALCD2 = "chunmi.cooker.normalcd2"
 MODEL_K1PRO1 = "chunmi.cooker.k1pro1"
 MODEL_PRE = "chunmi.pre_cooker.eh1"
+MODEL_MINI1 = "chunmi.pre_cooker.mini1"
 MODEL_EH3 = "chunmi.cooker.eh3"
 MODEL_WY3 = "chunmi.cooker.wy3"
 MODEL_WY4 = "chunmi.cooker.wy4"
@@ -167,12 +168,19 @@ class FakeCooker:
             (4, 17): 1, (4, 19): "00000000000001", (4, 20): 60, (4, 21): 0,
             (4, 22): 0, (4, 24): 1, (4, 26): 0, (4, 29): 0, (4, 30): 24, (4, 34): 0,
         }  # fmt: skip
+        # Properties of the chunmi.pre_cooker.mini1, not recorded
+        self.mini1_properties: dict[tuple[int, int], Any] = {
+            (2, 5): 0, (2, 7): 24.0, (5, 2): 1, (5, 4): 1, (5, 7): "00000001",
+            (5, 8): 0, (5, 9): 39, (5, 11): 1, (5, 12): 0, (5, 15): 0,
+        }  # fmt: skip
         # Results of the actions by service, action and property id
         self.wy_results: dict[tuple[int, int], dict[int, Any]] = {
             (3, 6): {12: "000500"},
             (3, 9): {18: "0000191eaa2d"},
             (4, 6): {32: "191eaa2d"},
         }
+        # Error code of a changed property of the chunmi.pre_cooker.mini1
+        self.mini1_set_error = 0
         # Error code by service and action id
         self.wy_errors: dict[tuple[int, int], int] = {}
         # Response of the pre_cooker to a command: 1 if it's accepted
@@ -211,12 +219,14 @@ class FakeCooker:
             return self.call_miot_action(parameters)
 
         self.sent.append((command, parameters))
-        result = [self.pre_result] if self.model == MODEL_PRE else ["ok"]
+        result: list[Any] = [self.pre_result] if self.model == MODEL_PRE else ["ok"]
+        if command == "set_properties" and self.model == MODEL_MINI1:
+            result = [self.set_mini1_property(item) for item in parameters]
         return self.stop_response if command == "Set_Off" else result
 
     def get_properties(self, names: list[Any]) -> list[Any]:
         """Return the state."""
-        if self.model in (*WY_MODELS, *CUSTOM_MODELS, MODEL_CMK7):
+        if self.model in (*WY_MODELS, *CUSTOM_MODELS, MODEL_CMK7, MODEL_MINI1):
             return [self.get_miot_property(item) for item in names]
         if self.model in MULTI_MODELS:
             return [self.multi_properties.get(name, 0) for name in names]
@@ -237,6 +247,7 @@ class FakeCooker:
         """Return a property or an error code if the cooker doesn't know it."""
         properties = {
             MODEL_CMK7: self.cmk7_properties,
+            MODEL_MINI1: self.mini1_properties,
             **dict.fromkeys(CUSTOM_MODELS, self.custom_properties),
         }.get(self.model, self.wy_properties)
         value = properties.get((item["siid"], item["piid"]))
@@ -245,6 +256,14 @@ class FakeCooker:
             if value is None
             else {**item, "code": 0, "value": value}
         )
+
+    def set_mini1_property(self, item: dict[str, Any]) -> dict[str, Any]:
+        """Change a property unless an error is expected."""
+        key = (item["siid"], item["piid"])
+        code = self.mini1_set_error
+        if not code:
+            self.mini1_properties[key] = item["value"]
+        return {name: item[name] for name in ("did", "siid", "piid")} | {"code": code}
 
     def call_miot_action(self, action: dict[str, Any]) -> dict[str, Any]:
         """Return the results of an action."""

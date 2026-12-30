@@ -36,6 +36,7 @@ Credits: Thanks to [Rytilahti](https://github.com/rytilahti/python-miio) for all
 | 知吾煮1.6L电饭煲 | chunmi.cooker.zwz02 | MIoT protocol. Experimental, not tested yet. [Supported commands](docs/devices/chunmi.cooker.zwz02/miot.md) |
 | Xiaomi Smart Multifunctional Rice Cooker | xiaomi.cooker.cmk7 | MIoT protocol. Experimental, not tested yet. [Supported commands](docs/devices/xiaomi.cooker.cmk7/miot.md) |
 | Mijia Smart Electric Pressure Cooker 5L | chunmi.pre_cooker.eh1 | YLG01CM. Experimental, not tested yet |
+| Mijia Smart Electric Pressure Cooker 2.5L | chunmi.pre_cooker.mini1 | MIoT protocol. Experimental, not tested yet. [Supported commands](docs/devices/chunmi.pre_cooker.mini1/miot.md) |
 | Mi Induction Cooker       | chunmi.ihcooker.exp1   | DCL01CM. Experimental, not tested yet. State and stop only |
 |                           | chunmi.ihcooker.v1     | Experimental, not tested yet |
 | Cooking robot             | imibar.cooker.mbihr3   | Experimental, not tested yet |
@@ -93,7 +94,7 @@ The switch **cooking** is an alternative to the buttons. Turning it on starts th
 
 The **taste** is the hardness of the rice: soft, moderate (default) or rigid. It's supported by the program fine rice only.
 
-The start delay is used once and reset afterwards. All models except the `chunmi.cooker.eh1`, `chunmi.cooker.eh3`, `chunmi.cooker.eh402`, `chunmi.cooker.r2`, `chunmi.cooker.r401`, `chunmi.cooker.wy3`, `chunmi.cooker.wy4`, `chunmi.cooker.zwz02` and `xiaomi.cooker.cmk7` are programmed with a time of day: the clock of the cooker must match the time zone of Home Assistant. The meal must be ready within the next 24 hours.
+The start delay is used once and reset afterwards. All models except the `chunmi.cooker.eh1`, `chunmi.cooker.eh3`, `chunmi.cooker.eh402`, `chunmi.cooker.r2`, `chunmi.cooker.r401`, `chunmi.cooker.wy3`, `chunmi.cooker.wy4`, `chunmi.cooker.zwz02`, `chunmi.pre_cooker.mini1` and `xiaomi.cooker.cmk7` are programmed with a time of day: the clock of the cooker must match the time zone of Home Assistant. The meal must be ready within the next 24 hours.
 
 The button **synchronize clock** sets the clock of the `chunmi.cooker.normal2` and `chunmi.cooker.normal3` to the time of Home Assistant. It's available only while the cooker is idle. Press it if the display shows the wrong time and after the change to or from daylight saving time.
 
@@ -124,28 +125,40 @@ The support is experimental and wasn't tested yet. Please stay close to the cook
 * Stopping switches the heating off. The pot is still under pressure afterwards: the **mode** is `Pressurized` until the pressure is released. Don't open the lid before.
 * The modes `Finished` and `LidUnlocked` must be confirmed at the cooker or by the stop button before cooking can be started again.
 
+### Pressure cooker `chunmi.pre_cooker.mini1`
+
+The support is experimental and wasn't tested yet. Please stay close to the cooker.
+
+* Cooking can be started only if the cooker is idle and reports a locked lid. **It doesn't report the pressure and might report a locked lid if there is no lid at all.** Please check both before you start or open it.
+* The **cooking duration** is the time the pressure is held. Heating up and releasing the pressure takes additional time.
+* The start can be delayed if the program supports it. The taste can't be changed.
+* **Own recipes are cooked under pressure without any check of their content.** Use profiles which are made for this model only and stay close to the cooker.
+* The programs for low temperature cooking and for cooking with an open lid aren't provided.
+* Stopping switches the heating off. The pot can still be under pressure afterwards. Don't open the lid before the pressure is released.
+* The mode `Finish` is confirmed by the stop button or by starting the next program. The mode `LidUnlocked` must be confirmed by the stop button before cooking can be started again.
+
 ## Entities
 
 | Type   | Entities |
 |--------|----------|
-| Select | program, taste, favorite (taste is not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402` and `chunmi.pre_cooker.eh1`, favorite is not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1`, `chunmi.cooker.eh3`, `chunmi.cooker.r2`, `chunmi.cooker.r401`, `chunmi.cooker.wy3`, `chunmi.cooker.wy4`, `chunmi.cooker.zwz02`, `chunmi.pre_cooker.eh1` and `xiaomi.cooker.cmk7`) |
+| Select | program, taste, favorite (taste is not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.pre_cooker.eh1` and `chunmi.pre_cooker.mini1`, favorite is not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1`, `chunmi.cooker.eh3`, `chunmi.cooker.r2`, `chunmi.cooker.r401`, `chunmi.cooker.wy3`, `chunmi.cooker.wy4`, `chunmi.cooker.zwz02`, `chunmi.pre_cooker.eh1`, `chunmi.pre_cooker.mini1` and `xiaomi.cooker.cmk7`) |
 | Number | cooking duration, start delay (not available for `chunmi.ihcooker.v1`) |
 | Number (`chunmi.ihcooker.v1` only) | power level, target temperature |
 | Switch | cooking, auto keep warm (not available for `chunmi.ihcooker.v1`) |
 | Switch (`chunmi.ihcooker.v1` only) | Wi-Fi light |
-| Number (device settings) | display timeout, lid open timeout, lid warning time (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1`, `chunmi.cooker.eh3`, `chunmi.cooker.r2`, `chunmi.cooker.r401`, `chunmi.cooker.wy3`, `chunmi.cooker.wy4`, `chunmi.cooker.zwz02`, `chunmi.pre_cooker.eh1` and `xiaomi.cooker.cmk7`) |
-| Switch (device settings) | display always on (not available for `xiaomi.cooker.cmk7`) |
-| Switch (device settings) | delayed lid warning (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1`, `chunmi.cooker.eh3`, `chunmi.cooker.r2`, `chunmi.cooker.r401`, `chunmi.cooker.wy3`, `chunmi.cooker.wy4`, `chunmi.cooker.zwz02`, `chunmi.pre_cooker.eh1` and `xiaomi.cooker.cmk7`) |
+| Number (device settings) | display timeout, lid open timeout, lid warning time (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1`, `chunmi.cooker.eh3`, `chunmi.cooker.r2`, `chunmi.cooker.r401`, `chunmi.cooker.wy3`, `chunmi.cooker.wy4`, `chunmi.cooker.zwz02`, `chunmi.pre_cooker.eh1`, `chunmi.pre_cooker.mini1` and `xiaomi.cooker.cmk7`) |
+| Switch (device settings) | display always on (not available for `chunmi.pre_cooker.mini1` and `xiaomi.cooker.cmk7`) |
+| Switch (device settings) | delayed lid warning (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1`, `chunmi.cooker.eh3`, `chunmi.cooker.r2`, `chunmi.cooker.r401`, `chunmi.cooker.wy3`, `chunmi.cooker.wy4`, `chunmi.cooker.zwz02`, `chunmi.pre_cooker.eh1`, `chunmi.pre_cooker.mini1` and `xiaomi.cooker.cmk7`) |
 | Button | start, stop |
 | Button (`chunmi.ihcooker.v1` only) | pause, resume |
 | Button (device settings) | synchronize clock (`chunmi.cooker.normal2` and `chunmi.cooker.normal3` only) |
-| Sensor | mode, program, temperature, remaining, duration, favorite (not available for `chunmi.cooker.k1pro1`, `chunmi.cooker.eh3`, `chunmi.cooker.r2`, `chunmi.cooker.r401`, `chunmi.cooker.wy3`, `chunmi.cooker.wy4`, `chunmi.cooker.zwz02`, `chunmi.pre_cooker.eh1` and `xiaomi.cooker.cmk7`) |
+| Sensor | mode, program, temperature, remaining, duration, favorite (not available for `chunmi.cooker.k1pro1`, `chunmi.cooker.eh3`, `chunmi.cooker.r2`, `chunmi.cooker.r401`, `chunmi.cooker.wy3`, `chunmi.cooker.wy4`, `chunmi.cooker.zwz02`, `chunmi.pre_cooker.eh1`, `chunmi.pre_cooker.mini1` and `xiaomi.cooker.cmk7`) |
 | Sensor (`chunmi.ihcooker.v1` and `chunmi.ihcooker.exp1` only) | recipe name, power level, target temperature |
 | Sensor (`chunmi.ihcooker.v1` only) | voltage, electronics temperature |
 | Sensor | error (not available for `chunmi.cooker.normal2`, `chunmi.cooker.normal3`, `chunmi.cooker.press1` and `chunmi.cooker.press2`) |
 | Sensor (`chunmi.pre_cooker.eh1` only) | pressure |
 | Sensor (`imibar.cooker.mbihr3` only) | remaining rice, reminder |
-| Binary sensor | lid (`chunmi.pre_cooker.eh1` and `chunmi.cooker.k1pro1` only), lid lock (`chunmi.pre_cooker.eh1` only) |
+| Binary sensor | lid (`chunmi.pre_cooker.eh1` and `chunmi.cooker.k1pro1` only), lid lock (`chunmi.pre_cooker.eh1` and `chunmi.pre_cooker.mini1` only) |
 | Sensor (available while cooking) | program phase, program phase id, program phase description, rice_id, taste, taste_phase |
 
 The sensors **program** and **favorite** provide the name of the selected program and of the favorite, `cake` for example. Your own recipes are shown by their name. Unknown programs are shown by their number, `Recipe 291` for example.
@@ -209,7 +222,7 @@ actions:
       message: The rice cooker has finished.
 ```
 
-The mode changes to `Waiting`, too, if cooking is stopped by hand. The pressure cooker `chunmi.pre_cooker.eh1` reports `Finished` instead.
+The mode changes to `Waiting`, too, if cooking is stopped by hand. The pressure cooker `chunmi.pre_cooker.eh1` reports `Finished` and the `chunmi.pre_cooker.mini1` reports `Finish` instead.
 
 ### Cook with a delay
 
@@ -311,7 +324,7 @@ data:
 | `profile`   |       no | Profile data. The first two bytes are the id of the recipe: `0100` or higher. |
 | `device_id` |      yes | Cooker(s) to change. Required if there is more than one cooker.             |
 
-The cooker must be idle. The service isn't available for the `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1`, `chunmi.cooker.eh3`, `chunmi.cooker.r2`, `chunmi.cooker.r401`, `chunmi.cooker.wy3`, `chunmi.cooker.wy4`, `chunmi.cooker.zwz02`, `chunmi.pre_cooker.eh1` and `xiaomi.cooker.cmk7`.
+The cooker must be idle. The service isn't available for the `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1`, `chunmi.cooker.eh3`, `chunmi.cooker.r2`, `chunmi.cooker.r401`, `chunmi.cooker.wy3`, `chunmi.cooker.wy4`, `chunmi.cooker.zwz02`, `chunmi.pre_cooker.eh1`, `chunmi.pre_cooker.mini1` and `xiaomi.cooker.cmk7`.
 
 ## Debugging
 

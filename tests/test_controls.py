@@ -42,6 +42,7 @@ from .conftest import (
     MODEL_CMK7,
     MODEL_EH3,
     MODEL_K1PRO1,
+    MODEL_MINI1,
     MODEL_MULTI,
     MODEL_NORMALCD1,
     RUNNING,
@@ -132,7 +133,7 @@ def sent_profile(cooker: FakeCooker) -> bytes:
         assert parameters["aiid"] == 1
         # The profile is the last parameter
         parameter = parameters["in"][-1]
-        assert parameter["piid"] == {2: 16, 3: 10, 4: 15}[parameters["siid"]]
+        assert parameter["piid"] == {2: 16, 3: 10, 4: 15, 5: 1}[parameters["siid"]]
         parameters = [parameter["value"]]
     else:
         assert command == "set_start"
@@ -210,6 +211,9 @@ async def test_all_programs(
         if model in (*WY_MODELS, *CUSTOM_MODELS) and expected[6] > 4:
             expected[2] = 5
             expected[7] &= 0x7F
+        # Keep warm is recognized by its position
+        if model == MODEL_MINI1 and program != "keep_warm":
+            expected[2] = 10
         assert sent_profile(cooker)[:-2] == expected
 
 

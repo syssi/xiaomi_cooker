@@ -8,7 +8,7 @@ from miio.miot_device import DeviceStatus, MiotDevice
 
 from .device_settings import DisplaySettings
 from .errors import get_error
-from .interface import Cooker, Mode
+from .interface import Cooker, CookingStage, Mode
 from .profile import MINUTES_PER_DAY, CookerException, CookingProfile
 from .stages import COOKING_STAGES, UNKNOWN_STAGE
 
@@ -130,7 +130,7 @@ class MiotStatus(DeviceStatus):
         return False
 
     @property
-    def program_id(self) -> int:
+    def program_id(self) -> int | None:
         """Return the recipe id of the selected program."""
         return int(self.data["menu_id"])
 
@@ -166,7 +166,7 @@ class MiotStatus(DeviceStatus):
         return int(self.data["cook_total_time"])
 
     @property
-    def stage(self) -> MiotStage | None:
+    def stage(self) -> CookingStage | None:
         """Return the current cooking stage."""
         return MiotStage(self.data) if self.mode == Mode.RUNNING else None
 
