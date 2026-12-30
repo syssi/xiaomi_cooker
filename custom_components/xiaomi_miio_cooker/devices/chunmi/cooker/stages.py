@@ -1,11 +1,11 @@
 """Names and descriptions of the cooking stages."""
 
-_PREHEAT = ("Preheating", "Warms up gently to soften the rice.")
-_ABSORB_WATER = ("Soaking", "The rice absorbs water.")
-_BOILING = ("Boiling", "Cooks at high heat.")
-_STEAMING = ("Steaming", "Keep the water boiling to steam the food.")
-_SLOW_FIRE = ("Simmering", "Cooks gently at low heat.")
-_GELATINIZATION = ("High heat", "Hot steam finishes the grains.")
+_PREHEAT = ("Preheating", "Warms up gently to soften the rice")
+_ABSORB_WATER = ("Soaking", "The rice absorbs water")
+_BOILING = ("Boiling", "Cooks at high heat")
+_STEAMING = ("Steaming", "Keeps the water boiling to steam the food")
+_SLOW_FIRE = ("Simmering", "Cooks gently at low heat")
+_GELATINIZATION = ("High heat", "Hot steam finishes the grains")
 _FINISHED = ("Cooking finished", "")
 
 # The stage 9 was never observed
