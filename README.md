@@ -40,7 +40,7 @@ The `chunmi.ihcooker.v1` is an induction cooker which can be started. **Heating 
 
 The `imibar.cooker.mbihr3` can't be started by Home Assistant. The state and the stop button are provided only.
 
-This integration focuses on devices which use the legacy miIO protocol. The `chunmi.cooker.wy3` is the only supported device which uses the newer MIoT protocol. Please try [Xiaomi Miot Auto](https://github.com/al-one/hass-xiaomi-miot) for other MIoT models.
+This integration supports devices which use the legacy miIO protocol or the newer MIoT protocol. If your MIoT model isn't listed, please try [Xiaomi Miot Auto](https://github.com/al-one/hass-xiaomi-miot).
 
 The commands of each model and their support by this integration are documented at [docs/devices](docs/devices).
 
@@ -235,7 +235,7 @@ The integration polls the cooker locally every 30 seconds. The cloud isn't used.
 
 ## Known limitations
 
-* Only the [supported devices](#supported-devices) can be used. Models which use the MIoT protocol aren't supported except for the `chunmi.cooker.wy3`. Try [Xiaomi Miot Auto](https://github.com/al-one/hass-xiaomi-miot) instead.
+* Only the [supported devices](#supported-devices) can be used.
 * A running program can't be changed. Stop the cooker and start it again.
 * The cooker provides the id of the favorite only, not its profile. A favorite which was replaced can't be restored unless it's one of the programs or own recipes.
 * The start delay depends on the clock of the cooker at most of the models.
