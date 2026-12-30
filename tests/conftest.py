@@ -39,6 +39,10 @@ MODEL_WY4 = "chunmi.cooker.wy4"
 MODEL_CMK7 = "xiaomi.cooker.cmk7"
 # Models which use the MIoT protocol
 WY_MODELS = (MODEL_WY3, MODEL_WY4, MODEL_EH3)
+MODEL_R2 = "chunmi.cooker.r2"
+MODEL_R401 = "chunmi.cooker.r401"
+MODEL_ZWZ02 = "chunmi.cooker.zwz02"
+CUSTOM_MODELS = (MODEL_R2, MODEL_R401, MODEL_ZWZ02)
 
 HOST = "192.168.1.15"
 TOKEN = "0123456789abcdef0123456789abcdef"
@@ -158,10 +162,16 @@ class FakeCooker:
             (2, 1): 1, (2, 2): 0, (2, 7): 0, (2, 8): 60, (2, 9): 1, (2, 12): 1,
             (2, 14): 1, (2, 17): "0000191eaa2d",
         }  # fmt: skip
+        # Properties of the CUSTOM_MODELS, not recorded
+        self.custom_properties: dict[tuple[int, int], Any] = {
+            (4, 17): 1, (4, 19): "00000000000001", (4, 20): 60, (4, 21): 0,
+            (4, 22): 0, (4, 24): 1, (4, 26): 0, (4, 29): 0, (4, 30): 24, (4, 34): 0,
+        }  # fmt: skip
         # Results of the actions by service, action and property id
         self.wy_results: dict[tuple[int, int], dict[int, Any]] = {
             (3, 6): {12: "000500"},
             (3, 9): {18: "0000191eaa2d"},
+            (4, 6): {32: "191eaa2d"},
         }
         # Error code by service and action id
         self.wy_errors: dict[tuple[int, int], int] = {}
@@ -206,7 +216,7 @@ class FakeCooker:
 
     def get_properties(self, names: list[Any]) -> list[Any]:
         """Return the state."""
-        if self.model in (*WY_MODELS, MODEL_CMK7):
+        if self.model in (*WY_MODELS, *CUSTOM_MODELS, MODEL_CMK7):
             return [self.get_miot_property(item) for item in names]
         if self.model in MULTI_MODELS:
             return [self.multi_properties.get(name, 0) for name in names]
@@ -225,9 +235,10 @@ class FakeCooker:
 
     def get_miot_property(self, item: dict[str, Any]) -> dict[str, Any]:
         """Return a property or an error code if the cooker doesn't know it."""
-        properties = (
-            self.cmk7_properties if self.model == MODEL_CMK7 else self.wy_properties
-        )
+        properties = {
+            MODEL_CMK7: self.cmk7_properties,
+            **dict.fromkeys(CUSTOM_MODELS, self.custom_properties),
+        }.get(self.model, self.wy_properties)
         value = properties.get((item["siid"], item["piid"]))
         return (
             {**item, "code": -4003}

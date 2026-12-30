@@ -32,11 +32,17 @@ STAGE_SEPARATOR = 0xAA
 # Two bytes in front of the temperatures
 HISTORY_OFFSET = 2
 
+# Other recipes don't belong to a button of the cooker
+LAST_MENU_ID = 4
+TEMPORARY_POSITION = 5
 
-def parse_history(history: str | None) -> list[int] | None:
+
+def parse_history(
+    history: str | None, offset: int = HISTORY_OFFSET
+) -> list[int] | None:
     """Return the temperatures and the separators of the cooking stages."""
     try:
-        return list(bytes.fromhex(history or "")[HISTORY_OFFSET:])
+        return list(bytes.fromhex(history or "")[offset:])
     except ValueError:
         return None
 
@@ -206,6 +212,12 @@ class MiotProfile(CookingProfile):
         """Set the hardness of the rice in percent."""
         # Soft (0), moderate (1) or rigid (2)
         self._data[19] = (hardness > 33) + (hardness > 67)
+
+    def mark_as_temporary(self) -> None:
+        """Don't replace the recipe which is stored at the cooker."""
+        if self.recipe_id > LAST_MENU_ID:
+            self._data[2] = TEMPORARY_POSITION
+            self._data[7] &= 0x7F
 
     @property
     def _delayed_duration(self) -> int:

@@ -35,6 +35,7 @@ from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.classic import (
 )
 
 from .conftest import (
+    CUSTOM_MODELS,
     HOST,
     IDLE,
     KEEP_WARM,
@@ -128,10 +129,10 @@ def sent_profile(cooker: FakeCooker) -> bytes:
     """Return the only profile sent to the cooker."""
     ((command, parameters),) = cooker.sent
     if command == "action":
-        assert (parameters["siid"], parameters["aiid"]) in ((3, 1), (2, 1))
+        assert parameters["aiid"] == 1
         # The profile is the last parameter
         parameter = parameters["in"][-1]
-        assert parameter["piid"] == (10 if parameters["siid"] == 3 else 16)
+        assert parameter["piid"] == {2: 16, 3: 10, 4: 15}[parameters["siid"]]
         parameters = [parameter["value"]]
     else:
         assert command == "set_start"
@@ -194,8 +195,8 @@ async def test_all_programs(
         # The moderate taste is part of the profiles of the other models
         if program == "fine_rice" and model in CLASSIC_MODELS:
             expected[7] = 66
-        # The profile of the vendor is set to soft
-        if program == "fine_rice" and model == MODEL_EH3:
+        # The profiles of the vendor are set to soft
+        if program == "fine_rice" and model in (MODEL_EH3, *CUSTOM_MODELS):
             expected[19] = 1
         if model == MODEL_CMK7:
             # The unit is percent. The food is kept warm for 4 hours.
@@ -206,7 +207,7 @@ async def test_all_programs(
         # The cooker must not replace its favorite
         if model in CLASSIC_MODELS and expected[0]:
             expected[2] &= 0x7F
-        if model in WY_MODELS and expected[6] > 4:
+        if model in (*WY_MODELS, *CUSTOM_MODELS) and expected[6] > 4:
             expected[2] = 5
             expected[7] &= 0x7F
         assert sent_profile(cooker)[:-2] == expected
