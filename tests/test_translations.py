@@ -24,7 +24,11 @@ def test_programs(file: str) -> None:
     for model, cooker in COOKERS.items():
         programs = set(cooker.programs)
         assert programs <= set(entities["select"]["program"]["state"]), model
-        assert programs <= set(entities["sensor"]["program"]["state"]), model
+        # Some programs can be started at the cooker only
+        reported = set(cooker("127.0.0.1", "0" * 32).program_names.values())
+        assert programs <= reported <= set(entities["sensor"]["program"]["state"]), (
+            model
+        )
         if Feature.SHOW_FAVORITE in cooker.features:
             assert programs <= set(entities["sensor"]["favorite"]["state"]), model
 
@@ -46,3 +50,13 @@ def test_modes(file: str) -> None:
     assert set(entities["sensor"]["mode"]["state"]) == set(Mode)
     for model, cooker in COOKERS.items():
         assert {Mode.WAITING, Mode.RUNNING} <= set(cooker.modes) <= set(Mode), model
+
+
+@pytest.mark.parametrize("file", ["strings.json", "translations/en.json"])
+def test_errors_and_reminders(file: str) -> None:
+    """Test each failure and each reminder has got a name."""
+    entities = json.loads((COMPONENT / file).read_text(encoding="utf-8"))["entity"]
+    for model, cooker in COOKERS.items():
+        assert set(cooker.errors) <= set(entities["sensor"]["error"]["state"]), model
+        assert set(cooker.reminders) <= set(entities["sensor"]["reminder"]["state"])
+        assert (Feature.ERROR not in cooker.features) or "none" in cooker.errors, model

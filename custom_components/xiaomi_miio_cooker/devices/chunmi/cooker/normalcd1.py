@@ -6,7 +6,7 @@ from typing import Any, cast
 from miio.device import DeviceStatus
 
 from .device_settings import DisplaySettings
-from .errors import ERRORS, get_error
+from .errors import ERRORS, NO_ERROR, get_error
 from .interface import Cooker, Feature, Mode
 from .profile import MINUTES_PER_DAY, CookerException, CookingProfile
 
@@ -222,6 +222,7 @@ class Normalcd1(Cooker):
     _supported_models = ["chunmi.cooker.normalcd1"]
     profile_class = Normalcd1Profile
     modes = tuple(MODES.values())
+    errors = (NO_ERROR, *ERRORS.values())
     features = frozenset(
         {
             Feature.OWN_RECIPES,

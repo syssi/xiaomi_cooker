@@ -4,6 +4,7 @@ import re
 import time
 
 from .device_settings import DisplaySettings
+from .errors import NO_ERROR
 from .interface import Feature, Mode
 from .miot import MODES, MiotCooker, MiotProfile, MiotStatus, parse_history
 from .profile import CookerException
@@ -92,6 +93,7 @@ class WyCooker(MiotCooker):
 
     status_class: type[WyStatus] = WyStatus
     profile_class: type[WyProfile] = WyProfile
+    errors = (NO_ERROR, "no_pot", *FAULTS.values())
     features = frozenset(
         {
             Feature.OWN_RECIPES,

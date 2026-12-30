@@ -9,8 +9,9 @@ from typing import Any
 
 from miio.device import DeviceStatus
 
+from ..cooker.errors import NO_ERROR
 from ..cooker.interface import Cooker, Feature, Mode
-from .common import TEMPERATURE_CONTROL, IhCookerStage, get_error
+from .common import ERRORS, TEMPERATURE_CONTROL, IhCookerStage, get_error
 
 # The order of the values reported by the cooker. The remaining ones aren't used.
 PROPERTIES = ("func", "menu", "action", "t_func")
@@ -77,7 +78,7 @@ class Exp1Status(DeviceStatus):
     @property
     def error(self) -> str:
         """Return the reason of a failure or the reported code if it's unknown."""
-        return get_error(self.data["action"]) if self.mode == Mode.ERROR else "none"
+        return get_error(self.data["action"]) if self.mode == Mode.ERROR else NO_ERROR
 
     def _get_action(self, position: int) -> int | None:
         """Return a value of the current step.
@@ -140,6 +141,7 @@ class Exp1(Cooker):
     programs = {}
     profile_class = None
     modes = tuple(MODES.values())
+    errors = (NO_ERROR, *ERRORS.values())
     features = frozenset({Feature.HEATING_DETAILS, Feature.ERROR})
 
     def status(self) -> Exp1Status:

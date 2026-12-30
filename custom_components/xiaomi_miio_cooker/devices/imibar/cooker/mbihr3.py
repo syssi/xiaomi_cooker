@@ -8,7 +8,7 @@ from typing import Any
 
 from miio.device import DeviceStatus
 
-from ...chunmi.cooker.errors import get_error
+from ...chunmi.cooker.errors import NO_ERROR, get_error
 from ...chunmi.cooker.interface import Cooker, Feature, Mode
 from ...chunmi.cooker.profile import CookerException
 
@@ -255,6 +255,8 @@ class Mbihr3(Cooker):
     _supported_models = ["imibar.cooker.mbihr3"]
     programs = {}
     modes = tuple(MODES.values())
+    errors = (NO_ERROR,)
+    reminders = tuple(REMINDERS.values())
     stage_names = tuple(STAGES.values())
     features = frozenset({Feature.ERROR, Feature.RICE_BOX})
     # Shown if the program was started at the cooker

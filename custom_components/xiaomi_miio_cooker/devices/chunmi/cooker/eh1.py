@@ -11,7 +11,7 @@ from typing import Any, cast
 from miio.device import DeviceStatus
 
 from .device_settings import DisplaySettings, change_flag
-from .errors import SENSOR_ERRORS, get_error
+from .errors import NO_ERROR, SENSOR_ERRORS, get_error
 from .interface import Cooker, Feature, Mode
 from .profile import MINUTES_PER_DAY, CookerException, CookingProfile
 from .stages import COOKING_STAGES_MULTI
@@ -159,6 +159,7 @@ class Eh1(Cooker):
     _supported_models = ["chunmi.cooker.eh1"]
     profile_class = Eh1Profile
     modes = tuple(MODES.values())
+    errors = (NO_ERROR, *SENSOR_ERRORS.values())
     stage_names = tuple(COOKING_STAGES_MULTI.values())
     features = frozenset(
         {

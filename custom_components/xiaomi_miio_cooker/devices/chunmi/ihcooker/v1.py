@@ -9,6 +9,7 @@ from datetime import datetime
 
 from miio.device import DeviceStatus
 
+from ..cooker.errors import NO_ERROR
 from ..cooker.interface import ACTIVE_MODES, PAUSED_MODES, Cooker, Feature, Mode
 from ..cooker.profile import (
     POWER_LEVELS,
@@ -16,7 +17,7 @@ from ..cooker.profile import (
     CookerException,
     CookingProfile,
 )
-from .common import TEMPERATURE_CONTROL, IhCookerStage, get_error
+from .common import ERRORS, TEMPERATURE_CONTROL, IhCookerStage, get_error
 
 MODES: dict[str, str] = {
     "waiting": Mode.WAITING,
@@ -85,7 +86,7 @@ class IhCookerV1Status(DeviceStatus):
     def error(self) -> str:
         """Return the reason of a failure or the reported code if it's unknown."""
         if self._func != "error":
-            return "none"
+            return NO_ERROR
         return get_error(self._action)
 
     @property
@@ -287,6 +288,7 @@ class IhCookerV1(Cooker):
     _supported_models = ["chunmi.ihcooker.v1"]
     profile_class = IhCookerV1Profile
     modes = tuple(MODES.values())
+    errors = (NO_ERROR, *ERRORS.values())
     features = frozenset(
         {
             Feature.OWN_RECIPES,

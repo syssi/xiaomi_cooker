@@ -7,7 +7,7 @@ from miio import DeviceException
 from miio.device import DeviceStatus
 
 from ..cooker.device_settings import DisplaySettings, change_flag
-from ..cooker.errors import SENSOR_ERRORS, get_error
+from ..cooker.errors import NO_ERROR, SENSOR_ERRORS, get_error
 from ..cooker.interface import Cooker, Feature, Mode
 from ..cooker.profile import CookerException, CookingProfile
 
@@ -280,6 +280,7 @@ class PreEh1(Cooker):
     _supported_models = ["chunmi.pre_cooker.eh1"]
     profile_class = PreEh1Profile
     modes = (*MODES.values(), Mode.PRESSURIZED)
+    errors = (NO_ERROR, *SENSOR_ERRORS.values())
     stage_names = tuple(STAGES.values())
     features = frozenset(
         {

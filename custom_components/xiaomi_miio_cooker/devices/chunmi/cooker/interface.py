@@ -173,6 +173,9 @@ class Cooker(Device):
     features: frozenset[Feature] = frozenset()
     # Modes which are expected to be reported
     modes: tuple[str, ...] = ()
+    # Known failures and reminders. Other numbers are reported, too.
+    errors: tuple[str, ...] = ()
+    reminders: tuple[str, ...] = ()
     # Names of all stages which can be reported. Empty if they are unknown.
     stage_names: tuple[str, ...] = ()
 
