@@ -193,7 +193,7 @@ The parts of the profile which are used by the integration:
 | 7-8 | Shortest duration. Rice programs: byte 7 is the taste in percent | ✔ |
 | 9 | Bit `80`: delayed start. The other bits are the hour at which the meal is ready | ✔ |
 | 10 | Bit `80`: auto keep warm. The other bits are the minute at which the meal is ready | ✔ |
-| 11-118 | Heating curve | ⊘ never modified |
+| 11-118 | Heating curve. Fine rice: the bytes 22, 36, 50, 64 and 71 depend on the taste. Soft: `12, 13, 14, 14, 18`, moderate: `8, 9, 10, 12, 15`, rigid: `6, 7, 8, 10, 12` (decimal) | ◐ modified by the taste only |
 | 119-120 | Checksum, CRC-16/XMODEM of the bytes 0-118 | ✔ |
 
 A delayed start is a time of day. The clock of the cooker must be correct.

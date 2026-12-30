@@ -33,6 +33,10 @@ from custom_components.xiaomi_miio_cooker.devices import COOKERS
 from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.classic import (
     ClassicCooker,
 )
+from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.profile import (
+    ClassicProfile,
+    correct_checksum,
+)
 
 from .conftest import (
     CUSTOM_MODELS,
@@ -59,6 +63,20 @@ TASTE_STEPS_MODELS = [
     "chunmi.cooker.normal4",
     "chunmi.cooker.press1",
 ]
+# The heating curve of these models depends on the taste
+TASTE_CURVES = {
+    model: {
+        "soft": soft,
+        "moderate": [8, 9, 10, 12, 15],
+        "rigid": [6, 7, 8, 10, 12],
+    }
+    for soft, models in (
+        ([12, 13, 14, 14, 18], ("normal1", "normal2", "normal5", "najpn1")),
+        ([11, 12, 12, 12, 18], ("normal3", "normal4")),
+    )
+    for model in (f"chunmi.cooker.{name}" for name in models)
+}
+TASTE_CURVE_POSITIONS = (22, 36, 50, 64, 71)
 MODELS_WITH_PROGRAMS = [m for m in SUPPORTED_MODELS if COOKERS[m].programs]
 
 PROGRAM = "select.xiaomi_miio_cooker_program"
@@ -274,6 +292,36 @@ async def test_taste_in_steps(
     await select_taste(hass, taste)
     await press(hass, START)
     assert sent_profile(cooker)[7] == expected
+
+
+@pytest.mark.parametrize("model", CLASSIC_MODELS)
+@pytest.mark.parametrize("taste", ["soft", "moderate", "rigid"])
+async def test_taste_curve(
+    hass: HomeAssistant, cooker: FakeCooker, model: str, taste: str
+) -> None:
+    """Test the taste changes nothing but its values of the heating curve."""
+    await setup(hass, cooker, model)
+    await select_taste(hass, taste)
+    await press(hass, START)
+    expected = bytearray.fromhex(COOKERS[model].programs["fine_rice"])
+    if model in TASTE_CURVES:
+        curve = TASTE_CURVES[model][taste]
+        for position, minutes in zip(TASTE_CURVE_POSITIONS, curve, strict=True):
+            expected[position] = minutes
+    profile = sent_profile(cooker)
+    assert profile[11:-2] == expected[11:-2]
+    assert correct_checksum(profile.hex()) == profile.hex()
+
+
+def test_taste_of_custom_curve() -> None:
+    """Test the heating curve of a custom recipe is retained."""
+    profile = bytearray.fromhex(COOKERS["chunmi.cooker.normal2"].programs["fine_rice"])
+    profile[71] = 20
+    parsed = ClassicProfile(correct_checksum(profile.hex()))
+    parsed.set_taste(100)
+    sent = bytes.fromhex(parsed.to_hex())
+    assert sent[7] == 100
+    assert sent[11:-2] == profile[11:-2]
 
 
 async def test_no_taste_of_multi_cooker(
