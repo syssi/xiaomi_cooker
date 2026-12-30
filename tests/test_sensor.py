@@ -249,7 +249,7 @@ async def test_temperature(
 
 @pytest.mark.parametrize(
     ("taste", "phase"),
-    [(0, "0"), (1, "1"), (2, "2"), (33, "1"), (66, "2"), (100, "2")],
+    [(0, "0"), (1, "1"), (2, "2"), (33, "0"), (66, "1"), (100, "2")],
 )
 async def test_taste_phase(
     hass: HomeAssistant,
