@@ -27,6 +27,7 @@ from .chunmi.cooker.r401 import R401
 from .chunmi.cooker.wy3 import Wy3
 from .chunmi.cooker.wy4 import Wy4
 from .chunmi.cooker.zwz02 import Zwz02
+from .chunmi.ihcooker.eg1 import Eg1
 from .chunmi.ihcooker.exp1 import Exp1
 from .chunmi.ihcooker.hk1 import Hk1
 from .chunmi.ihcooker.tw1 import Tw1
@@ -56,6 +57,7 @@ _COOKERS: tuple[type[Cooker], ...] = (
     IhCookerV2,
     Hk1,
     Tw1,
+    Eg1,
     Mbihr3,
     Eh402,
     PreEh1,

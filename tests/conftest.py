@@ -27,6 +27,7 @@ MODEL_MULTI = "chunmi.cooker.eh1"
 MODEL_INDUCTION = "chunmi.ihcooker.exp1"
 MODEL_IHCOOKER_V1 = "chunmi.ihcooker.v1"
 MODEL_IHCOOKER_V2 = "chunmi.ihcooker.v2"
+MODEL_EG1 = "chunmi.ihcooker.eg1"
 MODEL_TW1 = "chunmi.ihcooker.tw1"
 MODEL_HK1 = "chunmi.ihcooker.hk1"
 MODEL_ROBOT = "imibar.cooker.mbihr3"
@@ -271,6 +272,7 @@ class FakeCooker:
         return {
             MODEL_INDUCTION: self.induction_properties,
             MODEL_IHCOOKER_V1: self.ihcooker_properties,
+            MODEL_EG1: self.induction_properties,
             MODEL_TW1: self.ihcooker_properties,
             MODEL_HK1: self.ihcooker_properties,
             MODEL_NORMALCD1: self.normalcd1_properties,
