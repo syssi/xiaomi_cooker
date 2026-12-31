@@ -46,8 +46,9 @@ MODES: dict[int, str] = {
     8: Mode.ERROR,
 }
 
-# The start time is adjusted at the device
-ADJUSTING_STATUS = 6
+# The meaning of 5 and 6 is unknown but the cooker neither cooks nor waits for a
+# delayed start
+IDLE_STATUS = (1, 5, 6)
 
 FINE_RICE_ID = 1
 KEEP_WARM_ID = 4
@@ -101,7 +102,7 @@ class NormalCd2Status(DeviceStatus):
     @property
     def is_idle(self) -> bool:
         """Return True if the cooker neither cooks nor waits for a delayed start."""
-        return self.mode == Mode.WAITING or self.data["status"] == ADJUSTING_STATUS
+        return self.data["status"] in IDLE_STATUS
 
     @property
     def is_temperature_history_available(self) -> bool:
