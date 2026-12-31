@@ -77,6 +77,10 @@ All properties are requested at once and assigned by `siid` and `piid`. A proper
 | 1.5 | | Serial number | ⊘ |
 | 4.2, 4.3 | `self-check-results`, `manual-check-results` | Self-check | ⊘ |
 
+Recorded at a real idle cooker: `status` `1`, `fault` `0`, `menu-id` `2`, `cook-total-time` `30`, `left-time` `3744`,
+`keepwarm-time` `36`, `auto-keepwarm-flag` `true`, `recipe-type` `0`, `pre-left-time` `0`, `rice-type` `1`, `taste` `0`
+and `no-pan-flag` `0`. The integration ignores the `left-time` of an idle cooker.
+
 | `status` | Meaning | Support |
 |---|---|---|
 | `1` | Idle | ✔ `waiting` |
@@ -231,5 +235,5 @@ Three bytes are reported, four bytes must be written. All settings are written a
 ## To do
 
 1. **Test at a real device** ([#166](https://github.com/syssi/xiaomi_cooker/issues/166)): state, start, stop and start delay.
-2. Add example responses of the device to this document.
+2. Add further example responses of the device to this document.
 3. Optional: store a recipe by `set-menu`.
