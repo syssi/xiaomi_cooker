@@ -24,6 +24,8 @@ MODES = {
     2: Mode.RUNNING,
     3: Mode.AUTO_KEEP_WARM,
     4: Mode.PRE_COOK,
+    # The start time is adjusted at the device
+    6: Mode.ADJUSTING,
 }
 
 
@@ -79,7 +81,7 @@ class Eh1Status(DeviceStatus):
     @property
     def is_idle(self) -> bool:
         """Return True if the cooker neither cooks nor waits for a delayed start."""
-        return self.mode == Mode.WAITING
+        return self.mode in (Mode.WAITING, Mode.ADJUSTING)
 
     @property
     def is_temperature_history_available(self) -> bool:

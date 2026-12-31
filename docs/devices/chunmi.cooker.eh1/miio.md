@@ -84,7 +84,7 @@ communication failed. Other numbers are shown as `Error 2` for example.
 | `2` | Cooking | ✔ `running` |
 | `3` | Keeping warm | ✔ `auto_keep_warm` |
 | `4` | Waiting for the delayed start | ✔ `pre_cook` |
-| `6` | Probably adjusted at the cooker | ✘ shown as unknown |
+| `6` | Expected: adjusted at the cooker | ✔ `adjusting`, handled as idle |
 
 ### `get_temp_history` ✔
 
@@ -235,4 +235,4 @@ sensors, meal is ready. The end of cooking is recognizable by the mode.
 1. **Test the start delay** at a real cooker: cooking should begin after the delay.
 2. Evaluate the responses of `set_start` and `cancel_cooking`.
 3. Support `set_menu`.
-4. Optional: find out the meaning of `status` `6`.
+4. Verify the meaning of `status` `6`.
