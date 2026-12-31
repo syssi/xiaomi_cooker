@@ -25,11 +25,12 @@ Support:
 | `set_menu` | Store a profile as favorite | ✘ |
 | `set_interaction` | Keep the display switched on | ✔ |
 | `get_temp_history` | Temperatures of the current cooking process | ⊘ `get_prop` provides the current one |
-| `cancel_cooking` | Stop cooking | ⊘ `set_cancel` is used |
+| `cancel_cooking` | Stop cooking, see below | ⊘ `set_cancel` is used |
 | `set_taste` | Change the taste | ⊘ part of the profile |
 | `set_setting` | Push notifications of the vendor | ⊘ |
 | `set_delete` | Delete a recipe | ⊘ |
-| `start_cook`, `preset_cook` | Unknown, probably start a program | ⊘ `set_start` is used |
+| `start_cook` | Start one of the four programs of the buttons | ⊘ `set_start` is used |
+| `preset_cook` | Unknown | ⊘ `set_start` is used |
 | `get_inspection_data`, `get_self_check`, `touchkey_sel_reset` | Probably used by the manufacturer only | ⊘ |
 | `set_factory_reset` | Factory reset | ⊘ dangerous |
 | `miIO.*` (except `miIO.info`) | Wi-Fi, updates, reset | ⊘ |
@@ -66,7 +67,7 @@ multiple names, which isn't expected to work.
 | # | Name | Example | Meaning | Support |
 |---|---|---|---|---|
 | 1 | `status` | `2` | Operation mode, see below | ✔ sensor mode |
-| 2 | `menu` | `0000000001` | Position at the menu (1 byte) and recipe id (4 bytes) | ✔ sensor program |
+| 2 | `menu` | `0000000001` | Position at the menu (1 byte, starts at `00` for fine rice) and recipe id (4 bytes) | ✔ sensor program |
 | 3 | `phase` | `7` | Cooking stage | ◐ sensor program phase id, number only |
 | 4 | `t_cook` | `60` | Cooking duration in minutes | ✔ sensor duration |
 | 5 | `t_left` | `000005ce60becbce` | Remaining seconds (`05ce`: 24 minutes) and a timestamp. The elapsed time while keeping warm | ✔ sensor remaining |
@@ -77,13 +78,13 @@ multiple names, which isn't expected to work.
 | 10 | `temp` | `102` | Current temperature in °C | ✔ sensor temperature |
 | 11 | `akw` | `1` | Auto keep warm | ✘ |
 | 12 | `coverStatus` | `2` | State of the lid, the meaning of the numbers is unknown | ✘ |
-| 13 | `cook_mode` | `1` | Unknown | ✘ |
+| 13 | `cook_mode` | `1` | Expected to be the program: `1` fine rice, `2` quick rice, `3` congee, `4` keep warm | ⊘ see `menu` |
 | 14 | `c_led` | `0` | `1`: the display is always on, `0`: it's switched off after some minutes | ✔ switch display always on |
 | 15 | `get_setting` | `0` | Push notifications of the vendor | ⊘ |
 | 16 | `get_sync` | `1` | Unknown | ⊘ |
 | 17 | `d_delay_cancel` | `7` | Unknown | ⊘ |
-| 18 | `s_time` | `1623114633` | Timestamp of the start | ✘ |
-| 19 | `finish_status` | `0` | Unknown | ✘ |
+| 18 | `s_time` | `1623114633` | Timestamp of the last start | ✘ |
+| 19 | `finish_status` | `0` | `0`: cooking or never used, `2`: stopped by the user, `1`: probably finished regularly | ✘ |
 | 20 | `f_time` | `1623042485` | Timestamp of the last end | ✘ |
 | 21 | `sysFunction` | `0` | Unknown | ⊘ |
 | 22 | `version` | `0007570a` | Firmware version (`0007`) and another number | ⊘ provided by `miIO.info` |
@@ -189,6 +190,24 @@ Other profiles can be started by the service `xiaomi_miio_cooker.start`.
 ```
 
 Stops cooking, keeping warm and a delayed start. `cancel_cooking []` is expected to have the same effect.
+It's reported to work with the firmware `2.2.0_0010`.
+
+### `start_cook` ⊘
+
+```
+→ start_cook [2]
+← [1]
+```
+
+Starts a program without any options. It's reported to work with the firmware `2.2.0_0010`.
+The integration uses `set_start` because it supports all programs and options.
+
+| Value | Program |
+|---|---|
+| `1` | Fine rice |
+| `2` | Quick rice |
+| `3` | Congee |
+| `4` | Keep warm |
 
 ### `set_menu` ✘
 
@@ -231,6 +250,7 @@ recognizable by the mode.
 ## To do
 
 1. **Test at a real device** ([#25](https://github.com/syssi/xiaomi_cooker/issues/25)): state, start, stop and start delay.
-2. Find out the names of the stages (`phase`).
-3. Support `set_menu` to change the favorite.
-4. Optional: sensors for the lid and the start time.
+2. Verify the values of `finish_status`. It could tell a finished program from a stopped one.
+3. Find out the names of the stages (`phase`).
+4. Support `set_menu` to change the favorite.
+5. Optional: sensors for the lid and the start time.
