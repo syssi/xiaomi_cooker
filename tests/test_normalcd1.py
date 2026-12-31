@@ -123,7 +123,8 @@ async def test_taste(
         pytest.param(CAKE, {"schedule": 60}, id="no-schedule-support"),
         pytest.param(CAKE, {"auto_keep_warm": True}, id="no-keep-warm-support"),
         pytest.param(RICE, {"schedule": 1380}, id="more-than-24-hours"),
-        pytest.param(RICE[:-4] + "6677", {}, id="wrong-checksum"),
+        pytest.param("013b" + RICE[4:], {}, id="wrong-type"),
+        pytest.param(RICE[:-2], {}, id="incomplete"),
         pytest.param(NORMAL2_RICE, {}, id="other-model"),
     ],
 )
@@ -135,6 +136,16 @@ async def test_rejected(
     with pytest.raises(ServiceValidationError):
         await start(hass, profile=profile, **options)
     assert not cooker.sent
+
+
+async def test_checksum_is_corrected(
+    hass: HomeAssistant, cooker: FakeCooker, caplog: pytest.LogCaptureFixture
+) -> None:
+    """Test a wrong checksum is corrected."""
+    await setup(hass, cooker, MODEL_NORMALCD1)
+    await start(hass, profile=RICE[:-4] + "6677")
+    assert sent_profile(cooker).hex() == RICE
+    assert "checksum of the cooking profile is invalid" in caplog.text
 
 
 async def test_stop(hass: HomeAssistant, cooker: FakeCooker) -> None:

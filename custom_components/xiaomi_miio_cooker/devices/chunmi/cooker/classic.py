@@ -2,7 +2,6 @@
 
 from collections import defaultdict
 from dataclasses import replace
-import logging
 from typing import Any
 
 from miio import DeviceException
@@ -15,11 +14,8 @@ from .profile import (
     MINUTES_PER_DAY,
     ClassicProfile,
     CookingProfile,
-    correct_checksum,
 )
 from .stages import COOKING_STAGES
-
-_LOGGER = logging.getLogger(__name__)
 
 # The order of the values reported by the cooker
 PROPERTIES = (
@@ -215,20 +211,11 @@ class ClassicCooker(Cooker):
             Feature.DISPLAY_ALWAYS_ON,
         }
     )
+    is_checksum_corrected = True
     # First firmware version of the microcontroller which should receive the current
     # stop command. Older versions may ignore it and need the former one. None if no
     # such version is known.
     min_mcu_firmware_of_current_stop_command: int | None = None
-
-    def parse_profile(self, profile: str) -> CookingProfile:
-        """Return the validated profile. A wrong checksum is corrected."""
-        corrected = correct_checksum(profile)
-        if corrected != profile:
-            _LOGGER.warning(
-                "The checksum of the cooking profile is invalid and will be corrected. "
-                "Please make sure the profile is complete and unaltered"
-            )
-        return super().parse_profile(corrected)
 
     def status(self) -> ClassicStatus:
         """Fetch the state."""

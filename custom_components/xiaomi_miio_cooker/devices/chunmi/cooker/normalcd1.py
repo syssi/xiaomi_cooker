@@ -162,6 +162,12 @@ class Normalcd1Profile(MenuProfile):
 
     _lengths = (133,)
 
+    def __init__(self, profile_hex: str) -> None:
+        """Initialize."""
+        super().__init__(profile_hex)
+        if self._data[:2] != b"\x01\x10":
+            raise CookerException("Invalid cooking profile: Made for another model")
+
     @property
     def is_schedule_supported(self) -> bool:
         """Return True if the start can be delayed."""
@@ -215,6 +221,8 @@ class Normalcd1(Cooker):
 
     _supported_models = ["chunmi.cooker.normalcd1"]
     profile_class = Normalcd1Profile
+    # The vendor provides recipes without a valid checksum
+    is_checksum_corrected = True
     modes = tuple(MODES.values())
     errors = (NO_ERROR, *ERRORS.values())
     features = frozenset(
