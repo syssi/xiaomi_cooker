@@ -253,9 +253,9 @@ class Normalcd1(Cooker):
         # A list of properties doesn't work because python-miio separates them by an
         # additional space
         values = self.send("get_prop", ["all"])
-        if len(values) != len(PROPERTIES):
+        if len(values) < len(PROPERTIES):
             raise CookerException(f"Unexpected number of properties: {len(values)}")
-        return Normalcd1Status(dict(zip(PROPERTIES, values, strict=True)))
+        return Normalcd1Status(dict(zip(PROPERTIES, values, strict=False)))
 
     def start(self, profile: str) -> None:
         """Start cooking a profile. The recipes of the cooker are retained."""

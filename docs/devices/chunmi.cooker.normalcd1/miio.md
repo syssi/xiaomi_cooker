@@ -62,7 +62,7 @@ What a user can do:
 ```
 
 There are 24 values in this order. Names of single properties are supported too but python-miio adds a space between
-multiple names, which isn't expected to work.
+multiple names, which isn't expected to work. Further values are ignored.
 
 | # | Name | Example | Meaning | Support |
 |---|---|---|---|---|
