@@ -6108,6 +6108,7 @@
         'running',
         'auto_keep_warm',
         'pre_cook',
+        'adjusting',
       ]),
       'state': 'waiting',
       'state_class': None,
@@ -24485,7 +24486,7 @@
     'sensor.xiaomi_miio_cooker_duration': '60',
     'sensor.xiaomi_miio_cooker_error': 'none',
     'sensor.xiaomi_miio_cooker_favorite': 'unknown',
-    'sensor.xiaomi_miio_cooker_mode': 'unknown',
+    'sensor.xiaomi_miio_cooker_mode': 'adjusting',
     'sensor.xiaomi_miio_cooker_program': 'fine_rice',
     'sensor.xiaomi_miio_cooker_program_phase': 'boiling',
     'sensor.xiaomi_miio_cooker_program_phase_description': 'boiling',
@@ -24496,7 +24497,7 @@
     'sensor.xiaomi_miio_cooker_taste_phase': 'unknown',
     'sensor.xiaomi_miio_cooker_temperature': '29',
     'switch.xiaomi_miio_cooker_auto_keep_warm': 'on',
-    'switch.xiaomi_miio_cooker_cooking': 'on',
+    'switch.xiaomi_miio_cooker_cooking': 'off',
     'switch.xiaomi_miio_cooker_display_always_on': 'off',
   })
 # ---
