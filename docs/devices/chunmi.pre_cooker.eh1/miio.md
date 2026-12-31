@@ -4,8 +4,8 @@ This document lists the known commands of the electric pressure cooker and shows
 integration. The code of the model is located at `devices/chunmi/pre_cooker/eh1.py`.
 
 **The integration wasn't tested at a real `chunmi.pre_cooker.eh1` yet.** The errors shown below were posted at
-[#16](https://github.com/syssi/xiaomi_cooker/issues/16) (firmware `2.0.7_0018`), everything else is the expected
-behaviour. Please add the responses of a real device to this issue.
+[#16](https://github.com/syssi/xiaomi_cooker/issues/16) (firmware `2.0.7_0018`). The responses which are marked as
+recorded were reported by users of real devices, everything else is the expected behaviour. Please add the responses of a real device to this issue.
 
 Support:
 
@@ -52,9 +52,14 @@ What a user can do:
 ← [1]
 → get_prop ["status", "phase", "menu", …]
 ← [1]                                         recorded: the first property is answered only
+→ get_prop ["all"]
+← []                                          recorded, the same applies to unknown names
 ```
 
 The cooker must be asked for each property separately. The integration requests the used properties only.
+
+Recorded state of an idle cooker with an open lid: `status` `10`, `phase` `0`, `temp` `24`, `kpa` `0`, `c_lock` `2`,
+`c_status` `1`, `version` `18`, `e_code` `0`, `en_warm` `255`, `c_push` `127`.
 
 | Name | Meaning | Support |
 |---|---|---|
@@ -128,6 +133,10 @@ The cooker expects the name of the recipe (GBK) in front of the profile. A singl
 parameters because python-miio would add a space between them, which isn't expected to work. An error is shown if the
 response isn't `1`.
 
+Recorded: Two separate parameters were answered by `[4]`. The profile isn't accepted in this case. An accepted start was
+answered by `[1]`. After 12 seconds the cooker reported `status` `2`, `t_left` `2100` and a `menu` which starts with
+`0103` followed by the name of the recipe.
+
 **Safety:** the cooker isn't expected to check the lid and the pressure on its own if it's started remotely. For this
 reason the integration requests the state directly before and starts only if
 
@@ -172,7 +181,7 @@ Profiles of your own are rejected for safety reasons.
 
 ```
 → cancel_cooking []
-← [1]
+← [1]                                         recorded, `status` is `1` afterwards
 ```
 
 Switches the heating off in every stage. **The pot is still under pressure afterwards.** An error is expected as
@@ -221,8 +230,8 @@ All flags are written at once. The integration retains the other ones.
 ← {"code": -9999, "message": "user ack timeout"}       recorded
 ```
 
-`set_open_bell`, `set_fire`, `set_wifi_state` and `get_step_cookdata` were listed at
-[#16](https://github.com/syssi/xiaomi_cooker/issues/16) but aren't expected to be known by this model.
+`get_step_cookdata` isn't answered (recorded). It was listed together with `set_open_bell`, `set_fire` and `set_wifi_state` at
+[#16](https://github.com/syssi/xiaomi_cooker/issues/16) but none of them is expected to be known by this model.
 
 ## Wi-Fi module ⊘
 
@@ -246,5 +255,5 @@ recognizable by the mode.
 ## To do
 
 1. **Test at a real device** ([#16](https://github.com/syssi/xiaomi_cooker/issues/16)) with water only at first: state, lid, pressure, start and stop.
-2. Add example responses of the device to this document.
+2. Add further example responses of the device to this document, `menu` and the state while cooking for example.
 3. Optional: support the start delay as soon as the clock can be verified.
