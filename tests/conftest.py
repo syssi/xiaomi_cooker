@@ -35,12 +35,13 @@ MODEL_K1PRO1 = "chunmi.cooker.k1pro1"
 MODEL_PRE = "chunmi.pre_cooker.eh1"
 MODEL_MINI1 = "chunmi.pre_cooker.mini1"
 MODEL_EH3 = "chunmi.cooker.eh3"
+MODEL_C301 = "chunmi.cooker.c301"
 MODEL_WY3 = "chunmi.cooker.wy3"
 MODEL_WY4 = "chunmi.cooker.wy4"
 MODEL_CMK7 = "xiaomi.cooker.cmk7"
 MODEL_CMC301 = "xiaomi.cooker.cmc301"
 # Models which use the MIoT protocol
-WY_MODELS = (MODEL_WY3, MODEL_WY4, MODEL_EH3, MODEL_CMC301)
+WY_MODELS = (MODEL_WY3, MODEL_WY4, MODEL_EH3, MODEL_C301, MODEL_CMC301)
 MODEL_R2 = "chunmi.cooker.r2"
 MODEL_R401 = "chunmi.cooker.r401"
 MODEL_ZWZ02 = "chunmi.cooker.zwz02"

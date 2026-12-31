@@ -1,4 +1,4 @@
-"""Common protocol of the chunmi.cooker.wy3, chunmi.cooker.wy4 and chunmi.cooker.eh3."""
+"""Common protocol of the chunmi.cooker.wy3, wy4, eh3 and c301."""
 
 import re
 import time
