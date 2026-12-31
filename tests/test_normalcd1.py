@@ -171,3 +171,11 @@ def test_unexpected_response(cooker: FakeCooker) -> None:
     cooker.normalcd1_properties = NORMALCD1_IDLE[:-1]
     with pytest.raises(DeviceException, match="Unexpected number of properties: 23"):
         Normalcd1("127.0.0.1", "0" * 32).status()
+
+
+async def test_additional_values(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test further values are ignored."""
+    cooker.normalcd1_properties = [*NORMALCD1_RUNNING, 0, "00"]
+    await setup(hass, cooker, MODEL_NORMALCD1)
+    assert value(hass, "sensor.xiaomi_miio_cooker_mode") == "running"
+    assert value(hass, "sensor.xiaomi_miio_cooker_error") == "none"
