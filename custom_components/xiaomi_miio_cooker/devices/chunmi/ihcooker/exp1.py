@@ -34,6 +34,9 @@ MODES: dict[str, str] = {
 class Exp1Status(DeviceStatus):
     """State of the induction cooker."""
 
+    # Encoding of the recipe names
+    _encoding = "gbk"
+
     def __init__(self, data: dict[str, Any]) -> None:
         """Initialize."""
         self.data = data
@@ -73,7 +76,7 @@ class Exp1Status(DeviceStatus):
     def recipe_name(self) -> str | None:
         """Return the name of the selected recipe."""
         name = bytes.fromhex(self.data["menu"])[1:-4].split(b"\0")[0]
-        return name.decode("gbk", errors="ignore").replace("\n", " ") or None
+        return name.decode(self._encoding, errors="ignore").replace("\n", " ") or None
 
     @property
     def error(self) -> str:
