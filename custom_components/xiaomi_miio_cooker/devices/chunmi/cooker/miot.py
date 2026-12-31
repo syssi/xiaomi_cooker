@@ -9,7 +9,7 @@ from miio.miot_device import DeviceStatus, MiotDevice
 from .device_settings import DisplaySettings
 from .errors import get_error
 from .interface import Cooker, CookingStage, Mode
-from .profile import MINUTES_PER_DAY, CookerException, CookingProfile
+from .profile import MINUTES_PER_DAY, CookerException, MenuProfile
 from .stages import COOKING_STAGES
 
 MODES: dict[int, str] = {
@@ -27,10 +27,6 @@ RICE_STAGES = tuple(COOKING_STAGES[stage] for stage in (0, 1, 3, 7, 10))
 STAGE_SEPARATOR = 0xAA
 # Two bytes in front of the temperatures
 HISTORY_OFFSET = 2
-
-# Other recipes don't belong to a button of the cooker
-LAST_MENU_ID = 4
-TEMPORARY_POSITION = 5
 
 
 def parse_history(
@@ -172,17 +168,11 @@ class MiotStatus(DeviceStatus):
         return None
 
 
-class MiotProfile(CookingProfile):
+class MiotProfile(MenuProfile):
     """Cooking profile."""
 
-    _offset = 8
     # The only program which supports the taste
     _fine_rice_id = 1
-
-    @property
-    def recipe_id(self) -> int:
-        """Return the id of the recipe."""
-        return int.from_bytes(self._data[3:7], "big")
 
     @property
     def is_schedule_supported(self) -> bool:
@@ -203,12 +193,6 @@ class MiotProfile(CookingProfile):
         """Set the hardness of the rice in percent."""
         # Soft (0), moderate (1) or rigid (2)
         self._data[19] = (hardness > 33) + (hardness > 67)
-
-    def mark_as_temporary(self) -> None:
-        """Don't replace the recipe which is stored at the cooker."""
-        if self.recipe_id > LAST_MENU_ID:
-            self._data[2] = TEMPORARY_POSITION
-            self._data[7] &= 0x7F
 
     @property
     def _delayed_duration(self) -> int:

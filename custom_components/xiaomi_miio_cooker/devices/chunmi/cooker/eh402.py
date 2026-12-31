@@ -8,7 +8,7 @@ from miio.device import DeviceStatus
 from .device_settings import DisplaySettings, change_flag
 from .errors import NO_ERROR, SENSOR_ERRORS, get_error
 from .interface import Cooker, Feature, Mode
-from .profile import MINUTES_PER_DAY, CookerException, CookingProfile
+from .profile import MINUTES_PER_DAY, CookerException, MenuProfile
 
 # Not essential
 OPTIONAL_PROPERTIES = ("code", "setting")
@@ -140,16 +140,10 @@ class Eh402Status(DeviceStatus):
         return DisplaySettings.from_flags(self.data["setting"], DISPLAY_ALWAYS_ON)
 
 
-class Eh402Profile(CookingProfile):
+class Eh402Profile(MenuProfile):
     """Cooking profile of the chunmi.cooker.eh402."""
 
     _lengths = (176,)
-    _offset = 8
-
-    @property
-    def recipe_id(self) -> int:
-        """Return the id of the recipe."""
-        return int.from_bytes(self._data[3:7], "big")
 
     @property
     def is_schedule_supported(self) -> bool:
@@ -222,6 +216,12 @@ class Eh402(Cooker):
         for name in OPTIONAL_PROPERTIES:
             data[name] = self._get_optional_property(name)
         return Eh402Status(data)
+
+    def start(self, profile: str) -> None:
+        """Start cooking a profile. The recipes of the cooker are retained."""
+        parsed = Eh402Profile(profile)
+        parsed.mark_as_temporary()
+        super().start(parsed.to_hex())
 
     def _send_stop_command(self) -> None:
         """Stop cooking."""

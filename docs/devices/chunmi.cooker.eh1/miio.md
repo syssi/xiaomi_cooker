@@ -120,17 +120,22 @@ remove it before you publish the response.**
 | `1` | Accepted, or ignored because the cooker is already cooking | ✘ not evaluated |
 | `4` | Wrong checksum | ✘ not evaluated, the integration validates the checksum before |
 
+Recipes with an id of 5 or higher are started as temporary ones. They aren't expected to replace a recipe which is stored at the cooker.
+
 The parts of the profile which are used by the integration:
 
 | Byte | Meaning | Support |
 |---|---|---|
+| 2 | Position at the menu | ✔ `05` (temporary) if the recipe id is 5 or higher |
+| 3-6 | Recipe id | ✔ |
+| 7 | Flags. `80`: the recipe is stored at the cooker, `40`: the start can be delayed, `20`: auto keep warm is possible | ✔ `80` is removed if the recipe id is 5 or higher |
 | 8-9 | Duration (hours, minutes) | ✔ |
 | 10-11 | Longest duration | ✔ |
 | 12-13 | Shortest duration | ✔ |
 | 14 | Bit `80`: delayed start. The other bits are the hours until the meal is ready | ◐ |
 | 15 | Bit `80`: auto keep warm. The other bits are the minutes until the meal is ready | ◐ |
 | 174-175 | Checksum, CRC-16/XMODEM of the bytes 0-173 | ✔ |
-| Others | Name, flags and heating curve | ⊘ never modified |
+| Others | Name and heating curve | ⊘ never modified |
 
 The delayed start is a period, not a time of day: the clock of the cooker doesn't matter. The integration adds the
 duration of the program to the start delay, as it does for the `chunmi.cooker.eh402`. An owner

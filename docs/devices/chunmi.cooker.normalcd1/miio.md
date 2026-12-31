@@ -143,15 +143,16 @@ remove it before you publish the response.**
 
 - The response is expected to be the same even if the checksum is wrong or the cooker is already cooking. The state must be requested to find out whether cooking was started.
 - Starting fine rice, quick rice, congee or keep warm is expected to store the options at the cooker. The button of the cooker may use them afterwards.
+- Recipes with an id of 5 or higher are started as temporary ones. They aren't expected to replace a recipe which is stored at the cooker.
 
 The parts of the profile which are used by the integration:
 
 | Byte | Meaning | Support |
 |---|---|---|
 | 0-1 | Type of the profile (`0110`) | ⊘ never modified |
-| 2 | Position at the menu | ⊘ never modified |
+| 2 | Position at the menu | ✔ `05` (temporary) if the recipe id is 5 or higher |
 | 3-6 | Recipe id | ✔ |
-| 7 | Flags. `40`: the start can be delayed, `20`: auto keep warm is possible | ✔ |
+| 7 | Flags. `80`: the recipe is stored at the cooker, `40`: the start can be delayed, `20`: auto keep warm is possible | ✔ `80` is removed if the recipe id is 5 or higher |
 | 8-9 | Duration (hours, minutes) | ✔ |
 | 10-11 | Longest duration | ✔ |
 | 12-13 | Shortest duration | ✔ |

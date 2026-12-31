@@ -8,7 +8,7 @@ from miio.device import DeviceStatus
 from .device_settings import DisplaySettings
 from .errors import ERRORS, NO_ERROR, get_error
 from .interface import Cooker, Feature, Mode
-from .profile import MINUTES_PER_DAY, CookerException, CookingProfile
+from .profile import MINUTES_PER_DAY, CookerException, MenuProfile
 
 # The order of the values reported by the cooker
 PROPERTIES = (
@@ -161,22 +161,16 @@ class NormalCd2Status(DeviceStatus):
         return DisplaySettings(display_always_on=self.data["c_led"] == 1)
 
 
-class NormalCd2Profile(CookingProfile):
+class NormalCd2Profile(MenuProfile):
     """Cooking profile of the chunmi.cooker.normalcd2."""
 
     _lengths = (133,)
-    _offset = 8
 
     def __init__(self, profile_hex: str) -> None:
         """Initialize."""
         super().__init__(profile_hex)
         if self._data[:2] != b"\x01\x10":
             raise CookerException("Invalid cooking profile: Made for another model")
-
-    @property
-    def recipe_id(self) -> int:
-        """Return the id of the recipe."""
-        return int.from_bytes(self._data[3:7], "big")
 
     @property
     def is_schedule_supported(self) -> bool:
@@ -262,6 +256,12 @@ class NormalCd2(Cooker):
         if len(values) < len(PROPERTIES):
             raise CookerException(f"Unexpected number of properties: {len(values)}")
         return NormalCd2Status(dict(zip(PROPERTIES, values, strict=False)))
+
+    def start(self, profile: str) -> None:
+        """Start cooking a profile. The recipes of the cooker are retained."""
+        parsed = NormalCd2Profile(profile)
+        parsed.mark_as_temporary()
+        super().start(parsed.to_hex())
 
     def _send_stop_command(self) -> None:
         """Stop cooking."""

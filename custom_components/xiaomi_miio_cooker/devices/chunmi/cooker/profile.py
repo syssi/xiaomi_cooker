@@ -9,6 +9,9 @@ MINUTES_PER_DAY = 24 * 60
 # The recipes below belong to the other programs of the cooker
 FIRST_FAVORITE_ID = 0x0100
 CHECKSUM_LENGTH = 2
+# Other recipes don't belong to a button of the cooker
+LAST_MENU_ID = 4
+TEMPORARY_POSITION = 5
 # Supported by induction cookers only
 POWER_LEVELS = range(1, 100)
 TARGET_TEMPERATURES = range(40, 191)
@@ -198,6 +201,23 @@ class CookingProfile:
     def to_hex(self) -> str:
         """Return the profile including the checksum."""
         return (self._data + self._checksum()).hex()
+
+
+class MenuProfile(CookingProfile):
+    """Cooking profile which contains the position at the menu of the cooker."""
+
+    _offset = 8
+
+    @property
+    def recipe_id(self) -> int:
+        """Return the id of the recipe."""
+        return int.from_bytes(self._data[3:7], "big")
+
+    def mark_as_temporary(self) -> None:
+        """Don't replace the recipe which is stored at the cooker."""
+        if self.recipe_id > LAST_MENU_ID:
+            self._data[2] = TEMPORARY_POSITION
+            self._data[7] &= 0x7F
 
 
 class ClassicProfile(CookingProfile):
