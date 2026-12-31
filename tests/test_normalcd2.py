@@ -225,7 +225,6 @@ async def test_rejected_options(
     ("profile", "error"),
     [
         (RICE, "Unexpected length of 121 bytes"),
-        (PROGRAMS["cake"][:-4] + "6677", "Checksum error"),
         (
             with_checksum(b"\x01\x3b" + bytes.fromhex(PROGRAMS["cake"])[2:-2]),
             "another model",
@@ -240,6 +239,16 @@ async def test_rejected_profiles(
     with pytest.raises(ServiceValidationError, match=error):
         await start(hass, profile=profile)
     assert not cooker.sent
+
+
+async def test_checksum_is_corrected(
+    hass: HomeAssistant, cooker: FakeCooker, caplog: pytest.LogCaptureFixture
+) -> None:
+    """Test a wrong checksum is corrected."""
+    await setup(hass, cooker, MODEL_NORMALCD2)
+    await start(hass, profile=PROGRAMS["cake"][:-4] + "6677")
+    assert sent_profile(cooker).hex() == PROGRAMS["cake"]
+    assert "checksum of the cooking profile is invalid" in caplog.text
 
 
 async def test_disabled_schedule(hass: HomeAssistant, cooker: FakeCooker) -> None:

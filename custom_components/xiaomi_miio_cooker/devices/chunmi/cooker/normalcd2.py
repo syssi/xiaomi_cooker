@@ -225,6 +225,8 @@ class NormalCd2(Cooker):
 
     _supported_models = ["chunmi.cooker.normalcd2"]
     profile_class = NormalCd2Profile
+    # The vendor provides recipes without a valid checksum
+    is_checksum_corrected = True
     modes = tuple(MODES.values())
     errors = (NO_ERROR, *ERRORS.values())
     features = frozenset(

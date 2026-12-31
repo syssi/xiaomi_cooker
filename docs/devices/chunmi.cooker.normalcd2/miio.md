@@ -159,7 +159,7 @@ The parts of the profile which are used by the integration:
 | 14 | Bit `80`: delayed start. The other bits are the hour at which the meal is ready | ✔ |
 | 15 | Bit `80`: auto keep warm. The other bits are the minute at which the meal is ready | ✔ |
 | 19 | Taste. `0`: soft, `1`: moderate, `2`: rigid | ✔ fine rice only |
-| 131-132 | Checksum, CRC-16/XMODEM of the bytes 0-130 | ✔ |
+| 131-132 | Checksum, CRC-16/XMODEM of the bytes 0-130 | ✔ corrected if it is wrong |
 | Others | Heating curve and unknown values | ⊘ never modified |
 
 A delayed start is a time of day. The clock of the cooker must be correct.

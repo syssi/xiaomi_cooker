@@ -2,6 +2,7 @@
 
 from datetime import datetime
 from enum import Enum, StrEnum, auto
+import logging
 import time
 from typing import Any, Protocol
 
@@ -9,7 +10,9 @@ from miio import DeviceError
 from propcache.api import cached_property
 
 from ...connection import Device
-from .profile import CookerException, CookingProfile
+from .profile import CookerException, CookingProfile, correct_checksum
+
+_LOGGER = logging.getLogger(__name__)
 
 # A cooker which was started less than two seconds ago confirms the stop command but
 # continues cooking
@@ -172,6 +175,8 @@ class Cooker(Device):
     programs: dict[str, str] = {}
     # None if the format of the profiles is unknown
     profile_class: type[CookingProfile] | None = None
+    # True if a wrong checksum of a profile is corrected instead of rejected
+    is_checksum_corrected = False
     features: frozenset[Feature] = frozenset()
     # Modes which are expected to be reported
     modes: tuple[str, ...] = ()
@@ -213,6 +218,14 @@ class Cooker(Device):
         """Return the validated profile."""
         if self.profile_class is None:
             raise CookerException("Cooking profiles aren't supported by this model")
+        if self.is_checksum_corrected:
+            corrected = correct_checksum(profile)
+            if corrected != profile:
+                _LOGGER.warning(
+                    "The checksum of the cooking profile is invalid and will be "
+                    "corrected. Please make sure the profile is complete and unaltered"
+                )
+            profile = corrected
         return self.profile_class(profile)
 
     def status(self) -> CookerStatus:
