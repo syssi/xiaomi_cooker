@@ -3,6 +3,10 @@
 from .errors import NO_ERROR
 from .wy import MAPPING, WyCooker, WyProfile, WyStatus
 
+# https://home.miot-spec.com/spec/chunmi.cooker.eh3
+# The property 3.21 reports boiling water instead of a missing pot
+EH3_MAPPING = {name: entry for name, entry in MAPPING.items() if name != "no_pan_flag"}
+
 EXTRA_QUICK_RICE_ID = 1
 # Minutes. The program takes 28 minutes if it's started immediately.
 DELAYED_EXTRA_QUICK_RICE_DURATION = 40
@@ -41,13 +45,7 @@ class Eh3(WyCooker):
     """The chunmi.cooker.eh3."""
 
     _supported_models = ["chunmi.cooker.eh3"]
-    # https://home.miot-spec.com/spec/chunmi.cooker.eh3
-    # The property 3.21 reports boiling water instead of a missing pot
-    _mappings = {
-        "chunmi.cooker.eh3": {
-            name: entry for name, entry in MAPPING.items() if name != "no_pan_flag"
-        }
-    }
+    _mappings = {"chunmi.cooker.eh3": EH3_MAPPING}
     status_class = Eh3Status
     profile_class = Eh3Profile
     errors = (NO_ERROR, *Eh3Status._faults.values())

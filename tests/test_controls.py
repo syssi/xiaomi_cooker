@@ -43,6 +43,7 @@ from .conftest import (
     HOST,
     IDLE,
     KEEP_WARM,
+    MODEL_C301,
     MODEL_CMC301,
     MODEL_CMK7,
     MODEL_EH3,
@@ -227,6 +228,7 @@ async def test_all_programs(
         # The profiles of the vendor are set to soft
         if program == "fine_rice" and model in (
             MODEL_EH3,
+            MODEL_C301,
             MODEL_CMC301,
             *CUSTOM_MODELS,
         ):

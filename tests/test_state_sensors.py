@@ -11,6 +11,7 @@ import pytest
 from .conftest import (
     IDLE,
     INDUCTION_SHUTDOWN,
+    MODEL_C301,
     MODEL_CMC301,
     MODEL_CMK7,
     MODEL_EH3,
@@ -94,6 +95,7 @@ async def test_error(
         (MODEL_WY3, "high_voltage"),
         (MODEL_WY4, "high_voltage"),
         (MODEL_EH3, "low_voltage"),
+        (MODEL_C301, "low_voltage"),
         # The meaning is known for the failures of the sensors only
         (MODEL_MULTI, "Error 2"),
         (MODEL_PRE, "Error 2"),
