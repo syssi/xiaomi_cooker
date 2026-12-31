@@ -65,7 +65,7 @@ The cooker must be asked for each property separately because python-miio adds a
 | `taste` | `8` | Taste | ✔ sensor taste |
 | `temp` | `27` | Current temperature in °C | ✔ sensor temperature |
 | `rice` | `60` | Rice id | ✔ sensor rice id |
-| `favs` | `00000afe` | Recipe id of the favorite, hex | ✔ sensor favorite |
+| `favs` | `00000afe` | Recipe id of the favorite, hex. `ffffffff`: none | ✔ sensor favorite |
 | `t_kw` | `0` | Time of keeping warm | ✘ requested but not shown |
 | `akw` | `1` | Auto keep warm. `1`: on, `2`: off | ✘ requested but not shown |
 | `setting` | `0` | Value of `set_info` | ✔ switch display always on |

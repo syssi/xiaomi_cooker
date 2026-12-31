@@ -27,6 +27,10 @@ MODES = {
 }
 
 
+# Reported if there is no favorite
+NO_FAVORITE = (0, 0xFFFFFFFF)
+
+
 class Eh1Stage(DeviceStatus):
     """Container for the cooking stage of the MultiCooker."""
 
@@ -126,9 +130,10 @@ class Eh1Status(DeviceStatus):
     def favorite(self) -> int | None:
         """Return the recipe id of the favorite or None if it's missing or invalid."""
         try:
-            return int(self.data["favs"], 16) or None
+            favorite = int(self.data["favs"], 16)
         except (TypeError, ValueError):
             return None
+        return None if favorite in NO_FAVORITE else favorite
 
 
 class Eh1Profile(MenuProfile):

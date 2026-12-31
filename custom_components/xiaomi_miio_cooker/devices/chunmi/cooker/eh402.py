@@ -40,6 +40,11 @@ PROPERTIES = (
 )
 
 
+# Reported if there is no favorite. The second one was observed at the
+# chunmi.cooker.eh1.
+NO_FAVORITE = (0, 0xFFFFFFFF)
+
+
 class Eh402Stage(DeviceStatus):
     """Cooking stage. The meaning of the numbers is unknown."""
 
@@ -102,8 +107,9 @@ class Eh402Status(DeviceStatus):
 
     @property
     def favorite(self) -> int | None:
-        """Return the recipe id of the favorite."""
-        return int(self.data["favs"], 16) or None
+        """Return the recipe id of the favorite or None if there isn't any."""
+        favorite = int(self.data["favs"], 16)
+        return None if favorite in NO_FAVORITE else favorite
 
     @property
     def temperature(self) -> int:
