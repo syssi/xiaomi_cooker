@@ -89,6 +89,9 @@ class Cmc301(WyCooker):
                 raise
             return None
 
+    def _get_lid_temperature(self) -> None:
+        """Return None because the cooker doesn't provide the inspection data."""
+
     def _get_history(self) -> str | None:
         """Fetch the temperatures of the current cooking process."""
         history = self._request_property(2, 28)

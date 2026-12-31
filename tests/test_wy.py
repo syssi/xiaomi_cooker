@@ -21,13 +21,24 @@ from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.wy import (
 from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.wy3 import Wy3
 from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.wy4 import Wy4
 
-from .conftest import MODEL_WY3, MODEL_WY4, FakeCooker, build_device_error
+from .conftest import (
+    MODEL_CMC301,
+    MODEL_WY3,
+    MODEL_WY4,
+    WY_MODELS,
+    FakeCooker,
+    build_device_error,
+)
 from .test_controls import COOKING, START, STOP, press, select, sent_profile, setup
 from .test_controls import value as state
 from .test_device_settings import DISPLAY_ALWAYS_ON, change
 from .test_services import build_profile, start
 
 NOW = datetime(2026, 1, 15, 23, 30)
+# Recorded at a real chunmi.cooker.wy3 while cooking
+INSPECTION_DATA = (
+    '"Voltage_234","TopTemp_91","BottomTemp_84","IgbtTemp_48","CommunicationState_0"'
+)
 SENSOR = "sensor.xiaomi_miio_cooker_"
 FINE_RICE = Wy3.programs["fine_rice"]
 # Header, recipe id, flags, duration, maximum, minimum, schedule, auto keep warm
@@ -43,6 +54,7 @@ START_COOKING = (3, 1)
 CANCEL_COOKING = (3, 2)
 SET_SETTING = (3, 5)
 GET_SETTING = (3, 6)
+GET_INSPECTION_DATA = (3, 7)
 GET_HISTORY = (3, 9)
 
 
@@ -150,12 +162,52 @@ async def test_history_of_rice_programs(
     assert (GET_HISTORY in actions) == requested
 
 
+@pytest.mark.parametrize("model", [*WY_MODELS])
+@pytest.mark.parametrize("status", [1, 2, 3, 4])
+async def test_lid_temperature(
+    hass: HomeAssistant, cooker: FakeCooker, status: int, model: str
+) -> None:
+    """Test the temperature is known at any time and independent of the history."""
+    cooker.wy_properties.update({STATUS: status, MENU_ID: 3})
+    cooker.wy_results[GET_INSPECTION_DATA] = {15: INSPECTION_DATA}
+    cooker.wy_results[GET_HISTORY] = {18: "0000"}
+    await setup(hass, cooker, model)
+    expected = STATE_UNKNOWN if model == MODEL_CMC301 else "91"
+    assert state(hass, f"{SENSOR}temperature") == expected
+
+
+@pytest.mark.parametrize(
+    ("data", "temperature"),
+    [
+        (INSPECTION_DATA, "91"),
+        ("TopTemp_0", "0"),
+        # The last temperature of the history
+        ('"BottomTemp_84"', "45"),
+        ('"TopTemp_"', "45"),
+        ("", "45"),
+        (None, "45"),
+        (7, "45"),
+    ],
+)
+async def test_inspection_data(
+    hass: HomeAssistant, cooker: FakeCooker, data: Any, temperature: str
+) -> None:
+    """Test the history is used if the temperature of the lid is missing."""
+    cooker.wy_properties[STATUS] = 2
+    cooker.wy_results[GET_INSPECTION_DATA] = {15: data}
+    await setup(hass, cooker, MODEL_WY3)
+    assert state(hass, f"{SENSOR}temperature") == temperature
+    assert state(hass, f"{SENSOR}program_phase") == "soaking"
+
+
 async def test_optional_values(hass: HomeAssistant, cooker: FakeCooker) -> None:
     """Test the cooker is available if it rejects the additional requests."""
     cooker.wy_properties.update({STATUS: 2, LEFT_TIME: 60})
     for key in (FAULT, (3, 8), (3, 9), NO_PAN_FLAG):
         del cooker.wy_properties[key]
-    cooker.wy_errors = {GET_SETTING: -4004, GET_HISTORY: -4004}
+    cooker.wy_errors = dict.fromkeys(
+        (GET_SETTING, GET_INSPECTION_DATA, GET_HISTORY), -4004
+    )
     await setup(hass, cooker, MODEL_WY3)
     assert state(hass, f"{SENSOR}mode") == "running"
     for name in ("temperature", "error", "rice_id", "taste"):
