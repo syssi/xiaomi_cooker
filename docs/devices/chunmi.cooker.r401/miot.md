@@ -4,8 +4,8 @@ The protocol is the same as the one of the [chunmi.cooker.r2](../chunmi.cooker.r
 and the profile are described there.** This document lists the differences. The code of the model is located at
 `devices/chunmi/cooker/r401.py`, the common part at `devices/chunmi/cooker/miot_custom.py`.
 
-**Nothing was verified at a real `chunmi.cooker.r401` yet.** The commands and responses are the expected ones, the
-examples weren't recorded at a device. Please add the responses of a real device to
+**The integration wasn't tested at a real `chunmi.cooker.r401` yet.** The state of an idle cooker shown below was
+recorded at a device, the other commands and responses are the expected ones. Please add the responses of a real device to
 [#63](https://github.com/syssi/xiaomi_cooker/issues/63).
 
 The numbers are part of the [public specification](https://home.miot-spec.com/spec/chunmi.cooker.r401).
@@ -15,6 +15,22 @@ The numbers are part of the [public specification](https://home.miot-spec.com/sp
 - The first two bytes of the profiles are `0102` instead of `0201`. The heating curves differ.
 - The vendor provides two profiles for fine rice. The integration uses the one which starts with `0102` like all other
   programs of the model.
+
+## Example of the state
+
+Recorded at an idle cooker:
+
+| Property | Value |
+|---|---|
+| `menu` | `"0404000000000000000000000000000000000005"`, the quotation marks are part of the value |
+| `t-cook` | `60` |
+| `t-left` | `3600` |
+| `t-pre` | `0` |
+| `taste` | `0` |
+| `akw` | `1` |
+| `temp` | `75` |
+| `show-led` | `0` |
+| `e-code` | `0` |
 
 ## Programs
 
@@ -46,4 +62,4 @@ The default duration in brackets:
 
 1. **Test at a real device** ([#63](https://github.com/syssi/xiaomi_cooker/issues/63)): state, start, stop, start
    delay and the display setting.
-2. Add example responses of the device to this document.
+2. Add further example responses of the device to this document.
