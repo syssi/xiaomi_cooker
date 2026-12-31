@@ -111,6 +111,7 @@ Other numbers are shown as `Error 12` for example.
 | `2` | Cooking | ✔ `running` |
 | `3` | Keeping warm | ✔ `auto_keep_warm` |
 | `4` | Waiting for the delayed start | ✔ `pre_cook`. The remaining time is unknown because it doesn't include the delay |
+| `5` | Unknown, not expected to be cooking | ◐ handled as idle, shown as unknown |
 | `6` | Adjusted at the cooker | ◐ handled as idle, shown as unknown |
 | `8` | Failure | ✔ `error` and sensor error |
 

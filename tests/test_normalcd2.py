@@ -95,6 +95,7 @@ async def test_running(hass: HomeAssistant, cooker: FakeCooker) -> None:
         (1, "waiting", STATE_OFF, "0"),
         (3, "auto_keep_warm", STATE_ON, "0"),
         (4, "pre_cook", STATE_ON, STATE_UNKNOWN),
+        (5, STATE_UNKNOWN, STATE_OFF, "0"),
         (6, STATE_UNKNOWN, STATE_OFF, "0"),
         (8, "error", STATE_ON, "0"),
         (99, STATE_UNKNOWN, STATE_ON, "0"),
