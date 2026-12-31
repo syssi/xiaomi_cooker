@@ -143,8 +143,8 @@ class Normalcd1Status(DeviceStatus):
 
     @property
     def stage(self) -> Normalcd1Stage | None:
-        """Return the current cooking stage."""
-        return None if self.is_idle else Normalcd1Stage(self.data)
+        """Return the current cooking stage. The last one is reported afterwards."""
+        return Normalcd1Stage(self.data) if self.mode == Mode.RUNNING else None
 
     @property
     def error(self) -> str | None:
