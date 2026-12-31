@@ -99,8 +99,13 @@ async def test_error(
         (2, 2, "", STATE_UNKNOWN),
         (2, 2, "?", STATE_UNKNOWN),
         (2, 2, None, STATE_UNKNOWN),
-        # Recorded by the rice programs only
-        (2, 3, "0000191eaa2d", STATE_UNKNOWN),
+        (2, 3, "0000191eaa2d", "45"),
+        # Recorded at a real cooker, which was still waiting for the delayed start
+        (3, 3, "", STATE_UNKNOWN),
+        (3, 3, "1a", STATE_UNKNOWN),
+        (3, 3, "1a1a1a", "26"),
+        (3, 2, "1a1a1a1a1a", "26"),
+        (4, 2, "0000191eaa2d", STATE_UNKNOWN),
         (1, 2, "0000191eaa2d", STATE_UNKNOWN),
     ],
 )
@@ -118,6 +123,30 @@ async def test_temperature(
     )
     await setup(hass, cooker)
     assert state(hass, f"{SENSOR}temperature") == temperature
+
+
+@pytest.mark.parametrize(
+    ("status", "recipe_id", "phase", "taste"),
+    [
+        (2, 2, "1", "1"),
+        # The stages of the program are unknown
+        (2, 3, STATE_UNKNOWN, "1"),
+        (3, 2, STATE_UNKNOWN, STATE_UNKNOWN),
+    ],
+)
+async def test_stage(
+    hass: HomeAssistant,
+    cooker: FakeCooker,
+    status: int,
+    recipe_id: int,
+    phase: str,
+    taste: str,
+) -> None:
+    """Test the stage is known while cooking rice only."""
+    cooker.cmc301_properties.update({STATUS: status, RECIPE_ID: recipe_id})
+    await setup(hass, cooker)
+    assert state(hass, f"{SENSOR}program_phase_id") == phase
+    assert state(hass, f"{SENSOR}taste") == taste
 
 
 async def test_start_and_stop(hass: HomeAssistant, cooker: FakeCooker) -> None:

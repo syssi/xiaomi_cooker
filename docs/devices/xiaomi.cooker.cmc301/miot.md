@@ -5,8 +5,8 @@ integration. The code of the model is located at `devices/xiaomi/cooker/cmc301.p
 [chunmi.cooker.eh3](../chunmi.cooker.eh3/miot.md): the format of the profiles is the same. The numbers of the properties
 and actions, the recipe ids and the error numbers differ.
 
-**Nothing was verified at a real `xiaomi.cooker.cmc301` yet.** The commands and responses are the expected ones, the
-examples weren't recorded at a device.
+**The integration wasn't tested at a real `xiaomi.cooker.cmc301` yet.** The responses which are described as recorded or observed
+at a real device were reported by users, the others are the expected ones.
 
 The cooker uses the MIoT protocol: `get_properties`, `set_properties` and `action` address a property by `siid` and
 `piid` and an action by `siid` and `aiid`. The numbers are part of the
@@ -55,7 +55,12 @@ Support:
 A missing pot isn't reported. Other numbers are shown as `Error 8` for example.
 
 The history consists of two bytes in front and a byte per temperature in °C. `aa` marks the beginning of the next stage.
-The integration requests it while the programs fine rice and extra quick rice are running. The rice id isn't reported.
+The integration requests it while a program is running or its start is delayed. It's empty until the cooker records the
+first temperature. The program phase is known for fine rice and extra quick rice only. The rice id isn't reported.
+
+A real cooker with the firmware `1.1.3` was still waiting for the delayed start (`3`) when the remaining time of congee
+fell below the cooking duration. The history grew nevertheless: `1a1a1a`, `1a1a1a1a`, `1a1a1a1a1a`. It's empty after
+cooking was stopped.
 
 ## Actions
 
