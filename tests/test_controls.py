@@ -50,6 +50,7 @@ from .conftest import (
     MODEL_K1PRO1,
     MODEL_MINI1,
     MODEL_MULTI,
+    MODEL_NAEG1,
     MODEL_NORMALCD1,
     RUNNING,
     TOKEN,
@@ -73,7 +74,7 @@ TASTE_CURVES = {
         "rigid": [6, 7, 8, 10, 12],
     }
     for soft, models in (
-        ([12, 13, 14, 14, 18], ("normal1", "normal2", "normal5", "najpn1")),
+        ([12, 13, 14, 14, 18], ("normal1", "normal2", "normal5", "najpn1", "naeg1")),
         ([11, 12, 12, 12, 18], ("normal3", "normal4")),
     )
     for model in (f"chunmi.cooker.{name}" for name in models)
@@ -366,7 +367,7 @@ async def test_adjustable_duration(
     await setup(hass, cooker, model)
     for program, limits in {
         "congee": (40, 240),
-        "cake": (40 if model == MODEL_K1PRO1 else 50, 60),
+        "cake": (40 if model in (MODEL_K1PRO1, MODEL_NAEG1) else 50, 60),
         "yogurt": (360, 720),
         "stewed_soup": (60, 240),
     }.items():
@@ -380,11 +381,13 @@ async def test_adjustable_duration(
 
 @pytest.mark.parametrize("model", [*CLASSIC_MODELS, MODEL_NORMALCD1])
 async def test_steaming(hass: HomeAssistant, cooker: FakeCooker, model: str) -> None:
-    """Test the start can be delayed and the heating curve isn't shifted."""
+    """Test the start delay and that the heating curve isn't shifted."""
     await setup(hass, cooker, model)
     await select(hass, "steaming")
-    assert value(hass, START_DELAY) == "0"
-    if "normal" in model:
+    # The profile of the naeg1 doesn't support a delayed start
+    expected = STATE_UNAVAILABLE if model == MODEL_NAEG1 else "0"
+    assert value(hass, START_DELAY) == expected
+    if "normal" in model or model == MODEL_NAEG1:
         profile = bytes.fromhex(COOKERS[model].programs["steaming"])
         position = 87 if model == MODEL_NORMALCD1 else 69
         assert profile[position : position + 4].hex() == "280a003c"
@@ -581,6 +584,8 @@ async def test_stop_after_unconfirmed_start(
         ("chunmi.cooker.normal3", "0009", "end02"),
         ("chunmi.cooker.normal4", "0017", "end02"),
         ("chunmi.cooker.normal5", "0008", "end02"),
+        ("chunmi.cooker.naeg1", "0001", "end02"),
+        ("chunmi.cooker.naeg1", None, "end02"),
     ],
 )
 async def test_stop_command(

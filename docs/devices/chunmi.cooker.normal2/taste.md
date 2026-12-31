@@ -99,8 +99,8 @@ A profile with the undefined value 50 was started and stopped after 24 seconds. 
 - The effect of the bytes 22, 36, 50 and 64. They may belong to a later stage, which wasn't
   reached by the runs with a soft or rigid curve.
 - The difference in the taste of real rice.
-- Other amounts of water and other models. The `chunmi.cooker.normal1`, `normal3`, `normal4`, `normal5` and `najpn1` use
-  the same moderate values but weren't measured.
+- Other amounts of water and other models. The `chunmi.cooker.normal1`, `normal3`, `normal4`, `normal5`, `najpn1` and
+  `naeg1` use the same moderate values but weren't measured.
 
 A complete run with the soft and the rigid curve would answer the first one.
 
