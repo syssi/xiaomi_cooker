@@ -217,6 +217,7 @@
       "mode": {
         "name": "Mode",
         "state": {
+          "add_ingredients": "Add ingredients",
           "adjusting": "Adjusted at the device",
           "auto_keep_warm": "Keeping warm",
           "cancel": "Canceled",

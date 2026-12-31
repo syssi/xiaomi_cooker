@@ -217,6 +217,7 @@
       "mode": {
         "name": "Modus",
         "state": {
+          "add_ingredients": "Zutaten hinzufügen",
           "adjusting": "Einstellung am Gerät",
           "auto_keep_warm": "Hält warm",
           "cancel": "Abgebrochen",
