@@ -67,7 +67,7 @@ integration requests the used properties only.
 | `taste` | Taste | ✔ sensor taste |
 | `temp` | Current temperature in °C | ✔ sensor temperature |
 | `rice` | Rice id | ✔ sensor rice id |
-| `favs` | Recipe id of the favorite, hex | ✔ sensor favorite |
+| `favs` | Recipe id of the favorite, hex. `ffffffff` is expected to mean none | ✔ sensor favorite |
 | `t_kw` | Time of keeping warm | ✘ |
 | `akw` | Auto keep warm | ✘ |
 | `setting` | Value of `set_info` | ✔ switch display always on |

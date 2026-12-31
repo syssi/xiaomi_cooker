@@ -357,6 +357,8 @@ async def test_favorite(
     ("reported", "favorite"),
     [
         ("0", STATE_UNKNOWN),
+        # Recorded at a real cooker without a favorite
+        ("ffffffff", STATE_UNKNOWN),
         ("00000009", "cake"),
         ("00000afe", "cake"),
         ("00000123", "Recipe 291"),

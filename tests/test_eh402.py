@@ -1,6 +1,6 @@
 """Test the chunmi.cooker.eh402."""
 
-from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE
+from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
 import pytest
@@ -58,6 +58,23 @@ async def test_program_id(hass: HomeAssistant, cooker: FakeCooker) -> None:
     cooker.multi_properties["menu"] = "0505" + "0" * 28 + "00010002"
     await setup(hass, cooker, MODEL_EH402)
     assert value(hass, "sensor.xiaomi_miio_cooker_program") == "Recipe 65538"
+
+
+@pytest.mark.parametrize(
+    ("reported", "favorite"),
+    [
+        ("00000000", STATE_UNKNOWN),
+        ("ffffffff", STATE_UNKNOWN),
+        ("00000123", "Recipe 291"),
+    ],
+)
+async def test_favorite(
+    hass: HomeAssistant, cooker: FakeCooker, reported: str, favorite: str
+) -> None:
+    """Test the favorite is unknown if there isn't any."""
+    cooker.multi_properties["favs"] = reported
+    await setup(hass, cooker, MODEL_EH402)
+    assert value(hass, "sensor.xiaomi_miio_cooker_favorite") == favorite
 
 
 async def test_controls(hass: HomeAssistant, cooker: FakeCooker) -> None:
