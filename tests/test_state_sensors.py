@@ -118,7 +118,7 @@ async def test_error_of_models(
 
 
 @pytest.mark.parametrize(
-    "model", ["normal1", "normal2", "normal3", "normal4", "normal5", "najpn1"]
+    "model", ["normal1", "normal2", "normal3", "normal4", "normal5", "najpn1", "naeg1"]
 )
 @pytest.mark.parametrize(
     ("func", "stage", "error"),

@@ -21,6 +21,7 @@ Credits: Thanks to [Rytilahti](https://github.com/rytilahti/python-miio) for all
 |                           | chunmi.cooker.normal4  | |
 |                           | chunmi.cooker.normal5  | |
 |                           | chunmi.cooker.najpn1   | Experimental, not tested yet. [Supported commands](docs/devices/chunmi.cooker.najpn1/miio.md) |
+|                           | chunmi.cooker.naeg1    | Experimental, not tested yet. [Supported commands](docs/devices/chunmi.cooker.naeg1/miio.md) |
 |                           | chunmi.cooker.normalcd1 | Experimental, not tested yet |
 | Mi Smart Pressure Cooker  | chunmi.cooker.press1   | YLIH01CM  |
 |                           | chunmi.cooker.press2   | |
@@ -96,7 +97,7 @@ The favorite and the device settings are stored at the cooker and aren't changed
 
 The switch **cooking** is an alternative to the buttons. Turning it on starts the selected program unless the cooker is busy already. It's on until the cooker is idle again, that is also during the start delay and while keeping warm. Turning it off stops the cooker.
 
-The **taste** is the hardness of the rice: soft, moderate (default) or rigid. It's supported by the program fine rice only. At the `chunmi.cooker.normal1` to `chunmi.cooker.normal5` and the `chunmi.cooker.najpn1` it changes the heating curve: soft rice absorbs water for 18 minutes, moderate rice for 15 minutes and rigid rice for 12 minutes.
+The **taste** is the hardness of the rice: soft, moderate (default) or rigid. It's supported by the program fine rice only. At the `chunmi.cooker.normal1` to `chunmi.cooker.normal5`, the `chunmi.cooker.najpn1` and the `chunmi.cooker.naeg1` it changes the heating curve: soft rice absorbs water for 18 minutes, moderate rice for 15 minutes and rigid rice for 12 minutes.
 
 The start delay is used once and reset afterwards. All models except the `chunmi.cooker.eh1`, `chunmi.cooker.c301`, `chunmi.cooker.cmwy3`, `chunmi.cooker.cmwy4`, `chunmi.cooker.eh3`, `chunmi.cooker.eh402`, `chunmi.cooker.r2`, `chunmi.cooker.r401`, `chunmi.cooker.wy3`, `chunmi.cooker.wy4`, `chunmi.cooker.zwz02`, `chunmi.pre_cooker.mini1`, `xiaomi.cooker.cmc301` and `xiaomi.cooker.cmk7` are programmed with a time of day: the clock of the cooker must match the time zone of Home Assistant. The meal must be ready within the next 24 hours.
 
@@ -117,7 +118,7 @@ The recipe is available immediately. It can be changed or deleted at the same pa
 
 * The length, the duration and the checksum of the profile are checked. The checksum doesn't match anymore if you change the profile: Submit the form, enable *Correct the checksum* and submit it again.
 * **The effect of the profile on the food and the cooker isn't checked.** Stay close to the cooker if you use it for the first time.
-* The cooker reports the number of a recipe only. For this reason a recipe is shown by the name of the provided program unless it has got its own number. It can be used as **favorite** only if it has got its own number of 256 or higher. The number is stored at the first two bytes of the profile of the `chunmi.cooker.normal1` to `normal5`, `najpn1`, `press1` and `press2`: Replace `0100` (cake) by `0123` for example.
+* The cooker reports the number of a recipe only. For this reason a recipe is shown by the name of the provided program unless it has got its own number. It can be used as **favorite** only if it has got its own number of 256 or higher. The number is stored at the first two bytes of the profile of the `chunmi.cooker.normal1` to `normal5`, `najpn1`, `naeg1`, `press1` and `press2`: Replace `0100` (cake) by `0123` for example.
 * The `chunmi.cooker.eh1` doesn't show the names of own recipes while cooking.
 * Own recipes aren't available for the `chunmi.pre_cooker.eh1`, `chunmi.ihcooker.exp1` and `imibar.cooker.mbihr3`.
 

@@ -22,6 +22,7 @@ from custom_components.xiaomi_miio_cooker.const import (
 )
 
 MODEL_NORMAL2 = "chunmi.cooker.normal2"
+MODEL_NAEG1 = "chunmi.cooker.naeg1"
 MODEL_MULTI = "chunmi.cooker.eh1"
 MODEL_INDUCTION = "chunmi.ihcooker.exp1"
 MODEL_IHCOOKER_V1 = "chunmi.ihcooker.v1"
