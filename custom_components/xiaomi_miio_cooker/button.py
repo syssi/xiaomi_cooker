@@ -20,8 +20,9 @@ from .entity import XiaomiCookerEntity
 
 PARALLEL_UPDATES = 1
 
-START = ButtonEntityDescription(key="start")
-STOP = ButtonEntityDescription(key="stop")
+# The switch cooking provides the same
+START = ButtonEntityDescription(key="start", entity_registry_enabled_default=False)
+STOP = ButtonEntityDescription(key="stop", entity_registry_enabled_default=False)
 PAUSE = ButtonEntityDescription(key="pause")
 RESUME = ButtonEntityDescription(key="resume")
 SILENCE_REMINDER = ButtonEntityDescription(key="silence_reminder")
@@ -65,6 +66,15 @@ class XiaomiCookerStartButton(XiaomiCookerEntity, ButtonEntity):
 
 class XiaomiCookerStopButton(XiaomiCookerEntity, ButtonEntity):
     """Stop cooking."""
+
+    @property
+    def entity_registry_enabled_default(self) -> bool:
+        """Return True if the switch cooking can't replace the button."""
+        cooker = self.coordinator.cooker
+        # The switch is missing if the cooker can't be started. It's off already if
+        # an unlocked lid of a pressure cooker must be confirmed.
+        is_required = not cooker.programs or Feature.LID_LOCK in cooker.features
+        return is_required or super().entity_registry_enabled_default
 
     async def async_press(self) -> None:
         """Stop cooking."""

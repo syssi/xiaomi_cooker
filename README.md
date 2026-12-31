@@ -99,9 +99,11 @@ The favorite and the device settings are stored at the cooker and aren't changed
 
 1. Select a **program**. The other settings are reset to the defaults of the program.
 2. Adjust the **cooking duration**, **start delay**, **auto keep warm** and **taste** if required. A setting is unavailable if it isn't supported by the program.
-3. Press **start**. The settings are sent to the cooker and it starts heating. Changing them afterwards doesn't affect the running cooking process.
+3. Turn on the switch **cooking**. The settings are sent to the cooker and it starts heating. Changing them afterwards doesn't affect the running cooking process.
 
-The switch **cooking** is an alternative to the buttons. Turning it on starts the selected program unless the cooker is busy already. It's on until the cooker is idle again, that is also during the start delay and while keeping warm. Turning it off stops the cooker.
+Turning the switch **cooking** on starts the selected program unless the cooker is busy already. It's on until the cooker is idle again, that is also during the start delay and while keeping warm. Turning it off stops the cooker.
+
+The buttons **start** and **stop** are an alternative to the switch and disabled by default. Enable them at the settings of the entity if you need them. The stop button is enabled by default at the `chunmi.pre_cooker.eh1` and `chunmi.pre_cooker.mini1` because the switch can't replace it there. The same applies to the models which can't be started by this integration: the `imibar.cooker.mbihr3` and all induction cookers except the `chunmi.ihcooker.v1`.
 
 The **taste** is the hardness of the rice: soft, moderate (default) or rigid. It's supported by the program fine rice only. At the `chunmi.cooker.normal1` to `chunmi.cooker.normal5`, the `chunmi.cooker.najpn1` and the `chunmi.cooker.naeg1` it changes the heating curve: soft rice absorbs water for 18 minutes, moderate rice for 15 minutes and rigid rice for 12 minutes.
 
@@ -162,7 +164,7 @@ The support is experimental and wasn't tested yet. Please stay close to the cook
 | Number (device settings) | display timeout, lid open timeout, lid warning time (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1`, `chunmi.cooker.c301`, `chunmi.cooker.cmwy3`, `chunmi.cooker.cmwy4`, `chunmi.cooker.eh3`, `chunmi.cooker.r2`, `chunmi.cooker.r401`, `chunmi.cooker.wy3`, `chunmi.cooker.wy4`, `chunmi.cooker.zwz02`, `chunmi.pre_cooker.eh1`, `chunmi.pre_cooker.mini1`, `xiaomi.cooker.cmc301` and `xiaomi.cooker.cmk7`) |
 | Switch (device settings) | display always on (not available for `chunmi.pre_cooker.mini1` and `xiaomi.cooker.cmk7`) |
 | Switch (device settings) | delayed lid warning (not available for `chunmi.cooker.eh1`, `chunmi.cooker.eh402`, `chunmi.cooker.normalcd1`, `chunmi.cooker.normalcd2`, `chunmi.cooker.k1pro1`, `chunmi.cooker.c301`, `chunmi.cooker.cmwy3`, `chunmi.cooker.cmwy4`, `chunmi.cooker.eh3`, `chunmi.cooker.r2`, `chunmi.cooker.r401`, `chunmi.cooker.wy3`, `chunmi.cooker.wy4`, `chunmi.cooker.zwz02`, `chunmi.pre_cooker.eh1`, `chunmi.pre_cooker.mini1`, `xiaomi.cooker.cmc301` and `xiaomi.cooker.cmk7`) |
-| Button | start, stop |
+| Button | start, stop (disabled by default, see [cooking](#cooking)) |
 | Button (`chunmi.cooker.normal2` only) | silence reminder |
 | Button (`chunmi.ihcooker.v1` only) | pause, resume |
 | Button (device settings) | synchronize clock (`chunmi.cooker.normal2` and `chunmi.cooker.normal3` only) |
@@ -203,13 +205,12 @@ Dashboard example:
 type: entities
 title: Rice cooker
 entities:
+  - switch.xiaomi_miio_cooker_cooking
   - select.xiaomi_miio_cooker_program
   - number.xiaomi_miio_cooker_cooking_duration
   - number.xiaomi_miio_cooker_start_delay
   - switch.xiaomi_miio_cooker_auto_keep_warm
   - select.xiaomi_miio_cooker_taste
-  - button.xiaomi_miio_cooker_start
-  - button.xiaomi_miio_cooker_stop
   - sensor.xiaomi_miio_cooker_mode
   - sensor.xiaomi_miio_cooker_remaining
   - sensor.xiaomi_miio_cooker_temperature
@@ -257,9 +258,9 @@ sequence:
       entity_id: number.xiaomi_miio_cooker_start_delay
     data:
       value: 300
-  - action: button.press
+  - action: switch.turn_on
     target:
-      entity_id: button.xiaomi_miio_cooker_start
+      entity_id: switch.xiaomi_miio_cooker_cooking
 ```
 
 The order is important because the start delay is reset if another program is selected.
