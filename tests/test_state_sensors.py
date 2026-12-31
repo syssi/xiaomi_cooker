@@ -35,6 +35,7 @@ from .conftest import (
 )
 from .test_controls import MODE, setup, value
 
+MODEL_PRESS1 = "chunmi.cooker.press1"
 SENSOR = "sensor.xiaomi_miio_cooker_"
 ERROR = f"{SENSOR}error"
 LID = "binary_sensor.xiaomi_miio_cooker_lid"
@@ -209,6 +210,23 @@ async def test_lid_of_k1pro1(
     await setup(hass, cooker, MODEL_K1PRO1)
     assert value(hass, LID) == state
     assert hass.states.get(LID_LOCK) is None
+
+
+async def test_response_of_press1(hass: HomeAssistant, cooker: FakeCooker) -> None:
+    """Test the response of a real chunmi.cooker.press1 (#1)."""
+    cooker.properties = [
+        "waiting", "0001", "null", "34", "60", "-1", "60", "1c0f", "05040f",
+        "00010026", "021e", "0b00ffffffff011effff011e",
+    ]  # fmt: skip
+    await setup(hass, cooker, MODEL_PRESS1)
+    assert value(hass, MODE) == "waiting"
+    assert value(hass, f"{SENSOR}program") == "fine_rice"
+    assert value(hass, f"{SENSOR}favorite") == "Recipe 542"
+    assert value(hass, f"{SENSOR}temperature") == "34"
+    assert value(hass, f"{SENSOR}duration") == "60"
+    assert value(hass, f"{SENSOR}remaining") == "0"
+    assert value(hass, "switch.xiaomi_miio_cooker_display_always_on") == STATE_OFF
+    assert value(hass, "switch.xiaomi_miio_cooker_delayed_lid_warning") == STATE_ON
 
 
 @pytest.mark.parametrize(
