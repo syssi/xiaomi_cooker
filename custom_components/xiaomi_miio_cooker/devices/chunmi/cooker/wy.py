@@ -2,6 +2,7 @@
 
 import re
 import time
+from typing import cast
 
 from .device_settings import DisplaySettings
 from .errors import NO_ERROR
@@ -24,6 +25,7 @@ MAPPING = {
     "cooking_cancel": {"siid": 3, "aiid": 2},
     "set_setting": {"siid": 3, "aiid": 5},
     "get_setting": {"siid": 3, "aiid": 6},
+    "get_inspection_data": {"siid": 3, "aiid": 7},
     "get_temp_history": {"siid": 3, "aiid": 9},
 }
 REQUIRED_PROPERTIES = ("status", "menu_id", "cook_total_time", "left_time")
@@ -31,6 +33,7 @@ REQUIRED_PROPERTIES = ("status", "menu_id", "cook_total_time", "left_time")
 # Property ids of the parameters and the results
 COOK_DATA = 10
 SETTING_DATA = 12
+INSPECTION_DATA = 15
 TEMPERATURE_HISTORY_DATA = 18
 
 FAULTS = {
@@ -46,6 +49,10 @@ FAULTS = {
     10: "communication_failure",
     11: "electronics_failure",
 }
+
+# Temperature of the lid in °C within the inspection data:
+# "Voltage_234","TopTemp_91","BottomTemp_84",…
+LID_TEMPERATURE_PATTERN = re.compile(r"\bTopTemp_(\d+)\b")
 
 # Fine rice and quick rice. The order depends on the model.
 RICE_IDS = (1, 2)
@@ -65,6 +72,12 @@ class WyStatus(MiotStatus):
 
     _faults = FAULTS
     _keep_warm_id = KEEP_WARM_ID
+
+    @property
+    def temperature(self) -> int | None:
+        """Return the temperature of the lid or the last one of the history."""
+        temperature = cast(int | None, self.data.get("lid_temperature"))
+        return super().temperature if temperature is None else temperature
 
     @property
     def error(self) -> str | None:
@@ -109,12 +122,19 @@ class WyCooker(MiotCooker):
     def status(self) -> WyStatus:
         """Fetch the state."""
         data = self._get_properties(REQUIRED_PROPERTIES)
+        data["lid_temperature"] = self._get_lid_temperature()
         data["setting"] = self._get_optional_result("get_setting", self.setting_data)
         data["temperature_history"] = None
         # Recorded by the rice programs only
         if MODES.get(data["status"]) == Mode.RUNNING and data["menu_id"] in RICE_IDS:
             data["temperature_history"] = parse_history(self._get_history())
         return self.status_class(data)
+
+    def _get_lid_temperature(self) -> int | None:
+        """Fetch the current temperature. None if the cooker doesn't provide it."""
+        result = self._get_optional_result("get_inspection_data", INSPECTION_DATA)
+        match = LID_TEMPERATURE_PATTERN.search(result or "")
+        return int(match[1]) if match else None
 
     def _get_history(self) -> str | None:
         """Fetch the temperatures of the current cooking process."""

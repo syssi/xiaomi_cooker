@@ -4,8 +4,8 @@ This document lists the known properties and actions of the cooker and shows how
 integration. The code of the model is located at `devices/chunmi/cooker/wy3.py`. The protocol is
 located at `devices/chunmi/cooker/wy.py` and based on the `MiotDevice` of python-miio.
 
-**Nothing was verified at a real `chunmi.cooker.wy3` yet.** The commands and responses are the expected ones, the
-examples weren't recorded at a device. Please add the responses of a real device to
+**The integration wasn't tested at a real `chunmi.cooker.wy3` yet.** The responses which are described as recorded or observed
+at a real device were reported by users, the others are the expected ones. Please add the responses of a real device to
 [#166](https://github.com/syssi/xiaomi_cooker/issues/166).
 
 The cooker uses the MIoT protocol. The commands of the other cookers (`get_prop`, `set_start`, …) don't exist. There are
@@ -30,7 +30,8 @@ Support:
 | 3.4 | `factory-reset` | Factory reset | ⊘ dangerous |
 | 3.5, 3.6 | `set-setting`, `get-setting` | Display and notification settings | ◐ |
 | 3.9 | `get-temp-history` | Temperatures of the current cooking process | ✔ |
-| 3.7, 3.8, 3.10 | `get-inspection-data`, `get-log-data`, `get-selfcheck` | Diagnosis of the vendor | ⊘ |
+| 3.7 | `get-inspection-data` | Current temperatures | ◐ temperature of the lid |
+| 3.8, 3.10 | `get-log-data`, `get-selfcheck` | Diagnosis of the vendor | ⊘ |
 | 2.1, 2.2 | `start-cook`, `cancel-cooking` | Start a built-in program and stop | ⊘ 3.1 and 3.2 are used |
 | 4.1 to 4.3 | `start-check`, `stop-check`, `sync-manual-check` | Self-check | ⊘ |
 
@@ -39,7 +40,8 @@ What a user can do:
 | Function | Support | Remark |
 |---|---|---|
 | Show the mode, program, remaining time and duration | ✔ | |
-| Show the temperature and the stage | ◐ | While cooking fine rice and quick rice only |
+| Show the temperature | ✔ | Temperature of the lid |
+| Show the stage | ◐ | While cooking fine rice and quick rice only. Unknown if the history is empty |
 | Start and stop a program | ✔ | The cooker must be idle |
 | Duration, start delay, taste, auto keep warm | ✔ | If supported by the program |
 | Own recipes | ✔ | Profiles of 133 bytes |
@@ -98,6 +100,25 @@ All properties are requested at once and assigned by `siid` and `piid`. A proper
 
 Other numbers are shown as `Error 12` for example.
 
+### `get-inspection-data` (3.7) ◐
+
+```
+→ action {"did": "call-3-7", "siid": 3, "aiid": 7, "in": []}
+← {…, "code": 0, "out": [{"piid": 15, "value": "\"Voltage_234\",\"TopTemp_91\",\"BottomTemp_84\",\"IgbtTemp_48\",…"}]}
+```
+
+It was observed at a real `chunmi.cooker.wy3`. The values are available at any time.
+
+| Name | Meaning | Support |
+|---|---|---|
+| `TopTemp` | Temperature of the lid in °C | ✔ sensor temperature |
+| `BottomTemp` | Temperature of the pot in °C | ✘ |
+| `IgbtTemp` | Temperature of the electronics in °C | ✘ |
+| `Voltage` | Voltage in V | ✘ |
+| `CommunicationState` | `0`: no failure expected | ⊘ |
+
+If the cooker rejects the action, the last temperature of the history is shown.
+
 ### `get-temp-history` (3.9) ✔
 
 ```
@@ -106,8 +127,9 @@ Other numbers are shown as `Error 12` for example.
 ```
 
 Two bytes which contain the length of the data and a byte per temperature in °C. `aa` marks the beginning of the next
-stage. The integration requests the history while the programs fine rice and quick rice are running. The last temperature is shown, the number of
-markers is the stage: quickly preheat, absorb water, boil, gelatinization and slow fire.
+stage. The integration requests the history while the programs fine rice and quick rice are running. The number of
+markers is the stage: quickly preheat, absorb water, boil, gelatinization and slow fire. A real cooker answered `0000`
+even while it was cooking. The stage is unknown in this case.
 
 ### `miIO.info` ✔
 

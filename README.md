@@ -185,7 +185,7 @@ The sensors program phase id, rice_id, taste_phase, voltage and electronics temp
 
 The sensor **remaining** provides the minutes until the meal is ready. It's `0` if the cooker is idle or keeps the food warm automatically. Some models don't report it while they wait for a delayed start: It's unknown until cooking starts.
 
-The `chunmi.cooker.cmwy3`, `chunmi.cooker.cmwy4`, `chunmi.cooker.wy3` and `chunmi.cooker.wy4` report the **temperature** and the program phase only while they cook fine rice or quick rice. The `chunmi.cooker.c301`, `chunmi.cooker.eh3` and `xiaomi.cooker.cmc301` report them only while they cook fine rice or extra quick rice, the `xiaomi.cooker.cmk7` only while it cooks fine rice. The `chunmi.cooker.r2`, `chunmi.cooker.r401` and `chunmi.cooker.zwz02` always report the temperature, the program phase only while they cook fine rice or quick rice.
+The `chunmi.cooker.cmwy3`, `chunmi.cooker.cmwy4`, `chunmi.cooker.wy3` and `chunmi.cooker.wy4` report the program phase only while they cook fine rice or quick rice, the `chunmi.cooker.c301` and `chunmi.cooker.eh3` only while they cook fine rice or extra quick rice. The **temperature** of these models is the one of the lid. The `xiaomi.cooker.cmc301` reports the temperature and the program phase only while it cooks fine rice or extra quick rice. The `xiaomi.cooker.cmk7` reports both only while it cooks fine rice. The `chunmi.cooker.r2`, `chunmi.cooker.r401` and `chunmi.cooker.zwz02` always report the temperature, the program phase only while they cook fine rice or quick rice.
 
 The sensor **error** provides the reason of a failure, `no_pot` for example. Unknown numbers are shown as `Error 12` for example. It's `none` if there is no failure.
 

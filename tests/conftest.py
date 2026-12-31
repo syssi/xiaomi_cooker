@@ -205,6 +205,7 @@ class FakeCooker:
         # Results of the actions by service, action and property id
         self.wy_results: dict[tuple[int, int], dict[int, Any]] = {
             (3, 6): {12: "000500"},
+            (3, 7): {},
             (3, 9): {18: "0000191eaa2d"},
             (4, 6): {32: "191eaa2d"},
             (6, 2): {1: "00050001"},
