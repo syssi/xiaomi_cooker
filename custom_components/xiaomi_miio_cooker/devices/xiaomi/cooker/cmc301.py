@@ -6,10 +6,10 @@ from miio import DeviceException
 
 from ...chunmi.cooker.eh3 import Eh3Profile
 from ...chunmi.cooker.errors import NO_ERROR
-from ...chunmi.cooker.interface import Mode
-from ...chunmi.cooker.miot import is_rejected
+from ...chunmi.cooker.interface import CookingStage, Mode
+from ...chunmi.cooker.miot import MODES, MiotStage, is_rejected
 from ...chunmi.cooker.profile import CookerException
-from ...chunmi.cooker.wy import KEEP_WARM_ID, WyCooker, WyStatus
+from ...chunmi.cooker.wy import KEEP_WARM_ID, RICE_IDS, WyCooker, WyStatus
 
 
 class Cmc301Status(WyStatus):
@@ -31,6 +31,17 @@ class Cmc301Status(WyStatus):
         ):
             return int(self.data["left_time"]) // 60
         return 0
+
+    @property
+    def stage(self) -> CookingStage | None:
+        """Return the current cooking stage."""
+        if self.mode != Mode.RUNNING:
+            return None
+        # The stages of the other programs are unknown
+        is_rice = self.program_id in RICE_IDS
+        return MiotStage(
+            self.data if is_rice else {**self.data, "temperature_history": None}
+        )
 
 
 class Cmc301(WyCooker):
@@ -91,6 +102,12 @@ class Cmc301(WyCooker):
 
     def _get_lid_temperature(self) -> None:
         """Return None because the cooker doesn't provide the inspection data."""
+
+    def _is_history_recorded(self, data: dict[str, Any]) -> bool:
+        """Return True if the cooker records the temperatures."""
+        # The mode doesn't change immediately when a delayed program begins to cook.
+        # Congee is recorded, too.
+        return MODES.get(data["status"]) in (Mode.RUNNING, Mode.PRE_COOK)
 
     def _get_history(self) -> str | None:
         """Fetch the temperatures of the current cooking process."""

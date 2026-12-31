@@ -2,7 +2,7 @@
 
 import re
 import time
-from typing import cast
+from typing import Any, cast
 
 from .device_settings import DisplaySettings
 from .errors import NO_ERROR
@@ -125,8 +125,7 @@ class WyCooker(MiotCooker):
         data["lid_temperature"] = self._get_lid_temperature()
         data["setting"] = self._get_optional_result("get_setting", self.setting_data)
         data["temperature_history"] = None
-        # Recorded by the rice programs only
-        if MODES.get(data["status"]) == Mode.RUNNING and data["menu_id"] in RICE_IDS:
+        if self._is_history_recorded(data):
             data["temperature_history"] = parse_history(self._get_history())
         return self.status_class(data)
 
@@ -135,6 +134,11 @@ class WyCooker(MiotCooker):
         result = self._get_optional_result("get_inspection_data", INSPECTION_DATA)
         match = LID_TEMPERATURE_PATTERN.search(result or "")
         return int(match[1]) if match else None
+
+    def _is_history_recorded(self, data: dict[str, Any]) -> bool:
+        """Return True if the cooker records the temperatures."""
+        # Recorded by the rice programs only
+        return MODES.get(data["status"]) == Mode.RUNNING and data["menu_id"] in RICE_IDS
 
     def _get_history(self) -> str | None:
         """Fetch the temperatures of the current cooking process."""
