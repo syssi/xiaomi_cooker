@@ -4,8 +4,9 @@ This document lists the known commands of the cooker and shows how far they are 
 code of the model is located at `devices/chunmi/cooker/press1.py`, the protocol is shared with the other `normal` and
 `press` models and implemented at `devices/chunmi/cooker/classic.py`.
 
-**The commands weren't verified one by one at this model.** Unless stated otherwise the example responses were recorded
-at a `chunmi.cooker.normal2` (firmware `1.2.8`, microcontroller `0026`), which uses the same protocol. Please open an
+**The commands weren't verified one by one at this model.** The first response of `get_prop` was posted at
+[#1](https://github.com/syssi/xiaomi_cooker/issues/1) (firmware `1.4.0`, microcontroller `0038`).
+Unless stated otherwise the other example responses were recorded at a `chunmi.cooker.normal2` (firmware `1.2.8`, microcontroller `0026`), which uses the same protocol. Please open an
 issue if your cooker responds differently.
 
 Support:
@@ -48,11 +49,13 @@ What a user can do:
 
 ```
 → get_prop ["all"]
+← ["waiting", "0001", "null", "34", "60", "-1", "60", "1c0f", "05040f", "00010026", "021e",
+   "0b00ffffffff011effff011e"]                                                                       press1
 ← ["waiting", "0001", "1100006400", "0c1b12370c1b", "60", "0", "60", "060d", "050415", "0003001a", "0104",
-   "ffffffffffff011effff010a00004448"]
+   "ffffffffffff011effff010a00004448"]                                                               normal2
 ```
 
-There are always 12 values in this order. Names of single properties aren't supported.
+There are always 12 values in this order. Names of single properties aren't supported: the `press1` returns all values if it's asked for `favorite` for example.
 
 | # | Name | Example | Meaning | Support |
 |---|---|---|---|---|
@@ -65,9 +68,9 @@ There are always 12 values in this order. Names of single properties aren't supp
 | 7 | `t_cook` | `60` | Cooking duration in minutes | ✔ sensor duration |
 | 8 | `setting` | `060d` | Flags of the device settings, see below | ◐ |
 | 9 | `delay` | `050415` | Times of the device settings, see below | ✔ |
-| 10 | `version` | `0003001a` | Hardware version and version of the microcontroller at the last two bytes (`001a`: 26) | ⊘ provided by `miIO.info` |
+| 10 | `version` | `0003001a` | Hardware version and version of the microcontroller at the last two bytes (`001a`: 26, `0026` at the `press1`: 38) | ⊘ provided by `miIO.info` |
 | 11 | `favorite` | `0104` | Recipe id of the favorite, hex | ✔ sensors and select favorite |
-| 12 | `custom` | `ffff…` | Expected to be shorter (12 bytes) than the one of the `normal2`. The `normal2` provides the current temperature at byte 14, a shorter value isn't evaluated | ◐ sensor temperature |
+| 12 | `custom` | `0b00ffffffff011effff011e` | Shorter (12 bytes) than the one of the `normal2`. The `normal2` provides the current temperature at byte 14, a shorter value isn't evaluated | ◐ sensor temperature |
 
 More examples:
 
