@@ -14,6 +14,8 @@ from .conftest import (
     MODEL_C301,
     MODEL_CMC301,
     MODEL_CMK7,
+    MODEL_CMWY3,
+    MODEL_CMWY4,
     MODEL_EH3,
     MODEL_EH402,
     MODEL_INDUCTION,
@@ -94,6 +96,8 @@ async def test_error(
         # The numbers differ from the ones of the other models
         (MODEL_WY3, "high_voltage"),
         (MODEL_WY4, "high_voltage"),
+        (MODEL_CMWY3, "high_voltage"),
+        (MODEL_CMWY4, "high_voltage"),
         (MODEL_EH3, "low_voltage"),
         (MODEL_C301, "low_voltage"),
         # The meaning is known for the failures of the sensors only
