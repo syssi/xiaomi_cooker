@@ -44,9 +44,10 @@ Credits: Thanks to [Rytilahti](https://github.com/rytilahti/python-miio) for all
 | Mijia Smart Electric Pressure Cooker 2.5L | chunmi.pre_cooker.mini1 | MIoT protocol. Experimental, not tested yet. [Supported commands](docs/devices/chunmi.pre_cooker.mini1/miot.md) |
 | Mi Induction Cooker       | chunmi.ihcooker.exp1   | DCL01CM. Experimental, not tested yet. State and stop only |
 |                           | chunmi.ihcooker.v1     | Experimental, not tested yet |
+| Xiaomi Mijia Induction Cooker 2 | chunmi.ihcooker.v2 | MCL02M. MIoT protocol. Experimental, not tested yet. State and stop only. [Supported commands](docs/devices/chunmi.ihcooker.v2/miot.md) |
 | Cooking robot             | imibar.cooker.mbihr3   | Experimental, not tested yet |
 
-The `chunmi.ihcooker.exp1` is an induction cooker. For safety reasons, it can be monitored and stopped but not started by this integration. The entities to start and adjust a program are not available.
+The `chunmi.ihcooker.exp1` and `chunmi.ihcooker.v2` are induction cookers. For safety reasons, they can be monitored and stopped but not started by this integration. The entities to start and adjust a program are not available.
 
 The `chunmi.ihcooker.v1` is an induction cooker which can be started. **Heating starts immediately without a confirmation at the device. Never leave it unattended and don't start it by an automation while nobody is at home.** Please make sure there is a suitable pot with content on the cooker. The programs simmer (90 °C) and keep warm (60 °C) hold a temperature for up to 4 hours. Low, medium and high heat use a fixed power level (20, 50 and 80 of 99) for up to 60 minutes. The numbers **power level** (1-99) and **target temperature** (40-190 °C) change the value of the selected program. They are applied at the next start and don't affect a running program. The buttons **pause** and **resume** are available only while the cooker is heating or paused. Resuming continues heating immediately. A start delay isn't supported.
 
@@ -120,7 +121,7 @@ The recipe is available immediately. It can be changed or deleted at the same pa
 * **The effect of the profile on the food and the cooker isn't checked.** Stay close to the cooker if you use it for the first time.
 * The cooker reports the number of a recipe only. For this reason a recipe is shown by the name of the provided program unless it has got its own number. It can be used as **favorite** only if it has got its own number of 256 or higher. The number is stored at the first two bytes of the profile of the `chunmi.cooker.normal1` to `normal5`, `najpn1`, `naeg1`, `press1` and `press2`: Replace `0100` (cake) by `0123` for example.
 * The `chunmi.cooker.eh1` doesn't show the names of own recipes while cooking.
-* Own recipes aren't available for the `chunmi.pre_cooker.eh1`, `chunmi.ihcooker.exp1` and `imibar.cooker.mbihr3`.
+* Own recipes aren't available for the `chunmi.pre_cooker.eh1`, `chunmi.ihcooker.exp1`, `chunmi.ihcooker.v2` and `imibar.cooker.mbihr3`.
 
 ### Pressure cooker `chunmi.pre_cooker.eh1`
 
@@ -161,7 +162,7 @@ The support is experimental and wasn't tested yet. Please stay close to the cook
 | Button (`chunmi.ihcooker.v1` only) | pause, resume |
 | Button (device settings) | synchronize clock (`chunmi.cooker.normal2` and `chunmi.cooker.normal3` only) |
 | Sensor | mode, program, temperature, remaining, duration, favorite (not available for `chunmi.cooker.k1pro1`, `chunmi.cooker.c301`, `chunmi.cooker.cmwy3`, `chunmi.cooker.cmwy4`, `chunmi.cooker.eh3`, `chunmi.cooker.r2`, `chunmi.cooker.r401`, `chunmi.cooker.wy3`, `chunmi.cooker.wy4`, `chunmi.cooker.zwz02`, `chunmi.pre_cooker.eh1`, `chunmi.pre_cooker.mini1`, `xiaomi.cooker.cmc301` and `xiaomi.cooker.cmk7`) |
-| Sensor (`chunmi.ihcooker.v1` and `chunmi.ihcooker.exp1` only) | recipe name, power level, target temperature |
+| Sensor (`chunmi.ihcooker.v1`, `chunmi.ihcooker.v2` and `chunmi.ihcooker.exp1` only) | recipe name, power level, target temperature |
 | Sensor (`chunmi.ihcooker.v1` only) | voltage, electronics temperature |
 | Sensor | error (not available for `chunmi.cooker.press1` and `chunmi.cooker.press2`) |
 | Sensor (`chunmi.pre_cooker.eh1` only) | pressure |

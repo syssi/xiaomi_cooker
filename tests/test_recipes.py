@@ -32,6 +32,7 @@ from custom_components.xiaomi_miio_cooker.devices.chunmi.cooker.profile import (
 from .conftest import (
     HOST,
     IDLE,
+    MODEL_IHCOOKER_V2,
     MODEL_INDUCTION,
     MODEL_NORMAL2,
     MODEL_PRE,
@@ -269,7 +270,9 @@ async def test_change_rename_and_remove(
     assert value(hass, PROGRAM) == "fine_rice"
 
 
-@pytest.mark.parametrize("model", [MODEL_PRE, MODEL_ROBOT, MODEL_INDUCTION])
+@pytest.mark.parametrize(
+    "model", [MODEL_PRE, MODEL_ROBOT, MODEL_INDUCTION, MODEL_IHCOOKER_V2]
+)
 async def test_unsupported_model(
     hass: HomeAssistant, cooker: FakeCooker, model: str
 ) -> None:

@@ -26,6 +26,7 @@ MODEL_NAEG1 = "chunmi.cooker.naeg1"
 MODEL_MULTI = "chunmi.cooker.eh1"
 MODEL_INDUCTION = "chunmi.ihcooker.exp1"
 MODEL_IHCOOKER_V1 = "chunmi.ihcooker.v1"
+MODEL_IHCOOKER_V2 = "chunmi.ihcooker.v2"
 MODEL_ROBOT = "imibar.cooker.mbihr3"
 MODEL_EH402 = "chunmi.cooker.eh402"
 # Models which report each property separately
@@ -191,6 +192,11 @@ class FakeCooker:
             (2, 5): 0, (2, 7): 24.0, (5, 2): 1, (5, 4): 1, (5, 7): "00000001",
             (5, 8): 0, (5, 9): 39, (5, 11): 1, (5, 12): 0, (5, 15): 0,
         }  # fmt: skip
+        # Properties of the chunmi.ihcooker.v2, not recorded
+        self.ihcooker_v2_properties: dict[tuple[int, int], Any] = {
+            (2, 5): 0, (3, 1): "01" + "00" * 17, (3, 2): 0, (3, 3): 1, (3, 4): 60,
+            (3, 7): 24, (3, 8): 0, (3, 9): 0, (3, 13): 0, (3, 27): 0,
+        }  # fmt: skip
         # Results of the actions by service, action and property id
         self.wy_results: dict[tuple[int, int], dict[int, Any]] = {
             (3, 6): {12: "000500"},
@@ -245,7 +251,13 @@ class FakeCooker:
 
     def get_properties(self, names: list[Any]) -> list[Any]:
         """Return the state."""
-        if self.model in (*WY_MODELS, *CUSTOM_MODELS, MODEL_CMK7, MODEL_MINI1):
+        if self.model in (
+            *WY_MODELS,
+            *CUSTOM_MODELS,
+            MODEL_CMK7,
+            MODEL_MINI1,
+            MODEL_IHCOOKER_V2,
+        ):
             return [self.get_miot_property(item) for item in names]
         if self.model in MULTI_MODELS:
             return [self.multi_properties.get(name, 0) for name in names]
@@ -267,6 +279,7 @@ class FakeCooker:
         properties = {
             MODEL_CMC301: self.cmc301_properties,
             MODEL_CMK7: self.cmk7_properties,
+            MODEL_IHCOOKER_V2: self.ihcooker_v2_properties,
             MODEL_MINI1: self.mini1_properties,
             **dict.fromkeys(CUSTOM_MODELS, self.custom_properties),
         }.get(self.model, self.wy_properties)

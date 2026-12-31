@@ -68,6 +68,8 @@ class Mode(StrEnum):
     TIMING = "timing"
     PAUSE = "pause"
     PAUSE_TIME = "pause_time"
+    # The recipe waits until the user has added ingredients
+    ADD_INGREDIENTS = "add_ingredients"
     # Pressure cookers only
     LID_UNLOCKED = "lid_unlocked"
     PRESSURIZED = "pressurized"
