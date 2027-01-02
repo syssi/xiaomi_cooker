@@ -1,0 +1,589 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Cet appareil est déjà configuré.",
+      "cannot_connect": "Connexion impossible. Vérifiez l’adresse IP et le jeton d’accès.",
+      "different_device": "L’adresse IP et le jeton d’accès ne correspondent pas à cet appareil.",
+      "invalid_auth": "L’appareil a refusé le jeton d’accès. Celui-ci change chaque fois que vous réinitialisez l’appareil ou le reconfigurez dans l’application.",
+      "invalid_token": "Le jeton d’accès doit comporter 32 caractères hexadécimaux.",
+      "reauth_successful": "Le jeton d’accès a été mis à jour.",
+      "reconfigure_successful": "L’appareil a été reconfiguré.",
+      "unknown": "Erreur inattendue. Consultez les journaux de Home Assistant.",
+      "unsupported_model": "Ce modèle n’est pas pris en charge."
+    },
+    "error": {
+      "cannot_connect": "Connexion impossible. Vérifiez l’adresse IP et le jeton d’accès.",
+      "invalid_auth": "L’appareil a refusé le jeton d’accès. Celui-ci change chaque fois que vous réinitialisez l’appareil ou le reconfigurez dans l’application.",
+      "invalid_token": "Le jeton d’accès doit comporter 32 caractères hexadécimaux.",
+      "unknown": "Erreur inattendue. Consultez les journaux de Home Assistant.",
+      "unsupported_model": "Le modèle {model} n’est pas pris en charge. Signalez-le sur {issue_url} en précisant sa référence."
+    },
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Configurer le cuiseur à riz",
+        "description": "Saisissez l’adresse IP et le jeton d’accès du cuiseur. Le modèle sera détecté automatiquement.",
+        "data": {
+          "host": "Adresse IP",
+          "token": "Jeton d’accès"
+        },
+        "data_description": {
+          "host": "Adresse IP du cuiseur.",
+          "token": "Jeton d’accès du cuiseur (32 caractères)."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigurer le cuiseur à riz",
+        "description": "Modifiez l’adresse IP ou le jeton d’accès du cuiseur.",
+        "data": {
+          "host": "Adresse IP",
+          "token": "Jeton d’accès"
+        },
+        "data_description": {
+          "host": "Adresse IP du cuiseur.",
+          "token": "Jeton d’accès du cuiseur (32 caractères)."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nouveau jeton d’accès requis",
+        "description": "Le cuiseur à l’adresse {host} refuse le jeton enregistré. Le jeton change chaque fois que vous réinitialisez le cuiseur ou le reconfigurez dans l’application.",
+        "data": {
+          "token": "Jeton d’accès"
+        },
+        "data_description": {
+          "token": "Jeton d’accès du cuiseur (32 caractères)."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "recipe": {
+      "entry_type": "Recette",
+      "initiate_flow": {
+        "user": "Ajouter une recette",
+        "reconfigure": "Modifier une recette"
+      },
+      "abort": {
+        "reconfigure_successful": "La recette a été modifiée."
+      },
+      "error": {
+        "invalid_name": "Le nom doit comporter entre 1 et 100 caractères.",
+        "name_exists": "Un programme porte déjà ce nom.",
+        "invalid_profile": "Ce profil ne convient pas à l’appareil. Vérifiez qu’il est complet et conçu pour ce modèle.",
+        "invalid_duration": "La durée indiquée dans le profil est en dehors de la plage autorisée par celui-ci.",
+        "invalid_checksum": "La somme de contrôle ne correspond pas. Le profil est incomplet ou a été modifié. Si vous l’avez modifié volontairement, activez la correction de la somme de contrôle."
+      },
+      "step": {
+        "user": {
+          "title": "Ajouter une recette",
+          "description": "Saisissez un nom et un profil conçu pour ce modèle. Les effets du profil sur les aliments et le cuiseur ne sont pas vérifiés. Restez à proximité du cuiseur lors du premier essai.",
+          "data": {
+            "name": "Nom",
+            "profile": "Profil de cuisson",
+            "correct_checksum": "Corriger la somme de contrôle"
+          },
+          "data_description": {
+            "name": "Ce nom apparaît dans la liste des programmes.",
+            "profile": "Données hexadécimales du profil définissant la courbe de température.",
+            "correct_checksum": "Activez cette option si vous avez modifié le profil volontairement."
+          }
+        },
+        "reconfigure": {
+          "title": "Modifier la recette",
+          "description": "Les effets du profil sur les aliments et le cuiseur ne sont pas vérifiés. Restez à proximité du cuiseur lors du premier essai.",
+          "data": {
+            "name": "Nom",
+            "profile": "Profil de cuisson",
+            "correct_checksum": "Corriger la somme de contrôle"
+          },
+          "data_description": {
+            "name": "Ce nom apparaît dans la liste des programmes.",
+            "profile": "Données hexadécimales du profil définissant la courbe de température.",
+            "correct_checksum": "Activez cette option si vous avez modifié le profil volontairement."
+          }
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "lid": {
+        "name": "Couvercle"
+      },
+      "lid_lock": {
+        "name": "Verrouillage du couvercle"
+      }
+    },
+    "button": {
+      "silence_reminder": {
+        "name": "Couper le signal de rappel"
+      },
+      "start": {
+        "name": "Démarrer"
+      },
+      "stop": {
+        "name": "Arrêter"
+      },
+      "synchronize_clock": {
+        "name": "Synchroniser l’horloge"
+      },
+      "pause": {
+        "name": "Mettre en pause"
+      },
+      "resume": {
+        "name": "Reprendre"
+      }
+    },
+    "number": {
+      "duration": {
+        "name": "Durée de cuisson"
+      },
+      "start_delay": {
+        "name": "Départ différé"
+      },
+      "display_timeout": {
+        "name": "Délai de mise en veille de l’écran"
+      },
+      "lid_open_timeout": {
+        "name": "Durée maximale d’ouverture du couvercle"
+      },
+      "lid_warning_time": {
+        "name": "Délai d’alerte du couvercle"
+      },
+      "power_level": {
+        "name": "Puissance"
+      },
+      "target_temperature": {
+        "name": "Température cible"
+      }
+    },
+    "select": {
+      "favorite": {
+        "name": "Programme favori",
+        "state": {
+          "brown_rice": "Riz complet",
+          "cake": "Gâteau",
+          "extra_quick_rice": "Riz express",
+          "steaming": "Cuisson vapeur",
+          "stewed_soup": "Soupe mijotée",
+          "tasty_rice": "Riz savoureux",
+          "warm_up_rice": "Réchauffer le riz",
+          "yogurt": "Yaourt"
+        }
+      },
+      "program": {
+        "name": "Programme",
+        "state": {
+          "baby_congee": "Bouillie de riz pour bébé",
+          "beans_and_tendons": "Haricots et tendons",
+          "beef_and_lamb": "Bœuf et agneau",
+          "brown_rice": "Riz complet",
+          "cake": "Gâteau",
+          "chicken_rice": "Riz au poulet",
+          "congee": "Bouillie de riz (congee)",
+          "extra_quick_rice": "Riz express",
+          "fine_rice": "Riz blanc",
+          "high_heat": "Feu vif",
+          "instant_noodles": "Nouilles instantanées",
+          "keep_warm": "Maintien au chaud",
+          "low_heat": "Feu doux",
+          "medium_heat": "Feu moyen",
+          "nasi_kerabu": "Nasi kerabu",
+          "nasi_lemak": "Nasi lemak",
+          "oden": "Oden",
+          "pork": "Porc",
+          "poultry": "Volaille",
+          "quick_rice": "Riz rapide",
+          "reheat": "Réchauffage",
+          "simmer": "Cuisson à feu doux",
+          "steaming": "Cuisson vapeur",
+          "stew": "Ragoût",
+          "stewed_soup": "Soupe mijotée",
+          "tasty_rice": "Riz savoureux",
+          "warm_up_rice": "Réchauffer le riz",
+          "yogurt": "Yaourt"
+        }
+      },
+      "taste": {
+        "name": "Texture du riz",
+        "state": {
+          "moderate": "Normale",
+          "rigid": "Ferme",
+          "soft": "Moelleuse"
+        }
+      }
+    },
+    "sensor": {
+      "mode": {
+        "name": "Mode",
+        "state": {
+          "add_ingredients": "Ajouter les ingrédients",
+          "adjusting": "Réglage sur l’appareil",
+          "auto_keep_warm": "Maintien au chaud en cours",
+          "cancel": "Annulé",
+          "cleaning": "Nettoyage",
+          "cooking": "Cuisson en cours",
+          "disinfecting": "Désinfection",
+          "emptying_rice_box": "Vidage du réservoir de riz",
+          "error": "Erreur",
+          "finish_a": "Terminé (A)",
+          "finished": "Terminé",
+          "keep_temp": "Maintien en température",
+          "keep_warm": "Maintien au chaud",
+          "lid_unlocked": "Couvercle non verrouillé",
+          "notice": "Avis",
+          "offline": "Hors ligne",
+          "online": "En ligne",
+          "pause": "En pause",
+          "pause_time": "Minuteur en pause",
+          "pre_cook": "En attente du départ différé",
+          "pressurized": "Sous pression",
+          "resume": "Reprendre",
+          "resume_p": "Reprise (P)",
+          "running": "En marche",
+          "shutdown": "Éteint",
+          "start": "Démarrer",
+          "start_p": "Démarrage (P)",
+          "timing": "Minuteur en marche",
+          "updating": "Mise à jour en cours",
+          "waiting": "En veille"
+        }
+      },
+      "program": {
+        "name": "Programme en cours",
+        "state": {
+          "baby_congee": "Bouillie de riz pour bébé",
+          "baby_porridge": "Bouillie pour bébé",
+          "beans_and_tendons": "Haricots et tendons",
+          "beef_and_lamb": "Bœuf et agneau",
+          "brown_rice": "Riz complet",
+          "cake": "Gâteau",
+          "cantonese_porridge": "Bouillie de riz à la cantonaise",
+          "chicken_rice": "Riz au poulet",
+          "claypot_rice": "Riz en cocotte",
+          "congee": "Bouillie de riz (congee)",
+          "dumplings": "Raviolis",
+          "extra_quick_rice": "Riz express",
+          "fine_rice": "Riz blanc",
+          "high_heat": "Feu vif",
+          "instant_noodles": "Nouilles instantanées",
+          "keep_warm": "Maintien au chaud",
+          "low_heat": "Feu doux",
+          "medium_heat": "Feu moyen",
+          "nasi_kerabu": "Nasi kerabu",
+          "nasi_lemak": "Nasi lemak",
+          "noodles": "Nouilles",
+          "oden": "Oden",
+          "pork": "Porc",
+          "porridge": "Bouillie",
+          "poultry": "Volaille",
+          "quick_rice": "Riz rapide",
+          "reheat": "Réchauffage",
+          "rice_dumplings": "Boulettes de riz",
+          "rice_noodles": "Nouilles de riz",
+          "simmer": "Cuisson à feu doux",
+          "soup": "Soupe",
+          "steamed_buns": "Petits pains vapeur",
+          "steamed_corn": "Maïs vapeur",
+          "steamed_dumplings": "Raviolis vapeur",
+          "steamed_fish": "Poisson vapeur",
+          "steamed_pork_ribs": "Travers de porc vapeur",
+          "steamed_sweet_potatoes": "Patates douces vapeur",
+          "steaming": "Cuisson vapeur",
+          "stew": "Ragoût",
+          "stewed_soup": "Soupe mijotée",
+          "sweet_rice": "Riz sucré",
+          "tasty_rice": "Riz savoureux",
+          "thick_porridge": "Bouillie épaisse",
+          "warm_up_rice": "Réchauffer le riz",
+          "yogurt": "Yaourt"
+        }
+      },
+      "temperature": {
+        "name": "Température"
+      },
+      "remaining": {
+        "name": "Temps restant"
+      },
+      "duration": {
+        "name": "Durée du programme"
+      },
+      "favorite": {
+        "name": "Programme favori",
+        "state": {
+          "baby_congee": "Bouillie de riz pour bébé",
+          "brown_rice": "Riz complet",
+          "cake": "Gâteau",
+          "congee": "Bouillie de riz (congee)",
+          "extra_quick_rice": "Riz express",
+          "fine_rice": "Riz blanc",
+          "instant_noodles": "Nouilles instantanées",
+          "keep_warm": "Maintien au chaud",
+          "oden": "Oden",
+          "quick_rice": "Riz rapide",
+          "reheat": "Réchauffage",
+          "steaming": "Cuisson vapeur",
+          "stew": "Ragoût",
+          "stewed_soup": "Soupe mijotée",
+          "tasty_rice": "Riz savoureux",
+          "warm_up_rice": "Réchauffer le riz",
+          "yogurt": "Yaourt"
+        }
+      },
+      "program_phase_id": {
+        "name": "Identifiant de l’étape de cuisson"
+      },
+      "rice_id": {
+        "name": "Identifiant du riz"
+      },
+      "taste": {
+        "name": "Texture en cours"
+      },
+      "taste_phase": {
+        "name": "Étape de réglage de la texture"
+      },
+      "program_phase": {
+        "name": "Étape de cuisson",
+        "state": {
+          "adding_rice": "Ajout du riz",
+          "adding_water": "Ajout de l’eau",
+          "boiling": "Ébullition",
+          "braising_rice": "Cuisson du riz à l’étouffée",
+          "building_up_pressure": "Montée en pression",
+          "cleaning": "Nettoyage",
+          "cooking": "Cuisson",
+          "disinfecting": "Désinfection",
+          "emptying_rice_box": "Vidage du réservoir de riz",
+          "finished": "Cuisson terminée",
+          "heating_up": "Montée en température",
+          "high_heat": "Feu vif",
+          "holding_pressure": "Maintien de la pression",
+          "keeping_warm": "Maintien au chaud en cours",
+          "preheating": "Préchauffage",
+          "releasing_pressure": "Décompression",
+          "releasing_pressure_to_open": "Décompression avant ouverture du couvercle",
+          "simmering": "Mijotage",
+          "soaking": "Trempage",
+          "steaming": "Cuisson vapeur",
+          "waiting_for_ingredients": "En attente des ingrédients",
+          "waiting_for_lid_lock": "En attente du verrouillage du couvercle",
+          "waiting_for_lid_opening": "En attente de l’ouverture du couvercle",
+          "waiting_for_start": "En attente du départ différé",
+          "waiting_to_be_continued": "En attente de la reprise",
+          "washing_rice": "Rinçage du riz"
+        }
+      },
+      "program_phase_description": {
+        "name": "Détail de l’étape de cuisson",
+        "state": {
+          "boiling": "Cuisson à feu vif",
+          "high_heat": "La vapeur termine la cuisson des grains",
+          "preheating": "La température monte doucement pour attendrir le riz",
+          "simmering": "Cuisson lente à feu doux",
+          "soaking": "Le riz absorbe l’eau",
+          "steaming": "L’eau bout pour cuire les aliments à la vapeur"
+        }
+      },
+      "recipe_name": {
+        "name": "Nom de la recette"
+      },
+      "power_level": {
+        "name": "Puissance"
+      },
+      "target_temperature": {
+        "name": "Température cible"
+      },
+      "error": {
+        "name": "Erreur",
+        "state": {
+          "none": "Aucune",
+          "no_pot": "Cuve absente",
+          "high_voltage": "Tension trop élevée",
+          "low_voltage": "Tension trop faible",
+          "device_too_hot": "Surchauffe de l’appareil",
+          "pot_too_hot": "Surchauffe de la cuve",
+          "electronics_too_hot": "Surchauffe du circuit électronique",
+          "electronics_sensor_failure": "Sonde de température du circuit électronique défectueuse",
+          "bottom_sensor_failure": "Sonde de température de la cuve défectueuse",
+          "communication_failure": "Échec de la communication interne",
+          "electronics_failure": "Défaillance électronique",
+          "lid_open": "Couvercle ouvert",
+          "lid_too_hot": "Surchauffe du couvercle",
+          "top_sensor_failure": "Sonde de température du couvercle défectueuse"
+        }
+      },
+      "voltage": {
+        "name": "Tension"
+      },
+      "electronics_temperature": {
+        "name": "Température du circuit électronique"
+      },
+      "pressure": {
+        "name": "Pression"
+      },
+      "remaining_rice": {
+        "name": "Quantité de riz restante"
+      },
+      "reminder": {
+        "name": "Rappel",
+        "state": {
+          "none": "Aucun",
+          "resetting": "Réinitialisation du cuiseur en cours",
+          "no_pot": "Insérez la cuve",
+          "lid_open": "Fermez le couvercle",
+          "empty_pot": "Videz la cuve",
+          "add_claypot_ingredients": "Ajoutez les ingrédients du riz en cocotte",
+          "water_boils": "L’eau bout, ajoutez les ingrédients",
+          "refill_rice": "Remplissez le réservoir de riz",
+          "power_failure": "Coupure de courant",
+          "check_water_supply": "Vérifiez l’arrivée d’eau",
+          "check_drain": "Vérifiez l’évacuation de l’eau",
+          "rice_in_pot": "Opération annulée : la cuve contient déjà du riz",
+          "add_baby_porridge_ingredients": "Ajoutez les ingrédients de la bouillie pour bébé",
+          "add_porridge_ingredients": "Ajoutez les ingrédients de la bouillie",
+          "rice_box_emptied": "Le réservoir de riz est vide",
+          "best_within_two_hours": "À déguster de préférence dans les deux heures"
+        }
+      }
+    },
+    "switch": {
+      "cooking": {
+        "name": "Cuisson"
+      },
+      "auto_keep_warm": {
+        "name": "Maintien au chaud automatique"
+      },
+      "display_always_on": {
+        "name": "Écran toujours allumé"
+      },
+      "delayed_lid_warning": {
+        "name": "Alerte différée du couvercle"
+      },
+      "wifi_light": {
+        "name": "Voyant Wi-Fi"
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "Échec de la commande : {errors}"
+    },
+    "cooker_unreachable": {
+      "message": "L’appareil est injoignable : {error}"
+    },
+    "device_required": {
+      "message": "Plusieurs appareils sont configurés. Sélectionnez celui à utiliser."
+    },
+    "invalid_device": {
+      "message": "L’appareil {device_id} est indisponible ou ne fait pas partie de cette intégration."
+    },
+    "invalid_response": {
+      "message": "Réponse incorrecte de l’appareil : {error}"
+    },
+    "no_cooker_found": {
+      "message": "Aucun appareil disponible. Vérifiez que l’appareil est configuré et connecté."
+    },
+    "favorite_not_changeable": {
+      "message": "Impossible de modifier le favori de {cooker}. Le cuiseur doit être en veille et prendre en charge les favoris."
+    },
+    "invalid_option": {
+      "message": "Une option est incompatible avec le profil de {cooker} : {error}"
+    },
+    "invalid_profile": {
+      "message": "Impossible d’utiliser ce profil sur {cooker} : {error}"
+    },
+    "invalid_favorite": {
+      "message": "La recette {recipe_id} ne peut pas être définie comme favorite, car elle appartient à un autre programme de l’appareil."
+    },
+    "token_rejected": {
+      "message": "L’appareil a refusé le jeton d’accès."
+    }
+  },
+  "issues": {
+    "deprecated_yaml_import_failed_cannot_connect": {
+      "title": "Impossible d’importer la configuration du cuiseur à riz Xiaomi",
+      "description": "L’appareil à l’adresse {host} est injoignable. Il restera indisponible dans Home Assistant tant que l’importation n’aura pas abouti.\n\nVérifiez que l’appareil est branché et que l’adresse IP et le jeton d’accès dans configuration.yaml sont corrects. Une nouvelle tentative aura lieu automatiquement chaque minute."
+    },
+    "deprecated_yaml_import_failed_invalid_token": {
+      "title": "Impossible d’importer la configuration du cuiseur à riz Xiaomi",
+      "description": "Le jeton d’accès de l’appareil à l’adresse {host} est incorrect.\n\nVérifiez que le jeton dans configuration.yaml comporte 32 caractères hexadécimaux, puis redémarrez Home Assistant."
+    },
+    "deprecated_yaml_import_failed_unknown": {
+      "title": "Impossible d’importer la configuration du cuiseur à riz Xiaomi",
+      "description": "Une erreur inattendue s’est produite lors de la connexion à l’appareil à l’adresse {host}.\n\nConsultez les journaux de Home Assistant, puis redémarrez Home Assistant pour relancer l’importation."
+    },
+    "deprecated_yaml_import_failed_unsupported_model": {
+      "title": "Impossible d’importer la configuration du cuiseur à riz Xiaomi",
+      "description": "Le modèle de l’appareil à l’adresse {host} n’est pas pris en charge.\n\nSupprimez la configuration `xiaomi_miio_cooker` de configuration.yaml, puis redémarrez Home Assistant."
+    },
+    "deprecated_yaml_import_failed_invalid_auth": {
+      "title": "Impossible d’importer la configuration du cuiseur à riz Xiaomi",
+      "description": "L’appareil à l’adresse {host} a refusé le jeton d’accès. Le jeton change chaque fois que vous réinitialisez l’appareil ou le reconfigurez dans l’application.\n\nCorrigez le jeton dans configuration.yaml, puis redémarrez Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options du cuiseur à riz",
+        "data": {
+          "scan_interval": "Intervalle d’actualisation"
+        },
+        "data_description": {
+          "scan_interval": "Fréquence à laquelle Home Assistant interroge le cuiseur pour connaître son état."
+        }
+      }
+    }
+  },
+  "services": {
+    "start": {
+      "name": "Démarrer la cuisson",
+      "description": "Lance la cuisson selon un profil.",
+      "fields": {
+        "device_id": {
+          "name": "Cuiseur à riz",
+          "description": "Cuiseur à démarrer. Obligatoire si plusieurs cuiseurs sont configurés."
+        },
+        "profile": {
+          "name": "Profil de cuisson",
+          "description": "Données du profil définissant la courbe de température."
+        },
+        "duration": {
+          "name": "Durée",
+          "description": "Durée de cuisson en minutes. Le profil doit autoriser cette durée."
+        },
+        "schedule": {
+          "name": "Départ différé",
+          "description": "Délai en minutes avant le début de la cuisson. Indiquez 0 pour démarrer immédiatement. Le profil doit prendre en charge le départ différé."
+        },
+        "auto_keep_warm": {
+          "name": "Maintien au chaud automatique",
+          "description": "Maintient les aliments au chaud après la cuisson. Le profil doit prendre en charge cette option."
+        }
+      }
+    },
+    "stop": {
+      "name": "Arrêter la cuisson",
+      "description": "Interrompt la cuisson en cours.",
+      "fields": {
+        "device_id": {
+          "name": "Cuiseur à riz",
+          "description": "Cuiseur à arrêter. Si vous ne sélectionnez aucun appareil, tous les cuiseurs s’arrêteront."
+        }
+      }
+    },
+    "set_favorite": {
+      "name": "Définir le programme favori",
+      "description": "Enregistre un profil comme favori sans lancer la cuisson. Le cuiseur doit être en veille.",
+      "fields": {
+        "device_id": {
+          "name": "Cuiseur à riz",
+          "description": "Cuiseur sur lequel enregistrer le profil. Obligatoire si plusieurs cuiseurs sont configurés."
+        },
+        "profile": {
+          "name": "Profil de cuisson",
+          "description": "Données du profil définissant la courbe de température. L’identifiant de la recette doit être supérieur ou égal à 256."
+        }
+      }
+    }
+  }
+}
